@@ -5,6 +5,18 @@
 3. Clone the private repository into a short local folder. Open the checkout root containing `settings.gradle` in Android Studio. Let Studio select the local SDK and sync using the Gradle wrapper. Keep the first sync and build online to download dependencies. No separate Gradle installation or npm install is needed.
 4. Select **app**, choose the emulator and click **Run**. Look for **ANDND Debug**. Check that the local game loads, then close and reopen the app offline. Use disposable saves and files. The Linux publisher, desktop pairing and update installer are outside this workflow.
 
+## First clone from a local bundle
+
+If the private GitHub repository is unavailable, copy `ANDND-Windows.bundle` to your Windows computer through a trusted channel. It contains the reviewed Git history. Keep the bundle private. From the folder containing it, run
+
+```powershell
+git clone -b main .\ANDND-Windows.bundle C:\src\ANDND
+cd C:\src\ANDND
+git status
+```
+
+Open that folder in Android Studio. When the private repository is ready, replace the bundle remote using `git remote set-url origin <private HTTPS clone URL>` with the actual URL, then run `git fetch origin`. The source snapshot and the hosted repository share history. Keep your changes on a branch.
+
 ## PowerShell build
 
 In a new PowerShell window at the checkout root, point JAVA_HOME to your JDK 21 and ANDROID_HOME to the SDK Manager location. For the default installation paths, use

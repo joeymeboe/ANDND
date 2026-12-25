@@ -29,8 +29,8 @@ Needs lists blocking completions. The interfaces above are available immediately
 | 3.3 | 3.2 | Verify source edits and clean asset generation. | Compare against current Android assets, document differences and show an isolated edit affects output. | A with disposable sources | Prevent stale or alternate game builds. | W3 5–12 min | Compare outputs and restore fixture. | complete |
 | 3.4 | 3.3 | Check startup and separate content requirements. | Exercise local client startup and worker, document any restrictions and prove production guards unchanged. | A with offline synthetic browser if available | Playable development boundary. | W4 6–16 min | Record observed startup and content scope. | complete |
 | 4.1 | - | Resolve authorized GitHub owner and inspect destination. | Confirm correct account, private visibility, no unrelated history or unexpected access before push. | Chat 1 via GitHub and CLI | Protect private project. | W1 3–8 min | Check credentials by account name only, create or reuse authorized empty destination. | blocked |
-| 4.2 | 1,2,3 | Stage and commit portable source into Git with handoff instructions. | Compare staged list, licenses, expected exclusions and source fingerprints, scan final tree. | Chat 1 with S checks | One auditable import. | W6 5–14 min | Review manifest and record local commit. | in_progress |
-| 4.3 | 4.2 | Validate clean checkout and preserve normal publication. | Compare clone to commit, run focused build and inspect real artifacts, verify release path and signed baseline. | Chat 1 with temporary clone and SDK | Preserve both workflows. | W7 6–18 min | Record results and reopen failed owners. | planned |
+| 4.2 | 1,2,3 | Stage and commit portable source into Git with handoff instructions. | Compare staged list, licenses, expected exclusions and source fingerprints, scan final tree. | Chat 1 with S checks | One auditable import. | W6 5–14 min | Review manifest and record local commit. | complete |
+| 4.3 | 4.2 | Validate clean checkout and preserve normal publication. | Compare clone to commit, run focused build and inspect real artifacts, verify release path and signed baseline. | Chat 1 with temporary clone and SDK | Preserve both workflows. | W7 6–18 min | Record results and reopen failed owners. | complete |
 | 4.4 | 4.1,4.3 | Publish reviewed branch and confirm independent retrieval. | Remote private flag, branch commit and fresh clone tree must match. | Chat 1 via approved Git transport | Work across computers. | W8 3–9 min | Push without force and verify. On refusal retain local Git and document remedy. | blocked |
 
 | ID | Owner and window | Integration and expected output | Acceptance evidence | Status |
@@ -38,8 +38,8 @@ Needs lists blocking completions. The interfaces above are available immediately
 | 1 | Chat 1 W5 3–8 min | Join inventory, policies and scan into safe selection. | Review files, sizes, omissions and privacy findings. | complete |
 | 2 | Chat 1 W6 3–8 min | Review wrapper, Android app and documented Windows setup. | Inspect debug package, launch path, key separation and known limitations. | complete |
 | 3 | Chat 1 W5 3–7 min | Compare client, worker and content assumptions to the normal game. | Review portable asset proof, release fingerprint and observed startup. | complete |
-| 4 | Chat 1 W8 3–6 min | Compare destination, local Git, fresh checkout and release status. | Require private GitHub retrieval and protected publisher. | in_progress |
-| root | Chat 1 W9 3–8 min | Join all four results into a Windows handoff. | Confirm link, clone, documented build, unchanged phone and consolidated automation. | in_progress |
+| 4 | Chat 1 W8 3–6 min | Compare destination, local Git, fresh checkout and release status. | Require private GitHub retrieval and protected publisher. | blocked |
+| root | Chat 1 W9 3–8 min | Join all four results into a Windows handoff. | Confirm link, clone, documented build, unchanged phone and consolidated automation. | blocked |
 
 ## Progress, decisions and continuation
 
@@ -50,3 +50,9 @@ The structural check covered all 21 nodes, ordered dependencies and 16 leaves. T
 - 3.1–3.4. The development producer and isolated checks traced 376 inputs. A client edit and a worker edit each reached the correct output. Both unedited files matched the installed 0.170 APK exactly. The 390 × 844 browser check opened hero creation and started the worker with no enrolled content. A full private campaign needs separate content. No production checks were modified.
 - 4.1. The connector and CLI identify different accounts. Require owner confirmation and private visibility before transferring the source.
 - 4.2. The original directory had no Git history. Initialized main in place. The publisher and locally stored files stay on the enrolled computer.
+
+### Local acceptance and next step
+
+- 4.2 and 4.3. Commit `75a7772` includes 4,375 files. The index audit passed. Cloning main with Windows-style Git settings into a path with spaces produced CRLF for the batch wrapper and LF for the game. A clean offline Gradle build on Linux executed all 34 tasks without a private directory. The client and worker matched the signed 0.170 APK byte for byte. The debug provider was isolated across the manifest and compiled code. Production source, release fingerprint and signed app were unchanged. No update was issued.
+- 4.1 and 4.4 are waiting for the authorized account. Do not use a different account or an unrelated repository. Confirm a private ANDND remote, push main with no force, compare the remote commit and tree from a fresh clone, then record the confirmed destination here. The [local bundle procedure](../../WINDOWS.md) works independently.
+- Automation. The checks now cover staged secrets, Windows paths, wrapper integrity, source dependency discovery, isolated edits, debug identity and asset parity. A reusable mobile preview smoke test remains a possible improvement. Private measurements and the local release comparison stay on the original development computer.
