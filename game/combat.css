@@ -1,0 +1,46 @@
+/* Health labels and turn controls for the quest. */
+body:not(.inBattle) #toast{top:80px;bottom:auto}
+.plan .line:first-child{margin-bottom:7px;flex-wrap:nowrap}
+.plan #turn{min-height:46px;padding:0 15px;color:#321c0c;font:750 15px/1.1 system-ui,sans-serif;gap:7px}
+#turn svg{width:19px;height:19px}
+#turn.ready{
+ background:linear-gradient(#fff6cf,#ffda87 55%,#f4b359);
+ border-color:#fff5cd;
+ box-shadow:0 0 0 2px #ffaa4759,0 0 17px #ffa74075,inset 0 0 0 2px #fff1bd,inset 0 0 0 3px #ab6d35;
+}
+#turn:disabled{opacity:.58}
+.duelOrder>div{line-height:1.1}
+#health{white-space:nowrap;display:flex;gap:4px;align-items:center;font-size:12px;margin:2px 0 3px}
+#health svg{width:12px;height:12px;color:#ff997a}
+.duelOrder i,#enemy i{display:block;background:linear-gradient(90deg,var(--mint) var(--hp),#253f49 var(--hp));height:4px;border-radius:1px}
+#enemy,#feedback{position:absolute;top:0;left:0;pointer-events:none;white-space:nowrap}
+#enemy{background:#201620ed;color:#ffe9d3;padding:3px 8px 5px;border:1px solid #f19d75;border-radius:6px;font:600 11px system-ui;box-shadow:0 2px 7px #140d18b0}
+#enemy span{color:#ffb18a;margin-right:4px}
+#enemy i{margin-top:3px;background:linear-gradient(90deg,#f28569 var(--hp),#553136 var(--hp))}
+#feedback{font-size:21px;font-weight:800;letter-spacing:.03em;color:#fff3be;text-shadow:0 1px 3px #301b0a,0 0 6px #180c0b,0 1px 11px #2b1212}
+@media (orientation:portrait) and (max-width:374px){
+ .inBattle .duelOrder>div{display:block}
+ .duelOrder img{display:none}
+ .inBattle .duelOrder>div{margin:0;padding:6px 8px}
+}
+@media (orientation:landscape){
+ body:not(.inBattle) #toast{top:75px}
+ .plan #turn{padding:0 7px;font-size:13px;gap:4px;min-height:44px}
+ #turn svg{width:16px;height:16px}
+ .plan h2{font-size:16px}
+ .fighting #guide{line-height:1.35;min-height:36px}
+}
+@media (orientation:landscape) and (max-width:610px){
+ .inBattle .duelOrder>div{display:block;margin:0;padding:6px}
+ .duelOrder img{display:none}
+ .inBattle .duelOrder{left:6px}
+ .loc .rule{width:112px}
+ .loc h1{font-size:17px}
+}
+@media (orientation:landscape) and (max-height:350px){
+ .fighting .plan{padding-block:7px}
+ .fighting .budget{margin:4px 0}
+ .fighting .plan .line:first-child{margin-bottom:3px}
+ .fighting .plan #guide{min-height:33px;margin-bottom:4px;font-size:12px}
+}
+.budget i:not(.spent):not(.planned){background:#377084;border-color:#72a5ae}

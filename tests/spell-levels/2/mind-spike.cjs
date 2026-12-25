@@ -1,0 +1,45 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fixture,scene,none}=require('../../spell-world/authority.cjs');
+const {cold,p}=require('../../spell-world/travel.cjs');
+const {suppress,Links}=require('./darkvision.cjs');
+const h=require('../../../campaign/spell-levels/2/mind-spike.cjs');
+const Sight=require('../../../campaign/spell-levels/4/greater-invisibility.cjs');
+const {s,q,other,engine,journal}=fixture('hero',h.id,3,{build:()=>h});
+s.localChoice={stamp:s.sceneStamp,actor:q.actor,token:q.decision,revision:s.revision,
+  rank:q.rank,place:'room',reviewed:true,spell:h.id,subjects:[other]};
+const blocked=cold(s);blocked.blocked=1;
+assert.throws(()=>engine.quote(blocked,q));
+const quote=engine.quote(s,q),reader=journal(),moved=cold(s);
+moved.units[other].position=p(2,0);
+assert.throws(()=>engine.commit(moved,q,quote,null,none));
+const tape=[2,2,2,2,1];
+const rec=reader.append(reader.begin(),{kind:'confirm',choice:q,quote,replace:null},()=>tape.shift());
+const n=reader.restore(cold(rec));
+assert.deepEqual(n,rec.state);
+assert.deepEqual(n.last.rolls.map(x=>x.sides),[8,8,8,8,20]);
+assert.equal(n.casters.hero.pools['slot-3'].remaining,s.casters.hero.pools['slot-3'].remaining-1);
+assert.equal(n.turn.actions,0);
+assert.equal(n.units[other].hp,7);
+assert.equal(n.last.events[0].save.passes,false);
+assert(h.tracks(n,'hero',other));
+assert(!h.tracks(suppress(n),'hero',other));
+assert(!h.tracks(Links.advance(n,3600),'hero',other));
+const e={revision:n.revision,actor:'hero',stamp:n.sceneStamp,reviewed:true,
+  permitted:true,target:other,instance:n.revision};
+n.effects.push({spell:'invisibility',condition:'invisible',conditionId:'hidden-one',instance:1,
+  caster:'watcher',target:other,rank:2,concentration:true,start:n.clock,until:n.clock+3600});
+assert(Sight.invisible(n,other));
+assert.equal(Sight.modifiers(n,other,'hero').advantage,0);
+assert.equal(Sight.modifiers(n,'hero',other).disadvantage,0);
+assert.equal(Sight.modifiers(n,'watcher',other).disadvantage,1);
+n.units[other].hidden=true;
+assert(!scene(n,'hero').known('hero',other));
+n.units[other].place='hall';n.units[other].position=p(20,0);
+assert.deepEqual(h.locate(n,e),{place:'hall',position:{q:20,r:0,z:0},canHide:false,invisibilityBenefits:false});
+assert.equal(h.locate(n,{...e,actor:'watcher'}),null);
+assert.equal(h.locate(n,{...e,permitted:false}),null);
+n.places.hall.plane='elsewhere';
+assert.equal(h.locate(n,e),null);
+assert.equal(Sight.modifiers(n,'hero',other).disadvantage,1);
+console.log('Mind Spike · rank 3 Wizard paid replay, 4d8 psychic 8, failed Wisdom, observer-only tracking, plane, suppression and expiry');

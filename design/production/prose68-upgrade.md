@@ -1,0 +1,42 @@
+# Passage interpretation and mechanics
+
+Brain Tree XX · revision 2 · complete · 13/13 scoped checks accepted
+
+Parse realistic adventure passages and preserve conditional meaning and source references. Separate narrative evidence from validated gameplay and protect hidden facts. [Research](campaign-import-research.md) · [Prior controls and usage](../../evidence/production/campaign-pipeline68-71/receipt.md). This is a new extension of #63. Previous evidence remains historical.
+
+## Contract and schedule
+
+Extend campaign/interpretation68 and reuse #63 native layout, the existing inventory and encounter catalogs, #67 and #66. Preserve line references, page, original offsets, linked candidate IDs and unresolved claims through result and placement output. Layout owns paragraphs and table roles. Meaning owns the fact vocabulary and the verified pack. The two scored publisher selections and their answer keys remain isolated from development.
+
+Planning and execution authorized. Start after geometry root. N = 3, M = 2. All nine SMART leaves and four integrations are expanded. Each dotted ID belongs to its integer parent at depth two. Integers 1–3 belong to root at depth one. Root is depth zero. The table specifies completion dependencies. Independent preparation can overlap after interfaces are agreed. Join 1 and join 2 precede the last leaf of branch 3. The implementation handoff for each tree precedes work on the next. Final paired scoring belongs to the last tree. Freeze inputs before scoring and retain failed first attempts.
+
+Astra 6.3 Low workers own code, measurements and scoped verification. Coordinator handles planning and evidence review. No live provider, vision model, player save, APK or unreviewed publication. Keep protected inputs private. No deadline or numeric budget supplied. **Uncorrected** low-confidence active allowances include checks. Serial allowance 127 active minutes including joins, also an elapsed allowance for uninterrupted serial work. Up to three workers can overlap. Track waits separately if measured, and leave unavailable timing unknown. The targets in the research brief are evaluation goals. Record gaps separately from implementation checks.
+
+## Leaves
+
+| ID | Specific | Measurable | Achievable | Relevant | Time-bound | Execution |
+|---|---|---|---|---|---|---|
+| 1.1 | Recover reading order and paragraphs from native boxes and plain text. | Column, wrap, paragraph and box tests must retain the original span IDs and offsets with no cross-column text. | layout68r with project fixtures after start | Reduce per-line questions. | After start, 12 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 1.2 | Recognize numeric room keys in context and isolate headings from body. | Contrast a recurring key series with procedure resets, numbered lists and a dice table. Keep the text after an inline heading available for actions. | layout68r with project fixtures after 1.1 | Avoid both spurious rooms and blanket abstention. | After 1.1, 14 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 1.3 | Preserve table ranges and identify public versus GM sections. | Check an aligned unruled table with all faces, a missing face and a private trap beside read-aloud text. No silent losses or disclosure. | layout68r with project fixtures after 1.2 | Preserve content roles. | After 1.2, 10 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 2.1 | Index supported catalog aliases, numbers, dice, checks and descriptions. | Compare exact, singular/plural and ambiguous names to independent expectations. Keep unknown counts and identities unresolved. | facts68r with project fixtures after start | Reuse the existing game vocabulary. | After start, 11 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 2.2 | Attach clauses to actors, targets, triggers, conditions and effects. | Parse a count, a conditional encounter and a hidden key linked to a gate. A negative or alternative cannot become a free reward. | facts68r with project fixtures after 2.1 | Retain mechanics and exceptions. | After 2.1, 15 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 2.3 | Link references across sentences, headings and rooms with citations. | Check a definite and a disputed reference. Every candidate must point to supporting spans, including wrapped claims. | facts68r with project fixtures after 2.2 | Expose small resolvable questions. | After 2.2, 10 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 3.1 | Translate supported natural-language rules into typed records. | A plain-prose control must execute a conditional consequence in the real reader. Reject a guessed gate, wrong quantity or unsupported effect. | facts68r with project fixtures after joins 1 and 2 | Progress beyond structured directives. | After joins 1 and 2, 15 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 3.2 | Keep partial supported facts usable beside grouped holds. | Demonstrate one room with matched facts and independent unknowns. Block required unresolved outcomes and preserve their citations. | facts68r with project fixtures after 3.1 | Reduce unnecessary interpretation work. | After 3.1, 9 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 3.3 | Verify compatibility and player knowledge on restore. | Confirm the structured control still compiles, hidden text stays private, and the prose example restores with no double grant. | facts68r with project fixtures after 3.2 and joins 1 and 2 | Pass safe records to integration. | After 3.2 and joins 1 and 2, 11 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+
+## Integrations
+
+| ID | Deliverable | Required children | Owner | Method and acceptance | After children | Status |
+|---|---|---|---|---|---|---|
+| 1 | Pages and passages | 1.1–1.3 | layout68r | Compare wrapped, inline and structured variants of a passage. Check matching evidence for the same claims without merging unrelated columns. | 5 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 2 | Source-backed facts | 2.1–2.3 | facts68r | Run unstructured prose through linked fact extraction. Preserve multiple facts on one line, with separate evidence for each field and missing references. | 5 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| 3 | Validated import | 3.1–3.3 | facts68r | Assemble the reviewed handoff through #67. Compare before and after an action in #66, then inspect the remaining issues and #69 placement references. | 5 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+| root | Passage interpretation and mechanics | 1, 2, 3 | Chat 1 | Validate one full prose passage with a conditional effect through the standard reader and one incomplete passage with targeted holds. Confirm every clause accounted for. Freeze before independent comparison on the 53 obligations and native input. | 5 min | complete · [results](../../evidence/production/prose68-upgrade/receipt.md) |
+
+## Evidence and continuation
+
+Revision 2 retained every task ID, recorded [first scores and subsequent checks](../../evidence/production/campaign-import-comparison/receipt.md) separately and closed the affected checks. [Layout](../../evidence/production/campaign-import-comparison/corrections/layout/receipt.md) and [meaning](../../evidence/production/campaign-import-comparison/corrections/prose/receipt.md) corrections passed their controls. Publisher mechanics remain unresolved.
+
+Two Astra Low workers verified layout, fact ranges, partial dispositions, player disclosure and both search outcomes with restore. #71 must refuse old review revisions even when pack content matches. [Layout evidence](../../evidence/production/prose68-upgrade/layout/receipt.md). [Independent scoring](../../evidence/production/campaign-import-comparison/receipt.md) is recorded separately. [Results](../../evidence/production/prose68-upgrade/receipt.md) · [Automation](../../evidence/production/prose68-upgrade/automation.md) · [Interventions](../../evidence/production/prose68-upgrade/interventions.json) · [Usage](../../evidence/production/prose68-upgrade/usage.json)

@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {ready,cast,none,cold,p,suppress,Links}=require('./protection-from-poison.cjs');
+const h=require('../../../campaign/spell-levels/2/warding-bond.cjs');
+const Attacks=require('../../../campaign/spell-engine/attacks.cjs');
+const Saves=require('../../../campaign/spell-engine/saves.cjs');
+const Timing=require('../../../game/spell-timing.js');
+const f=ready(h),{s,q,a,engine,other}=f;
+const items=s.casters.hero.components.items=['hero',other].map(wornBy=>({id:'ring-'+wornBy,
+  wornBy,owner:'hero',type:'platinum-ring',copper:5000,quantity:1}));
+Object.assign(a,{target:other,touch:true,rings:items.map(x=>x.id)});
+s.units[other].ac=14;
+items[0].copper--;assert.throws(()=>engine.quote(s,q));items[0].copper++;
+items[1].wornBy='hero';assert.throws(()=>engine.quote(s,q));items[1].wornBy=other;
+const n=cast(f);
+assert.equal(h.partner(n,other),'hero');
+assert(!h.active(suppress(n),other));
+assert(!h.active(Links.advance(n,3600),other));
+const strike=Attacks.attackOnly(n,{actor:'watcher'},{attack:2},{ids:[other],cover:[0]},()=>12);
+assert.equal(strike.attack.dc,15);assert(!strike.attack.passes);
+assert(Saves.save(n,other,'wis',13,0,()=>12).passes);
+const event={id:other};
+Attacks.damage(n,event,{type:'cold',sum:9},{},none);
+assert.equal(event.delta.damage,4);assert.equal(event.bond.id,'hero');assert.equal(event.bond.delta.damage,4);
+assert.equal(n.units.hero.hp,11);assert.equal(n.units[other].hp,11);
+const next=cold(n);next.turn=Timing.next(next.turn,'hero');next.turnNo++;next.revision++;
+const end=h.dismiss(next,{actor:'hero',kind:'dismiss',turn:next.turnNo,revision:next.revision,
+  stamp:n.sceneStamp,reviewed:true,instance:n.revision});
+assert.equal(end.turn.actions,0);assert.deepEqual(end.effects,[]);
+const far=cold(n);
+far.units[other].position=p(12,0);assert(h.active(far,other));
+far.units[other].position=p(13,0);assert.deepEqual(h.reconcile(far).effects,[]);
+n.units.hero.hp=1;
+Attacks.damage(n,{id:other},{type:'fire',sum:2},{},none);
+assert.equal(n.units.hero.hp,0);assert.deepEqual(n.effects,[]);
+console.log('Warding Bond · paid replay, two retained 50 gp rings, AC and save +1, shared 4 damage, range, dismissal and zero HP');

@@ -1,0 +1,21 @@
+'use strict';
+// Fast negative controls. Never stage anything or create a plan.
+const assert=require('node:assert/strict');
+const {baseline,json}=require('./prep-common.cjs');
+const {scope,snapshot,priorSources}=require('./delta.cjs');
+const {verify}=require('./desktop.cjs');
+const before=priorSources({prior:161}),after=structuredClone(before);
+const path='game/minimap.js';
+after.sources[path]='c'.repeat(64);
+assert.deepEqual(scope(before,after,[],{}).sourceChanges,[path]);
+const key='campaign/room-walk.cjs';
+after.reader53[key].sha256='a'.repeat(64);
+assert.throws(()=>scope(before,after,[],{}),/Reader changes outside/);
+after.sources[key]=after.reader53[key].sha256;
+assert.throws(()=>scope(before,after,[key],{[key]:'b'.repeat(64)}));
+assert.equal(scope(before,after,[key],after.sources).files[key],after.sources[key]);
+assert.throws(()=>baseline(161,'0'.repeat(64),'0'.repeat(64)),/changed/);
+const approved=json('private/release161/desktop/candidate.json');
+assert.throws(()=>verify('/absent',approved,'0'.repeat(64)),{code:'ERR_ASSERTION'});
+assert(Object.hasOwn(snapshot().sources,'game/waypoint-tree.js'));
+console.log('OK: client-only delta, unexpected reader, mismatched input, updated reader, prior anchor, wrong desktop');

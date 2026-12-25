@@ -1,0 +1,13 @@
+{
+  "task": "active-receipts",
+  "model": "30b",
+  "function": "pending",
+  "brief": "data is a list of dictionaries each with string id, integer head, and status. Select the largest head per id, keeping the LAST row on equal heads. Return a sorted list of ids whose selected row has status 'pending'. Never include any other fields.",
+  "source": "def pending(data):\n    return []\n",
+  "cases": [
+    [[], []],
+    [[{"id":"c","head":5,"status":"pending"},{"id":"a","head":3,"status":"pending"},{"id":"a","head":2,"status":"done"}], ["a","c"]],
+    [[{"id":"c","head":1,"status":"pending"},{"id":"c","head":1,"status":"done"}], []],
+    [[{"id":"b","head":1,"status":"done"},{"id":"b","head":1,"status":"pending"}], ["b"]]
+  ]
+}

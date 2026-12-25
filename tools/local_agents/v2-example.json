@@ -1,0 +1,5 @@
+[
+  {"id":"J01","kind":"inventory"},
+  {"id":"J02","kind":"replay"},
+  {"id":"R01","kind":"room","done":["build","compare","render"]}
+]

@@ -1,0 +1,11 @@
+/* The campaign board and its touch controls use the production room styles. */
+.world-panel{
+  color:var(--paper,#f4ead8);background:linear-gradient(135deg,#193947f5,#081724fc);
+  border:1px solid #c4a069b0;border-radius:18px;box-shadow:0 10px 36px #0008;
+  width:min(94vw,460px);max-height:80dvh;overflow:auto;overscroll-behavior:contain;
+  margin:auto;padding:16px;line-height:1.4;text-align:left;
+}
+.world-panel::backdrop{background:#030c1580}
+.world-panel h2{font-family:Georgia,serif;font-variant:small-caps;color:#f8d899;margin:5px 0 12px}
+.world-panel button{width:100%;margin-top:8px;min-height:44px}
+.world-panel p{margin:.6em 0}

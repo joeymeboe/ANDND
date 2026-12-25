@@ -1,0 +1,17 @@
+Adventure lantern | Last Light
+Start hall
+Room hall 0,1 | Ferry office | Water laps against a shuttered door.
+.....
+.....
+.....
+Talk keeper 0,1 | Keeper | Take the brass key and clear the lamp room.
+Take key 1,1 | Brass key
+Door hatch 2,1 vault 0,1 | Lamp room | key
+Room vault 0,1 | Lamp room | A thin flame trembles behind the glass.
+.....
+.....
+....#
+Door back 0,1 hall 2,1 | Ferry office
+Fight rat 1,1 1 10 0 1d4 | Wharf rat | A hungry rat guards the wick.
+Inspect wick 2,1 | Wick | The wick burns bright. | rat
+Goal 2,1 | Relight the beacon | wick

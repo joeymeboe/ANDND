@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fixture,follow,p,cold,none,turn}=require('../3/wall-of-sand.cjs');
+const h=require('../../../campaign/spell-levels/5/insect-plague.cjs');
+const {s,q,engine,journal,other}=fixture(h,'ally',7,{center:p(6,0)},12,2);
+const reader=journal(),rec=reader.append(reader.begin(),{
+  kind:'confirm',choice:q,quote:engine.quote(s,q),replace:null},d=>d===20?1:3);
+const out=reader.restore(cold(rec));
+assert.deepEqual(out,rec.state);
+assert.equal(out.casters.ally.pools['slot-7'].remaining,s.casters.ally.pools['slot-7'].remaining-1);
+assert.equal(out.units.watcher.hp,82);
+assert.equal(out.units[other].hp,100);
+const ray=h.sight(out,'room',[p(1,0),p(2,0)],{visible:true,clear:true,cover:0});
+assert(ray.visible&&ray.lightlyObscured);
+const t=turn(out,other);
+const entry=h.step(t,follow(t,other,{kind:'walk',to:p(2,0)}),d=>d===20?20:3);
+assert.equal(entry.world.units[other].hp,91);
+assert.equal(entry.world.units[other].remaining,20);
+const end=h.end(entry.world,follow(entry.world,other,{kind:'end'}),d=>d===20?2:4);
+assert.equal(end.world.units[other].hp,67);
+assert.throws(()=>h.end(end.world,follow(end.world,other,{kind:'end'}),none));
+assert.deepEqual(end.world.areas,{});
+console.log('Insect Plague · appearance 18, entry 9, end 24, one difficult leg, no retained area copy');

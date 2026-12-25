@@ -1,0 +1,40 @@
+const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('url');
+(async()=>{
+let b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+let page=await b.newPage({viewport:{width:412,height:820},offline:true,hasTouch:true,isMobile:true});
+let errors=[];
+page.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e)});page.on('console',c=>console.log(c.text().slice(0,200)));
+page.on('request',r=>{if(!/^(file|data):/.test(r.url()))errors.push('external request')});
+await page.goto(pathToFileURL(path.resolve('ANDND-Play.html')).href);
+page.setDefaultTimeout(7000);
+const shot=async name=>{await page.waitForTimeout(360);await page.screenshot({path:'evidence/'+name+'.png'});console.log(name)};
+const go=async id=>{await page.locator('#'+id).tap()};
+const state=async()=>await page.evaluate(()=>({x:hero.x,y:hero.y,cam:[cam.angle,cam.pitch,cam.zoom],story,paused,mode,path:game.battle?.route.map(c=>[c.q,c.r]),pins:game.battle?.pins.length}));
+const loc=async s=>page.evaluate(s=>cam.xy(eval(s)),s);
+const tapAt=async s=>{const {x,y}=await loc(s);await page.touchscreen.tap(x,y)};
+const wait=async condition=>page.waitForFunction(condition);
+const wide=async()=>page.setViewportSize({width:864,height:352}),tall=async()=>page.setViewportSize({width:412,height:820});
+await wait('document.getElementById("opening").hidden'); await shot('field');
+console.log(await state());await tapAt('({x:-1.2,y:1.2})');await wait('!game.steps.length && hero.y>.95');
+await page.mouse.move(235,490);await page.mouse.down();await page.mouse.move(64,500,{steps:7});await page.mouse.up();await shot('rotated');
+assert(Math.abs((await state()).cam[0])>1);
+await go('camera');await go('pause');await go('edit');await shot('customize');await page.keyboard.press('Escape');
+await wait('!editing()');await shot('stick');
+let stick=await page.locator('#stick').boundingBox();
+await page.mouse.move(stick.x+stick.width/2,stick.y+stick.height/2);await page.mouse.down();await page.mouse.move(stick.x+stick.width/2,stick.y+stick.height-4);await page.waitForTimeout(850);await page.mouse.up();console.log(await state());
+assert((await state()).y<.6);await go('mode');await go('interact');
+await wait('paused==="dialogue"');await shot('talk');await go('when');await wide();await shot('talk-wide');await go('accept');
+await go('journal');await shot('journal'); await go('next');await go('questBypass');await shot('hex-wide');
+await go('tilt');await wait('!goalPitch');await shot('hex-angled');await go('center');
+await tapAt('game.battle.cellAt(-2,0)');let plan=await state();console.log(plan);assert(plan.path.length);
+await go('pin');await tapAt('game.battle.goal');
+plan=await state();console.log(plan);assert.equal(plan.pins,1);assert.deepEqual(plan.path.at(-1),[0,2]);await tall();await shot('hex-planned');
+assert.deepEqual((await state()).path,plan.path);
+await go('undo');assert((await state()).path.length<plan.path.length);await tapAt('game.battle.goal');await go('move');
+await wait('paused==="win"');await shot('win');await go('return');await go('mara');await wait('paused==="dialogue"');await go('finish');await go('close');await go('journal');await shot('finished');
+await page.reload();await wait('document.getElementById("opening").hidden');assert.equal((await state()).story,3);
+await wide();await page.waitForTimeout(3700);await shot('lane-wide');
+assert.deepEqual(errors,[]);console.log('Complete');
+}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

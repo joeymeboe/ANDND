@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+<title>Free camera</title>
+<defs><linearGradient id="free" x2=".4" y2="1"><stop stop-color="#184042"/><stop offset="1" stop-color="#091b2a"/></linearGradient></defs>
+<circle cx="22" cy="22" r="21.5" fill="url(#free)" stroke="#597681"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+<path transform="translate(11 11) scale(.916667)" stroke="#a1efdb" d="M12 2v20M2 12h20M8.7 5.3 12 2l3.3 3.3M8.7 18.7 12 22l3.3-3.3M5.3 8.7 2 12l3.3 3.3M18.7 8.7 22 12l-3.3 3.3"/>
+</g>
+</svg>

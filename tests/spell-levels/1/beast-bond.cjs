@@ -1,0 +1,22 @@
+'use strict';
+const h=require('../../../campaign/spell-levels/1/beast-bond.cjs');
+const {site,commit,assert,cold,sha,view,point}=require('../../dm-spell-ceremony.cjs');
+const f=site(h,'ally',1,'board'),{s,q,a,actor,other}=f;
+Object.assign(s.units.guardian,{position:point(1),scores:{int:3},type:'beast'});
+s.units[other].position={q:0,r:1,z:0};
+s.places.room.cells.push(s.units[other].position);
+Object.assign(a,{beast:'guardian',touch:true,friendly:true});q.targets=[a.beast];
+const out=commit(f);
+assert.equal(out.casters[actor].pools['slot-1'].remaining,s.casters[actor].pools['slot-1'].remaining-1);
+assert(h.advantage(out,view(out),'guardian',other));
+const hidden=cold(out);hidden.blocked=true;
+assert(!h.advantage(hidden,view(hidden),'guardian',other));
+const e={actor:a.beast,instance:out.revision,beast:a.beast,stamp:s.sceneStamp,revision:out.revision,
+  reviewed:true,packet:'reply',form:'emotion'};
+assert.equal(h.signal(out,e,view(out)).lastBond.to,actor);
+assert.throws(()=>h.signal(out,{...e,form:'message'},view(out)));
+s.units.guardian.scores.int=4;
+const failed=commit(f);assert(!failed.effects.some(t=>t.spell===h.id));
+assert.deepEqual(failed.casters,out.casters);
+a.friendly=false;assert.throws(()=>f.engine.quote(s,q));
+console.log(JSON.stringify({id:h.id,outputs:[{actor,rank:q.rank,context:s.context,digest:sha(out)}]}));

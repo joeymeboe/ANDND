@@ -1,0 +1,47 @@
+{
+  "tavern": {"size":[10,8],"furnish":[
+    {"kind":"backbar","size":[3,1],"zone":"NW"},
+    {"kind":"bar","size":[3,1],"zone":"NW","inset":[0,2],"inspect":true},
+    {"kind":"hearth","size":[2,1],"zone":"N"},
+    {"kind":"table-with-seats","size":[2,2],"zone":"NE","inset":[1,1],"face":"W","host":true},
+    {"kind":"barrels","size":[1,1],"zone":"SW","inset":[0,3]},
+    {"kind":"table-with-seats","size":[2,2],"zone":"SW","inset":[2,1],"face":"E"},
+    {"kind":"table-with-seats","size":[2,2],"zone":"SE","inset":[1,1],"face":"W"},
+    {"kind":"barrels","size":[1,1],"zone":"E"}
+  ]},
+  "mercantile": {"size":[9,7],"furnish":[
+    {"kind":"shelves","size":[2,1],"zone":"NW"},
+    {"kind":"shelves","size":[2,1],"zone":"N"},
+    {"kind":"shelves","size":[2,1],"zone":"NE"},
+    {"kind":"counter","size":[3,1],"zone":"N","inset":[0,2],"host":true,"inspect":true},
+    {"kind":"crates","size":[1,1],"zone":"W"},
+    {"kind":"barrels","size":[1,1],"zone":"E"},
+    {"kind":"crates","size":[1,1],"zone":"SW","inset":[1,1]},
+    {"kind":"crates","size":[1,1],"zone":"SE","inset":[1,1]},
+    {"kind":"barrels","size":[1,1],"zone":"SW","inset":[0,1]}
+  ]},
+  "house": {"size":[8,8],"furnish":[
+    {"kind":"stove","size":[1,1],"zone":"NW","inset":[1,0]},
+    {"kind":"desk","size":[1,1],"zone":"NE","inset":[1,0]},
+    {"kind":"table-with-seats","size":[2,2],"zone":"W","inset":[1,1]},
+    {"kind":"trunk","size":[1,1],"zone":"E","inset":[1,0],"inspect":true}
+  ]},
+  "bedroom": {"size":[8,8],"furnish":[
+    {"kind":"bed","size":[1,2],"zone":"NW","inset":[1,1]},
+    {"kind":"wardrobe","size":[1,1],"zone":"NE"},
+    {"kind":"armchair","size":[1,1],"zone":"C","host":true},
+    {"kind":"desk","size":[1,1],"zone":"E","inset":[1,0],"inspect":true},
+    {"kind":"trunk","size":[1,1],"zone":"SW","inset":[1,1]}
+  ]},
+  "mansion": {"size":[12,7],"furnish":[
+    {"kind":"partition","size":[1,3],"zone":"NE","inset":[3,0]},
+    {"kind":"bier","size":[1,2],"zone":"NE","inset":[1,1],"inspect":true},
+    {"kind":"shrine","size":[1,1],"zone":"NE","inset":[2,0]},
+    {"kind":"wardrobe","size":[1,1],"zone":"NW"},
+    {"kind":"hearth","size":[2,1],"zone":"N"},
+    {"kind":"settee","size":[2,1],"zone":"NW","inset":[2,1],"host":true},
+    {"kind":"table-with-seats","size":[2,2],"zone":"SW","inset":[1,1],"face":"E"},
+    {"kind":"shrine","size":[1,1],"zone":"NW","inset":[1,0]},
+    {"kind":"wardrobe","size":[1,1],"zone":"SE","inset":[3,1]}
+  ]}
+}

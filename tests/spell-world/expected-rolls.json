@@ -1,0 +1,29 @@
+{
+  "edition": "2014-world-r3",
+  "checks": [
+    {"id":"first-attack","kind":"attack","actor":"hero","target":"second","die":[10],"mod":5,"dc":15,"kept":10,"total":15,"passes":true,"crit":false},
+    {"id":"second-attack-cover","kind":"attack","actor":"hero","target":"first","die":[11],"mod":5,"ac":15,"cover":2,"dc":17,"kept":11,"total":16,"passes":false,"crit":false},
+    {"id":"natural-one","kind":"attack","actor":"hero","target":"second","die":[1],"mod":15,"dc":12,"kept":1,"total":16,"passes":false,"crit":false},
+    {"id":"critical","kind":"attack","actor":"ally","target":"first","advantage":1,"die":[4,20],"mod":3,"dc":24,"kept":20,"total":23,"passes":true,"crit":true},
+    {"id":"cancel","kind":"check","actor":"hero","advantage":2,"disadvantage":1,"die":[8],"mod":6,"dc":15,"kept":8,"total":14,"passes":false},
+    {"id":"save","kind":"save","actor":"first","die":[13],"mod":2,"dc":15,"kept":13,"total":15,"passes":true},
+    {"id":"repeat-save","kind":"save","actor":"first","disadvantage":1,"die":[19,12],"mod":2,"dc":15,"kept":12,"total":14,"passes":false},
+    {"id":"no-auto-success","kind":"save","actor":"second","die":[20],"mod":1,"dc":22,"kept":20,"total":21,"passes":false},
+    {"id":"no-auto-fail","kind":"save","actor":"ally","die":[1],"mod":10,"dc":11,"kept":1,"total":11,"passes":true},
+    {"id":"allowed-willing","kind":"automatic","actor":"ally","willing":true,"requiresConsent":true,"die":[],"passes":true},
+    {"id":"refused-willing","kind":"automatic","actor":"ally","willing":false,"requiresConsent":true,"die":[],"passes":false}
+  ],
+  "damage": [
+    {"id":"shared","source":"hero","rolls":[{"type":"fire","sides":6,"dice":[6,5,4,3,2,1,2,4],"flat":0,"sum":27}],"targets":[
+      {"id":"second","hp":40,"temp":4,"savedHalf":true,"resist":["fire"],"afterSave":13,"damage":6,"afterTemp":0,"afterHP":38},
+      {"id":"first","hp":60,"temp":0,"savedHalf":false,"vulnerable":["fire"],"damage":54,"afterTemp":0,"afterHP":6},
+      {"id":"third","hp":18,"temp":5,"immune":["fire"],"damage":0,"afterTemp":5,"afterHP":18}
+    ]},
+    {"id":"mixed","hp":35,"temp":6,"rolls":[{"type":"fire","sides":6,"dice":[5,4],"sum":9},{"type":"cold","sides":8,"dice":[7],"sum":7},{"type":"acid","sides":6,"dice":[6],"sum":6}],"resist":["fire"],"vulnerable":["cold"],"immune":["acid"],"parts":[4,14,0],"damage":18,"afterTemp":0,"afterHP":23},
+    {"id":"critical","hp":24,"temp":0,"baseDice":1,"sides":10,"dice":[7,4],"flat":3,"damage":14,"afterHP":10},
+    {"id":"separate","hp":25,"temp":0,"attackOrder":["hit","miss","hit"],"sides":6,"dice":[[3,5],[],[1,6]],"parts":[8,0,7],"afterHP":10},
+    {"id":"cap-healing","hp":8,"max":10,"temp":3,"sides":8,"dice":[6],"flat":3,"healed":2,"afterHP":10,"afterTemp":3},
+    {"id":"downed","hp":0,"max":22,"temp":0,"failures":1,"damage":3,"critical":false,"afterHP":0,"afterFailures":2},
+    {"id":"downed-critical","hp":0,"max":22,"temp":0,"failures":0,"damage":4,"critical":true,"afterHP":0,"afterFailures":2}
+  ]
+}

@@ -1,0 +1,23 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {fixture,follow,commit,p,turn,cold,none,release}=require('../3/wall-of-sand.cjs');
+const h=require('../../../campaign/spell-levels/2/cloud-of-daggers.cjs');
+test('Cloud of Daggers · paid cube, recovered start and first entry only',()=>{
+  const f=fixture(h,'hero',5,{center:p(1,0)},7,1),{other}=f;
+  const {next}=commit(f);
+  assert.equal(next.units[other].hp,100);assert.deepEqual(next.last.rolls,[]);
+  const die=d=>{assert.equal(d,4);return 2};
+  const begin=(s,draw)=>h.start(s,follow(s,other,{kind:'start'}),draw);
+  const move=(s,q,draw=none)=>h.step(s,follow(s,other,{kind:'walk',to:p(q,0),feet:5}),draw);
+  const first=begin(turn(next,other),die);
+  assert.equal(first.events[0].rolls.length,10);
+  assert.equal(first.world.units[other].hp,80);
+  assert.throws(()=>begin(first.world,none),/Unavailable spell ruling/);
+  const hit=move(move(first.world,2).world,1,die);
+  assert.equal(hit.world.units[other].hp,60);
+  assert.deepEqual(hit.world.casters,next.casters);
+  const back=move(move(cold(hit.world),2).world,1);
+  assert.deepEqual(back.events,[]);assert.equal(back.world.units[other].remaining,10);
+  const gone=release(back.world,'hero');
+  assert.deepEqual(gone.effects,[]);assert.equal(gone.units[other].hp,60);
+});

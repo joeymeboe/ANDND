@@ -1,0 +1,10 @@
+{
+  "village-1": {
+    "default": {"name": "Village of Barovia"},
+    "woods": {"name": "Barovian Woods", "line": "The trees crowd close together. Patches of open ground wind between the trunks."},
+    "bank": {"name": "Ivlis River", "line": "The bank falls away to the water. The bridge carries the road across the Ivlis."},
+    "deck": {"name": "Ivlis Bridge", "line": "The river runs below the deck. The road continues on both banks."},
+    "meadow": {"name": "Village Outskirts", "line": "Open ground stretches between the road and the trees."},
+    "road": {"name": "Western Road", "line": "The road leads east to the village and west into the valley."}
+  }
+}

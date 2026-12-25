@@ -1,0 +1,518 @@
+'use strict';
+// Trusted bindings only. A static import per approved implementation keeps book,
+// save and client strings out of require(). Local choices retain the original
+// decision contract. Other kinds have their own protocols (null).
+const rules=new Map();
+function group(level,adapter,decision,imports){
+  for(const [id,load] of imports){
+    if(rules.has(id))throw Error('Duplicate spell registration '+id);
+    rules.set(id,Object.freeze({id,level,adapter,decision,load}));
+  }
+}
+group(0,'lookup',true,[
+  ['booming-blade',()=>require('../spell-levels/0/booming-blade.cjs')],
+  ['control-flames',()=>require('../spell-levels/0/control-flames.cjs')],
+  ['green-flame-blade',()=>require('../spell-levels/0/green-flame-blade.cjs')],
+  ['lightning-lure',()=>require('../spell-levels/0/lightning-lure.cjs')],
+  ['magic-stone',()=>require('../spell-levels/0/magic-stone.cjs')],
+  ['mind-sliver',()=>require('../spell-levels/0/mind-sliver.cjs')],
+  ['mold-earth',()=>require('../spell-levels/0/mold-earth.cjs')],
+  ['sapping-sting',()=>require('../spell-levels/0/sapping-sting.cjs')],
+  ['shape-water',()=>require('../spell-levels/0/shape-water.cjs')],
+  ['sword-burst',()=>require('../spell-levels/0/sword-burst.cjs')],
+]);
+group(0,'direct',true,[
+  ['encode-thoughts',()=>require('../spell-levels/0/encode-thoughts.cjs')],
+]);
+group(0,'standard',null,[
+  ['fire-bolt',()=>require('../spell-levels/0/fire-bolt.cjs')],
+]);
+group(1,'direct',true,[
+  ['beast-bond',()=>require('../spell-levels/1/beast-bond.cjs')],
+  ['ceremony',()=>require('../spell-levels/1/ceremony.cjs')],
+  ['distort-value',()=>require('../spell-levels/1/distort-value.cjs')],
+  ['gift-of-alacrity',()=>require('../spell-levels/1/gift-of-alacrity.cjs')],
+  ['magnify-gravity',()=>require('../spell-levels/1/magnify-gravity.cjs')],
+  ['silvery-barbs',()=>require('../spell-levels/1/silvery-barbs.cjs')],
+]);
+group(1,'lookup',true,[
+  ['frost-fingers',()=>require('../spell-levels/1/frost-fingers.cjs')],
+  ['tashas-caustic-brew',()=>require('../spell-levels/1/tashas-caustic-brew.cjs')],
+]);
+group(1,'standard',null,[
+  ['goodberry',()=>require('../spell-levels/1/goodberry.cjs')],
+]);
+group(1,'direct',false,[
+  ['zephyr-strike',()=>require('../spell-levels/1/zephyr-strike.cjs')],
+]);
+group(2,'direct',true,[
+  ['aganazzars-scorcher',()=>require('../spell-levels/2/aganazzars-scorcher.cjs')],
+  ['air-bubble',()=>require('../spell-levels/2/air-bubble.cjs')],
+  ['alter-self',()=>require('../spell-levels/2/alter-self.cjs')],
+  ['animal-messenger',()=>require('../spell-levels/2/animal-messenger.cjs')],
+  ['arcane-lock',()=>require('../spell-levels/2/arcane-lock.cjs')],
+  ['augury',()=>require('../spell-levels/2/augury.cjs')],
+  ['beast-sense',()=>require('../spell-levels/2/beast-sense.cjs')],
+  ['blindness-deafness',()=>require('../spell-levels/2/blindness-deafness.cjs')],
+  ['borrowed-knowledge',()=>require('../spell-levels/2/borrowed-knowledge.cjs')],
+  ['branding-smite',()=>require('../spell-levels/2/branding-smite.cjs')],
+  ['calm-emotions',()=>require('../spell-levels/2/calm-emotions.cjs')],
+  ['cloud-of-daggers',()=>require('../spell-levels/2/cloud-of-daggers.cjs')],
+  ['continual-flame',()=>require('../spell-levels/2/continual-flame.cjs')],
+  ['cordon-of-arrows',()=>require('../spell-levels/2/cordon-of-arrows.cjs')],
+  ['crown-of-madness',()=>require('../spell-levels/2/crown-of-madness.cjs')],
+  ['darkness',()=>require('../spell-levels/2/darkness.cjs')],
+  ['detect-thoughts',()=>require('../spell-levels/2/detect-thoughts.cjs')],
+  ['dragons-breath',()=>require('../spell-levels/2/dragons-breath.cjs')],
+  ['dust-devil',()=>require('../spell-levels/2/dust-devil.cjs')],
+  ['earthbind',()=>require('../spell-levels/2/earthbind.cjs')],
+  ['enhance-ability',()=>require('../spell-levels/2/enhance-ability.cjs')],
+  ['enlarge-reduce',()=>require('../spell-levels/2/enlarge-reduce.cjs')],
+  ['enthrall',()=>require('../spell-levels/2/enthrall.cjs')],
+  ['find-steed',()=>require('../spell-levels/2/find-steed.cjs')],
+  ['find-traps',()=>require('../spell-levels/2/find-traps.cjs')],
+  ['flame-blade',()=>require('../spell-levels/2/flame-blade.cjs')],
+  ['flaming-sphere',()=>require('../spell-levels/2/flaming-sphere.cjs')],
+  ['flock-of-familiars',()=>require('../spell-levels/2/flock-of-familiars.cjs')],
+  ['fortunes-favor',()=>require('../spell-levels/2/fortunes-favor.cjs')],
+  ['gentle-repose',()=>require('../spell-levels/2/gentle-repose.cjs')],
+  ['gift-of-gab',()=>require('../spell-levels/2/gift-of-gab.cjs')],
+  ['gust-of-wind',()=>require('../spell-levels/2/gust-of-wind.cjs')],
+  ['healing-spirit',()=>require('../spell-levels/2/healing-spirit.cjs')],
+  ['heat-metal',()=>require('../spell-levels/2/heat-metal.cjs')],
+  ['immovable-object',()=>require('../spell-levels/2/immovable-object.cjs')],
+  ['jims-glowing-coin',()=>require('../spell-levels/2/jims-glowing-coin.cjs')],
+  ['kinetic-jaunt',()=>require('../spell-levels/2/kinetic-jaunt.cjs')],
+  ['knock',()=>require('../spell-levels/2/knock.cjs')],
+  ['levitate',()=>require('../spell-levels/2/levitate.cjs')],
+  ['locate-animals-or-plants',()=>require('../spell-levels/2/locate-animals-or-plants.cjs')],
+  ['locate-object',()=>require('../spell-levels/2/locate-object.cjs')],
+  ['magic-mouth',()=>require('../spell-levels/2/magic-mouth.cjs')],
+  ['magic-weapon',()=>require('../spell-levels/2/magic-weapon.cjs')],
+  ['maximilians-earthen-grasp',()=>require('../spell-levels/2/maximilians-earthen-grasp.cjs')],
+  ['melfs-acid-arrow',()=>require('../spell-levels/2/melfs-acid-arrow.cjs')],
+  ['mind-spike',()=>require('../spell-levels/2/mind-spike.cjs')],
+  ['misty-step',()=>require('../spell-levels/2/misty-step.cjs')],
+  ['moonbeam',()=>require('../spell-levels/2/moonbeam.cjs')],
+  ['nathairs-mischief',()=>require('../spell-levels/2/nathairs-mischief.cjs')],
+  ['nystuls-magic-aura',()=>require('../spell-levels/2/nystuls-magic-aura.cjs')],
+  ['pass-without-trace',()=>require('../spell-levels/2/pass-without-trace.cjs')],
+  ['phantasmal-force',()=>require('../spell-levels/2/phantasmal-force.cjs')],
+  ['prayer-of-healing',()=>require('../spell-levels/2/prayer-of-healing.cjs')],
+  ['protection-from-poison',()=>require('../spell-levels/2/protection-from-poison.cjs')],
+  ['pyrotechnics',()=>require('../spell-levels/2/pyrotechnics.cjs')],
+  ['ray-of-enfeeblement',()=>require('../spell-levels/2/ray-of-enfeeblement.cjs')],
+  ['rope-trick',()=>require('../spell-levels/2/rope-trick.cjs')],
+  ['shadow-blade',()=>require('../spell-levels/2/shadow-blade.cjs')],
+  ['shatter',()=>require('../spell-levels/2/shatter.cjs')],
+  ['silence',()=>require('../spell-levels/2/silence.cjs')],
+  ['skywrite',()=>require('../spell-levels/2/skywrite.cjs')],
+  ['snillocs-snowball-swarm',()=>require('../spell-levels/2/snillocs-snowball-swarm.cjs')],
+  ['spider-climb',()=>require('../spell-levels/2/spider-climb.cjs')],
+  ['spike-growth',()=>require('../spell-levels/2/spike-growth.cjs')],
+  ['spiritual-weapon',()=>require('../spell-levels/2/spiritual-weapon.cjs')],
+  ['suggestion',()=>require('../spell-levels/2/suggestion.cjs')],
+  ['tashas-mind-whip',()=>require('../spell-levels/2/tashas-mind-whip.cjs')],
+  ['vortex-warp',()=>require('../spell-levels/2/vortex-warp.cjs')],
+  ['warding-bond',()=>require('../spell-levels/2/warding-bond.cjs')],
+  ['warding-wind',()=>require('../spell-levels/2/warding-wind.cjs')],
+  ['warp-sense',()=>require('../spell-levels/2/warp-sense.cjs')],
+  ['web',()=>require('../spell-levels/2/web.cjs')],
+  ['wither-and-bloom',()=>require('../spell-levels/2/wither-and-bloom.cjs')],
+  ['wristpocket',()=>require('../spell-levels/2/wristpocket.cjs')],
+  ['zone-of-truth',()=>require('../spell-levels/2/zone-of-truth.cjs')],
+]);
+group(2,'direct',false,[
+  ['aid',()=>require('../spell-levels/2/aid.cjs')],
+  ['barkskin',()=>require('../spell-levels/2/barkskin.cjs')],
+  ['blur',()=>require('../spell-levels/2/blur.cjs')],
+  ['darkvision',()=>require('../spell-levels/2/darkvision.cjs')],
+  ['mirror-image',()=>require('../spell-levels/2/mirror-image.cjs')],
+  ['see-invisibility',()=>require('../spell-levels/2/see-invisibility.cjs')],
+]);
+group(2,'standard',null,[
+  ['hold-person',()=>require('../spell-levels/2/hold-person.cjs')],
+  ['scorching-ray',()=>require('../spell-levels/2/scorching-ray.cjs')],
+]);
+group(2,'lookup',true,[
+  ['invisibility',()=>require('../spell-levels/2/invisibility.cjs')],
+  ['rimes-binding-ice',()=>require('../spell-levels/2/rimes-binding-ice.cjs')],
+  ['spray-of-cards',()=>require('../spell-levels/2/spray-of-cards.cjs')],
+  ['summon-beast',()=>require('../spell-levels/2/summon-beast.cjs')],
+]);
+group(3,'lookup',true,[
+  ['animate-dead',()=>require('../spell-levels/3/animate-dead.cjs')],
+  ['antagonize',()=>require('../spell-levels/3/antagonize.cjs')],
+  ['ashardalons-stride',()=>require('../spell-levels/3/ashardalons-stride.cjs')],
+  ['aura-of-vitality',()=>require('../spell-levels/3/aura-of-vitality.cjs')],
+  ['call-lightning',()=>require('../spell-levels/3/call-lightning.cjs')],
+  ['clairvoyance',()=>require('../spell-levels/3/clairvoyance.cjs')],
+  ['conjure-animals',()=>require('../spell-levels/3/conjure-animals.cjs')],
+  ['conjure-barrage',()=>require('../spell-levels/3/conjure-barrage.cjs')],
+  ['daylight',()=>require('../spell-levels/3/daylight.cjs')],
+  ['dispel-magic',()=>require('../spell-levels/3/dispel-magic.cjs')],
+  ['galders-tower',()=>require('../spell-levels/3/galders-tower.cjs')],
+  ['glyph-of-warding',()=>require('../spell-levels/3/glyph-of-warding.cjs')],
+  ['hunger-of-hadar',()=>require('../spell-levels/3/hunger-of-hadar.cjs')],
+  ['life-transference',()=>require('../spell-levels/3/life-transference.cjs')],
+  ['linked-glyphs',()=>require('../spell-levels/3/linked-glyphs.cjs')],
+  ['magic-circle',()=>require('../spell-levels/3/magic-circle.cjs')],
+  ['major-image',()=>require('../spell-levels/3/major-image.cjs')],
+  ['meld-into-stone',()=>require('../spell-levels/3/meld-into-stone.cjs')],
+  ['nondetection',()=>require('../spell-levels/3/nondetection.cjs')],
+  ['phantom-steed',()=>require('../spell-levels/3/phantom-steed.cjs')],
+  ['plant-growth',()=>require('../spell-levels/3/plant-growth.cjs')],
+  ['pulse-wave',()=>require('../spell-levels/3/pulse-wave.cjs')],
+  ['remove-curse',()=>require('../spell-levels/3/remove-curse.cjs')],
+  ['sleet-storm',()=>require('../spell-levels/3/sleet-storm.cjs')],
+  ['speak-with-plants',()=>require('../spell-levels/3/speak-with-plants.cjs')],
+  ['stinking-cloud',()=>require('../spell-levels/3/stinking-cloud.cjs')],
+  ['summon-fey',()=>require('../spell-levels/3/summon-fey.cjs')],
+  ['summon-lesser-demons',()=>require('../spell-levels/3/summon-lesser-demons.cjs')],
+  ['summon-shadowspawn',()=>require('../spell-levels/3/summon-shadowspawn.cjs')],
+  ['summon-undead',()=>require('../spell-levels/3/summon-undead.cjs')],
+  ['thunder-step',()=>require('../spell-levels/3/thunder-step.cjs')],
+  ['tidal-wave',()=>require('../spell-levels/3/tidal-wave.cjs')],
+  ['tiny-servant',()=>require('../spell-levels/3/tiny-servant.cjs')],
+  ['vampiric-touch',()=>require('../spell-levels/3/vampiric-touch.cjs')],
+  ['wall-of-sand',()=>require('../spell-levels/3/wall-of-sand.cjs')],
+  ['wall-of-water',()=>require('../spell-levels/3/wall-of-water.cjs')],
+  ['wind-wall',()=>require('../spell-levels/3/wind-wall.cjs')],
+]);
+group(3,'direct',false,[
+  ['beacon-of-hope',()=>require('../spell-levels/3/beacon-of-hope.cjs')],
+  ['blinding-smite',()=>require('../spell-levels/3/blinding-smite.cjs')],
+  ['crusaders-mantle',()=>require('../spell-levels/3/crusaders-mantle.cjs')],
+  ['feign-death',()=>require('../spell-levels/3/feign-death.cjs')],
+  ['intellect-fortress',()=>require('../spell-levels/3/intellect-fortress.cjs')],
+  ['lightning-arrow',()=>require('../spell-levels/3/lightning-arrow.cjs')],
+  ['motivational-speech',()=>require('../spell-levels/3/motivational-speech.cjs')],
+  ['water-breathing',()=>require('../spell-levels/3/water-breathing.cjs')],
+  ['water-walk',()=>require('../spell-levels/3/water-walk.cjs')],
+]);
+group(3,'form-choices',true,[
+  ['bestow-curse',()=>require('../spell-levels/3/bestow-curse.cjs')],
+  ['blink',()=>require('../spell-levels/3/blink.cjs')],
+  ['gaseous-form',()=>require('../spell-levels/3/gaseous-form.cjs')],
+  ['haste',()=>require('../spell-levels/3/haste.cjs')],
+  ['slow',()=>require('../spell-levels/3/slow.cjs')],
+]);
+group(3,'influence',true,[
+  ['catnap',()=>require('../spell-levels/3/catnap.cjs')],
+  ['enemies-abound',()=>require('../spell-levels/3/enemies-abound.cjs')],
+  ['fast-friends',()=>require('../spell-levels/3/fast-friends.cjs')],
+  ['fear',()=>require('../spell-levels/3/fear.cjs')],
+  ['hypnotic-pattern',()=>require('../spell-levels/3/hypnotic-pattern.cjs')],
+  ['incite-greed',()=>require('../spell-levels/3/incite-greed.cjs')],
+]);
+group(3,'counter',null,[
+  ['counterspell',()=>require('../spell-levels/3/counterspell.cjs')],
+]);
+group(3,'utility',true,[
+  ['create-food-and-water',()=>require('../spell-levels/3/create-food-and-water.cjs')],
+  ['leomunds-tiny-hut',()=>require('../spell-levels/3/leomunds-tiny-hut.cjs')],
+]);
+group(3,'direct',true,[
+  ['elemental-weapon',()=>require('../spell-levels/3/elemental-weapon.cjs')],
+  ['flame-arrows',()=>require('../spell-levels/3/flame-arrows.cjs')],
+  ['melfs-minute-meteors',()=>require('../spell-levels/3/melfs-minute-meteors.cjs')],
+  ['protection-from-energy',()=>require('../spell-levels/3/protection-from-energy.cjs')],
+  ['spirit-shroud',()=>require('../spell-levels/3/spirit-shroud.cjs')],
+]);
+group(3,'standard',null,[
+  ['erupting-earth',()=>require('../spell-levels/3/erupting-earth.cjs')],
+  ['fireball',()=>require('../spell-levels/3/fireball.cjs')],
+  ['fly',()=>require('../spell-levels/3/fly.cjs')],
+  ['lightning-bolt',()=>require('../spell-levels/3/lightning-bolt.cjs')],
+]);
+group(3,'local',true,[
+  ['revivify',()=>require('../spell-levels/3/revivify.cjs')],
+  ['spirit-guardians',()=>require('../spell-levels/3/spirit-guardians.cjs')],
+  ['tongues',()=>require('../spell-levels/3/tongues.cjs')],
+]);
+group(3,'dialogue',null,[
+  ['sending',()=>require('../spell-levels/3/sending.cjs')],
+  ['speak-with-dead',()=>require('../spell-levels/3/speak-with-dead.cjs')],
+]);
+group(4,'direct',true,[
+  ['arcane-eye',()=>require('../spell-levels/4/arcane-eye.cjs')],
+  ['banishment',()=>require('../spell-levels/4/banishment.cjs')],
+  ['confusion',()=>require('../spell-levels/4/confusion.cjs')],
+  ['conjure-minor-elementals',()=>require('../spell-levels/4/conjure-minor-elementals.cjs')],
+  ['conjure-woodland-beings',()=>require('../spell-levels/4/conjure-woodland-beings.cjs')],
+  ['control-water',()=>require('../spell-levels/4/control-water.cjs')],
+  ['divination',()=>require('../spell-levels/4/divination.cjs')],
+  ['dominate-beast',()=>require('../spell-levels/4/dominate-beast.cjs')],
+  ['elemental-bane',()=>require('../spell-levels/4/elemental-bane.cjs')],
+  ['fabricate',()=>require('../spell-levels/4/fabricate.cjs')],
+  ['find-greater-steed',()=>require('../spell-levels/4/find-greater-steed.cjs')],
+  ['fire-shield',()=>require('../spell-levels/4/fire-shield.cjs')],
+  ['galders-speedy-courier',()=>require('../spell-levels/4/galders-speedy-courier.cjs')],
+  ['giant-insect',()=>require('../spell-levels/4/giant-insect.cjs')],
+  ['grasping-vine',()=>require('../spell-levels/4/grasping-vine.cjs')],
+  ['guardian-of-faith',()=>require('../spell-levels/4/guardian-of-faith.cjs')],
+  ['guardian-of-nature',()=>require('../spell-levels/4/guardian-of-nature.cjs')],
+  ['hallucinatory-terrain',()=>require('../spell-levels/4/hallucinatory-terrain.cjs')],
+  ['leomunds-secret-chest',()=>require('../spell-levels/4/leomunds-secret-chest.cjs')],
+  ['locate-creature',()=>require('../spell-levels/4/locate-creature.cjs')],
+  ['mordenkainens-faithful-hound',()=>require('../spell-levels/4/mordenkainens-faithful-hound.cjs')],
+  ['mordenkainens-private-sanctum',()=>require('../spell-levels/4/mordenkainens-private-sanctum.cjs')],
+  ['otilukes-resilient-sphere',()=>require('../spell-levels/4/otilukes-resilient-sphere.cjs')],
+  ['raulothims-psychic-lance',()=>require('../spell-levels/4/raulothims-psychic-lance.cjs')],
+  ['sickening-radiance',()=>require('../spell-levels/4/sickening-radiance.cjs')],
+  ['stone-shape',()=>require('../spell-levels/4/stone-shape.cjs')],
+  ['storm-sphere',()=>require('../spell-levels/4/storm-sphere.cjs')],
+  ['summon-greater-demon',()=>require('../spell-levels/4/summon-greater-demon.cjs')],
+  ['watery-sphere',()=>require('../spell-levels/4/watery-sphere.cjs')],
+]);
+group(4,'direct',false,[
+  ['aura-of-life',()=>require('../spell-levels/4/aura-of-life.cjs')],
+  ['aura-of-purity',()=>require('../spell-levels/4/aura-of-purity.cjs')],
+  ['charm-monster',()=>require('../spell-levels/4/charm-monster.cjs')],
+  ['compulsion',()=>require('../spell-levels/4/compulsion.cjs')],
+  ['freedom-of-movement',()=>require('../spell-levels/4/freedom-of-movement.cjs')],
+  ['gravity-sinkhole',()=>require('../spell-levels/4/gravity-sinkhole.cjs')],
+  ['greater-invisibility',()=>require('../spell-levels/4/greater-invisibility.cjs')],
+  ['shadow-of-moil',()=>require('../spell-levels/4/shadow-of-moil.cjs')],
+  ['staggering-smite',()=>require('../spell-levels/4/staggering-smite.cjs')],
+  ['stoneskin',()=>require('../spell-levels/4/stoneskin.cjs')],
+]);
+group(4,'standard',null,[
+  ['blight',()=>require('../spell-levels/4/blight.cjs')],
+  ['ice-storm',()=>require('../spell-levels/4/ice-storm.cjs')],
+  ['phantasmal-killer',()=>require('../spell-levels/4/phantasmal-killer.cjs')],
+  ['vitriolic-sphere',()=>require('../spell-levels/4/vitriolic-sphere.cjs')],
+]);
+group(4,'house',true,[
+  ['dimension-door',()=>require('../spell-levels/4/dimension-door.cjs')],
+  ['polymorph',()=>require('../spell-levels/4/polymorph.cjs')],
+]);
+group(4,'lookup',true,[
+  ['evards-black-tentacles',()=>require('../spell-levels/4/evards-black-tentacles.cjs')],
+  ['gate-seal',()=>require('../spell-levels/4/gate-seal.cjs')],
+  ['spirit-of-death',()=>require('../spell-levels/4/spirit-of-death.cjs')],
+  ['summon-aberration',()=>require('../spell-levels/4/summon-aberration.cjs')],
+  ['summon-construct',()=>require('../spell-levels/4/summon-construct.cjs')],
+  ['summon-elemental',()=>require('../spell-levels/4/summon-elemental.cjs')],
+  ['wall-of-fire',()=>require('../spell-levels/4/wall-of-fire.cjs')],
+]);
+group(5,'house',true,[
+  ['animate-objects',()=>require('../spell-levels/5/animate-objects.cjs')],
+  ['wall-of-force',()=>require('../spell-levels/5/wall-of-force.cjs')],
+]);
+group(5,'direct',false,[
+  ['antilife-shell',()=>require('../spell-levels/5/antilife-shell.cjs')],
+  ['banishing-smite',()=>require('../spell-levels/5/banishing-smite.cjs')],
+  ['circle-of-power',()=>require('../spell-levels/5/circle-of-power.cjs')],
+  ['dispel-evil-and-good',()=>require('../spell-levels/5/dispel-evil-and-good.cjs')],
+  ['mislead',()=>require('../spell-levels/5/mislead.cjs')],
+  ['negative-energy-flood',()=>require('../spell-levels/5/negative-energy-flood.cjs')],
+  ['synaptic-static',()=>require('../spell-levels/5/synaptic-static.cjs')],
+]);
+group(5,'direct',true,[
+  ['awaken',()=>require('../spell-levels/5/awaken.cjs')],
+  ['bigbys-hand',()=>require('../spell-levels/5/bigbys-hand.cjs')],
+  ['commune',()=>require('../spell-levels/5/commune.cjs')],
+  ['commune-with-nature',()=>require('../spell-levels/5/commune-with-nature.cjs')],
+  ['conjure-elemental',()=>require('../spell-levels/5/conjure-elemental.cjs')],
+  ['conjure-volley',()=>require('../spell-levels/5/conjure-volley.cjs')],
+  ['contact-other-plane',()=>require('../spell-levels/5/contact-other-plane.cjs')],
+  ['contagion',()=>require('../spell-levels/5/contagion.cjs')],
+  ['control-winds',()=>require('../spell-levels/5/control-winds.cjs')],
+  ['create-spelljamming-helm',()=>require('../spell-levels/5/create-spelljamming-helm.cjs')],
+  ['creation',()=>require('../spell-levels/5/creation.cjs')],
+  ['danse-macabre',()=>require('../spell-levels/5/danse-macabre.cjs')],
+  ['dawn',()=>require('../spell-levels/5/dawn.cjs')],
+  ['destructive-wave',()=>require('../spell-levels/5/destructive-wave.cjs')],
+  ['dominate-person',()=>require('../spell-levels/5/dominate-person.cjs')],
+  ['dream',()=>require('../spell-levels/5/dream.cjs')],
+  ['enervation',()=>require('../spell-levels/5/enervation.cjs')],
+  ['far-step',()=>require('../spell-levels/5/far-step.cjs')],
+  ['geas',()=>require('../spell-levels/5/geas.cjs')],
+  ['hallow',()=>require('../spell-levels/5/hallow.cjs')],
+  ['holy-weapon',()=>require('../spell-levels/5/holy-weapon.cjs')],
+  ['infernal-calling',()=>require('../spell-levels/5/infernal-calling.cjs')],
+  ['legend-lore',()=>require('../spell-levels/5/legend-lore.cjs')],
+  ['maelstrom',()=>require('../spell-levels/5/maelstrom.cjs')],
+  ['modify-memory',()=>require('../spell-levels/5/modify-memory.cjs')],
+  ['planar-binding',()=>require('../spell-levels/5/planar-binding.cjs')],
+  ['raise-dead',()=>require('../spell-levels/5/raise-dead.cjs')],
+  ['rarys-telepathic-bond',()=>require('../spell-levels/5/rarys-telepathic-bond.cjs')],
+  ['reincarnate',()=>require('../spell-levels/5/reincarnate.cjs')],
+  ['scrying',()=>require('../spell-levels/5/scrying.cjs')],
+  ['seeming',()=>require('../spell-levels/5/seeming.cjs')],
+  ['skill-empowerment',()=>require('../spell-levels/5/skill-empowerment.cjs')],
+  ['steel-wind-strike',()=>require('../spell-levels/5/steel-wind-strike.cjs')],
+  ['swift-quiver',()=>require('../spell-levels/5/swift-quiver.cjs')],
+  ['telekinesis',()=>require('../spell-levels/5/telekinesis.cjs')],
+  ['teleportation-circle',()=>require('../spell-levels/5/teleportation-circle.cjs')],
+  ['temporal-shunt',()=>require('../spell-levels/5/temporal-shunt.cjs')],
+  ['tree-stride',()=>require('../spell-levels/5/tree-stride.cjs')],
+  ['wall-of-light',()=>require('../spell-levels/5/wall-of-light.cjs')],
+  ['wall-of-stone',()=>require('../spell-levels/5/wall-of-stone.cjs')],
+  ['wrath-of-nature',()=>require('../spell-levels/5/wrath-of-nature.cjs')],
+]);
+group(5,'lookup',true,[
+  ['cloudkill',()=>require('../spell-levels/5/cloudkill.cjs')],
+  ['insect-plague',()=>require('../spell-levels/5/insect-plague.cjs')],
+  ['passwall',()=>require('../spell-levels/5/passwall.cjs')],
+  ['summon-celestial',()=>require('../spell-levels/5/summon-celestial.cjs')],
+  ['summon-draconic-spirit',()=>require('../spell-levels/5/summon-draconic-spirit.cjs')],
+  ['transmute-rock',()=>require('../spell-levels/5/transmute-rock.cjs')],
+]);
+group(5,'standard',null,[
+  ['cone-of-cold',()=>require('../spell-levels/5/cone-of-cold.cjs')],
+  ['flame-strike',()=>require('../spell-levels/5/flame-strike.cjs')],
+  ['hold-monster',()=>require('../spell-levels/5/hold-monster.cjs')],
+  ['immolation',()=>require('../spell-levels/5/immolation.cjs')],
+  ['mass-cure-wounds',()=>require('../spell-levels/5/mass-cure-wounds.cjs')],
+]);
+group(6,'lookup',true,[
+  ['arcane-gate',()=>require('../spell-levels/6/arcane-gate.cjs')],
+  ['blade-barrier',()=>require('../spell-levels/6/blade-barrier.cjs')],
+  ['bones-of-the-earth',()=>require('../spell-levels/6/bones-of-the-earth.cjs')],
+  ['conjure-fey',()=>require('../spell-levels/6/conjure-fey.cjs')],
+  ['create-undead',()=>require('../spell-levels/6/create-undead.cjs')],
+  ['drawmijs-instant-summons',()=>require('../spell-levels/6/drawmijs-instant-summons.cjs')],
+  ['druid-grove',()=>require('../spell-levels/6/druid-grove.cjs')],
+  ['find-the-path',()=>require('../spell-levels/6/find-the-path.cjs')],
+  ['forbiddance',()=>require('../spell-levels/6/forbiddance.cjs')],
+  ['globe-of-invulnerability',()=>require('../spell-levels/6/globe-of-invulnerability.cjs')],
+  ['gravity-fissure',()=>require('../spell-levels/6/gravity-fissure.cjs')],
+  ['guards-and-wards',()=>require('../spell-levels/6/guards-and-wards.cjs')],
+  ['harm',()=>require('../spell-levels/6/harm.cjs')],
+  ['move-earth',()=>require('../spell-levels/6/move-earth.cjs')],
+  ['otilukes-freezing-sphere',()=>require('../spell-levels/6/otilukes-freezing-sphere.cjs')],
+  ['programmed-illusion',()=>require('../spell-levels/6/programmed-illusion.cjs')],
+  ['summon-fiend',()=>require('../spell-levels/6/summon-fiend.cjs')],
+  ['sunbeam',()=>require('../spell-levels/6/sunbeam.cjs')],
+  ['wall-of-ice',()=>require('../spell-levels/6/wall-of-ice.cjs')],
+  ['wall-of-thorns',()=>require('../spell-levels/6/wall-of-thorns.cjs')],
+  ['wind-walk',()=>require('../spell-levels/6/wind-walk.cjs')],
+]);
+group(6,'standard',null,[
+  ['chain-lightning',()=>require('../spell-levels/6/chain-lightning.cjs')],
+  ['circle-of-death',()=>require('../spell-levels/6/circle-of-death.cjs')],
+  ['disintegrate',()=>require('../spell-levels/6/disintegrate.cjs')],
+]);
+group(6,'contingency',null,[
+  ['contingency',()=>require('../spell-levels/6/contingency.cjs')],
+]);
+group(6,'long-effect',null,[
+  ['create-homunculus',()=>require('../spell-levels/6/create-homunculus.cjs')],
+  ['heroes-feast',()=>require('../spell-levels/6/heroes-feast.cjs')],
+]);
+group(6,'upper-influence',true,[
+  ['eyebite',()=>require('../spell-levels/6/eyebite.cjs')],
+  ['flesh-to-stone',()=>require('../spell-levels/6/flesh-to-stone.cjs')],
+  ['mental-prison',()=>require('../spell-levels/6/mental-prison.cjs')],
+  ['ottos-irresistible-dance',()=>require('../spell-levels/6/ottos-irresistible-dance.cjs')],
+]);
+group(6,'direct',false,[
+  ['fizbans-platinum-shield',()=>require('../spell-levels/6/fizbans-platinum-shield.cjs')],
+  ['investiture-of-flame',()=>require('../spell-levels/6/investiture-of-flame.cjs')],
+  ['investiture-of-ice',()=>require('../spell-levels/6/investiture-of-ice.cjs')],
+  ['investiture-of-stone',()=>require('../spell-levels/6/investiture-of-stone.cjs')],
+  ['investiture-of-wind',()=>require('../spell-levels/6/investiture-of-wind.cjs')],
+  ['primordial-ward',()=>require('../spell-levels/6/primordial-ward.cjs')],
+]);
+group(6,'identity',true,[
+  ['magic-jar',()=>require('../spell-levels/6/magic-jar.cjs')],
+  ['planar-ally',()=>require('../spell-levels/6/planar-ally.cjs')],
+  ['soul-cage',()=>require('../spell-levels/6/soul-cage.cjs')],
+  ['tashas-otherworldly-guise',()=>require('../spell-levels/6/tashas-otherworldly-guise.cjs')],
+  ['tensers-transformation',()=>require('../spell-levels/6/tensers-transformation.cjs')],
+]);
+group(6,'local',true,[
+  ['mass-suggestion',()=>require('../spell-levels/6/mass-suggestion.cjs')],
+  ['scatter',()=>require('../spell-levels/6/scatter.cjs')],
+  ['transport-via-plants',()=>require('../spell-levels/6/transport-via-plants.cjs')],
+  ['true-seeing',()=>require('../spell-levels/6/true-seeing.cjs')],
+  ['word-of-recall',()=>require('../spell-levels/6/word-of-recall.cjs')],
+]);
+group(7,'direct',true,[
+  ['conjure-celestial',()=>require('../spell-levels/7/conjure-celestial.cjs')],
+  ['create-magen',()=>require('../spell-levels/7/create-magen.cjs')],
+  ['crown-of-stars',()=>require('../spell-levels/7/crown-of-stars.cjs')],
+  ['delayed-blast-fireball',()=>require('../spell-levels/7/delayed-blast-fireball.cjs')],
+  ['divine-word',()=>require('../spell-levels/7/divine-word.cjs')],
+  ['draconic-transformation',()=>require('../spell-levels/7/draconic-transformation.cjs')],
+  ['dream-of-the-blue-veil',()=>require('../spell-levels/7/dream-of-the-blue-veil.cjs')],
+  ['finger-of-death',()=>require('../spell-levels/7/finger-of-death.cjs')],
+  ['fire-storm',()=>require('../spell-levels/7/fire-storm.cjs')],
+  ['forcecage',()=>require('../spell-levels/7/forcecage.cjs')],
+  ['mordenkainens-sword',()=>require('../spell-levels/7/mordenkainens-sword.cjs')],
+  ['project-image',()=>require('../spell-levels/7/project-image.cjs')],
+  ['resurrection',()=>require('../spell-levels/7/resurrection.cjs')],
+  ['reverse-gravity',()=>require('../spell-levels/7/reverse-gravity.cjs')],
+  ['simulacrum',()=>require('../spell-levels/7/simulacrum.cjs')],
+  ['teleport',()=>require('../spell-levels/7/teleport.cjs')],
+  ['tether-essence',()=>require('../spell-levels/7/tether-essence.cjs')],
+  ['whirlwind',()=>require('../spell-levels/7/whirlwind.cjs')],
+]);
+group(7,'lookup',true,[
+  ['etherealness',()=>require('../spell-levels/7/etherealness.cjs')],
+  ['mirage-arcane',()=>require('../spell-levels/7/mirage-arcane.cjs')],
+  ['mordenkainens-magnificent-mansion',()=>require('../spell-levels/7/mordenkainens-magnificent-mansion.cjs')],
+  ['plane-shift',()=>require('../spell-levels/7/plane-shift.cjs')],
+  ['prismatic-spray',()=>require('../spell-levels/7/prismatic-spray.cjs')],
+  ['sequester',()=>require('../spell-levels/7/sequester.cjs')],
+  ['symbol',()=>require('../spell-levels/7/symbol.cjs')],
+  ['temple-of-the-gods',()=>require('../spell-levels/7/temple-of-the-gods.cjs')],
+]);
+group(7,'direct',false,[
+  ['power-word-pain',()=>require('../spell-levels/7/power-word-pain.cjs')],
+]);
+group(0,'pilot',true,[
+  ['acid-splash',()=>require('./pilot/cantrips.cjs')],
+  ['frostbite',()=>require('./pilot/cantrips.cjs')],
+  ['poison-spray',()=>require('./pilot/cantrips.cjs')],
+  ['sacred-flame',()=>require('./pilot/cantrips.cjs')],
+  ['thunderclap',()=>require('./pilot/cantrips.cjs')],
+  ['toll-the-dead',()=>require('./pilot/cantrips.cjs')],
+  ['vicious-mockery',()=>require('./pilot/cantrips.cjs')],
+  ['word-of-radiance',()=>require('./pilot/cantrips.cjs')],
+]);
+group(0,'pilot',true,[
+  ['infestation',()=>require('./pilot/world.cjs')],
+  ['create-bonfire',()=>require('./pilot/world.cjs')],
+]);
+group(1,'pilot',true,[
+  ['arms-of-hadar',()=>require('./pilot/world.cjs')],
+  ['burning-hands',()=>require('./pilot/world.cjs')],
+  ['catapult',()=>require('./pilot/world.cjs')],
+  ['dissonant-whispers',()=>require('./pilot/world.cjs')],
+  ['earth-tremor',()=>require('./pilot/world.cjs')],
+  ['thunderwave',()=>require('./pilot/world.cjs')],
+]);
+group(0,'pilot',true,[
+  ['produce-flame',()=>require('./pilot/riders.cjs')],
+]);
+group(1,'pilot',true,[
+  ['ensnaring-strike',()=>require('./pilot/riders.cjs')],
+  ['hail-of-thorns',()=>require('./pilot/riders.cjs')],
+  ['hellish-rebuke',()=>require('./pilot/riders.cjs')],
+  ['searing-smite',()=>require('./pilot/riders.cjs')],
+  ['thunderous-smite',()=>require('./pilot/riders.cjs')],
+  ['wrathful-smite',()=>require('./pilot/riders.cjs')],
+  ['witch-bolt',()=>require('./pilot/riders.cjs')],
+]);
+group(0,'pilot',true,[
+  ['chill-touch',()=>require('./pilot/attacks.cjs')],
+  ['eldritch-blast',()=>require('./pilot/attacks.cjs')],
+  ['ray-of-frost',()=>require('./pilot/attacks.cjs')],
+]);
+group(1,'pilot',true,[
+  ['chaos-bolt',()=>require('./pilot/attacks.cjs')],
+  ['chromatic-orb',()=>require('./pilot/attacks.cjs')],
+  ['guiding-bolt',()=>require('./pilot/attacks.cjs')],
+  ['ice-knife',()=>require('./pilot/attacks.cjs')],
+  ['jims-magic-missile',()=>require('./pilot/attacks.cjs')],
+  ['ray-of-sickness',()=>require('./pilot/attacks.cjs')],
+]);
+require('./integration/registry.cjs').install(group);
+function localRule(id){
+  const entry=rules.get(id);
+  return entry&&entry.decision!==null?entry:undefined;
+}
+module.exports=Object.freeze({localRule,entries:Object.freeze([...rules.values()])});

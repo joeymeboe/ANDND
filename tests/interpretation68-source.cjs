@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {segment}=require('../campaign/interpretation68/source.cjs');
+const source='Room A: Porch\nFurniture:\n1. chair\n2. chair\nRoll 1d6\n1-3: Fog\n4–6: Rain\nRat AC 12 HP 3\nRoom B: Dock';
+const a=segment(source);
+assert.deepEqual(a.spans,segment(source).spans);
+assert.deepEqual(a.spans.filter((s,i)=>s.id!==segment(source.replace('Rain','Sun')).spans[i].id).map(s=>s.line),[7]);
+assert.equal(a.areas.size,2);
+assert.deepEqual(a.candidates.find(c=>c.kind==='table').faces,[1,2,3,4,5,6]);
+assert.equal(a.candidates.find(c=>c.kind==='stat').hp,3);
+assert.equal(a.issues.length,0);
+assert(segment(source.replace('4–6','3–6')).issues.length);
+const b=segment({pages:[{page:2,lines:[{text:'A1. Landing',box:[1,2,3,4],region:'north'},'B2. Shelf']},
+ {page:3,lines:['B2. Other','Illustration A1','Handout: B2'],labels:[{text:'A1'}]},{page:4,lines:[]}]});
+assert.equal(b.candidates.filter(c=>c.kind==='attachment').length,2);
+assert.equal(b.issues.find(q=>q.reason.startsWith('Locate')).choices.length,2);
+assert.equal(b.spans.at(-1).kind,'unreadable');
+assert.equal(b.spans[0].region,'north');
+for(const d of [a,b])assert.deepEqual(d.spans.map(s=>s.raw),d.intake.rows.map(r=>r.lineNumber));
+console.log('68.1',a.spans.length,b.spans.length);

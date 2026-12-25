@@ -1,0 +1,33 @@
+/* The strip belongs to a text receipt. Never lay it over a room or input. */
+.magic-strip {
+  margin:10px 0 12px; min-width:0; position:relative; isolation:isolate; overflow:hidden;
+  border:1px solid #91c1bf42; border-radius:10px; pointer-events:none;
+  background:radial-gradient(ellipse at 48% 100%,#1e4049 0,transparent 75%),
+    linear-gradient(170deg,#102933,#091b29 60%,#112733);
+  color:#eeeadc;
+}
+.magic-strip[hidden]{display:none!important}
+.magic-strip canvas {display:block;width:100%;height:clamp(88px,26vw,128px)}
+.magic-strip figcaption {
+  display:grid; grid-template-columns:19% minmax(0,1fr) 19%; align-items:center;
+  border-top:1px solid #89b4ae36; min-height:34px; padding:5px 0;
+  font:600 .81em/1.3 system-ui,sans-serif; text-align:center; overflow-wrap:anywhere;
+  background:#07151c8c;
+}
+.magic-strip strong {font:inherit;color:#f7eed9}
+.magic-strip .magic-from {color:#f3d29a}
+.magic-strip .magic-to {color:#98e7da}
+.magic-strip.magic-on-map {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; border:0;
+  clip-path:inset(50%); white-space:nowrap;
+}
+.magic-on-map canvas {display:none}
+/* On context loss, reuse only the space vacated by the camera buttons. */
+.rv-room .rv-tools.magic-reserve[hidden] {display:flex!important;visibility:hidden}
+.rv-room .magic-dock {
+  margin:0;flex:none;height:var(--magic-bar-height);
+  display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+}
+.rv-room .magic-dock canvas {height:100%;min-width:0;min-height:0}
+.rv-room .magic-dock figcaption {grid-template-columns:1fr;border:0;padding:2px 6px;align-self:center}
+.rv-room .magic-dock figcaption span {display:none}

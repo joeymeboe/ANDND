@@ -1,0 +1,62 @@
+'use strict';
+// Disposable combat only. No room identities, positions or player saves.
+const A=require('node:assert/strict');
+const S=require('../campaign/creature-sight.cjs'),T=require('../campaign/encounter-turns.cjs');
+const P=require('../campaign/encounter-placement.cjs'),B=require('../campaign/dm-house-battle43.cjs');
+const E=require('../campaign/dm-house-events43.cjs'),G=require('../campaign/dm-house-crossings43.cjs');
+const {Characters:{creator2:K}}=require('../campaign/game-runtime.cjs');
+const {x}=require('../campaign/combat-space.cjs').read();
+const observer={id:'hero'},other={id:'ally'},subject={id:'foe1'};
+const concealed={...subject,hiddenFrom:['hero'],invisible:true};
+A(S.visible(observer,subject)&&S.visible(subject,observer));
+A(!S.visible(observer,{...subject,active:false}));
+A(!S.visible(observer,concealed,{seeInvisible:true}));
+A(S.visible(other,concealed,{blindsight:true}));
+A(!S.visible(other,concealed));
+A(!S.visible(observer,{...concealed,outlined:true}));
+A(S.visible(observer,{...concealed,revealedTo:['hero']}));
+A(!S.visible({...observer,blind:true},concealed,{reveal:true}));
+A(!S.visible(other,{...concealed,revealedTo:['hero']}));
+
+const row=P.inventory().find(r=>r.id==='pack'&&!r.reason),{slot,id,place}=row;
+const p={...x.profiles.profiles[id],...require('../campaign/dm-house-sources43.cjs').perception(x.profiles)[id]};
+const s=E.start(x,{play:'e'.repeat(32),seed:17,partyBuild:K.party(K.defaults('fighter'),{...K.defaults('fighter'),name:'Pip'})});
+s.actor='hero';
+const m=s.members.hero;
+Object.assign(m,{place,position:row.doors[0]||row.cells[0],light:{kind:'test',until:600},seen:[place],visited:[place]});
+const f=s.fight={id,slot,place,party:['hero'],hp:Array(p.count).fill(p.hp),returnable:true};
+A(P.begin(s,f,p));B.create(s,f,p);f.index=f.order.indexOf('hero');
+const strikes=()=>{
+  const list=[];
+  B.options(s,p,(_,c)=>{if(c.action==='strike')list.push(c.key)});
+  return list;
+};
+const near=f.hp.findIndex((_,i)=>T.feet(s,'hero',i)===5);
+const wall=f.hp.findIndex((_,i)=>!T.feet(s,'hero',i));
+A(near>=0&&wall>=0);
+A(T.visible(s,'hero',wall));A(!strikes().includes(wall));
+A.throws(()=>B.advance(s,f,p,{action:'strike',key:wall},[]));
+s.world.smoke=[place];
+A(strikes().includes(near));
+for(const version of [1,2])G.withSurvey(version,()=>A(!T.visible(s,'hero',near)));
+f.turns.spent=100;
+A(T.visible(s,'hero',wall));A.equal(T.remaining(s,'hero'),0);
+const fx=f.effects[T.foeId(near)]={hiddenFrom:['hero'],invisible:true};
+A(!strikes().includes(near));A.equal(T.visibleCells(s,'hero',near).length,0);
+fx.revealedTo=['hero'];A(strikes().includes(near));
+f.effects.hero.solarBlind=f.round+1;A(!strikes().includes(near));
+f.effects.hero.solarBlind=f.round;A(strikes().includes(near));
+// Make pursuit impossible even for a mobile foe. Visibility still updates
+// perception. A concealed traveler cannot refresh the last observed cell.
+f.field={...f.field,fixed:true};
+A.equal(T.enemy(s,f,p,wall,[]),undefined);A.deepEqual(f.turns.last[wall],m.position);
+const old=m.position;
+m.hiddenFrom=[T.foeId(wall)];m.position=P.world(P.grid(f).neighbors(P.pos(old))[0]);
+A.equal(T.enemy(s,f,p,wall,[]),undefined);A.deepEqual(f.turns.last[wall],old);
+m.revealedTo=m.hiddenFrom;T.enemy(s,f,p,wall,[]);A.deepEqual(f.turns.last[wall],m.position);
+f.solarBlind={[wall]:f.round+1};m.position=old;
+A.equal(T.enemy(s,f,p,wall,[]),undefined);A.notDeepEqual(f.turns.last[wall],old);
+f.solarBlind[wall]=f.round;T.enemy(s,f,p,wall,[]);A.deepEqual(f.turns.last[wall],old);
+s.buffs=[{spell:'invisibility',target:'hero',left:1}];
+A(S.member(s,'hero').invisible);s.buffs[0].left=0;A(!S.member(s,'hero').invisible);
+console.log('PASS field visibility, line and target guards, stacked effects, replay, enemy memory and reveal');

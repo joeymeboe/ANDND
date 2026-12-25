@@ -1,0 +1,53 @@
+'use strict';
+const assert=require('node:assert/strict');
+const test=require('node:test');
+const {earned}=require('../../dm-spell-earned.cjs');
+const {library,pilot,scene}=require('../../spell-engine/pilot.cjs');
+const {create}=require('../../../campaign/spell-decision.cjs');
+const {segment}=require('../../../campaign/spell-replay.cjs');
+const {resolve}=require('../../../campaign/spell-engine/rolls.cjs');
+const {advance}=require('../../../campaign/spell-engine/links.cjs');
+const spell=require('../../../campaign/spell-levels/1/zephyr-strike.cjs');
+const cold=x=>JSON.parse(JSON.stringify(x));
+const no=()=>assert.fail('unexpected die');
+test('Magical Secrets · one paid bonus cast, chosen critical hit and cold replay',()=>{
+  const actor='hero',{state:s,choice}=pilot(actor);
+  const {caster,record}=earned(actor,spell.id);
+  assert.equal(record.cls,'bard');assert.equal(record.acquired,10);
+  s.casters[actor]={...caster,components:{freeHands:0,items:[],canSpeak:true,armorProficient:true,focusTypes:[]}};
+  s.turnNo=7;
+  const engine=create(library,scene,[spell]);
+  const q={...choice,targets:[],id:spell.id,rank:1};
+  const selected={actor,turn:s.turnNo,weaponAttack:true,verified:true,zephyr:2};
+  // Synthetic host event for the one reviewed attack. No loader, combat
+  // action grant, new client command or additional slot charge.
+  const session={execute(state,cmd,draw){
+    if(cmd.kind==='confirm')return engine.commit(state,cmd.choice,cmd.quote,null,draw);
+    assert.deepEqual(cmd,{kind:'fixture-hit',revision:state.revision});
+    const out=cold(state);
+    const attack=resolve({kind:'attack',dc:14,mod:3,advantage:spell.advantage(out,selected)},draw);
+    const extra=spell.use(out,{...selected,hit:attack.passes,critical:attack.crit},draw);
+    out.hit={attack,extra};out.revision++;
+    return out;
+  }};
+  const journal=segment(library,scene,s,[spell],session);
+  const cast=journal.append(journal.begin(),{kind:'confirm',choice:q,quote:engine.quote(s,q)},no);
+  const paid=cold(s.casters);paid[actor].pools['slot-1'].remaining--;
+  assert.deepEqual(cast.state.casters,paid);
+  assert.equal(cast.state.turn.actions,1);
+  assert(!cast.state.turn.bonus&&cast.state.turn.bonusCast);
+  assert.deepEqual(spell.mobility(cast.state,actor),{extra:0,preventsOpportunity:true});
+  assert.equal(spell.advantage(cast.state,{...selected,zephyr:null}),0);
+  const tape=[1,20,5,3];
+  const log=journal.append(cast,{kind:'fixture-hit',revision:2},()=>tape.shift());
+  assert.deepEqual(tape,[]);
+  const out=journal.restore(cold(log));
+  assert.deepEqual(out,log.state);
+  assert.deepEqual(out.hit.attack.die,[1,20]);
+  assert.deepEqual(out.hit.extra,{type:'force',values:[5,3],sum:8});
+  assert.deepEqual(out.casters,paid);
+  assert.throws(()=>spell.advantage(out,selected));
+  assert.deepEqual(spell.mobility(out,actor),{extra:30,preventsOpportunity:true});
+  assert.deepEqual(spell.mobility({...out,turnNo:8},actor),{extra:0,preventsOpportunity:true});
+  assert.deepEqual(spell.mobility(advance(out,60),actor),{extra:0,preventsOpportunity:false});
+});

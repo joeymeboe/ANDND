@@ -1,0 +1,6 @@
+{
+  "features": [
+    {"cls":"fighter","feature":"second-wind","timing":"bonus","target":["self"],"range":0,"payment":"use","heal":{"count":1,"sides":10,"add":"level"}},
+    {"cls":"paladin","feature":"lay-on-hands","timing":"action","target":["self","ally"],"range":"touch","payment":"points","heal":{"count":0,"sides":0,"add":"spent"}}
+  ]
+}

@@ -1,0 +1,22 @@
+'use strict';
+const {run,assert,cast,ask,O,K,cold}=require('../../dm-spell-oracle.cjs');
+run(require('../../../campaign/spell-levels/4/divination.cjs'),fixture=>{
+  const f=fixture(),{actor,s,q,engine}=f;
+  const out=cast(f);
+  assert.equal(out.casters[actor].components.items.find(i=>i.type==='incense-and-offering').quantity,1);
+  assert.deepEqual(out.oracles[actor].readings[0].rolls,[]);
+  s.oracles=out.oracles;
+  const a=s.localChoice;
+  assert.throws(()=>engine.quote(s,q));
+  a.lots=['Distant','Still'].map((words,i)=>({...a.reply,key:'chance-'+i,words,accurate:false}));
+  const random=cast(f,n=>n===100?25:2);
+  assert.deepEqual(K.view(random,actor).memories,['Still']);
+  assert.equal(random.last.rolls.length,0);
+  assert.deepEqual(K.view(cast(f,()=>26),actor).memories,['Quiet water']);
+  s.oracles[actor].count.divination=4;
+  assert.deepEqual(K.view(cast(f,n=>n),actor).memories,['Still']);
+  a.question.seconds++;assert.throws(()=>engine.quote(s,q));
+  a.question.seconds--;a.suitable=false;assert.throws(()=>engine.quote(s,q));
+  a.suitable=true;s.casters[actor].components.items.at(-1).copper--;
+  assert.throws(()=>engine.quote(s,q));
+});

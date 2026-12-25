@@ -1,0 +1,7 @@
+{
+  "kind": "race", "id": "example-trail-signs", "revision": "example-1",
+  "parent": null, "route": "template", "handler": null,
+  "requires": [{"lineage": {"race": "Elf", "subrace": "Wood"}}],
+  "choices": [], "grants": [{"type": "trait", "id": "trail-signs"}],
+  "holds": [], "refs": [], "data": {"synthetic": true}
+}

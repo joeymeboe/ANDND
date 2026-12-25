@@ -1,0 +1,22 @@
+{
+  "format": "andnd-player-1", "id": "lantern", "revision": 1, "source": "Lantern Company",
+  "options": [
+    {"kind":"class","id":"keeper","base":"wizard","name":"Lantern Keeper","page":1,
+     "traits":[{"level":3,"name":"Guiding Light","stat":"spellAttack","amount":1},{"level":6,"name":"Beacon Ward","stat":"ac","amount":1}]},
+    {"kind":"class","id":"marshal","base":"fighter","name":"Dawn Marshal","page":2,
+     "traits":[{"level":5,"name":"Deep Breath","stat":"secondWind","amount":2},{"level":6,"name":"Hardy","stat":"hp","amount":4}]},
+    {"kind":"subclass","id":"lens","base":"wizard","parent":"keeper","name":"Glass Circle","page":3,
+     "traits":[{"level":3,"name":"Crystal Veil","stat":"ac","amount":1}]},
+    {"kind":"race","id":"reedfolk","name":"Reedfolk","page":4,
+     "traits":[{"level":1,"name":"Long Stride","stat":"speed","amount":5}]},
+    {"kind":"subrace","id":"reedhill","parent":"reedfolk","name":"Hill Reedfolk","page":4,
+     "traits":[{"level":1,"name":"Hill Vigor","stat":"hp","amount":2}]},
+    {"kind":"background","id":"courier","name":"Night Courier","page":5,"skills":["Insight","Stealth"]},
+    {"kind":"feat","id":"endurance","name":"Storm Tested","page":6,
+     "traits":[{"level":4,"name":"Endurance","stat":"hp","amount":3}]},
+    {"kind":"item","id":"mantle","name":"Rain Mantle","page":7,
+     "traits":[{"level":1,"name":"Shelter","stat":"ac","amount":1}]},
+    {"kind":"spell","id":"gleam","name":"Signal Flare","base":"wizard","page":8,
+     "level":1,"range":60,"dice":2,"die":8}
+  ]
+}

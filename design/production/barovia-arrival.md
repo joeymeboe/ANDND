@@ -1,0 +1,57 @@
+# Responsive arrival · Brain Tree XX
+
+Revision 1. Plan and implement. Joey should finish a long walk, tap another destination immediately or use another control while the previous save settles. The map must keep rendering and react promptly at 3×, retain the right party and camera, and reopen at the durable position offline. Preserve ordered game decisions, interrupts, saves, and background sync. Publish one accepted update and report the publication counters separately from development. No provider, live save or new native dependency. Minimize usage. No deadline supplied.
+
+N = 3 for local writes, live input and independent reproduction. M = 2. Nine leaves at depth two, four integrations including root, all 13 expanded. Depth-one branches 1–3 join at root, leaf prefixes identify parents. [Walk data](walk-data.md), [debug reports](debug-mode.md) and [V2](automated-release.md#publishing-engine-v2) are reference inputs. On 165 a 135-step trace had a 5,732 ms outstanding save and 35 ms worst frame gap. A 68-step trace had a 1,665 ms wait. These do not prove a renderer stall. Test real input and pending authorizations, including a multi-megabyte save and client responsiveness during worker backlog.
+
+Shared interface available now. Existing projected route and authoritative committed prefix retain their meanings. An input captured before acknowledgement must be revalidated against the current route and state. Keep authoritative interrupts, safe pending actions, cancellation and save recovery. Do not suppress animation, move timing endpoints, bypass rules, weaken release checks or add blind waits. Owners coordinate any wire change before use. Outside the adopted queue, three Astra Low workers own the rows below. Evidence and per-task automation under private/arrival166/{writer,input,probe}. Chat 1 owns acceptance and delivery. Windows are provisional **uncorrected** active minutes after stated prerequisites. CPU, browser, publication and device waits are separate.
+
+| ID | Specific | Measurable | Achievable | Relevant | Time-bound | Execution | Status |
+|---|---|---|---|---|---|---|---|
+| 1.1 | Trace 165 worker processing per route using phone counters and writer. | Identify the repeated work and quantify backlog by save or step. | writer166, offline source, no blockers | Explain long waits. | Now, 2–4 | The 135-step walk recorded 34 writes, each around 3 MB. See private/arrival166/settled.json. | complete |
+| 1.2 | Reduce overlapping or repeated worker work on long walks. | Compare operations or timing on a long synthetic save with equal committed result. | writer166, worker, after 1.1 | Keep saves abreast of walking. | After 1.1, 5–12 | Implement the evidenced change and compare. | complete |
+| 1.3 | Preserve ordered commits, interrupts and durable recovery. | Focused synthetic test verifies prefix, stop and resumed revision. | writer166, existing writer fixtures, after 1.2 | Avoid lost progress. | After 1.2, 2–5 | Check and retain results. | complete |
+| 2.1 | Trace arrival input gating through projection and reply. | Identify how a physical tap or control is deferred, lost or delayed on 165. | input166, live client, no blockers | Explain the visible pause. | Now, 2–4 | Existing trip.continue waits on matching offer. At 135 steps the phone was at 108 projected, 64 written. | complete |
+| 2.2 | Keep map and controls responsive before acknowledgement. | A legal next route can start on the first available frame under pending saves and ordinary local UI responds. | input166, page scripts, after 2.1 | Remove the perceived lock. | After 2.1, 5–12 | Transport and control changes in house-offline, minimap and object-session. Passed delayed transport simulation. | complete |
+| 2.3 | Reconcile delayed replies and changed intent. | Stale replies cannot rewind or double apply. Authoritative stops still win. | input166, movement fixtures, after 2.2 | Preserve decisions. | After 2.2, 2–5 | Real client with delayed mock verified duplicate, stale, redirect, stop and blocked replies in input/output.txt. | complete |
+| 3.1 | Reproduce phone conditions with a synthetic backlog in an offline 165 route. | Capture actual tap through next visible response and the pending-save interval. | probe166, prior browser driver, no blockers | Avoid a fast-browser false pass. | Now, 4–8 | Throttled 165 browser replay delayed extension about 7 s while frames continued. See probe/baseline. | complete |
+| 3.2 | Run the equivalent long 3× Barovia case on changed sources. | Observe next input without waiting for the delayed reply, frames through settlement and durable result. | probe166 after 3.1, 1.2 and 2.2 | Test the experienced symptom. | After prerequisites, 3–7 | Record timing and compare under matched conditions. | complete |
+| 3.3 | Bind independent results to actual release evidence. | Cold and interrupted runs match committed position. Inspect 320 and 390 images and required movement timings. | Chat 1, V2 after 3.2 and branches 1, 2 | Verify the approved package. | After prerequisites, 2–5 | Start ship with actual author and inspect offline proofs. | complete |
+
+| ID | Children | Method and passing evidence | Owner and window | Status |
+|---|---|---|---|---|
+| 1 | 1.1–1.3 | Join save cost and ordered-prefix evidence with the worker patch. | writer166 after children, 1–2 | complete |
+| 2 | 2.1–2.3 | Join controller and late-reply tests with existing state contract. | input166 after children, 1–2 | complete |
+| 3 | 3.1–3.3 | Compare symptom replay and release-specific proofs, retain any gaps. | Chat 1 after children, 1–2 | complete |
+| root | 1–3 | Accept only matching code and proof, finish V2 once, check receipt and publication meter, consolidate automation. | Chat 1 after children, 2–4 | complete |
+
+The first two branches and baseline start together. The slower of implementation and baseline governs replay. Final packaging follows the joined evidence. Reopen affected rows on any failure. Phone confirmation requires a subsequent real device report.
+
+## Integration evidence
+
+1.1–1.3 and 1 accepted. The worker rechecks serialized state for exact equality before digest reuse, and prepares each reached prefix for ordered native hashing outside the transaction. It validates an early extension at its actual landing. The 135-step writer fixture with a 3.1M-character save reduced checkpoint hashes from 271 to 136 and retained 34 writes and the same seal. Cold revision 343 matched. The previous prefix fixtures, Stop and all six continuation and interruption cases passed. See private/arrival166/writer/{proof,ordered,interrupt}.json.
+
+2.1–2.3 and 2 accepted. The matching landing can extend before the worker offer. Camera, perspective and interaction hints respond locally. Consequential choices still require authoritative state. Stale offers, duplicate replies, changed intent and Stop passed in private/arrival166/input/check.cjs. Verified the three client and three worker source pins.
+
+3.1 and 3.2 accepted. The 135-square 3× outdoor replay used trusted touch and deliberately slow reducer, publication and journal operations. At the new landing 98 steps were projected and 60 written. The second walk started after 34.6 ms on the first available frame compared with 6,977.7 ms on 165. The camera changed within 3.5 ms of its tap release. The stressed maximum frame interval was 50 ms. Final save completion took 15.9 seconds versus 14.2 under injected load. An early restart recovered the committed prefix at step 128. Both settled runs reopened at revision 345 with matching position and stamp. See private/arrival166/probe/timings.json. Actual device latency remains unverified.
+
+## Candidate review
+
+3.3 stopped before approval for 166, run-ivslP0. The 320 check passed. The 390 replay recorded a 53.7 ms gap after the first receipt despite a 1.6 ms handler, first-frame motion and no browser long task. Reopened 2.2 for the duplicate arrival draw. Recheck changed visual evidence before a new review. No threshold changes. Treat this as a release with a correction cycle when reporting token usage.
+
+**Final 2.2, 2 and 3.2.** The endpoint now draws with the path already cleared. Stop and interruption keep their repaint. A confirmed reply still refreshes markers, facing and camera. The profiling pass found compositor activity after the last render. The original capture alone cannot attribute the entire gap. The final exact candidate replay in private/arrival166/probe/final-timings.json supersedes the provisional comparison above. Movement started on the first available frame 37.6 ms after the injected release. The camera responded within 4.9 ms, 5.81 seconds before the worker acknowledged. Cold revision 345, stamp and position matched after settlement. The imposed backlog delayed durability for 15.84 seconds. This test establishes responsiveness only.
+
+**3.3, 3 and root accepted.** In private/release166/auto/run-2kcEbU both widths restored correctly with next-frame movement, maximum measured gaps 17.4 ms at 320 and 41 ms at 390. Reviewed six phone images, all 25 draft proof pins, six source pins, 20 desktop comparisons, queued sync, two save recovery copies and the final stress client and worker identities. Independent build accepted. Automated signed review passed. Version 0.166 was published once over ZeroTier, digest 04122c09d1429529b43a62598cf8a3b88674b042eb45ecbb9449c17696f62cbc. Receipt PUBLISHED. Phone pickup and performance on Joey's device remain unverified. No change to history format. Committed actions still require validation and background sync. On pickup compare subsequent 166 telemetry against the recorded 165 baselines without retransmitting.
+
+### Usage and combined automation
+
+Three V2 ship invocations included one pre-approval correction and a manual build decision. Only the last one submitted. The runner observed 30 coordinator calls, 16,941 uncached input, 5,234,693 cached input and 4,424 output. No counter advanced between signed approval and publication receipt. Publish-only usage is unavailable. The enclosing final decision interval including command and report boundary observed two calls, 577 uncached input, 363,610 cached input and 365 output. These intervals overlap. The wider delivery interval and the full development readings below include additional work. Never add overlapping windows. Two workers were recalled to fix and measure the extra draw, adding 38 development calls, 36,020 uncached input, 2,531,405 cached input and 5,114 output outside the release-only coordinator counter. No savings claim.
+
+| Full task owner | Elapsed seconds including waits | Calls | Uncached input | Cached input | Output |
+|---|---:|---:|---:|---:|---:|
+| probe166 | 563 | 65 | 52,242 | 3,411,935 | 9,078 |
+| input166 | 486 | 46 | 52,643 | 2,295,579 | 5,770 |
+| writer166 | 297 | 44 | 73,161 | 2,426,969 | 7,141 |
+| coordinator | 849 | 101 | 182,882 | 15,429,142 | 16,738 |
+
+The coordinator reading is provisional. Active effort separate from process waits was unavailable. Evidence in private/arrival166/ includes automation.md, development and decision counters, numeric backlog summary, ordered and interrupted writer checks, delayed client transport, trusted delayed taps and browser profiling. The main remaining automation opportunity is to flag duplicate frame submissions and include numeric reply and frame offsets directly in release failures. Retain independent visual review.

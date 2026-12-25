@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fixture,paid}=require('./arcane-lock.cjs');
+const {advance}=require('../../../campaign/spell-engine/links.cjs');
+const {canOpen}=require('../../../campaign/spell-world/objects.cjs');
+const h=require('../../../campaign/spell-levels/2/knock.cjs');
+const f=fixture(h,'ally',3);
+Object.assign(f.a,{visible:true,lock:'arcane'});
+f.s.units.door.arcaneLock={caster:'hero',allow:[],instance:'prior-ward',passwordRef:null,suppressedUntil:0};
+const out=paid(f,n=>n.units.door.arcaneLock.instance='changed-ward');
+assert.equal(out.last.events[0].sound.feet,300);
+assert(out.units.door.closed&&canOpen(advance(out,599),'ally','door'));
+assert(!canOpen(advance(out,600),'ally','door'));
+assert.equal(out.units.door.arcaneLock.instance,'prior-ward');
+console.log('Knock · substituted lock refused before charge, sound, suppressed 600 s, still closed.');

@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "scope": "static-mesh-inputs",
+  "packs": [
+    {
+      "id": "furniture-bits",
+      "author": "Kay Lousberg",
+      "edition": "1.0",
+      "distribution": "public-repository",
+      "repository": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "revision": "96d5930a8dbdb363409bbc2d3341718b00e17c9c",
+      "license": "CC0-1.0",
+      "notice": "f-LICENSE.txt",
+      "texture": "furniturebits_texture.png",
+      "files": [
+        {
+          "file": "f-LICENSE.txt",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/LICENSE.txt",
+          "blob": "26c4d90e623d141b8e996f05bc59ff0c89a10b54",
+          "sha256": "cd675f2adc31eb5fedaedc1072d8ddc27b917f523682f0561837c03dc56393cb",
+          "size": 827
+        },
+        {
+          "file": "furniturebits_texture.png",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/furniturebits_texture.png",
+          "blob": "2ede163e2773ee5cbb1d0cf0d824b427093c2454",
+          "sha256": "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc",
+          "size": 15605
+        },
+        {
+          "file": "chair_A_wood.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/chair_A_wood.mtl",
+          "blob": "60c75829d346a2b695f1ad37f560de4da0a088b8",
+          "sha256": "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86",
+          "size": 289
+        },
+        {
+          "file": "chair_A_wood.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/chair_A_wood.obj",
+          "blob": "31bffed6671485a91e7bcd87e85e11970413b7be",
+          "sha256": "80748cfd02e794d831c701ea1e21f29ff2cfc1a75eab4ecba39191232e353eec",
+          "size": 27054
+        },
+        {
+          "file": "cabinet_medium.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/cabinet_medium.mtl",
+          "blob": "60c75829d346a2b695f1ad37f560de4da0a088b8",
+          "sha256": "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86",
+          "size": 289
+        },
+        {
+          "file": "cabinet_medium.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/cabinet_medium.obj",
+          "blob": "a721cc63f6ec5056a557bc97cb8916ac8c2b0df3",
+          "sha256": "77bdb9ad8baee59b67cb9b192d0e17a68434a5e9a9bf46a658943bc0a9287672",
+          "size": 33745
+        },
+        {
+          "file": "chair_stool_wood.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/chair_stool_wood.mtl",
+          "blob": "60c75829d346a2b695f1ad37f560de4da0a088b8",
+          "sha256": "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86",
+          "size": 289
+        },
+        {
+          "file": "chair_stool_wood.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/chair_stool_wood.obj",
+          "blob": "c3a6a963b169322e53a37eca803477896b69fdf8",
+          "sha256": "13df999488f95779604c81f3aed6ab9a5d91162499432bbac2def050725c315a",
+          "size": 18335
+        },
+        {
+          "file": "book_set.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/book_set.mtl",
+          "blob": "60c75829d346a2b695f1ad37f560de4da0a088b8",
+          "sha256": "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86",
+          "size": 289
+        },
+        {
+          "file": "book_set.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/book_set.obj",
+          "blob": "4ae222efee8f9ad1cb17fefe8d460e5fa8e5ef87",
+          "sha256": "d90d71899658aaab3942217d439b6282a1c7f2c1661ec1bdac84ce2aad8d2609",
+          "size": 13991
+        },
+        {
+          "file": "bed_single_A.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/bed_single_A.mtl",
+          "blob": "60c75829d346a2b695f1ad37f560de4da0a088b8",
+          "sha256": "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86",
+          "size": 289
+        },
+        {
+          "file": "bed_single_A.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/blob/96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/bed_single_A.obj",
+          "blob": "6e3a5b0f63cc53507b4d5abaad461bc314e6c918",
+          "sha256": "6aed140b7029218b06e2a4b4fb3709a5d4b91f292eb5e170385c83be31a1465f",
+          "size": 37525
+        }
+      ],
+      "models": [
+        {
+          "stem": "chair_A_wood",
+          "role": "straight-backed seat for silhouette and facing calibration"
+        },
+        {
+          "stem": "cabinet_medium",
+          "role": "closed storage body for a two-tier wardrobe conversion"
+        },
+        {
+          "stem": "chair_stool_wood",
+          "role": "backless stool"
+        },
+        {
+          "stem": "book_set",
+          "role": "book row for shelf gaps"
+        },
+        {
+          "stem": "bed_single_A",
+          "role": "single bed with a readable full-length frame"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-remastered",
+      "author": "Kay Lousberg",
+      "edition": "1.0",
+      "distribution": "public-repository",
+      "repository": "KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "revision": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+      "license": "CC0-1.0",
+      "notice": "d-LICENSE.txt",
+      "texture": "dungeon_texture.png",
+      "files": [
+        {
+          "file": "d-LICENSE.txt",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/LICENSE.txt",
+          "blob": "686cf4ee3931b75d4ecfac6308f9d3287553748c",
+          "sha256": "c5f17abf619731f57f6bbff450f6484214605c13aa96bb75bbcfc70930941ff7",
+          "size": 829
+        },
+        {
+          "file": "dungeon_texture.png",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/dungeon_texture.png",
+          "blob": "3c36806274363fbe9edb04e8e4d2b46287778418",
+          "sha256": "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee",
+          "size": 15794
+        },
+        {
+          "file": "candle_triple.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/candle_triple.mtl",
+          "blob": "822c1cda9dadfb316c0b9354ce21564480acc384",
+          "sha256": "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd",
+          "size": 270
+        },
+        {
+          "file": "candle_triple.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/candle_triple.obj",
+          "blob": "6fb1010e7314416d7bbe1ae235f7b457a0ef70ca",
+          "sha256": "1b28bd7b42b724c3fd7ea51ac8a543ba2d0384c867a5f56cb5f56796f4e2bde1",
+          "size": 17659
+        },
+        {
+          "file": "barrel_small.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/barrel_small.mtl",
+          "blob": "822c1cda9dadfb316c0b9354ce21564480acc384",
+          "sha256": "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd",
+          "size": 270
+        },
+        {
+          "file": "barrel_small.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/barrel_small.obj",
+          "blob": "a53f467c50567a5a75713904b05d18ad4d4d27e2",
+          "sha256": "2e121beb323a517b40874c03cb76d4e953b692f12d2008e26efd8f75283d7fea",
+          "size": 17262
+        },
+        {
+          "file": "shelf_large.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/shelf_large.mtl",
+          "blob": "822c1cda9dadfb316c0b9354ce21564480acc384",
+          "sha256": "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd",
+          "size": 270
+        },
+        {
+          "file": "shelf_large.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/shelf_large.obj",
+          "blob": "a4404a54ae0a0f9f0caf9300a5a92c1c34cfa5b0",
+          "sha256": "7574753012f603b38cb0626ead89a02ec359ac81b567469c4d9427d3e3ca5972",
+          "size": 6110
+        },
+        {
+          "file": "table_long.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/table_long.mtl",
+          "blob": "822c1cda9dadfb316c0b9354ce21564480acc384",
+          "sha256": "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd",
+          "size": 270
+        },
+        {
+          "file": "table_long.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/table_long.obj",
+          "blob": "90690ce30bc9b50dc3f0ca6ee6d213d1d9760ee2",
+          "sha256": "7bfcb9ec6df21eeaaaa55af0672475a095f78348ddba163b9d75b97214fbc5d1",
+          "size": 22896
+        },
+        {
+          "file": "chest.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/chest.mtl",
+          "blob": "822c1cda9dadfb316c0b9354ce21564480acc384",
+          "sha256": "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd",
+          "size": 270
+        },
+        {
+          "file": "chest.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/chest.obj",
+          "blob": "1ea80dc364c61d2a162211db4055776bf3ce7056",
+          "sha256": "73d99fd9572eb22a396c3eecc6a67248d29d2b6835a319299835f446bfe5e043",
+          "size": 19594
+        },
+        {
+          "file": "chest_lid.mtl",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/chest_lid.mtl",
+          "blob": "822c1cda9dadfb316c0b9354ce21564480acc384",
+          "sha256": "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd",
+          "size": 270
+        },
+        {
+          "file": "chest_lid.obj",
+          "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/blob/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07/addons/kaykit_dungeon_remastered/Assets/obj/chest_lid.obj",
+          "blob": "85b99782819bf56508133ee9e8ac2effe3d0e6fb",
+          "sha256": "31dddf4acc98eb528328f390904eea83692288c5a7848d496cd33cff0f0c6390",
+          "size": 40017
+        }
+      ],
+      "models": [
+        {
+          "stem": "candle_triple",
+          "role": "small multi-light table ornament"
+        },
+        {
+          "stem": "barrel_small",
+          "role": "small cask body"
+        },
+        {
+          "stem": "shelf_large",
+          "role": "wall shelf with side supports"
+        },
+        {
+          "stem": "table_long",
+          "role": "long work and dining table"
+        },
+        {
+          "stem": "chest",
+          "role": "storage base paired only with the lid"
+        },
+        {
+          "stem": "chest_lid",
+          "role": "closed storage lid paired only with the body"
+        }
+      ]
+    }
+  ]
+}

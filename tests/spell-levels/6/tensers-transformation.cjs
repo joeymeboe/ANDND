@@ -1,0 +1,35 @@
+'use strict';
+const {fixture,pay,report,assert,eq,none,cold,hash,reject,event,change,replay,advance,dismiss}=require('./tashas-otherworldly-guise.cjs');
+const h=require('../../../campaign/spell-levels/6/tensers-transformation.cjs');
+function test(actor,rank){
+  const f=fixture(actor,h,rank),{s,a}=f;
+  s.units[actor].temp=13;reject(f);a.temp='take';
+  const r=pay(f),n=r.next;
+  eq(n.units[actor].temp,50);eq(n.turn.actions,0);
+  const same=change(n,actor);
+  assert.throws(()=>f.engine.quote(same,{...f.q,revision:same.revision}),/transformed caster/);
+  const abilities=h.traits(n,actor);
+  eq(abilities.saveProficiency,['str','con']);eq(abilities.attacksUnlessExtra,2);
+  assert(abilities.shields&&abilities.armor&&!abilities.canCast);
+  const hit={actor,hit:true,weaponAttack:true,critical:false};
+  eq(h.extra(n,hit,()=>6).sum,12);eq(h.extra(n,{...hit,critical:true},()=>6).sum,24);
+  assert.throws(()=>h.extra(n,{...hit,hit:false},none));
+  const end=t=>event(t,actor,'end',actor);
+  assert.throws(()=>h.end(n,end(n),none));
+  const masked=cold(n);masked.effects[0].suppressed=true;
+  assert(!h.traits(masked,actor));assert.throws(()=>h.end(masked,end(masked),none));
+  const gone=dismiss(n,actor);
+  const lost=replay(gone,t=>h.end(t,end(t),()=>13));
+  eq(lost.units[actor].temp,0);eq(lost.units[actor].exhaustion,1);assert(!h.traits(lost,actor));
+  assert.throws(()=>h.end(lost,end(lost),none));
+  const timeout=advance(n,600),pass=h.end(timeout,end(timeout),()=>14);
+  eq(pass.units[actor].exhaustion,0);
+  timeout.units[actor].temp=7;timeout.units[actor].tempSource={spell:'other'};
+  eq(h.end(timeout,end(timeout),()=>20).units[actor].temp,7);
+  a.temp='keep';const kept=dismiss(pay(f).next,actor);
+  eq(h.end(kept,end(kept),()=>20).units[actor].temp,13);
+  f.room=()=>fixture(actor,h,rank,true);
+  return report(f,r,{exhaustion:hash(lost.lastTransformation),save:hash(pass.lastTransformation)});
+}
+module.exports={test};
+if(require.main===module)console.log(JSON.stringify(test('hero',6)));

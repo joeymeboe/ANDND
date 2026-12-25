@@ -1,0 +1,55 @@
+'use strict';
+const assert=require('node:assert/strict'),eq=assert.deepStrictEqual;
+const {p,grid}=require('./geometry.cjs');
+const {fixture,none}=require('./authority.cjs');
+const {cold}=require('./travel.cjs');
+const {stage,settle}=require('../../campaign/spell-world/falling.cjs');
+const {step}=require('../../campaign/spell-world/movement.cjs');
+const {clear}=require('../../campaign/spell-world/transition.cjs');
+const wind=require('../../campaign/spell-levels/6/investiture-of-wind.cjs');
+const levitate=require('../../campaign/spell-levels/2/levitate.cjs');
+const fly=require('../../campaign/spell-levels/3/fly.cjs');
+const Links=require('../../campaign/spell-engine/links.cjs');
+function run(actor){
+  const {s,other}=fixture(actor,'tongues',3),floor=p(3,0),high=p(3,0,3);
+  const {cells,links}=grid([[p(2,0),floor,p(3,0,1),p(3,0,2),high,p(4,0,3)]]);
+  const map=s.places.room={authorized:true,cells,links};
+  Object.assign(s.units[actor],{position:high,grounded:false,airborne:true});
+  const grant={spell:'investiture-of-wind',target:actor,caster:actor,instance:7,rank:6,
+    start:s.clock,until:s.clock+600,concentration:true};
+  const earth={...grant,spell:'earthbind',rank:2,instance:8,caster:other,place:'room',floor,descending:true};
+  const hold={...earth,spell:'levitate',instance:9,survey:'old'};
+  const move=(x,k=actor,to=p(4,0,3))=>step(x,map,{revision:x.revision,kind:'walk',subject:k,path:[to]});
+  const update=(x,effects)=>({...x,revision:x.revision+1,effects});
+  const original={...s,effects:[grant]},bound=stage(original,update(original,[grant,earth]),none);
+  assert.equal(wind.flight(original,actor),60);assert.equal(wind.flight(bound,actor),0);
+  assert.throws(()=>move(bound));assert.throws(()=>clear(bound,0));
+  const loss=stage(bound,update(bound,[earth]),none);assert(!loss.pendingFall);
+  const released=stage(loss,update(loss,[]),()=>floor);
+  eq(released.pendingFall.map(e=>e.feet),[15]);
+  const landed=settle(cold(released),released.revision,()=>floor,()=>true,()=>2);
+  assert(!landed.pendingFall&&!landed.units[actor].airborne&&landed.units[actor].grounded);
+  eq(landed.units[actor].position,floor);eq(landed.units[actor].hp,13);
+  const retained=stage(bound,update(bound,[grant]),none);assert(!retained.pendingFall);
+  eq(wind.flight(retained,actor),60);
+  const grounded=cold(bound);
+  grounded.effects[1].descending=false;grounded.units[actor].airborne=false;
+  grounded.units[actor].otherFlight=true;
+  assert.equal(fly.airborne(grounded,actor),false);
+  const air={...grant,spell:'fly'},aloft={...s,effects:[air,hold]};
+  assert(!stage(aloft,update(aloft,[hold]),none).pendingFall);
+  const stalled=stage(aloft,Links.reconcile(aloft,update(aloft,[])),none);
+  assert(stalled.pendingLevitation?.length===1&&!stalled.pendingFall);
+  assert.throws(()=>clear(stalled,0));assert.throws(()=>move(stalled));
+  const cmd={kind:'land',actor,instance:9,stamp:s.sceneStamp,revision:stalled.revision,
+    contactFree:true,floorReviewed:true,place:'room',floor,reviewed:true};
+  const blocked=cold(stalled);blocked.units[other].position=floor;
+  assert.throws(()=>levitate.settle(blocked,cmd));
+  const after=levitate.settle(cold(stalled),cmd);
+  assert(!after.pendingLevitation&&!after.pendingFall);
+  eq(after.units[actor].hp,15);eq(after.units[actor].position,floor);
+  clear(after,0);
+  eq(move(after,actor,p(2,0)).world.units[actor].position,p(2,0));
+  return {actor,speed:[60,0,60],gapFeet:15,damage:2,blocked:true,levitationDamage:0,resumed:true};
+}
+console.log(JSON.stringify(['hero','ally'].map(run)));

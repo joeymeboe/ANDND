@@ -1,0 +1,24 @@
+{
+  "format":"andnd.world3d.1",
+  "origins":{"store":[0,0,0],"loft":[0,0,10]},
+  "map":{
+    "format":"andnd.square.1","id":"saltworks","revision":1,"feet":5,
+    "entry":"store","start":{"hero":[0,2],"ally":[0,3]},
+    "encounter":{"floor":"loft","objective":"clear","template":"dire-wolf","at":[6,0],
+      "effects":{"victory":"won","defeat":"lost","withdrawal":"left"}},
+    "floors":[
+      {
+        "id":"store","name":"Storehouse","theme":"hall",
+        "rows":["#.....#","..##...","..##...","..##...","......."],
+        "scale":{"x":[7,336,35],"y":[5,240,25],"tolerance":0},
+        "links":[{"id":"rise","kind":"up","label":"To loft","from":[1,2],"via":[2,2],"to":"loft","back":"fall"}]
+      },
+      {
+        "id":"loft","name":"Loft","theme":"hall",
+        "rows":[".......","..##.#.","..##...","..##...","#......"],
+        "scale":{"x":[7,224,35],"y":[5,160,25],"tolerance":0},
+        "links":[{"id":"fall","kind":"down","label":"To storehouse","from":[4,2],"via":[3,2],"to":"store","back":"rise"}]
+      }
+    ]
+  }
+}

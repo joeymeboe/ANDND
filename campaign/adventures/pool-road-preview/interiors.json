@@ -1,0 +1,36 @@
+{
+  "version":1,
+  "sites":[
+    {
+      "anchor":"e2","role":"tavern","name":"Blood of the Vine","size":[10,8],
+      "text":"Firelight catches the glasses behind the bar. A sour smell of spilled wine hangs over the tables.",
+      "inspect":{"name":"Check the wine counter","text":"The barkeep polishes the same glasses over and over. The only drink on offer is wine."},
+      "actions":["e2","accept","report"]
+    },
+    {
+      "anchor":"e1","role":"mercantile","name":"Bildrath’s Mercantile",
+      "text":"The heavy curtains swallow the street light. Boxes crowd the walls and a counter divides the shop.",
+      "inspect":{"name":"Read the price ledger","text":"Even the common gear is priced at ten times its usual cost."},
+      "actions":["e1"]
+    },
+    {
+      "anchor":"e3","role":"house","name":"Boarded townhouse","size":[8,8],
+      "text":"The boards shut out most of the light. The sobbing is clearer at the foot of the stairs.",
+      "barrier":{"name":"Force the barricaded door","text":"The bar tears loose from the frame. The way inside is clear.","dc":15},
+      "inspect":{"name":"Examine the trunk","text":"Dust fills the grooves in the lid. The sobbing comes from the floor above."},
+      "upper":{
+        "name":"Upstairs bedroom","recipe":"bedroom",
+        "text":"A woman sits in the middle of the room, clutching a misshapen doll.",
+        "inspect":{"name":"Look over the desk","text":"The woman rocks the doll in her arms. A harsh word would only frighten her."},
+        "conversation":{"id":"comfort-e3","name":"Speak gently to the woman","text":"Between sobs, Mary tells you that her daughter Gertruda left home a week ago. She has not come back."}
+      }
+    },
+    {
+      "anchor":"e4","role":"mansion","name":"Burgomaster’s mansion","size":[12,7],
+      "text":"Fine furniture stands in the gloom of boarded windows. Beyond the partition, flowers wilt around a coffin.",
+      "when":{"fact":"inside","eq":true},
+      "inspect":{"name":"Examine the coffin","text":"Two sets of tool marks run along the rough boards. The family made the coffin by hand."},
+      "actions":["request-help"]
+    }
+  ]
+}

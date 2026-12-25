@@ -1,0 +1,60 @@
+// Staged reader regression. The script is run in the disposable copy.
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {Area:A,AreaPlay:P,AreaStore:S}=require('../campaign/game-runtime.cjs');
+const original=A.read(JSON.stringify(require('../game/ferry.json')));
+const fresh=a=>P.create(a,{play:'b'.repeat(24),seed:3,rng:2});
+let a=original,s=fresh(a),prefixes=0;
+const observe={verb:'converse',text:'Where am I?',version:2};
+function act(action){
+  const c=P.request(a,s,action);
+  s=P.step(a,s,c);
+  assert.equal(P.step(a,s,c),s);
+  S.inspect({area:a,play:structuredClone(s),board:null,draft:''},true);
+  assert(!Object.hasOwn(P.view(a,s),'visits'));
+  prefixes++;
+  return s.history.at(-1).line;
+}
+function ask(text){return act({...observe,text})}
+const go=id=>act({verb:'go',id});
+const select=verb=>act({verb});
+function reject(action){assert.throws(()=>P.step(a,s,P.request(a,s,action)))}
+const old=text=>act({verb:'converse',text});
+old('I climb');select('confirm');
+assert.match(old(observe.text),/^Back at Bell loft/);
+assert(!s.visits);
+const legacy=structuredClone(s);
+assert.match(act(observe),/^Bell loft\./);
+assert.deepEqual(s.history.slice(0,3),legacy.history);
+ask('I climb down');select('confirm');
+assert.match(act(observe),/^Back at Pier\./);
+const altered=structuredClone(s);altered.visits.hero.returning=false;
+assert.throws(()=>S.inspect({area:a,play:altered,board:null,draft:''},true));
+reject({...observe,version:3});
+reject({...observe,verb:'ask'});
+reject({...observe,returning:true});
+console.log('PASS legacy three-command prefix unchanged. Current wording starts neutral. Four forged state or version controls rejected.');
+s=fresh(a);
+assert.match(act(observe),/^Pier\./);
+ask('I climb');select('cancel');
+assert.match(act(observe),/^Pier\./);
+ask('I climb');select('confirm');
+assert.match(act(observe),/^Bell loft\./);
+assert.match(act(observe),/^Bell loft\./);
+select('switch');assert.match(act(observe),/^Pier\./);
+ask('I climb');select('confirm');assert.match(act(observe),/^Bell loft\./);
+select('group');ask('I climb down');select('confirm');
+assert.match(act(observe),/^Back at Pier\./);
+select('switch');assert.match(act(observe),/^Back at Pier\./);
+ask('I climb');select('confirm');assert.match(act(observe),/^Back at Bell loft\./);
+console.log('PASS distinct actors, first arrival, repeated look, grouped return, cancellation and second arrival.');
+a=A.read(fs.readFileSync('evidence/production/06/Post-Road.andnd','utf8'));s=fresh(a);
+select('group');act(observe);act({verb:'inspect',id:'north.watch'});
+go('link.1');select('confirm');
+assert(s.trip);assert.equal(s.visits.hero.places.length,1);
+act({verb:'return',id:'link.1'});
+assert.match(act(observe),/^Landing\./);
+go('link.1');select('confirm');assert.match(act(observe),/^Landing\./);
+assert.equal(s.visits.hero.places.length,2);
+go('link.1');select('confirm');assert.match(act(observe),/^Back at Landing\./);
+console.log('PASS identical room names, interrupted travel, turn back and both directions. Reconstructed',prefixes,'prefixes.');

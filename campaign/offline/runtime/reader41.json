@@ -1,0 +1,461 @@
+{
+ "campaign/carry-weight10.cjs": "758d70ad411f12249da396b0c38f062396e48054e51b999e7399064b6766f356",
+ "campaign/combat-feedback.cjs": "027482287e6ec835c732ba4635e4af9183295c226ec3222af0dc60862cdb59d0",
+ "campaign/combat-space.cjs": "ac21a19b84832183befadc6128fd34f98ff271e24ef84ab784a41378f7255a15",
+ "campaign/connected-floors.cjs": "9d5f8d1d8b8703d3c1b62b4b8dc9c4456bbe6474b45e1db890b2876db2ee4a71",
+ "campaign/decision-stamp.cjs": "11a9ae6985b19ad8732bb651bd17003643f7b5793e6803d58641952b4ded825b",
+ "campaign/dm-house-awards43.cjs": "9c32da5fec5fcd9e3e6916c94f9e2cced89c6966b043cf3b8c9a59f3aedefa52",
+ "campaign/dm-house-battle43.cjs": "414e7679ddb81de70fde3fdfcf7dbd343e8acf3a1d13e28babc562ce518bc50b",
+ "campaign/dm-house-board43.cjs": "d0776f9031fca8fab234d6947249cfbdc8756f30f5fdcc90e7cdf1116457e62a",
+ "campaign/dm-house-crossings43.cjs": "a46d863700c7cfcd75af53101123f0434fe8a7dad1e86580bca1aad8059d395d",
+ "campaign/dm-house-events43.cjs": "a18cf1c1ba6c37a2ce171bcbb36c5a601fc9f68176484acddf42985128e06363",
+ "campaign/dm-house-fittings43.cjs": "e500e6c952be02f4abdff807da6acac9196a681a64a90ae79af4bae7ce1c39dd",
+ "campaign/dm-house-incidents43.cjs": "a523f72c1558d94559c4b2b7c987ec67ec208fa25bd57a847f312acfdfcdc5ac",
+ "campaign/dm-house-lifecycle43.cjs": "74779a7fc0c21198921f47c654b987b0480c74ff4e614ea65886c6e866d0ecc7",
+ "campaign/dm-house-return43.cjs": "eda2313c7114c58cd2bd3462c3a5480265c5a5fabc9d7447e09ab476d010a5b9",
+ "campaign/dm-house-rooms43.cjs": "2152a87e78a6381f134f0161642e284ff7e5d05fb273fc47c8efa7611469eae0",
+ "campaign/dm-house-subjects43.cjs": "b9d0b21204362c12e41ba80503f27c68ac7522521bc4f617bfe6a01f8dc2b44e",
+ "campaign/dm-house43.cjs": "b579ec565fc1c9136c8fd86598b8b1bfe6bc6d9021fd4958df302add8aab4e64",
+ "campaign/dm-spell-access.cjs": "a6b07d70eab78f2c3feadc1907b808b36b150c0ddb2a663c499d9d5e7b893573",
+ "campaign/dm-spell-additional-feats.cjs": "74605a8e1b5dcd15eea04be160c4771dbac101a9a5c65cdeec77b8a854a3f85b",
+ "campaign/dm-spell-awards.cjs": "4b9bbd29be862fa40bef9f7e0156d850ff29822a442ec1722295ed994e54c672",
+ "campaign/dm-spell-background.cjs": "6a5719a34f60b4128a4187936eeaa11d31ca818bc2603134cf62f8dd2e3eb11f",
+ "campaign/dm-spell-conditions.json": "44a63958c542dcc6da7ec30124ea43a614632d514344488f7acf0d0abae2297c",
+ "campaign/dm-spell-containment.cjs": "417e9a0a27b3947a62b03d4f72e3c9b9746627ec4c3ef676e8fb72b8052be31a",
+ "campaign/dm-spell-eligibility.cjs": "4875ac25e66628285d5d3854982982741689360db1a1fb00034a30a744c8a58c",
+ "campaign/dm-spell-funding.cjs": "544c431fdf85d309e790b78c6e5086ee5e9678d2261725e4c15bfabf28a33945",
+ "campaign/dm-spell-grants.json": "b12bce505b5f547cdfa044bd424e5e85693c07aa1cdb22f68ca7255d3c0954bd",
+ "campaign/dm-spell-insignia.cjs": "e4715654cff3b69606a23e7d47c6505db1d7abf95039a0ad43370706086020a5",
+ "campaign/dm-spell-instant.cjs": "957562e30c6b9c304c277f4074e74cbd2655d8744c4798fae9b44d9b32b575b2",
+ "campaign/dm-spell-learning.cjs": "2f519fd837dd703da9a0fb7234b9f63c0e700bd0182b0e61ac2eb06747cb8ce7",
+ "campaign/dm-spell-legacy.cjs": "36c93a7845a05e8ffe668d282f27265a9f1165f93a6189b8f2b2aace1d6097a1",
+ "campaign/dm-spell-lineage-options.cjs": "5323f6de1dcfc7c3a8590050de4476df802a6d7ee5c2bc59ae5656519dadca4b",
+ "campaign/dm-spell-lineage.cjs": "61b8883f1afc83cc91ba280b213e5679a4ba6bfcc86cd134ff4568fdfe3df0b0",
+ "campaign/dm-spell-lists.cjs": "fe68036d458eac4d7ea57816beec14ced68716a642cedc39efc51f024c74fe0c",
+ "campaign/dm-spell-marks.cjs": "34ae49360de1bfcd8ee5eea4bb88e8764c144ceea2a9ff4410b45a2d09c4b3cc",
+ "campaign/dm-spell-multiverse.cjs": "68aa00c9ee988396528a02b384a908f9424ff500d65de42c710f3dd866d59ee7",
+ "campaign/dm-spell-objects.cjs": "f92a6c969ea5b8ac2b0478174080db14d1332a721dc6cf80cb7f8660d5e108eb",
+ "campaign/dm-spell-paths.cjs": "d483cf183554e17960dbd65a1ca66df460a5e9c97486c0f8c4a6430b6d48264e",
+ "campaign/dm-spell-planar.cjs": "ab6b821fa8db918d558889f0b2f8e9830c63b78d464225afa9893f7cfcea1895",
+ "campaign/dm-spell-printings.json": "27a07dd58d946de5fa2111caa10698b22275036dbc53b7e611b9b2cf572b3775",
+ "campaign/dm-spell-rights.cjs": "53cff06bab93d5c44d527b931156e87dfe942605eff491fcbdde362c93331106",
+ "campaign/dm-spell-rituals.cjs": "096679d571c899e741b4afd87b858cb9eaa234274127dd76c56ac2ddcf8e4411",
+ "campaign/dm-spell-special.cjs": "b76d649385e34cda239ea6304e043aa9ce5cf85fd8bcbd85053845cc553dfe33",
+ "campaign/dm-spell-staff.cjs": "5087433f97d4ad50432a505d4f096a0dac412f42543492cd7bb4cfde8a90a587",
+ "campaign/dm-spell-staff.json": "e5ae3935fb8b09f77bf6f1be57691f2b846e81df88f8e11a5250aa50136aa728",
+ "campaign/dm-spell-storing.cjs": "5318326d5e879b03792db069a4bea6063cd755bd052b0503e6c001e749fa284a",
+ "campaign/dm-spell-training.cjs": "e7998176e54acc5f1d7e5014553fee4ef15cdc4da99e3092508ea27bc07b9d3b",
+ "campaign/dm-spell-traits.cjs": "dbfe391a67bf65fdd7e76a243fb72811619ca7a24ef18bfcefb1a8457c42491a",
+ "campaign/dm-spell-triggers.cjs": "7e561bd87272a09bd0702ab49a44f2c3fe3511ef07af8fe8138c3221dc357762",
+ "campaign/dm-spell-wands.cjs": "7512bb9baac17b87990ee3376371f89c32c434ff8248505f4c1765cd5a69f977",
+ "campaign/encounter-placement.cjs": "8d58e312bd07b1cc16aabc7a900ccf8048af9f97521158b129dc6eb1ca6dc7b5",
+ "campaign/encounter-policies.json": "31a6cce6515f47702593a0ee27943eeaa98d3c76c8e0ec28671010620dd86ba7",
+ "campaign/encounter-projection.cjs": "7a40f65a112448f36ffcc33274ffbccf1bd53222122f7ecd5bb7e43e431bcf9f",
+ "campaign/encounter-turns.cjs": "a3119c9708393da2f36b1dfd3bad18d9b330faa4df524844cbbbacf8d40e3d2e",
+ "campaign/game-runtime.cjs": "bda9f8e150851bbef84284d21551af4af6d63864c74ffeb605b680ff19ddd3bc",
+ "campaign/magic-map-battle.cjs": "8c2197e510f05ed3aaf29d913e2cb2a24de07aee7c2ae51d645a6827a411a7be",
+ "campaign/magic-map-encounter-sight.cjs": "c203e57704a5f28b40cce65c91b6c063f751f45191cf22ff00102f324d8afc50",
+ "campaign/magic-map-encounter.cjs": "e03ef7772648b9adce9f38f849afe32b69d2a3445ee9e46075dcd6616783bb79",
+ "campaign/magic-map-personal.cjs": "3e306b49035ebdc116ce7c6113a121cfbf7986bd9a64a5d101be9251f3424150",
+ "campaign/magic-map-reply.cjs": "332839a9204fa59a67db17e323e518f3b5d633e4c29a7fd90d7cc222936461ff",
+ "campaign/magic-map-stage.cjs": "7841826271cecfbcfab644d6ae40787ae657707284f07a6d091fb7b6b39f29e0",
+ "campaign/magic-map.cjs": "2cb955143ad2bcdc2905747c4dc32a5c96911c8cbee33b55471f8c6714792d0c",
+ "campaign/magic-session.cjs": "83e9a2534b2b7f1e946a964cac76314843354574a8b9833aa79770030f24759a",
+ "campaign/magic-spells-events.cjs": "65a0525bc257246ac0a5b3d8e74947e2cdf40835940da6517f24c36c1fcb73ed",
+ "campaign/magic-spells.cjs": "ba28fdde39bd8b4164dfa462eae51057362185d28eea2d0fc1e147e1d45befde",
+ "campaign/mapmaking/survey/sight/index.cjs": "e95ee2b35248d21a923c30a179ff5c9c7720a5e0ef86cc8d7fd2c24c6c85862d",
+ "campaign/mapmaking/v2/release/host.cjs": "a903a427667ec5b24bbea55aec03782e218be4bd5f8de04570be89726c1ba630",
+ "campaign/mapmaking/v2/runtime/camera.cjs": "b28c876a7a44bdb806c3ae612e9b2b8fa7c4361b60585e96e0e6ebf8623d96e8",
+ "campaign/mapmaking/v2/runtime/index.cjs": "a841981b9124e2ef702bf7207fc95b712c580c0bd30bc394e01e98926fae1cd4",
+ "campaign/mapmaking/v2/runtime/projection.cjs": "1991f25aab40acaa5a91df49dc7ca429209913ce9e58e48be1d3d09589cb8ce9",
+ "campaign/mapmaking/v2/space/project.cjs": "a729fb9ffb918e215465dcd1be852c1759b485ae2a7f5f9c04f8f3a224549a12",
+ "campaign/mapmaking/v2/space/sight.cjs": "d8ec11f4d68a7ccf31b9fbea85834b4e5a53a5bd4355d32d4e58024bd1e7ed44",
+ "campaign/mystic10/n109-aura.cjs": "3d962397d59b9b4fda200b12ce3e761cc241ce5d31f81c39d7ea87e325060346",
+ "campaign/mystic10/n109-pools.cjs": "6719eef3f664b666f2925f5e75643f4bdb9b3e0641bdc5f40cfeb085f278b884",
+ "campaign/mystic10/n117-contact.cjs": "c6457ce0f5f07cff60f3e6095db1c91cf4156c9b26cd18fc9bc844c40ee162f2",
+ "campaign/mystic10/n117-space.cjs": "7982c9cd863fe8d9eec8e4ec2d7f4114efdc851df351c5b7d33506a302218943",
+ "campaign/mystic10/n127-orders.cjs": "a6aafb15f2e57b69ad54ee4acf08779561a70f29c1cfdf18d835897adb0a55a1",
+ "campaign/mystic10/n134-omens.cjs": "1403b7befc11b647628f98a7d9326746717109bd4d79fa0cd73a71fde8c0ae2a",
+ "campaign/mystic10/n158-avatar.cjs": "26c01650bb2853819656397f109e87d9e037edc338c1d7586199cc2cc32af09a",
+ "campaign/mystic10/n206-knock.cjs": "52789e20305a994fb09f219417d0168a949e1d8e00f31e523766a00a5a216ab7",
+ "campaign/mystic10/n61-resonance.cjs": "eb5530bc8f56aeec0782c8bedf34dd77d9f54ffe156fe8231778fcaa199ea26b",
+ "campaign/mystic10/n75-focus.cjs": "84a5003f21efee949bda456f2db2ded794afd25f98b8faa815e4c675dee0f67f",
+ "campaign/mystic10/n89-board.cjs": "9275e83619df48621cb5e0aab7ba2d6e99bdd401091d185e16da0181168eb069",
+ "campaign/mystic10/powers-room.cjs": "fbf220005283ee3bf0b09dc3e706fc777ba9e1a55c7e79583ea9615ad326e0be",
+ "campaign/mystic10/powers-rules.cjs": "45ad5bb022b3f51d3142c78d709bd13f8bdb2be84bb6c5d771206a3565437ca9",
+ "campaign/paired-effects.cjs": "bc3fe38ce2889400c3bcc62ed8c52c5c424aef8f785f6672d057b6e68b274349",
+ "campaign/personal-flames11.cjs": "852e1243cba37e83a32cb571010213c8a10b80606bc16c01a210fbecb592c8a7",
+ "campaign/quick-ritual.cjs": "7fc34e661fbc9da5af877ec227b5af30fa553b6765609ad20096b64ad603dbf8",
+ "campaign/reply-limits.cjs": "12e948b0bef4e7ef669a239b2b19497dbbf471bb9bdf63ea3f290fad011525db",
+ "campaign/roll-public.cjs": "5b0f419a67e08dd4a9cc2a716b21ccf650497a8659d970d660b3994f7981a819",
+ "campaign/room-art31.cjs": "a8f939e7acb7aa5429e2c98247e7bcac7af81a680d7d7611467dc09df709daa9",
+ "campaign/room-build/authoring/schema/footprint.cjs": "61dcc404befb3add924d841f1ca41c1efbca2887fe3bea44ce9030c4e27b778d",
+ "campaign/room-build/controls/badges.cjs": "270d36ad204d808e6f7d576b6ccadc94f1e19cccb033e47b6b0b0ea10c994f9c",
+ "campaign/room-build/controls/index.cjs": "1f85af858362b2ce21626df56dc856a94be768a33d9e9242fd36e8fe0742b2c9",
+ "campaign/room-build/delivery/index.cjs": "ff66d00e40f10ecda313cd1af9451d6be0dd2a3c5c41e6905f28f84e459b149f",
+ "campaign/room-build/placement/coordinates.cjs": "205ea7d47422dd9a0118212f17282a8b8345bcacb7ea5378be19b873f81fdfb6",
+ "campaign/room-build/render/indexed-png.cjs": "46449a45b5d671edc6ccaf4e8c8044467613a2e6c0288979bcaf09cbb0a4c7b6",
+ "campaign/room-build/render/shell/earth.cjs": "3e5b5cc5f05e3c9ee7f94bf6eb82b10c4a06da7ffacf05d67dccdeb20561fb58",
+ "campaign/room-build/render/shell/index.cjs": "c1d1f681432a00a931ddb2408717bf598af2d7a0a3598f04bdc07583d43988f6",
+ "campaign/room-build/render/shell/joinery.cjs": "e7bad3af4aa2c82c9487c55526ebab9db650610129ac65b54c4e59a252a59ca6",
+ "campaign/room-build/render/shell/lighting.cjs": "eaa9e4451bd6a2b8187fd63f64bf73e65c05822c7a9fe3196baa8b0046899600",
+ "campaign/room-build/render/shell/masonry.cjs": "ac8fed74caf5e4b382aa9ebae829c41e2b60e8cf3540527a4d29f44e9e85ca5e",
+ "campaign/room-build/render/shell/surfaces.cjs": "fdaa2c785047d716f5d17b226d0b4fe63e81fbcc09b5e1fcade8078109c9b9ac",
+ "campaign/room-build/visibility/index.cjs": "ef396f41cf40bc06ee37e4e5ce0b1fe0f99d9cc75ad9838fd81f95ccf8630dc5",
+ "campaign/room-house43.cjs": "986104841260854841e381eecfb72453c1400ed5fda8a296f0be006b151fc9ce",
+ "campaign/room-orbit-furnished.cjs": "e238c0c6d0c20afa3d3b2b6e63e6cc5c341d68adf294caa1cd4ca4cc84760408",
+ "campaign/room-orbit.cjs": "b081fa766b5da46086286650a183b9e79993630a397f1be3c762ee527a2a9a10",
+ "campaign/room-preview31.cjs": "cd9e6cf8b198aa9e68b32de4c7925e7b33de5162bb4391565e397ac3df1ff539",
+ "campaign/room-seating.cjs": "272b2e45f9221d19e3bd97e72ec2c48070a420d735c9b5a873b3b6931225f91c",
+ "campaign/room-surface43.cjs": "357a1e2a30da822e93ba6da8505c3b7a835d0f7e3d7bb5369ded7b0683ec13ab",
+ "campaign/room-survey-mesh.cjs": "5393759318a89e7473532c59e8b4a3e79c55b86a20c605e4914e10abd9922c4e",
+ "campaign/room-survey.cjs": "c7dfce1dac8f3342903a059a57d82fbb18d4626438ba2a068f1a3c908132216e",
+ "campaign/room-walk.cjs": "3b2dd09ac1a4f6993421ae1595be8df8f3a93a15d4b3dedfabfff907b60f90cf",
+ "campaign/routine-actions.cjs": "e71ad7d4e1aa4e89d09ce2f1d2d4531de8b2e27477a7ca8afc9e5010c4ddd5e4",
+ "campaign/rules-expansion/record.cjs": "d5fd13f056a233d132cf9bd0ae41cfff1c5d17fdfc450298c8d5af90a1d39966",
+ "campaign/session-aid43.cjs": "89c883130ded4f9b4e35800dd049dfcf1b4ee9ce789ef59444fee28610281781",
+ "campaign/session-cards44.cjs": "672e0288f64b765158e3537b3dd7d4a3a5a5fc878ce8fcd6a93e002cf6ac2350",
+ "campaign/session-desktop40.cjs": "8000944a67ee191cf695bfae77a744234cb3a63fb6d627e1b974113e0f52abb1",
+ "campaign/session-effects43.cjs": "d13ec501bd8f84ee11443c75a3c9af4106d4239e8fa0a06e2f6c6b018c9e6d74",
+ "campaign/session-exchange-next.cjs": "0a742f83017a2554317bbd0ca73e10fe36a6f824dba766b86481de9da0a3319c",
+ "campaign/session-extended-buffs.cjs": "763dfd12dbfb64423c2b09a03882cfe3b25987e46cc4ac6e750c6b940ccaaf35",
+ "campaign/session-focus-bridge.cjs": "961e5e0a8ae839fc8ba04d55a40aca5df163839967d6db51a40dc03ae654bd48",
+ "campaign/session-images43.cjs": "676cdff758122c37142ff8cd010f93019dce91df2bd1b31658976123b8fafbc1",
+ "campaign/session-kit43.cjs": "cdaa5c6b23939fd70816effbdbc53037219258d78efe3f029e38ad62bd160f6f",
+ "campaign/session-powers43.cjs": "0a6c876843e407857c06b9d2f784bad65af929cadbb5ed2bb9ab1c2eca51db0e",
+ "campaign/session-restoration43.cjs": "fd23dbe329879fc7d58c1bc7692d232135b707c1072db4c02fe3d968c9d20ab1",
+ "campaign/session-room-attacks.cjs": "8fdd8479b7a1b59ba0f66841b4e0549b7ffc04681b59c089c675d1e07eb85888",
+ "campaign/session-senses43.cjs": "d41f7439cb433bd19ae864459e080931737f5c3a5801d4a355ab100cf449f006",
+ "campaign/session-signals43.cjs": "1e9b0103577d18712bd8127887d83d071aca112ec687968a30c730bfe5575e0c",
+ "campaign/session-speech10.cjs": "aae8b715f5988624690600a468065a78e4a303c08179092b011cd33c84135f50",
+ "campaign/session-spell-preview.cjs": "6f4774711df0c6309249e5055451e29131e1720e2a4964e02315f7696c9b2d2c",
+ "campaign/session-utility57.cjs": "f92f219877a3ae367bb3c5f9d9a902dafea0bb3f1e0be78be4ef76b3435cf63c",
+ "campaign/session-volley.cjs": "7051a3b4b0b92cc9368c33550b8a01f5e28f67fb9dc32f30fc8db11efc2c267b",
+ "campaign/skill-suggestions10.cjs": "ed005a8ebd63b0d7c26b326bf466759b6880557d7c146f5f75388d8979ce14d2",
+ "campaign/spell-access.cjs": "6cfd563c1bc0f6bbed4f936ff95689e5411b2ace9edcf0d1632839881d2671b6",
+ "campaign/spell-build/admission.cjs": "34fd970eb607c3ea6f6b354f8a3575431ec2aa7f69ea8b675d7bbddc6373e090",
+ "campaign/spell-build/bind.cjs": {
+  "sha256": "9933b0f268146554923bd4cbe19fee31dc0cc2baacb436a22b7adcff4b10ecc5",
+  "source": "62350b3f5f0eccd1b6ca9f1022877d9ebeeb5a79e9ac3fd46c7ff48176d21f50",
+  "edits": [
+   [
+    77,
+    1,
+    [
+     "    h=require('../spell-engine/long-effects.cjs').longEffect(m,{reviewedForm:config?.reviewedForm});"
+    ]
+   ]
+  ]
+ },
+ "campaign/spell-build/integration/combat-hooks.cjs": "02d98cf1d67c86a702888c066a4bc0e25f8ee9b818966fcdfe446aaef7014bde",
+ "campaign/spell-build/integration/durations-data.cjs": "bfc4321dc92dcce13c43cd0255ed0f264dafa481e5dcd1a126170c7c467210e3",
+ "campaign/spell-build/integration/durations-events.cjs": "fa3be1d3e56f5c9e4518d5c18075e7a387a7c6835759a21da2d5e10f26288d88",
+ "campaign/spell-build/integration/knowledge-eligibility.cjs": "3fa8d4db91023d3385a029ce7ba06311f8238fdf2b666b0f2bba563eb36a6de8",
+ "campaign/spell-build/integration/overnight-dispatch.cjs": "f24949a8a1f917b9357b61d49072e9d0ec3b0ae2ae058699930b398ded56f4b5",
+ "campaign/spell-build/integration/overnight-exchange-book.cjs": "fc50441b79b3879a67b4cc1f14fcb38db618bfbd15eccb788ebafeb7846345ff",
+ "campaign/spell-build/integration/overnight-exchange-live.cjs": "474eabbfeccbdd8efe4a5a4c10e52c7f88a8a61d20602945ba82d14ad18bd2a2",
+ "campaign/spell-build/integration/overnight-exchange-more.cjs": "577022a426426248f1679e3052854defcd1ec55257f3fb614befdb943b3821d2",
+ "campaign/spell-build/integration/overnight-exchange.cjs": "21b6cc660ad8af07031bf30e90b9d5d1b7b9d30f008d3696ef0183f3b70ae4ea",
+ "campaign/spell-build/integration/overnight-selector-elements.cjs": "0c470040fe2211b0ac355aa5305048c988bed648a2d46af1c2c9546b83c64839",
+ "campaign/spell-build/integration/overnight-selector-literals.cjs": "5e7aa4bf1f5d266ced29ffe3bad22987b1b4552cf3d7ddd67dfa75dd51109212",
+ "campaign/spell-build/integration/overnight-selector-points.cjs": "67ef6df0adb9c65cadf26e0e18ad050653ce81a783f4053c2c0c67846b25acef",
+ "campaign/spell-build/integration/overnight-selector-reviewed.cjs": "2308eec334f6b4438870da59a1e936bca8748ee94ee5c03ec3c709f9359ce570",
+ "campaign/spell-build/integration/overnight-selector.cjs": "d54323a3aa6695c980a53c18239a954c37f3baf0fd127d53918a417a0004d00b",
+ "campaign/spell-build/integration/overnight-world-area.cjs": "f383724e913375a3bec66fb030bc703388c7deda7dfa4e16091c98aa6832a6c3",
+ "campaign/spell-build/integration/overnight-world-focused.cjs": "259c392b6efeca75c0ec4fa23d2913098317c9dfdf5746c3439972471863462d",
+ "campaign/spell-build/integration/overnight-world-point.cjs": "2dc834c49dfe13e150aa3567db81c98c9d3e1e46cd4883abcc83e28e4aaa9746",
+ "campaign/spell-build/integration/overnight-world.cjs": "fffee7ea16da812dcdd24c0af2552462958f3ced46622c54b0769478e593564b",
+ "campaign/spell-build/integration/pools-events.cjs": "196eef0dacc6acd92fc38bbd740223fbd5c73e286611aaf8a297872994062f1e",
+ "campaign/spell-build/integration/registry.cjs": "153b931ebd1f65b2e58c20bfbd3734a56e650512b2ced08ee0e3483315101d81",
+ "campaign/spell-build/integration/roster.json": "726dad876868b4ed434933c3419c365517d403a69efc051b4c6600aa993fb120",
+ "campaign/spell-build/integration/world-scene.cjs": "5c3f867e99fca3d7e33a751c37b0903bcdeedfeb4cac079ef89592955311493b",
+ "campaign/spell-build/integration/world-terrain.cjs": "230913fda4ce0c52a51b60aa60361d596c225ac796fdda6265ac00c72a2c891a",
+ "campaign/spell-build/pilot/attacks-riders.cjs": "972ac99c9d132c56dc93880f52f34da6851a75e528a9099509aa9615baf85c16",
+ "campaign/spell-build/pilot/attacks.cjs": "ab45743b181f8898c8b40354cb60509757cf0cbef0ef3e5d574bd2f68e0986f3",
+ "campaign/spell-build/routes.cjs": "222f9ad2fca861d8f863f71d02d7ad45413420e9971552e3669d6fdb7a3f4dbf",
+ "campaign/spell-build/templates.cjs": "284b189fd7e0161015937a37418b27272cdb748fb8b6533d1691478cbc0136c9",
+ "campaign/spell-decision.cjs": {
+  "sha256": "a99de8b8e45d9dc468a93e4b6ab276c05051d3a6d8848f4e037bfd2f9619dc27",
+  "source": "7250897718c299e3f6b00a0a131028c6e2c33308fef3369225526ebc1358fc79",
+  "edits": [
+   [
+    132,
+    5,
+    [
+     "  const spec=register(library,handlers.filter(h=>h.id!=='counterspell'&&h.kind!=='dialogue'&&h.kind!=='local-effect'&&h!==pair&&h.kind!=='long-effect'));"
+    ]
+   ],
+   [
+    140,
+    8,
+    [
+     "  function review(s,q,continuing=false){"
+    ]
+   ],
+   [
+    159,
+    3,
+    [
+     "    const local=locals.get(q.id);"
+    ]
+   ],
+   [
+    191,
+    1,
+    [
+     "    const reservation=paired?pair.reserve(s,q,components,debit,linked=>review(s,linked,continuing)):null;"
+    ]
+   ],
+   [
+    218,
+    10,
+    [
+     "    check(!long||s.context==='field','casting time');"
+    ]
+   ],
+   [
+    263,
+    2,
+    [
+     "    const continuation=local&&long&&needsDecision?createHash('sha256').update(JSON.stringify(["
+    ]
+   ],
+   [
+    395,
+    5,
+    []
+   ],
+   [
+    425,
+    1,
+    [
+     "        return Links.reconcile(s,extended.get(q.id).finish(next,q,interval.startedAt,draw));"
+    ]
+   ],
+   [
+    447,
+    2,
+    [
+     "    ...(extended.has('heroes-feast')?{eat:extended.get('heroes-feast').eat}:{})};"
+    ]
+   ]
+  ]
+ },
+ "campaign/spell-engine/attacks.cjs": "a2c6ae4f7e102f83838fc1fc0271d8dba20cc3a9ced840cf551867ae56e7bb61",
+ "campaign/spell-engine/cantrips.cjs": "8eaba4c3c24aee50c9acff77b3198969044015f99a2813193f1160ef6aeb12d2",
+ "campaign/spell-engine/completion.cjs": "09b779ca7e977ed73f38e3d4768eb3b82df99e82ef9a0448754f6ad99fd9f3f5",
+ "campaign/spell-engine/conditions.cjs": {
+  "sha256": "948d1f7ed8ecd3130d70374bd0e006439af73efd122433f42f839ee7b45a6391",
+  "source": "4152a9223e14d72b1cba173baf815bf4b8a53266a514a7ce84cd3ad9b6c19f8a",
+  "edits": [
+   [
+    94,
+    4,
+    [
+     "function cursed(s,id,mode,key){",
+     "  return s.effects.some(e=>e.spell==='bestow-curse'&&e.condition==='curse'&&e.curse===mode&&"
+    ]
+   ]
+  ]
+ },
+ "campaign/spell-engine/controlled.cjs": {
+  "sha256": "47a0944d8d9120ecca7abc350f75bded0df2fe7a466eafe5feaf894aceae7d59",
+  "source": "92e1ffaa75fb0f90d54c01f5403b651e883b22b1c56dda9a22ecfa701bb6bd70",
+  "edits": [
+   [
+    18,
+    2,
+    [
+     "  const animated=before.animations||after.animations||after.controlled;"
+    ]
+   ],
+   [
+    63,
+    2,
+    []
+   ],
+   [
+    78,
+    1,
+    [
+     "    return r&&!r.dormant&&r.caster===q.actor&&r.instance===q.instance;"
+    ]
+   ],
+   [
+    86,
+    14,
+    []
+   ],
+   [
+    111,
+    1,
+    [
+     "      check(['hero','ally'].includes(e.to)&&s.casters[e.to]?.actor===e.to);"
+    ]
+   ]
+  ]
+ },
+ "campaign/spell-engine/handlers.cjs": "cb7dc5debcd16aa40b9e68f5f6ebff13a5f4a9fed8b3a8b1d43df28457a0412f",
+ "campaign/spell-engine/links.cjs": "a7e5a21436150bab14ae1f643675de0997bf8dee8cc9e5daec62daf9f2ae9820",
+ "campaign/spell-engine/reactions.cjs": "b8fd4e1b2abf3f51a072d40964c2b37d73a31760e35d6618619f046d9218f509",
+ "campaign/spell-engine/rolls.cjs": "22f41fdba8e8dfbe0271c96639a8a52b464c9e1b443cf537b9d379ad9f6b0320",
+ "campaign/spell-engine/saves.cjs": {
+  "sha256": "89b29999672a04dccd8b4a25b06d696e496ad6205ce4a6fac7e501ae065cf21d",
+  "source": "e17a0d92a6f8b724fa122af261a07b4bc7f6f850ca8b8439b513656e73fbf6e7",
+  "edits": [
+   [
+    52,
+    1,
+    [
+     "      Conditions.cursed(s,id,'ability',key)||Conditions.disease(s,id)?.saveAbility===key||"
+    ]
+   ]
+  ]
+ },
+ "campaign/spell-focus.cjs": {
+  "sha256": "23360f208a5a5846d5603316dfc98ef05e606cc877ed31dfd65ebb7a0da330f4",
+  "source": "8f3323cb81a7cbab2fa349e973f16d7e3426be1ef431ff3a348f6d9a8c13492b",
+  "edits": [
+   [
+    63,
+    1,
+    [
+     "      disadvantage:(disadvantage??0)+Number(Conditions.cursed(s,actor,'ability','con')||"
+    ]
+   ]
+  ]
+ },
+ "campaign/spell-inventory.cjs": "9cac771382daa3f4cf6c030d6869553aeb90880c46018193107cfa4484a453d8",
+ "campaign/spell-journal.cjs": "32f39485647ad333080412545f6cbfffca2b102955c322ec7148577650b8c1b2",
+ "campaign/spell-known.cjs": "31a50cb6ed29f857c7ac26808c0d61ceaa0bd36f0ec9e3f02804b217455d4290",
+ "campaign/spell-ledger.cjs": {
+  "sha256": "241f0509f8700cd4a1e94874675e40bc85d22858299811de860c3faf4ee6c443",
+  "source": "cc67a7b3443180309542a4c55f3185e20dc85ae6d84c4290d5f005a81a365e68",
+  "edits": [
+   [
+    70,
+    1,
+    [
+     "          link.started===next.clock&&link.spell==='cure-wounds'&&",
+     "          Number.isSafeInteger(link.rank)&&link.rank>=1&&link.rank<=5);"
+    ]
+   ]
+  ]
+ },
+ "campaign/spell-levels/0/fire-bolt.cjs": "99b54019565553e0c83eb74d2cdee5d31bcb1f79766aad9ce1a77a13ac416f40",
+ "campaign/spell-levels/2/aganazzars-scorcher.cjs": "ec0ed1ed69e112b0d8b806c8bb5055d557a21ce920a240177195c018964a2339",
+ "campaign/spell-levels/2/barkskin.cjs": "e3f8f1bef797ce53fe5a761056b5a1212e7e0c5b57e25ff4892f74b7cae633a6",
+ "campaign/spell-levels/2/blur.cjs": "b4b3a073bf44963c99b4c4156aff2e26aacaf7499cba9d59ba777df15dc927a8",
+ "campaign/spell-levels/2/mirror-image.cjs": "12700ad19a43eaa36c6b79cb26686a700f724a29df6c39da2e407ff96f8e3432",
+ "campaign/spell-levels/2/scorching-ray.cjs": "89c9fc7e05cc26999968f8b466adbc7fa32ae17da4c5feffbe17cd96588bed6f",
+ "campaign/spell-levels/3/beacon-of-hope.cjs": "035dc13832b3b6909e2c06b5ababd59d50dc9c3f00b2b1266a2390087d4d98c7",
+ "campaign/spell-levels/3/intellect-fortress.cjs": "5b853140166ed5c4eec65da86544191076d59c8e9b35baa03af07ef5a3fff29c",
+ "campaign/spell-levels/3/protection-from-energy.cjs": "f9a2b074227d9ba069cc412845ca59031bae99a855130a88d04547f2c533052b",
+ "campaign/spell-levels/4/aura-of-life.cjs": "a4e7415cfd8d5de984216fe1c5ba615e31a368c39bdcfe0220e8cc7b72d5487c",
+ "campaign/spell-levels/4/aura-of-purity.cjs": "1f623902ab4767c8ce5dcca2a87e26150201d006754db7e42748b5d02063385a",
+ "campaign/spell-levels/4/elemental-bane.cjs": "0e8037fbf1b43431fd68dac84b4de6065e42d2117e7d4739eecd949bc9f61cda",
+ "campaign/spell-levels/4/greater-invisibility.cjs": "bee3d26483e9fb28effd94d0d31c5ab9900d80c8ec080a88515cb967c3148b84",
+ "campaign/spell-levels/4/phantasmal-killer.cjs": "1b618ede7efd20dcff4596df82660071641a00041ce7af4a171bb5d5ff1b6aab",
+ "campaign/spell-levels/4/stoneskin.cjs": "28d40a5a1aa5c81461470b1c04ec4eed66235b82cdcf690c977b32eecb07cee3",
+ "campaign/spell-levels/5/animate-objects.cjs": "c52f52b51c9d3aa2bf274a4dfe95c2669a6130d9ede0cb6c5fe1d96ff4444ffd",
+ "campaign/spell-levels/5/circle-of-power.cjs": "1ed8265253e4c14e581c85d92f2de2cf4050d79df281c4604e878cdf9e8b9a76",
+ "campaign/spell-levels/5/destructive-wave.cjs": "f32a15e186f9ec5b9114b72690a47ae4c382c7640e735fff5afe285d94eed040",
+ "campaign/spell-levels/5/immolation.cjs": "17b3745ae733fba1d41896be46e925570c84270f64cb53e35940f5a2e155fcb6",
+ "campaign/spell-levels/shared/bonus.cjs": "643e8fcec276253ca1034e0c78208214cc12dd3b35b00854022451d43ce12c7d",
+ "campaign/spell-levels/shared/touch.cjs": "bbccf81907bed1a240fa806316b44f2b43294f65b2578c852599dc8d1d1344ef",
+ "campaign/spell-options.cjs": "5ef6a0e2b7ffa1604e0e8ef8dd3bb6d85d58371c0e91447b614a0f46f22c90dc",
+ "campaign/spell-preparation.cjs": "210742e29595b2f583e34c75918c93ef9b814dc04118a1ab5ce5e0e5558fb92c",
+ "campaign/spell-preview.cjs": "26ca8f9e845868b18ad86a373f4ad1e08ef096df5bed4802ac3579e004b470ab",
+ "campaign/spell-replay.cjs": "06163c815b9e2dd362246c05b92987875a49249a0898866774caf685819923d9",
+ "campaign/spell-rulings/bursts.cjs": "3ab7501d4a1d626cdd14bbad837336c52fa6e0965107aebc6b0a640e0e6c38a7",
+ "campaign/spell-rulings/host.cjs": "529ea6d8652fb8b88f52c68689501432ff039f98e17dd22c7c165a9288852513",
+ "campaign/spell-rulings/instant.cjs": "516e59cd3f934e63c2036e823addeb328b91f38cee28adc7aa4209941fce5fdc",
+ "campaign/spell-rulings/knowledge.cjs": "bd8be27d15848d13cda505cae46733f94eea43027d431a2ebfa11e7dd3d59978",
+ "campaign/spell-session.cjs": "6e7bd28d01c8d5fa7ff872fb6cc74639234f784920b6d9b33bf8a6f19997aa51",
+ "campaign/spell-support.cjs": {
+  "sha256": "6860991760d17f942ddb64ab4ed5b34ec1cd0a1771ba246870f21e545d6f98f7",
+  "source": "5bd07a60b42e65acd1ad3357271b69f7b883495136b79f510f1c48764f39e2ed",
+  "edits": [
+   [
+    100,
+    2,
+    [
+     "      concentration:effect.focus,instance:s.revision+1});"
+    ]
+   ],
+   [
+    117,
+    3,
+    [
+     "    if(s.clock<start+120&&stop>=start+120&&t.missingLimbs)t.missingLimbs=[];"
+    ]
+   ],
+   [
+    210,
+    1,
+    [
+     "      Number(Conditions.cursed(s,actor,'ability',ability)||!!ability&&Conditions.disease(s,actor)?.checkAbility===ability),"
+    ]
+   ]
+  ]
+ },
+ "campaign/spell-world/cast.cjs": "269f394e53217b652c8364a44f304d4cf265166aee35d08c863be7c765de10cd",
+ "campaign/spell-world/encounter.cjs": "5b7074dae6d9163f2043fe2594a6231343c636184d12911e2fed5c1dbfc3e6f7",
+ "campaign/spell-world/geometry.cjs": "20e911f6bbc8e6aec833d0ea9a9bae0eded7dcbf9b64178321dc75d286e1800d",
+ "campaign/spell-world/ignition.cjs": "8ba82289657dfc10e87226e28ea39dae0e2dd8942cecf6a07363a05e8d533ad3",
+ "campaign/spell-world/movement.cjs": "c07f943cae2e60f8c2fa9fe0d564db8b9f86351b43e422e8766ef292de6d8e49",
+ "campaign/spell-world/pending.cjs": "257640f5853cc428011c0adeb377e83467013c2aa7f9af0ab3a24c5ddbf7a3ee",
+ "campaign/spell-world/relocation.cjs": "05b012a93de8121e8dae10938350c8aa96b32a44c9c90bc90c38b940d425e65a",
+ "campaign/spell-world/roster.cjs": "86c036cfb4cb9531628202fa3a82720c5cc0c05c0661992602602a379ac81c3c",
+ "campaign/spell-world/scene.cjs": "676996bc015779f0348bf4acc407ececca2f2d7f21869a2394382dd83fabd75e",
+ "campaign/spell-world/space.cjs": "93fd5c125a91546dd6ea588f2681ec9c0877c6caf1724fd6b00b90dc42e9a87a",
+ "campaign/spell-world/surfaces.cjs": "602f972e94850d21142132a8f305fad58ce7e5958d9841e117bcbd3267b2a9d0",
+ "campaign/spell-world/targets.cjs": "f0825bcdda52d526e6ab8f0caff755fd37dedb22a5d96a4580b4948c6f40fffe",
+ "game/advancement44.js": "da505e9243f807481721abe02c9a1e5b9a34aa85dc1f9b89d23a42b77e5c7b1d",
+ "game/area.js": "6f8a8c3355e1f679a63681e6e9949ee93e510c610d61bdf293bf2338d223a203",
+ "game/carry-weight.js": "55f54b069c9b888b43667c23a43027ab5df88f8c1cf9742233bb2cdd1a78841a",
+ "game/characters.js": "6b72ac9a040d3c2c3fb4d36a70ab0420a9bf9f44228c0389605646f0c25a84a1",
+ "game/creator-caster43.js": "1a7d2df22362346d69dc9dca09545fccd40543d5493395bed5de66641099c674",
+ "game/creator-casting43.js": "59046a8ddcf72a99795506f3c1218abf278a118a6576178015603fa845d8971a",
+ "game/creator-classes.js": "e44b73e209602f102cdbf33e06af29a905d2f9e22f4645444e05d3288c36e256",
+ "game/creator-combat43.js": "5596929c026f6fe85fb41fe485b1ff7281f25a87b6fa1a61d489fc9383f45a3b",
+ "game/creator-gear.js": "e52d5e6e0564cab46fc193292a6dcecbf986cd341636af286f527f86a73ff8d5",
+ "game/creator-growth43.js": "46f2d70d0ef14a09721f3ab98435b17af392da6a457dc1bb576ff50546d9711c",
+ "game/creator-martial43.js": "9db5e2cfa6ddad81f85ca2698b1e6acaecc8e5b89d5ffb903472582803d99b7e",
+ "game/creator-origins.js": "cc29e41aacddd6eb70b974f455fadf7287a0c68b01adcdb2f8e0e23f34aba6e2",
+ "game/creator-rules.js": "301fdb9d1bbbb0ef3fbe6e40816c010a43e9f51abbc866444726289c587b80b3",
+ "game/creator-spells43.js": "c254c2332d31b4cead6fa8a28c13181c8fbf7ba501e0d59d1b8250393cecd11a",
+ "game/dm-link.js": "535a5f5032bae11667b089f37e38e12ccfc8204fb6cb4f5f7c5dd069e7693f95",
+ "game/dm-rules.js": "f2b477b96c726b5a151d73fe1f9ae8733e7af686047a7f4c0565a0c62da1e3b8",
+ "game/expanded-classes44.js": "e400eed9133ad9d7cb786cdbd661292547cd0ad8c96bdf77bb5284c2bb14987a",
+ "game/hound44.js": "7e324b4dd110dd9c0ce610b82bbfa9b2f695eecc16cb6d21984894b57f5ae822",
+ "game/house-choices43.js": "d8f098cc08ec7163f50ea4a32ab7cdafc8c33529e1f9ac8e8c12b376c1bbddfc",
+ "game/magic-draw.js": "b11901b626f478ab9dae788e9f18a964ba7319809304c2c25ae96f5b21c5d72e",
+ "game/magic-map-wire.js": "da0cfa4eb00c5355d1b2d4f98ecd958d347ab79779b3919c81bcccff53da1663",
+ "game/mastermind44.js": "a9143ea1a35fcaa09c866ac7e1a6cc800f124c76073f6ff64147203d9f4624e8",
+ "game/mystic-orders10.js": "021615132326a19a494a43a8c9b0248ecb4af2fd9223d8bfc494f747d38e1cba",
+ "game/mystic10.js": "ff96710dd5929a2a9400040c0b928e0a2da53759fc1448da9ada835bddd83a13",
+ "game/optional-rules.js": "f9cd5aab63ca65adc9d103df5e04917a267373ede3f8135ceefd486a4496e5fc",
+ "game/player-content.js": "08f5177b2cd13d6fcf84452dda4ba8779b2d14d9cf0b1536de98df13c73c3d3c",
+ "game/poker44.js": "7ff178ad8e6511336c11f8fe8e527b5ea026264df2f9551cad1cb61cb1bd2179",
+ "game/pugilist44.js": "1e2894ef884fdafea0297520ee18e6248f54256f0509cc3398173e872e6156ee",
+ "game/racial-feat10.js": "095cb1acbfb8e5bc754d2fbb98ddc019ce211373a068fbfeedad3951633e94e3",
+ "game/room-travel.js": "37bf687e2b733b810702853d3f528b174b9088a1306bfb7aadd41d6ffb7fd18a",
+ "game/spell-components.js": "5d8d6c0adbab6cedd27eade2a70ac80f0d10e756ae54378646f144d2aad2f346",
+ "game/spell-data.js": "6fe11bc8d2f6f2a139c09e6a67a03b76fb707aa5306ff89d50c767998a7cdc75",
+ "game/spell-practice.js": "ae908a37b96be3866f4838baafa09021a64d07b74868432041f43c0ea5f64302",
+ "game/spell-progression.js": "94a59e7939d7af21a49d3c2da01050681ef991530e0856de287fe7101062bd10",
+ "game/spell-targets.js": "b35e431a46b7797f6de44b43abe894feda4b173420dde4c44241b46188fb4a61",
+ "game/spell-timing.js": "0fbec6da44490e847aecd7e31ae99e8daa6e2c56736f4899e8f0c60f05d1d908",
+ "game/square-map.js": "3446e9b55c5abe5141b6f518158240b0b4476701d26a8bf764a717eacbee5fdf",
+ "game/tactics-map.js": "abf850b35bf4cc1ad6d3b1daa3ecfb77d33f2bc846d24700466855c3215f1449",
+ "game/tactics.js": "7d5ad1fda950b53d5c4e066c55417064cf83a5cc3fbda1d0b31c3432168085f2",
+ "game/tarocchi-combat44.js": "4c11ea08d95cc83f1e9c5fd54e6aef9c8931bf3da3d3c53cb4cbe5f3a7205586",
+ "game/tarocchi-deck44.js": "0794cc33d6d78c298cf598eebc1e378b1a4bb606a71712ff1f7cd65f34fc521a",
+ "campaign/session-rest43.cjs": "6a9719c83ac92de7ffd2275d800eb05f25f0eb8d412fe2f147fb499fb8788a79",
+ "campaign/creature-sight.cjs": "9137f2b8bdf6d3b3d70132bf5df239b6271644707a6c9a50a981f8660853cf33",
+ "campaign/continuous-space.cjs": "a202320ed8f0afc74f8d1d414902ded2df054849346942a1d8dd3a38d5ea35a3",
+ "campaign/unified-combat.cjs": "22903bf150361da6b659ef001d0d2e04fc7188e4fd438c637694941f37491ce1",
+ "campaign/unified-route.cjs": "ee47b6192592bfe519a914e1660f965015470feb998a5f244c7d280b31f519cf",
+ "game/house-members.js": "c6745de3e0f0a87eb0469aba52ffe13e4bb4c659d5615b5ead6209968ba3bb2b"
+}

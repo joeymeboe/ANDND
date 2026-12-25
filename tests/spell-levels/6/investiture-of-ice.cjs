@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {each,host,p,Timing}=require('./investiture-of-flame.cjs');
+const rule=host('spell-levels/6/investiture-of-ice');
+each(rule,p(1),({s,next,actor,other,view,hits})=>{
+  assert.deepEqual(hits.map(h=>h.delta.damage),[6,12]);
+  assert.deepEqual(next.lastInvestiture.rolls.map(r=>r.sides),[6,6,6,6,20,20]);
+  assert.deepEqual(rule.resist(s,actor),['fire']);assert.deepEqual(rule.immune(s,actor),['cold']);
+  assert(rule.ignores(s,actor,'ice')&&rule.ignores(s,actor,'snow')&&!rule.ignores(s,actor,'rubble'));
+  assert(rule.difficult(s,view,actor,other,p(2),true));
+  assert(!rule.difficult(s,view,actor,other,p(3),true));
+  assert(!rule.difficult(s,view,actor,actor,p(1),true));
+  assert(!rule.difficult(s,view,actor,other,p(1),false));
+  assert.equal(rule.speed(next,other,30),30);
+  assert.equal(rule.speed(next,'guardian',35),17);
+  next.turn=Timing.next(next.turn,other);rule.turnStart(next,other,++next.turnNo);
+  assert.equal(rule.speed(next,'guardian',30),15);
+  next.turn=Timing.next(next.turn,actor);rule.turnStart(next,actor,++next.turnNo);
+  assert.equal(rule.speed(next,'guardian',30),30);
+});

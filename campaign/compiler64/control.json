@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "areas": [
+    {
+      "id": "hall",
+      "name": "Ferry office",
+      "text": "Water laps against a shuttered door.",
+      "spawn": [
+        0,
+        1
+      ],
+      "grid": [
+        ".....",
+        ".....",
+        "....."
+      ],
+      "source": "notes:3"
+    },
+    {
+      "id": "vault",
+      "name": "Lamp room",
+      "text": "A thin flame trembles behind the glass.",
+      "spawn": [
+        0,
+        1
+      ],
+      "grid": [
+        ".....",
+        ".....",
+        "....#"
+      ],
+      "source": "notes:10"
+    }
+  ],
+  "links": [
+    {
+      "id": "hatch",
+      "name": "Lamp room",
+      "at": [
+        2,
+        1
+      ],
+      "requires": [
+        "key"
+      ],
+      "cost": 1,
+      "source": "notes:9",
+      "from": "hall",
+      "to": "vault",
+      "arrival": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "back",
+      "name": "Ferry office",
+      "at": [
+        0,
+        1
+      ],
+      "requires": [],
+      "cost": 1,
+      "source": "notes:14",
+      "from": "vault",
+      "to": "hall",
+      "arrival": [
+        2,
+        1
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "key",
+      "name": "Brass key",
+      "area": "hall",
+      "at": [
+        1,
+        1
+      ],
+      "requires": [],
+      "cost": 1,
+      "source": "notes:8"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "keeper",
+      "name": "Keeper",
+      "area": "hall",
+      "at": [
+        0,
+        1
+      ],
+      "requires": [],
+      "cost": 1,
+      "source": "notes:7",
+      "text": "Take the brass key and clear the lamp room."
+    }
+  ],
+  "events": [
+    {
+      "id": "wick",
+      "name": "Wick",
+      "area": "vault",
+      "at": [
+        2,
+        1
+      ],
+      "requires": [
+        "rat"
+      ],
+      "cost": 1,
+      "source": "notes:16",
+      "text": "The wick burns bright."
+    }
+  ],
+  "encounters": [
+    {
+      "id": "rat",
+      "name": "Wharf rat",
+      "area": "vault",
+      "at": [
+        1,
+        1
+      ],
+      "requires": [],
+      "cost": 1,
+      "source": "notes:15",
+      "text": "A hungry rat guards the wick.",
+      "foe": {
+        "name": "Wharf rat",
+        "hp": 1,
+        "ac": 10,
+        "attack": 0,
+        "damage": "1d4"
+      }
+    }
+  ],
+  "id": "lantern",
+  "title": "Last Light",
+  "start": "hall",
+  "objective": {
+    "id": "goal",
+    "name": "Relight the beacon",
+    "area": "vault",
+    "at": [
+      2,
+      1
+    ],
+    "requires": [
+      "wick"
+    ],
+    "cost": 1,
+    "source": "notes:17"
+  },
+  "sources": [
+    {
+      "id": "notes",
+      "sha256": "23ba3d663e5d72103ce6d0ab9386fe61e305aa897b5183658a2701cb48d83024"
+    }
+  ],
+  "revision": "39cef2ca5544aaf9939f4dc2ee4b7443afd1911136dabab3fd6aefe30d96cfbe"
+}

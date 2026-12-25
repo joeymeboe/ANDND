@@ -1,0 +1,3607 @@
+{
+ "version": 1,
+ "startLevel": 5,
+ "restInterval": 86400,
+ "approach": {
+  "patrol": [
+   6,
+   1
+  ],
+  "signal": [
+   6,
+   1
+  ]
+ },
+ "pack": {
+  "id": "mine",
+  "title": "Gunpowder & Goblins",
+  "start": "den",
+  "areas": {
+   "den": {
+    "name": "Defender’s Den",
+    "line": 4,
+    "text": "Raiders with guns have been plundering the valley. Their trail ends here. Between the bedrolls, rifle barrels turn toward the mine entrance.",
+    "grid": [
+     "     #####     ",
+     "   ###...##    ",
+     " ###......###  ",
+     " #..........## ",
+     "##.....#.....# ",
+     "#.#....#...#.# ",
+     "#..#.........##",
+     "##............#",
+     " #..........#.#",
+     " #...........##",
+     " ##..........# ",
+     "  ##.......#.# ",
+     "  ###.....#### ",
+     "    #######    "
+    ],
+    "props": [
+     {
+      "base": "camp",
+      "id": "camp",
+      "at": [
+       2,
+       5
+      ],
+      "name": "Hide bedroll",
+      "kind": "bedroll"
+     },
+     {
+      "base": "supply",
+      "id": "supply",
+      "at": [
+       11,
+       5
+      ],
+      "name": "Shot crate",
+      "kind": "crate"
+     },
+     {
+      "base": "camp",
+      "id": "camp-2",
+      "at": [
+       3,
+       6
+      ],
+      "name": "Hide bedroll",
+      "kind": "bedroll"
+     },
+     {
+      "base": "camp",
+      "id": "camp-3",
+      "at": [
+       12,
+       8
+      ],
+      "name": "Hide bedroll",
+      "kind": "bedroll"
+     },
+     {
+      "base": "supply",
+      "id": "supply-2",
+      "at": [
+       3,
+       11
+      ],
+      "name": "Shot crate",
+      "kind": "crate"
+     },
+     {
+      "base": "patrol",
+      "id": "patrol",
+      "at": [
+       11,
+       11
+      ],
+      "name": "Guard post",
+      "kind": "rack"
+     },
+     {
+      "base": "vault",
+      "id": "vault",
+      "at": [
+       7,
+       13
+      ],
+      "name": "Vault door",
+      "kind": "door",
+      "to": "powder",
+      "gate": "unlocked"
+     }
+    ],
+    "spawn": [
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ]
+    ],
+    "positions": [
+     [
+      4,
+      7
+     ],
+     [
+      10,
+      7
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      11,
+      9
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      8,
+      11
+     ]
+    ]
+   },
+   "powder": {
+    "name": "Explosive Enclosure",
+    "line": 5,
+    "text": "The vault opens on stacks of powder kegs reaching the roof. Two guards grip short, flared guns. A single spark here could kill everyone.",
+    "grid": [
+     "    #####   ",
+     "  ###...### ",
+     "  #.......##",
+     " ###.....###",
+     " #.#..#...##",
+     " #....#....#",
+     " #........##",
+     " ##.......# ",
+     "  ##.....## ",
+     "  ##.....## ",
+     "   #######  "
+    ],
+    "props": [
+     {
+      "base": "back",
+      "id": "back",
+      "at": [
+       6,
+       0
+      ],
+      "name": "Vault door",
+      "kind": "door",
+      "to": "den",
+      "gate": "unlocked"
+     },
+     {
+      "base": "keg",
+      "id": "keg",
+      "at": [
+       3,
+       3
+      ],
+      "name": "Powder kegs",
+      "kind": "barrel"
+     },
+     {
+      "base": "keg",
+      "id": "keg-2",
+      "at": [
+       9,
+       3
+      ],
+      "name": "Powder kegs",
+      "kind": "barrel"
+     },
+     {
+      "base": "keg",
+      "id": "keg-3",
+      "at": [
+       3,
+       4
+      ],
+      "name": "Powder kegs",
+      "kind": "barrel"
+     },
+     {
+      "base": "keg",
+      "id": "keg-4",
+      "at": [
+       10,
+       4
+      ],
+      "name": "Powder kegs",
+      "kind": "barrel"
+     },
+     {
+      "base": "keg",
+      "id": "keg-5",
+      "at": [
+       3,
+       8
+      ],
+      "name": "Powder kegs",
+      "kind": "barrel"
+     },
+     {
+      "base": "keg",
+      "id": "keg-6",
+      "at": [
+       9,
+       8
+      ],
+      "name": "Powder kegs",
+      "kind": "barrel"
+     },
+     {
+      "base": "sluice",
+      "id": "sluice",
+      "at": [
+       6,
+       10
+      ],
+      "name": "Quenching tunnel",
+      "kind": "door",
+      "to": "cistern"
+     }
+    ],
+    "spawn": [],
+    "positions": [
+     [
+      4,
+      6
+     ],
+     [
+      8,
+      6
+     ]
+    ]
+   },
+   "cistern": {
+    "name": "Cistern Chamber",
+    "line": 6,
+    "text": "Cold water spills over the rim of a quenching basin. A number is cut into the stone at its heart.",
+    "grid": [
+     "    #####   ",
+     "  ###...### ",
+     "  #.......# ",
+     " ##..#.#..##",
+     " #.........#",
+     " #....#....#",
+     " #.........#",
+     " ##..#.#..##",
+     "  #.......# ",
+     "  ###.#.### ",
+     "    #####   "
+    ],
+    "props": [
+     {
+      "base": "tunnel",
+      "id": "tunnel",
+      "at": [
+       6,
+       0
+      ],
+      "name": "Quenching tunnel",
+      "kind": "door",
+      "to": "powder"
+     },
+     {
+      "base": "basin",
+      "id": "basin",
+      "at": [
+       6,
+       5
+      ],
+      "name": "Quenching fountain",
+      "kind": "fountain",
+      "to": "smith",
+      "gate": "drained"
+     },
+     {
+      "base": "dies",
+      "id": "dies",
+      "at": [
+       6,
+       9
+      ],
+      "name": "Quenching dies",
+      "kind": "anvil"
+     }
+    ],
+    "spawn": [],
+    "positions": []
+   },
+   "smith": {
+    "name": "Blacksmith’s Blueprints",
+    "line": 14,
+    "text": "Scrolls protrude from the fist of a motionless dwarven figure. The racks around it still hold the miners’ tools.",
+    "grid": [
+     "    #####     ",
+     "  ###...####  ",
+     "  #........## ",
+     " ##...#.....# ",
+     " ##.......#.##",
+     " #...........#",
+     " #....#.....##",
+     " ##.........# ",
+     "  ##........# ",
+     "  ##......### ",
+     "   ##....##   ",
+     "    ######    "
+    ],
+    "props": [
+     {
+      "base": "rise",
+      "id": "rise",
+      "at": [
+       6,
+       0
+      ],
+      "name": "Spiral stair",
+      "kind": "stairs",
+      "to": "cistern",
+      "gate": "drained"
+     },
+     {
+      "base": "tools",
+      "id": "tools",
+      "at": [
+       6,
+       3
+      ],
+      "name": "Tool rack",
+      "kind": "rack"
+     },
+     {
+      "base": "tools",
+      "id": "tools-2",
+      "at": [
+       2,
+       4
+      ],
+      "name": "Tool rack",
+      "kind": "rack"
+     },
+     {
+      "base": "forge",
+      "id": "forge",
+      "at": [
+       10,
+       4
+      ],
+      "name": "Gunsmith’s anvil",
+      "kind": "anvil"
+     },
+     {
+      "base": "alcove",
+      "id": "alcove",
+      "at": [
+       13,
+       5
+      ],
+      "name": "Side room",
+      "kind": "door",
+      "to": "lab"
+     },
+     {
+      "base": "construct",
+      "id": "construct",
+      "at": [
+       6,
+       6
+      ],
+      "name": "Dwarven construct",
+      "kind": "statue"
+     },
+     {
+      "base": "tools",
+      "id": "tools-3",
+      "at": [
+       3,
+       8
+      ],
+      "name": "Tool rack",
+      "kind": "rack"
+     },
+     {
+      "base": "deep",
+      "id": "deep",
+      "at": [
+       6,
+       11
+      ],
+      "name": "Deep shaft",
+      "kind": "door",
+      "to": "trove"
+     }
+    ],
+    "spawn": [],
+    "positions": [
+     [
+      6,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      10,
+      8
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ]
+    ]
+   },
+   "lab": {
+    "name": "Alchemist’s Area",
+    "line": 15,
+    "text": "A long lunch table takes up most of this alcove. Someone left a hand of cards face down beside a crust of bread.",
+    "grid": [
+     "  ###### ",
+     " ##....##",
+     " #......#",
+     " #.###..#",
+     " #......#",
+     " ##....##",
+     "  ###### "
+    ],
+    "props": [
+     {
+      "base": "hall",
+      "id": "hall",
+      "at": [
+       1,
+       3
+      ],
+      "name": "Tool store",
+      "kind": "door",
+      "to": "smith"
+     },
+     {
+      "base": "table",
+      "id": "table",
+      "at": [
+       3,
+       3
+      ],
+      "name": "Mess table",
+      "kind": "table"
+     },
+     {
+      "base": "table",
+      "id": "table-2",
+      "at": [
+       4,
+       3
+      ],
+      "name": "Mess table",
+      "kind": "table"
+     },
+     {
+      "base": "table",
+      "id": "table-3",
+      "at": [
+       5,
+       3
+      ],
+      "name": "Mess table",
+      "kind": "table"
+     }
+    ],
+    "spawn": [],
+    "positions": []
+   },
+   "trove": {
+    "name": "Treasure Trove",
+    "line": 29,
+    "text": "Black veins seam the rock all the way to the point of the cavern. A single chest occupies the open floor.",
+    "grid": [
+     "      ###      ",
+     "     ##.##     ",
+     "    ##...##    ",
+     "   ##.....##   ",
+     "   ##.....##   ",
+     "  ##.......##  ",
+     "  #....#....#  ",
+     " ##.........## ",
+     " ##.........## ",
+     "##...........##",
+     "#...#.....#...#",
+     "###############"
+    ],
+    "props": [
+     {
+      "base": "shaft",
+      "id": "shaft",
+      "at": [
+       7,
+       0
+      ],
+      "name": "Deep shaft",
+      "kind": "door",
+      "to": "smith"
+     },
+     {
+      "base": "vein",
+      "id": "vein",
+      "at": [
+       4,
+       4
+      ],
+      "name": "Black mineral seam",
+      "kind": "ore"
+     },
+     {
+      "base": "vein",
+      "id": "vein-2",
+      "at": [
+       10,
+       4
+      ],
+      "name": "Black mineral seam",
+      "kind": "ore"
+     },
+     {
+      "base": "hoard",
+      "id": "hoard",
+      "at": [
+       7,
+       6
+      ],
+      "name": "Ironbound chest",
+      "kind": "chest"
+     },
+     {
+      "base": "vein",
+      "id": "vein-3",
+      "at": [
+       2,
+       8
+      ],
+      "name": "Black mineral seam",
+      "kind": "ore"
+     },
+     {
+      "base": "vein",
+      "id": "vein-4",
+      "at": [
+       12,
+       8
+      ],
+      "name": "Black mineral seam",
+      "kind": "ore"
+     },
+     {
+      "base": "vein",
+      "id": "vein-5",
+      "at": [
+       4,
+       10
+      ],
+      "name": "Black mineral seam",
+      "kind": "ore"
+     },
+     {
+      "base": "vein",
+      "id": "vein-6",
+      "at": [
+       10,
+       10
+      ],
+      "name": "Black mineral seam",
+      "kind": "ore"
+     }
+    ],
+    "spawn": [],
+    "positions": [
+     [
+      7,
+      7
+     ]
+    ]
+   }
+  },
+  "encounters": {
+   "den": [
+    5,
+    10
+   ],
+   "powder": [
+    2,
+    2
+   ],
+   "smith": [
+    5,
+    10
+   ],
+   "trove": [
+    1,
+    1
+   ]
+  },
+  "components": {
+   "powder": {
+    "kind": "ignition",
+    "area": "powder",
+    "base": "keg",
+    "spent": "burnt",
+    "dc": 15,
+    "damage": [
+     8,
+     6
+    ],
+    "trapDie": 10,
+    "line": 5
+   },
+   "water": {
+    "kind": "measure",
+    "area": "cistern",
+    "base": "basin",
+    "capacities": [
+     5,
+     3
+    ],
+    "goal": 4,
+    "opens": "drained",
+    "line": 6
+   },
+   "plans": {
+    "kind": "recipe",
+    "area": "smith",
+    "base": "forge",
+    "requires": "plans",
+    "tools": [
+     "smith",
+     "tinker"
+    ],
+    "cost": 1,
+    "seconds": 3600,
+    "products": {
+     "rifle": "Long-rifle",
+     "blunderbuss": "Blunderbuss"
+    },
+    "line": 14
+   },
+   "brews": {
+    "kind": "cache",
+    "area": "lab",
+    "base": "table",
+    "count": 12,
+    "die": 12,
+    "line": 15
+   },
+   "guardians": {
+    "kind": "disturb",
+    "area": "smith",
+    "base": "construct",
+    "extra": 1,
+    "line": 14
+   },
+   "treasure": {
+    "kind": "disturb",
+    "area": "trove",
+    "base": "hoard",
+    "extra": 0,
+    "line": 29
+   }
+  },
+  "source": "https://friendorfoe.com/d/One%20Page%20Dungeon/1PDC%202021.pdf#page=75",
+  "author": "Louis Lucien",
+  "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "potions": [
+  [
+   "poisoned",
+   "Poisoned",
+   "Checks and attacks have disadvantage."
+  ],
+  [
+   "blinded",
+   "Blinded",
+   "Sight spells fail. Attacks suffer and foes have advantage."
+  ],
+  [
+   "magnetized",
+   "Magnetized",
+   "Metal weapons are drawn toward you."
+  ],
+  [
+   "mushroom",
+   "Mushroom taste",
+   "Even sweet fruit tastes of mushrooms."
+  ],
+  [
+   "hovering",
+   "Hovering 5 ft",
+   "You glide above the floor at normal speed."
+  ],
+  [
+   "slippery",
+   "Slippery",
+   "You slide out of reach without inviting reaction strikes."
+  ],
+  [
+   "smoke",
+   "Rainbow breath",
+   "Every breath trails colored smoke."
+  ],
+  [
+   "inverted",
+   "Inverted colors",
+   "Every hue shifts to its opposite."
+  ],
+  [
+   "musical",
+   "Musical hearing",
+   "Every noise reaches you as a melody."
+  ],
+  [
+   "golden",
+   "Golden touch",
+   "The next seven objects you touch become gold."
+  ],
+  [
+   "truthful",
+   "Cannot lie",
+   "Your voice will only speak the truth."
+  ],
+  [
+   "restore",
+   "Restored",
+   "All lost HP return."
+  ]
+ ],
+ "jewels": [
+  "Fire",
+  "Levitation",
+  "Charm",
+  "Health",
+  "Sleep",
+  "Ice",
+  "Teleportation",
+  "Darkness",
+  "Lightning",
+  "Acid"
+ ],
+ "encounters": [
+  {
+   "id": "den",
+   "count": 5,
+   "list": [
+    {
+     "id": "goblin1",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 1",
+     "at": [
+      4,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true,
+     "carriesKey": true
+    },
+    {
+     "id": "goblin2",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 2",
+     "at": [
+      10,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin3",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 3",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin4",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 4",
+     "at": [
+      8,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin5",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 5",
+     "at": [
+      3,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    }
+   ]
+  },
+  {
+   "id": "den",
+   "count": 6,
+   "list": [
+    {
+     "id": "goblin1",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 1",
+     "at": [
+      4,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true,
+     "carriesKey": true
+    },
+    {
+     "id": "goblin2",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 2",
+     "at": [
+      10,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin3",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 3",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin4",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 4",
+     "at": [
+      8,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin5",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 5",
+     "at": [
+      3,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin6",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 6",
+     "at": [
+      11,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    }
+   ]
+  },
+  {
+   "id": "den",
+   "count": 7,
+   "list": [
+    {
+     "id": "goblin1",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 1",
+     "at": [
+      4,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true,
+     "carriesKey": true
+    },
+    {
+     "id": "goblin2",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 2",
+     "at": [
+      10,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin3",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 3",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin4",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 4",
+     "at": [
+      8,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin5",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 5",
+     "at": [
+      3,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin6",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 6",
+     "at": [
+      11,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin7",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 7",
+     "at": [
+      5,
+      10
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    }
+   ]
+  },
+  {
+   "id": "den",
+   "count": 8,
+   "list": [
+    {
+     "id": "goblin1",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 1",
+     "at": [
+      4,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true,
+     "carriesKey": true
+    },
+    {
+     "id": "goblin2",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 2",
+     "at": [
+      10,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin3",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 3",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin4",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 4",
+     "at": [
+      8,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin5",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 5",
+     "at": [
+      3,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin6",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 6",
+     "at": [
+      11,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin7",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 7",
+     "at": [
+      5,
+      10
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin8",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 8",
+     "at": [
+      9,
+      10
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    }
+   ]
+  },
+  {
+   "id": "den",
+   "count": 9,
+   "list": [
+    {
+     "id": "goblin1",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 1",
+     "at": [
+      4,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true,
+     "carriesKey": true
+    },
+    {
+     "id": "goblin2",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 2",
+     "at": [
+      10,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin3",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 3",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin4",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 4",
+     "at": [
+      8,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin5",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 5",
+     "at": [
+      3,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin6",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 6",
+     "at": [
+      11,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin7",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 7",
+     "at": [
+      5,
+      10
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin8",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 8",
+     "at": [
+      9,
+      10
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin9",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 9",
+     "at": [
+      6,
+      11
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    }
+   ]
+  },
+  {
+   "id": "den",
+   "count": 10,
+   "list": [
+    {
+     "id": "goblin1",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 1",
+     "at": [
+      4,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true,
+     "carriesKey": true
+    },
+    {
+     "id": "goblin2",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 2",
+     "at": [
+      10,
+      7
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin3",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 3",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin4",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 4",
+     "at": [
+      8,
+      8
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin5",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 5",
+     "at": [
+      3,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin6",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 6",
+     "at": [
+      11,
+      9
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin7",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 7",
+     "at": [
+      5,
+      10
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin8",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 8",
+     "at": [
+      9,
+      10
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin9",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 9",
+     "at": [
+      6,
+      11
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    },
+    {
+     "id": "goblin10",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 10",
+     "at": [
+      8,
+      11
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "rifle": true
+    }
+   ]
+  },
+  {
+   "id": "powder",
+   "count": 2,
+   "list": [
+    {
+     "id": "goblin1",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 1",
+     "at": [
+      4,
+      6
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "blunderbuss": true
+    },
+    {
+     "id": "goblin2",
+     "team": "enemy",
+     "cls": "goblin",
+     "name": "Goblin 2",
+     "at": [
+      8,
+      6
+     ],
+     "hp": 7,
+     "maxHp": 7,
+     "ac": 13,
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 3,
+     "blunderbuss": true
+    }
+   ]
+  },
+  {
+   "id": "smith",
+   "count": 5,
+   "list": [
+    {
+     "id": "armor",
+     "team": "enemy",
+     "cls": "armor",
+     "name": "Dwarven guardian",
+     "at": [
+      6,
+      5
+     ],
+     "hp": 33,
+     "maxHp": 33,
+     "ac": 18,
+     "str": 14,
+     "dex": 11,
+     "con": 13,
+     "int": 1,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 25,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "multi": 2
+    },
+    {
+     "id": "tool1",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 1",
+     "at": [
+      4,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool2",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 2",
+     "at": [
+      10,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool3",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 3",
+     "at": [
+      5,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool4",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Hammer 4",
+     "at": [
+      8,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool5",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 5",
+     "at": [
+      5,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    }
+   ]
+  },
+  {
+   "id": "smith",
+   "count": 6,
+   "list": [
+    {
+     "id": "armor",
+     "team": "enemy",
+     "cls": "armor",
+     "name": "Dwarven guardian",
+     "at": [
+      6,
+      5
+     ],
+     "hp": 33,
+     "maxHp": 33,
+     "ac": 18,
+     "str": 14,
+     "dex": 11,
+     "con": 13,
+     "int": 1,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 25,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "multi": 2
+    },
+    {
+     "id": "tool1",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 1",
+     "at": [
+      4,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool2",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 2",
+     "at": [
+      10,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool3",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 3",
+     "at": [
+      5,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool4",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Hammer 4",
+     "at": [
+      8,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool5",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 5",
+     "at": [
+      5,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool6",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 6",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    }
+   ]
+  },
+  {
+   "id": "smith",
+   "count": 7,
+   "list": [
+    {
+     "id": "armor",
+     "team": "enemy",
+     "cls": "armor",
+     "name": "Dwarven guardian",
+     "at": [
+      6,
+      5
+     ],
+     "hp": 33,
+     "maxHp": 33,
+     "ac": 18,
+     "str": 14,
+     "dex": 11,
+     "con": 13,
+     "int": 1,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 25,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "multi": 2
+    },
+    {
+     "id": "tool1",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 1",
+     "at": [
+      4,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool2",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 2",
+     "at": [
+      10,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool3",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 3",
+     "at": [
+      5,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool4",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Hammer 4",
+     "at": [
+      8,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool5",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 5",
+     "at": [
+      5,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool6",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 6",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool7",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 7",
+     "at": [
+      9,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    }
+   ]
+  },
+  {
+   "id": "smith",
+   "count": 8,
+   "list": [
+    {
+     "id": "armor",
+     "team": "enemy",
+     "cls": "armor",
+     "name": "Dwarven guardian",
+     "at": [
+      6,
+      5
+     ],
+     "hp": 33,
+     "maxHp": 33,
+     "ac": 18,
+     "str": 14,
+     "dex": 11,
+     "con": 13,
+     "int": 1,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 25,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "multi": 2
+    },
+    {
+     "id": "tool1",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 1",
+     "at": [
+      4,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool2",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 2",
+     "at": [
+      10,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool3",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 3",
+     "at": [
+      5,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool4",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Hammer 4",
+     "at": [
+      8,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool5",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 5",
+     "at": [
+      5,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool6",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 6",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool7",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 7",
+     "at": [
+      9,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool8",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Hammer 8",
+     "at": [
+      10,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    }
+   ]
+  },
+  {
+   "id": "smith",
+   "count": 9,
+   "list": [
+    {
+     "id": "armor",
+     "team": "enemy",
+     "cls": "armor",
+     "name": "Dwarven guardian",
+     "at": [
+      6,
+      5
+     ],
+     "hp": 33,
+     "maxHp": 33,
+     "ac": 18,
+     "str": 14,
+     "dex": 11,
+     "con": 13,
+     "int": 1,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 25,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "multi": 2
+    },
+    {
+     "id": "tool1",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 1",
+     "at": [
+      4,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool2",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 2",
+     "at": [
+      10,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool3",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 3",
+     "at": [
+      5,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool4",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Hammer 4",
+     "at": [
+      8,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool5",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 5",
+     "at": [
+      5,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool6",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 6",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool7",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 7",
+     "at": [
+      9,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool8",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Hammer 8",
+     "at": [
+      10,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool9",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 9",
+     "at": [
+      6,
+      9
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    }
+   ]
+  },
+  {
+   "id": "smith",
+   "count": 10,
+   "list": [
+    {
+     "id": "armor",
+     "team": "enemy",
+     "cls": "armor",
+     "name": "Dwarven guardian",
+     "at": [
+      6,
+      5
+     ],
+     "hp": 33,
+     "maxHp": 33,
+     "ac": 18,
+     "str": 14,
+     "dex": 11,
+     "con": 13,
+     "int": 1,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 25,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "multi": 2
+    },
+    {
+     "id": "tool1",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 1",
+     "at": [
+      4,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool2",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 2",
+     "at": [
+      10,
+      6
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool3",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 3",
+     "at": [
+      5,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool4",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Hammer 4",
+     "at": [
+      8,
+      7
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool5",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 5",
+     "at": [
+      5,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool6",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 6",
+     "at": [
+      6,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool7",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Chisel 7",
+     "at": [
+      9,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool8",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Hammer 8",
+     "at": [
+      10,
+      8
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool9",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Pick 9",
+     "at": [
+      6,
+      9
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    },
+    {
+     "id": "tool10",
+     "team": "enemy",
+     "cls": "tool",
+     "name": "Shovel 10",
+     "at": [
+      7,
+      9
+     ],
+     "hp": 25,
+     "maxHp": 25,
+     "ac": 16,
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 3,
+     "cha": 1,
+     "level": 1,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0,
+     "flying": true
+    }
+   ]
+  },
+  {
+   "id": "trove",
+   "count": 1,
+   "list": [
+    {
+     "id": "mage",
+     "team": "enemy",
+     "cls": "mage",
+     "name": "Martaug",
+     "at": [
+      7,
+      7
+     ],
+     "hp": 40,
+     "maxHp": 40,
+     "ac": 15,
+     "str": 9,
+     "dex": 14,
+     "con": 11,
+     "int": 17,
+     "wis": 12,
+     "cha": 11,
+     "level": 9,
+     "speed": 30,
+     "conditions": [],
+     "effects": {},
+     "ammo": 0
+    }
+   ]
+  }
+ ],
+ "entries": {
+  "den": {
+   "patrol": [
+    [
+     "sneak",
+     "Slip past the patrol"
+    ],
+    [
+     "charge",
+     "Engage the patrol"
+    ]
+   ],
+   "vault": [
+    [
+     "key",
+     "Unlock with the vault key"
+    ],
+    [
+     "pick",
+     "Pick the vault lock"
+    ],
+    [
+     "force",
+     "Force the vault"
+    ],
+    [
+     "knock",
+     "Cast Knock"
+    ]
+   ],
+   "supply": [
+    [
+     "search",
+     "Search the shot crate"
+    ]
+   ],
+   "camp": [
+    [
+     "inspect",
+     "Inspect the bedrolls"
+    ]
+   ]
+  },
+  "powder": {
+   "keg": [
+    [
+     "search",
+     "Search for a striker"
+    ],
+    [
+     "disarm",
+     "Disable the striker"
+    ],
+    [
+     "move",
+     "Move the keg"
+    ]
+   ]
+  },
+  "cistern": {
+   "dies": [
+    [
+     "salvage",
+     "Salvage two weapon kits"
+    ]
+   ],
+   "basin": [
+    [
+     "fill5",
+     "Fill the 5-unit vessel"
+    ],
+    [
+     "empty5",
+     "Empty the 5-unit vessel"
+    ],
+    [
+     "pour5",
+     "Pour the 5-unit vessel"
+    ],
+    [
+     "place5",
+     "Place the 5-unit vessel"
+    ],
+    [
+     "fill3",
+     "Fill the 3-unit vessel"
+    ],
+    [
+     "empty3",
+     "Empty the 3-unit vessel"
+    ],
+    [
+     "pour3",
+     "Pour the 3-unit vessel"
+    ],
+    [
+     "place3",
+     "Place the 3-unit vessel"
+    ]
+   ]
+  },
+  "smith": {
+   "forge": [
+    [
+     "plans",
+     "Read the firearm plans"
+    ],
+    [
+     "rifle",
+     "Build Long-rifle · 1 hour"
+    ],
+    [
+     "blunderbuss",
+     "Build Blunderbuss · 1 hour"
+    ]
+   ],
+   "tools": [
+    [
+     "reach",
+     "Reach for the tools"
+    ]
+   ],
+   "construct": [
+    [
+     "disturb",
+     "Disturb the guardian"
+    ],
+    [
+     "signal",
+     "Ring the forge bell"
+    ]
+   ]
+  },
+  "lab": {
+   "table": [
+    [
+     "cache",
+     "Search the alchemist’s table"
+    ]
+   ]
+  },
+  "trove": {
+   "vein": [
+    [
+     "inspect",
+     "Inspect the ore"
+    ]
+   ],
+   "hoard": [
+    [
+     "open",
+     "Open the chest"
+    ],
+    [
+     "take",
+     "Take the treasure"
+    ],
+    [
+     "finish",
+     "Finish the expedition"
+    ]
+   ]
+  }
+ },
+ "rules": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "adaptation": "Adapted geometry, shared-session interactions, equipment and encounters. Adventure adaptation under CC BY-SA 3.0.",
+ "weapons": {
+  "rifle": {
+   "close": 40,
+   "far": 120,
+   "dice": [
+    2,
+    10
+   ],
+   "long": [
+    1,
+    10
+   ]
+  },
+  "blunderbuss": {
+   "close": 20,
+   "far": 20,
+   "dice": [
+    3,
+    4
+   ]
+  }
+ },
+ "attacks": {
+  "goblin": [
+   4,
+   1,
+   6,
+   2,
+   "slashing"
+  ],
+  "armor": [
+   4,
+   1,
+   6,
+   2,
+   "bludgeoning"
+  ],
+  "tool": [
+   6,
+   1,
+   8,
+   2,
+   "bludgeoning"
+  ],
+  "mage": [
+   5,
+   1,
+   4,
+   4,
+   "piercing"
+  ]
+ }
+}

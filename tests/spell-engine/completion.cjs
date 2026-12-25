@@ -1,0 +1,40 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {completed}=require('../../campaign/spell-engine/completion.cjs');
+const {pilot,scene,library}=require('./pilot.cjs');
+const {create}=require('../../campaign/spell-decision.cjs');
+const {derive}=require('../../campaign/spell-access.cjs');
+const counter=require('../../campaign/spell-levels/3/counterspell.cjs');
+const T=require('../../game/spell-timing.js');
+const engine=create(library,scene,[counter]);
+const draw=()=>assert.fail('unexpected draw');
+for(const actor of ['hero','ally']){
+  const {state:s,choice:q,other}=pilot(actor);
+  const cast=x=>engine.commit(x,q,engine.quote(x,q),null,draw);
+  const resolved=cast(s);
+  const key={id:'bless',actor,rank:1,instance:2,targets:[actor,other]};
+  assert.deepEqual(completed(s,resolved),key);
+  assert.equal(completed(resolved,{...resolved,revision:3}),null);
+  assert.equal(completed(s,{...resolved,revision:3}),null);
+  assert.equal(completed(s,s),null);
+  const react=structuredClone(s);
+  react.casters[other]={...derive(library,{actor:other,level:5,cls:'wizard',mods:{int:3},
+    learned:['counterspell'],prepared:['counterspell']}),components:s.casters[other].components};
+  react.counterOffers={[other]:[actor]};
+  const held=cast(react);
+  assert.equal(completed(react,held),null);
+  const [reply,pass]=engine.offers(held);
+  assert.equal(completed(held,engine.respond(held,reply,draw)),null);
+  const later=engine.respond(held,pass,draw);
+  assert.deepEqual(completed(held,later),{...key,instance:3});
+  const next={...resolved,context:'field',turn:T.next(resolved.turn,other)};
+  const ritual={...q,actor:other,targets:[],id:'detect-magic',mode:'ritual',revision:2};
+  const begun=engine.commit(next,ritual,engine.quote(next,ritual),null,draw);
+  assert.equal(completed(next,begun),null);
+  const half=engine.progress(begun,3,300,false,draw);
+  assert.equal(completed(begun,half),null);
+  assert.equal(completed(half,engine.progress(half,4,0,true,draw)),null);
+  const end=engine.progress(half,4,306,false,draw);
+  assert.deepEqual(completed(half,end),{id:'detect-magic',actor:other,rank:1,instance:5,targets:[]});
+}
+console.log('PASS completion keys, both seats, direct, passed, denied, ritual, cancelled and stale transitions');

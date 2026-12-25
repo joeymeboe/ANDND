@@ -1,0 +1,23 @@
+"""Owner-specific provenance without invoking any game or private reader."""
+from index import p
+from collections import defaultdict,Counter
+import json
+d=p.base;ledger=d/'4.1/projected-owners.jsonl'
+owners={r['path']:r for r in p.read(ledger)};prod=json.loads((d/'2.3/production.json').read_text())
+evidence={
+'campaign/continuity63.cjs':dict(entry='campaign/consequences/bridge.cjs:5,79-103 exposes bind().open(base).submit, plus direct open(world,initial).step().',authority='30-38 suppresses advancement, invents outside and inside transitions. 40-58 owns mode, dispatches House commands through sync but rolls and advances external state under its own journal. 59-73 retains checkpoint, digest and replay.',preserve='Do not alter offline/sync/engine, House DM, or journal data. Legacy restore will continue to require an exact replay after reimplementation.'),
+'campaign/consequences/bridge.cjs':dict(entry='Exported bind returns adapter.options/apply and wrap().submit. campaign/consequences/example.cjs:36-45 demonstrates this route with a deterministic model.',authority='33-77 filters available actions, combines NPC choices with travel, mutates encounter state and time. 81-85 submits new commands through continuity. Its own menu and state transition can be driven without resume or evidence.',preserve='Retain actor rules, schema, consequences/core and pure state projection. 92-102 historical pinned restore and assertions remain. Deterministic example checks become blocked.'),
+'campaign/dm-session40.cjs':dict(entry='Public module open then start/choose. session-return40:16 and production-source/first-witness40:6 are review consumers. This is a historical desktop source, excluded by offline/release/stage.cjs:54. Current session-desktop40.cjs:856-862 calls only dm-house43.',authority='52-98 builds a separate initial party, candidate action list and encounter advance. 133-147 chooses a fresh action by digest and advances the saved game. The inactive writer is also incompatible with house-members.js, which is not the former full AreaPlay.',preserve='99-132 restore and head checks, pins and read-only scene stay. The replay and review callers depend on retired commands and are blocked. Keep actual desktop service, session protocol, journal, restore data and release readers.'),
+'campaign/dm-encounter40.cjs':dict(entry='dm-session40.cjs:45 and 95-98 route new decisions into encounter().execute.',authority='21-82 supplies its own options and applies transitions to board, actor and command tape.',preserve='Retain status projection, input map, underlying tactics and historical commands.'),
+'game/dm-tactics.js':dict(entry='game/square-ui.js mounts createDMTacticsUI, whose submit calls D.resolve. game/area-store.js also consumes historical evidence via resolve with recorded history.',authority='22 onward builds command choices, costs and combat intents. 313 live arm Square.step drives a turn when no recorded history is supplied. UI confirms and applies board independently of the House client.',preserve='Keep owner and binding identity, recorded command comparison, timing stamps, Square.replayStep and receipt checks. Removing the proposal generator blocks verification. Never accept unmatched historical input. No shared tactics, area storage, pairing or transport deletion.'),
+'game/dm-tactics-ui.js':dict(entry='game/square-ui.js calls createDMTacticsUI. Historical tests/production-release31.cjs lists the separate modules.',authority='98-143 review and submit take text or a selected suggestion through resolve and apply. 144 onward opens this gameplay panel.',preserve='Keep historical draft ownership, storage validation, common networking and all shared app HUD paths.')}
+reverse=defaultdict(set)
+for r in p.read(d/'2.3/imports.jsonl'):
+ for f in r['candidates']:
+  if f in owners and not r['path'].startswith('private/'):reverse[f].add(r['path'])
+report={}
+for f,r in owners.items():
+ surfaces=[k for k,files in prod['roots'].items() if any(path==f or path.endswith('/'+f) for path in files)]
+ report[f]=dict(surfaces=surfaces,imports=sorted(reverse[f]),symbols=[s['symbol'] for s in r['ranges']],rationale=r['preserve'],**evidence.get(f,{}))
+aliases=json.loads((d/'4.5/owner-aliases.json').read_text())
+p.save(d/'4.1/owner-routes.json',dict(ledger=p.sha(ledger.read_bytes()),owners=report,protected=[r['id'] for r in aliases if any('/'+x+'/' in r['path'] for x in ['release153a','release146a'])],limits='An unregistered stored executable route is a competing design, not evidence that active releases call it. All historical replay and format dependencies must fail closed until compatibility is established. No proposal changes the active transport or underlying canonical backup data.'))

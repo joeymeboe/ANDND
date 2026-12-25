@@ -1,0 +1,44 @@
+{
+  "format":"andnd.square.1",
+  "id":"beacon",
+  "revision":1,
+  "feet":5,
+  "entry":"yard",
+  "start":{"hero":[2,5],"ally":[3,5]},
+  "encounter":{"floor":"yard","objective":"clear","template":"dire-wolf","at":[3,1],"effects":{"victory":"path-clear","withdrawal":"retreat","defeat":"defeated"}},
+  "item":{"id":"lens","name":"Amber lens","floor":"room","at":[1,1]},
+  "floors":[
+    {
+      "id":"yard","name":"Beacon Watch","theme":"quay",
+      "rows":[
+        "......",
+        "....#.",
+        ".l....",
+        "...~f.",
+        ".#....",
+        "......"
+      ],
+      "scale":{"x":[6,288,30],"y":[6,288,30],"tolerance":1},
+      "links":[
+        {"id":"enter","kind":"door","label":"Watch room","from":[0,1],"via":[-1,1],"to":"room","back":"leave"},
+        {"id":"ascend","kind":"up","label":"Stairs up","from":[5,4],"via":[6,4],"to":"roof","back":"descend"}
+      ]
+    },
+    {
+      "id":"room","name":"Watch room","theme":"study",
+      "rows":["....","....","..l.","...."],
+      "scale":{"x":[4,192,20],"y":[4,192,20],"tolerance":1},
+      "links":[
+        {"id":"leave","kind":"door","label":"Courtyard","from":[3,1],"via":[4,1],"to":"yard","back":"enter"}
+      ]
+    },
+    {
+      "id":"roof","name":"Lantern deck","theme":"quay",
+      "rows":[".##..",".....","....."],
+      "scale":{"x":[5,240,25],"y":[3,144,15],"tolerance":1},
+      "links":[
+        {"id":"descend","kind":"down","label":"Stairs down","from":[0,1],"via":[-1,1],"to":"yard","back":"ascend"}
+      ]
+    }
+  ]
+}

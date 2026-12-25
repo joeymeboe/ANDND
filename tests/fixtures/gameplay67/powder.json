@@ -1,0 +1,415 @@
+{
+  "version": 2,
+  "id": "powder",
+  "title": "Powder store",
+  "start": "room",
+  "areas": [
+    {
+      "id": "room",
+      "name": "Powder store",
+      "text": "The guards are down. A naked flame could ignite every keg.",
+      "spawn": [
+        0,
+        1
+      ],
+      "grid": [
+        ".....",
+        ".....",
+        "....."
+      ],
+      "source": "notes:273"
+    }
+  ],
+  "links": [],
+  "items": [],
+  "npcs": [],
+  "events": [
+    {
+      "id": "search",
+      "name": "Search the keg",
+      "text": "Search the keg",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:277"
+    },
+    {
+      "id": "disarm",
+      "name": "Disable the striker",
+      "text": "Disable the striker",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:279"
+    },
+    {
+      "id": "move-safe-again",
+      "name": "Move the keg",
+      "text": "Move the keg",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:285"
+    },
+    {
+      "id": "move-safe",
+      "name": "Move the keg",
+      "text": "Move the keg",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:285"
+    },
+    {
+      "id": "move-risk-again",
+      "name": "Move the keg at risk of fire",
+      "text": "Move the keg at risk of fire",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:285"
+    },
+    {
+      "id": "move-risk",
+      "name": "Move the keg at risk of fire",
+      "text": "Move the keg at risk of fire",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:285"
+    },
+    {
+      "id": "torch",
+      "name": "Light a torch and ignite the store",
+      "text": "Light a torch and ignite the store",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:211"
+    }
+  ],
+  "encounters": [],
+  "sources": [
+    {
+      "id": "notes",
+      "sha256": "538a2779cecdbc0f62f446ff87018b99b97c96a7e1b0482e351212410824f7e1"
+    }
+  ],
+  "rules": {
+    "facts": {
+      "trap": false,
+      "disarmed": false,
+      "burnt": false,
+      "shifted": false
+    }
+  },
+  "gameplay": {
+    "version": 1,
+    "actions": [
+      {
+        "id": "search",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "trap",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "burnt",
+              "eq": false
+            },
+            {
+              "fact": "trap",
+              "eq": false
+            }
+          ]
+        },
+        "check": {
+          "stat": "wis",
+          "dc": 15
+        },
+        "failure": [
+          {
+            "fact": "trap",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "disarm",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "disarmed",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "burnt",
+                  "eq": false
+                },
+                {
+                  "fact": "disarmed",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "fact": "trap",
+              "eq": true
+            }
+          ]
+        },
+        "check": {
+          "stat": "dex",
+          "dc": 15,
+          "tool": "thieves"
+        },
+        "failure": [
+          {
+            "fact": "disarmed",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "move-safe-again",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "shifted",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "burnt",
+              "eq": false
+            },
+            {
+              "fact": "disarmed",
+              "eq": true
+            },
+            {
+              "fact": "shifted",
+              "eq": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "move-safe",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "shifted",
+            "value": true
+          },
+          {
+            "ammo": 2
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "burnt",
+              "eq": false
+            },
+            {
+              "fact": "disarmed",
+              "eq": true
+            },
+            {
+              "fact": "shifted",
+              "eq": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "move-risk-again",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "shifted",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "burnt",
+              "eq": false
+            },
+            {
+              "fact": "disarmed",
+              "eq": false
+            },
+            {
+              "fact": "shifted",
+              "eq": true
+            }
+          ]
+        },
+        "check": {
+          "sides": 10,
+          "dc": 2,
+          "bonus": 0
+        },
+        "failure": [
+          {
+            "fact": "burnt",
+            "value": true
+          },
+          {
+            "damage": [
+              8,
+              6
+            ],
+            "type": "fire",
+            "target": "party",
+            "save": {
+              "stat": "dex",
+              "dc": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "move-risk",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "shifted",
+            "value": true
+          },
+          {
+            "ammo": 2
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "burnt",
+              "eq": false
+            },
+            {
+              "fact": "disarmed",
+              "eq": false
+            },
+            {
+              "fact": "shifted",
+              "eq": false
+            }
+          ]
+        },
+        "check": {
+          "sides": 10,
+          "dc": 2,
+          "bonus": 0
+        },
+        "failure": [
+          {
+            "fact": "burnt",
+            "value": true
+          },
+          {
+            "damage": [
+              8,
+              6
+            ],
+            "type": "fire",
+            "target": "party",
+            "save": {
+              "stat": "dex",
+              "dc": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "torch",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "burnt",
+            "value": true
+          },
+          {
+            "damage": [
+              8,
+              6
+            ],
+            "type": "fire",
+            "target": "party",
+            "save": {
+              "stat": "dex",
+              "dc": 15
+            }
+          }
+        ],
+        "visible": {
+          "fact": "burnt",
+          "eq": false
+        }
+      }
+    ]
+  },
+  "objective": {
+    "id": "goal",
+    "name": "Leave the store",
+    "area": "room",
+    "at": [
+      4,
+      1
+    ],
+    "cost": 6,
+    "requires": [],
+    "source": "notes:250",
+    "when": true
+  },
+  "revision": "afbe4c4c190e07baf0219cfc0b019f008a25f5ae816a6b7535866802d36543f8"
+}

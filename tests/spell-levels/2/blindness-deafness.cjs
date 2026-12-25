@@ -1,0 +1,43 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fixture,scene,none}=require('../../spell-world/authority.cjs');
+const {cold,turn}=require('../3/wall-of-sand.cjs');
+const h=require('../../../campaign/spell-levels/2/blindness-deafness.cjs');
+const Conditions=require('../../../campaign/spell-engine/conditions.cjs');
+const Saves=require('../../../campaign/spell-engine/saves.cjs');
+const Links=require('../../../campaign/spell-engine/links.cjs');
+const {s,q,other,engine,journal}=fixture('hero',h.id,3,{build:()=>h});
+assert.equal(s.casters.hero.cls,'wizard');
+q.targets=[other,'watcher'];
+for(const k of q.targets)s.units[k].saves.con=0;
+s.localChoice={token:q.decision,actor:q.actor,stamp:s.sceneStamp,reviewed:true,spell:h.id,
+  rank:q.rank,place:'room',revision:s.revision,subjects:[...q.targets],modes:{[other]:'blind',watcher:'deaf'}};
+const before=cold(s),quote=engine.quote(s,q),changed=cold(s);
+changed.localChoice.modes[other]='deaf';
+assert.throws(()=>engine.commit(changed,q,quote,null,none));
+const reader=journal();
+const rec=reader.append(reader.begin(),{kind:'confirm',choice:q,quote,replace:null},(d,i)=>{
+  assert.equal(d,20);return [1,2][i];
+});
+const out=reader.restore(cold(rec));
+assert.deepEqual(out,rec.state);
+assert.deepEqual(s,before);
+assert.equal(out.turn.actions,0);
+assert.equal(out.casters.hero.pools['slot-3'].remaining,s.casters.hero.pools['slot-3'].remaining-1);
+assert(Conditions.traits(out,other).blinded&&Conditions.traits(out,'watcher').deafened);
+assert(out.effects.every(r=>!r.concentration&&r.until===out.clock+60));
+const source={spell:h.id,caster:'hero',target:other,rank:3,instance:2};
+const masked=Links.event(out,{kind:'suppress',reviewed:true,revision:out.revision,
+  source,by:'zone',until:out.clock+6},none);
+assert(!Conditions.traits(masked,other).blinded);
+assert.deepEqual(Saves.due(masked,other),[]);
+const n=turn(Links.advance(masked,6),other);
+assert(Conditions.traits(n,other).blinded);
+const repeat=world=>({kind:'repeat-save',actor:other,turn:world.turnNo,revision:world.revision});
+const saved=Saves.repeat(n,repeat(n),d=>{assert.equal(d,20);return 20},scene(n,other));
+assert(saved.lastRepeat.results[0].save.passes);
+assert(!Conditions.traits(saved,other).blinded);
+assert.throws(()=>Saves.repeat(saved,repeat(saved),none));
+assert(Conditions.traits(saved,'watcher').deafened);
+assert.deepEqual(Links.advance(saved,54).effects,[]);
+console.log('Blindness/Deafness · rank 3 Wizard paid replay, two senses, suppression, repeat save and independent expiry');

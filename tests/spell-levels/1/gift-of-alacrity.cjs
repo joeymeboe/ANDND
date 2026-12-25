@@ -1,0 +1,17 @@
+'use strict';
+const h=require('../../../campaign/spell-levels/1/gift-of-alacrity.cjs');
+const {site,commit,assert,cold,sha,view,point}=require('../../dm-spell-ceremony.cjs');
+const f=site(h,'hero',1),{s,q,a,actor,other}=f;
+s.units[other].position=point(1);
+q.targets=[other];Object.assign(a,{touch:true,target:other,willing:true});
+const out=commit(f);
+assert.equal(out.clock-s.clock,60);
+assert.equal(out.casters[actor].pools['slot-1'].remaining,s.casters[actor].pools['slot-1'].remaining-1);
+out.initiativeWindow={actor:other,pending:true,serial:1,reviewed:true};
+const e={actor:other,serial:1,stamp:s.sceneStamp,revision:out.revision,accept:true};
+const result=h.initiative(out,e,n=>{assert.equal(n,8);return 6});
+assert.equal(result.initiativeWindow.gift,6);
+assert.throws(()=>h.initiative(result,{...e,revision:result.revision},()=>assert.fail()));
+assert.throws(()=>h.initiative({...out,clock:out.clock+28800},e,()=>assert.fail()));
+a.willing=false;assert.throws(()=>f.engine.quote(s,q));
+console.log(JSON.stringify({id:h.id,outputs:[{actor,rank:q.rank,context:s.context,digest:sha(out)}]}));

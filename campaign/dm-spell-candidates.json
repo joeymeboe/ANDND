@@ -1,0 +1,11 @@
+{
+  "revision": 1,
+  "baseSha256": "0585532f6a05d7d3a5fb1216dd9ee9ecbd3649caa13d91e4e1a3a8cdeab8eab4",
+  "sources": [
+    {"id":"dragon-plus-26","title":"Dragon+ 26","edition":"2014","year":2019,"disposition":"review","reason":"Publisher's custom story spells. No player class grant specified. Keep separate pending scope and acquisition review.","reference":"https://media.wizards.com/2019/dnd/dragon/26/DRA26_spells.pdf#page=1","indices":["supplements","publisher"]}
+  ],
+  "spells": [
+    {"id":"diminishing-repose","name":"Diminishing Repose","level":4,"source":"dragon-plus-26","page":1,"school":"transmutation","classes":[],"optionalClasses":[],"reprints":[],"aliases":[],"tags":["priced-material","restricted","save"],"components":["V","S","M"],"casting":[[1,"action"]],"range":["point","feet",120],"duration":[["timed","hour",12],["timed","hour",24]],"costCp":5000,"saves":["wisdom"],"modes":[{"id":"pearl","costCp":5000,"hours":12},{"id":"ruby","costCp":20000,"hours":24,"save":"disadvantage"}]},
+    {"id":"mass-aquatic-transposition","name":"Mass Aquatic Transposition","level":7,"source":"dragon-plus-26","page":1,"school":"conjuration","classes":[],"optionalClasses":[],"reprints":[],"aliases":[],"tags":["restricted"],"components":["V","S"],"casting":[[1,"action"]],"range":["point","feet",120],"duration":[["instant",null,null]],"modes":[{"id":"destination-familiarity","die":"1d100","limitMiles":20,"cubeFeet":40}]}
+  ]
+}

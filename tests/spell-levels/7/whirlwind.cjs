@@ -1,0 +1,44 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {fixture,follow,commit,p,turn,cold,none,release}=require('../3/wall-of-sand.cjs');
+const {scene}=require('../../spell-world/authority.cjs');
+const {rail,grid}=require('../../spell-world/geometry.cjs');
+const C=require('../../../campaign/spell-engine/conditions.cjs');
+const Falling=require('../../../campaign/spell-world/falling.cjs');
+const h=require('../../../campaign/spell-levels/7/whirlwind.cjs');
+test('Whirlwind · recovered sweep, restraint, lift, escape and measured loss of support',()=>{
+  const actor='hero',survey={levelGround:true,clearance:true,contactFree:true};
+  const f=fixture(h,actor,7,{...survey,center:p(5,0)},12,1),{s,other}=f;
+  const rows=[rail(12),rail(12,0,1)],{cells,links,connect}=grid(rows);
+  for(let q=0;q<12;q++)connect(rows[0][q],rows[1][q]);
+  Object.assign(s.places.room,{cells,links});
+  for(const u of Object.values(s.units)){u.size='medium';u.saves.str=0;u.mods={dex:3}}
+  s.units[other].position=p(7,0);s.units.watcher.position=p(8,0);
+  s.units.book={kind:'object',size:'tiny',position:p(4,0),place:'room',loose:true,wornBy:null,carriedBy:null};
+  const {next}=commit(f,d=>d===6?2:1);
+  assert.deepEqual(next.last.rolls.map(x=>x.sides),[6,6,6,6,6,6,6,6,6,6,20,20]);
+  assert(!next.last.events[0].strength.passes&&!C.traits(next,other).canMove);
+  assert.equal(next.units[other].hp,80);
+  const start=n=>h.start(n,follow(n,other,{kind:'start',contactFree:true}));
+  const up=start(turn(next,other));
+  assert.deepEqual(up.units[other].position,p(7,0,1));assert.throws(()=>start(up));
+  const fall=release(up,actor);
+  assert.equal(fall.pendingFall[0].feet,5);
+  const landed=Falling.settle(fall,fall.revision,()=>p(7,0),()=>true,none);
+  assert.deepEqual(landed.units[other].position,p(7,0));
+  const escaped=h.escape(cold(up),follow(up,other,{kind:'escape',ability:'dex',compassReviewed:true}),
+    d=>d===20?20:d===6?1:2);
+  assert.equal(escaped.world.turn.actions,0);assert(escaped.result.passes);
+  assert.equal(escaped.world.pendingWhirlwindThrow.feet,30);
+  assert(!escaped.world.pendingFall&&C.traits(escaped.world,other).canMove);
+  const n=turn(up,actor);
+  const {world,events}=h.move(n,follow(n,actor,{kind:'move',path:[p(6,0)],...survey}),scene,d=>d===6?2:20);
+  assert.deepEqual(events.map(e=>e.id),['watcher']);
+  assert.deepEqual(world.units.book.position,p(5,0));
+  assert.deepEqual(world.units[other].position,p(8,0,1));
+  assert.equal(world.units[other].hp,80);assert.equal(world.units.watcher.hp,90);
+  assert.equal(world.turn.actions,0);assert.deepEqual(world.casters,next.casters);
+  const push=(n,q)=>h.step(n,follow(n,'watcher',{kind:'forced',feet:5,to:p(q,0)}),none,scene);
+  assert.deepEqual(push(push(world,9).world,8).events,[]);
+  assert.equal(release(world,actor).pendingWhirlwindFalls[0].actor,other);
+});

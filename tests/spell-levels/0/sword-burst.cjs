@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {room,cast}=require('../../spell-engine/cantrips.cjs');
+const h=require('../../../campaign/spell-levels/0/sword-burst.cjs');
+const f=room(h),{s,q,a,other}=f;
+a.complete=true;q.targets=[];
+s.units.hero.position.q=2;
+s.units.watcher.position.q=3;s.units.watcher.hidden=true;
+s.units.outside={...structuredClone(s.units.watcher),position:{q:4,r:0}};
+s.casters.hero.components.freeHands=0;
+delete s.units.hero.saves;
+const out=cast(f,[[6,1],[6,4],[6,6],[20,14],[20,15]]);
+assert.deepEqual(out.last.events.map(e=>e.id),[other,'watcher']);
+assert.equal(out.units[other].hp,34);
+assert(out.last.events[1].negated);
+for(const k of ['hero','watcher','outside'])assert.equal(out.units[k].hp,45);
+console.log('Sword Burst · ally 11, unseen save 0, caster and distant bystander excluded');

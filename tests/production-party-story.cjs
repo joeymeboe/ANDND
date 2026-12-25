@@ -1,0 +1,70 @@
+// No player slots, external services, class text or names in the evidence.
+'use strict';
+const assert=require('node:assert/strict'), fs=require('fs');
+const {Area:A,AreaPlay:P,AreaStore:V,Square:S,Characters:C}=require('../campaign/game-runtime.cjs');
+const {memory,floodgate,journey}=require('../campaign/autoplay-linked.cjs');
+const area=floodgate(),copy=A.copy,digest=x=>A.hash(A.canonical(x));
+const lantern=require('../examples/lantern-player.json'),options=lantern.options.filter(x=>['keeper','lens','endurance','mantle'].includes(x.id));
+const custom={...lantern,options},mage={...C.defaults(),name:'Rowan',custom};
+const second=copy(lantern);second.revision++;second.options.find(o=>o.id==='endurance').traits[0].amount++;
+const next=JSON.stringify(second);
+function authored(packs,classes=['wizard']){
+ const draft=copy(area);delete draft.digest;
+ return A.read(A.pack({...draft,campaign:'beacon-bridge',heroes:{classes,packs:packs.map(p=>({id:p.id,revision:p.revision,digest:digest(p)}))}}));
+}
+(async()=>{
+ const other=authored([custom]),deny=authored([]);
+ assert(P.canBuild(other,mage)&&!P.canBuild(deny,mage)&&!P.canBuild(other,C.defaults('fighter')));
+ assert(!P.canBuild(A.read(JSON.stringify(require('../game/ferry.json'))),mage));
+ const fake=copy(mage);fake.custom.options[0].name='Other';
+ assert(!P.canBuild(other,fake));
+ assert.throws(()=>V.fresh(other,fake));
+ assert.throws(()=>authored([custom,custom]));
+ assert.throws(()=>V.revise(V.fresh(other,mage),next));
+ const disk=memory(),v=V.open(disk);
+ let one=V.fresh(area,mage);
+ const cmd={verb:'talk',id:'ivo'};
+ one.play=P.step(area,one.play,P.request(area,one.play,cmd));
+ one.board=S.create(area.encounter.map,one.play.seed,mage.cls,mage);
+ assert.equal(one.board.actors.ally.name,'Nell');
+ assert.equal(P.view(area,one.play).other,'Nell');
+ v.commit(V.add(v.data,one));
+ const original=digest(one),two=V.revise(one,next);
+ assert.notEqual(one.play.play,two.play.play);
+ assert.equal(two.play.partyBuild.custom.revision,2);
+ assert.equal(two.board.actors.hero.hp,one.board.actors.hero.hp+1);
+ assert.deepEqual(one.play.history.map(({body,...h})=>h),two.play.history.map(({body,...h})=>h));
+ assert.throws(()=>V.revise(two,next));
+ const removed={...second,options:second.options.filter(o=>o.id!=='lens')};
+ assert.throws(()=>V.revise(one,JSON.stringify(removed)));
+ assert.throws(()=>V.inspect({...two,board:one.board},true));
+ assert.throws(()=>V.inspect({...two,play:{...two.play,partyBuild:mage}},true));
+ v.commit(V.add(v.data,two));
+ const restored=V.open(disk);
+ assert.deepEqual(restored.current,two);
+ restored.commit({...restored.data,active:one.play.play});
+ assert.equal(digest(V.open(disk).current),original);
+ assert.equal(JSON.parse(disk.read(0)).payload.version,2);
+ console.log('PASS default denial, pinned selection digest, changed source, wrong class, unavailable edition and missing dependency. Two independent saves, revision 1 → 2, +1 HP. Rollback digest',original);
+ const privateFile='private/player-content/Pugilist-3.5.json';
+ const builds=[mage,C.defaults('fighter')];
+ if(fs.existsSync(privateFile))builds.push(C.defaults('pugilist',JSON.parse(fs.readFileSync(privateFile))));
+ for(const partyBuild of builds){
+   const r=journey(7,{partyBuild,ending:'spillway',detour:true});
+   r.reload();
+   const b=r.slot;
+   assert.equal(b.play.ending,'spillway');assert.equal(b.board.encounters,2);
+   assert.deepEqual(b.board.heroBuild,partyBuild);
+   assert.equal(P.view(area,b.play).role,partyBuild.cls);
+   assert.equal(b.board.actors.hero.name,partyBuild.name);
+   assert.equal(P.view(area,b.play).other,b.board.actors.ally.name);
+   assert.equal(b.play.history.filter(h=>h.action.verb==='victory').length,1);
+   const raw=await V.backup(b);
+   assert.deepEqual(await V.restore(raw,undefined,[area]),b);
+   const branch=V.fork(b);assert.deepEqual(branch.play.partyBuild,partyBuild);
+   assert.equal(branch.play.ending,'spillway');
+   assert(!P.canBuild(deny,{...mage,cls:partyBuild.cls}));
+   if(partyBuild===mage)assert.throws(()=>V.revise(b,next));
+   console.log('PASS',partyBuild.cls,'story → two encounters → return → ending, replay, fork and password-free export',r.actions.length,'decisions.');
+ }
+})().catch(e=>{console.error(e.stack.split('\n').slice(0,7).map(l=>l.slice(0,150)).join('\n'));process.exitCode=1});

@@ -1,0 +1,10 @@
+<resources>
+    <color name="teal">#102d35</color>
+    <style name="Game" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/teal</item>
+        <item name="android:colorAccent">#eec584</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+</resources>

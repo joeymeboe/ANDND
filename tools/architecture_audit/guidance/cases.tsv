@@ -1,0 +1,94 @@
+AGENTS.md	80	instruct	2,3,32	Scope content and controls to playtest. Preserve shared capabilities and recovery. No right to ship preview.
+PROJECT_LOG.md	5	instruct	3,34	Keep audit priority over older completion notes. Carry priority through direct search and resume.
+PROJECT_LOG.md	13,15,31,65,73	history	2,3,5,17,34	Preserve release facts. Label older readers and successful sample runs as insufficient for common ownership.
+README.md	1,5,7,9	instruct	7,8,32	Retire stale installer and preview entry as onboarding defaults. Link to current release policy and recovery.
+README.md	11,13,15,17,21,27,47,101	history	8,32	Prior release section explicitly historical. Exclude old launch commands from prompt examples. Retain save format evidence.
+android/README.md	7,15,17,19	instruct	7,8,34	Retire old version and paired-only startup assumptions. Require current release gate before any promotion.
+ROADMAP.md	139,337	assert	3,5,34	Reopen loader and travel architecture despite checked status. Separate achievement from actual crossing and return.
+TODO.md	15,16,212,213	assert	3,5,34	Do not let percentages close ownership and capability parity. Link resolved and unresolved return evidence.
+design/production/README.md	3,5,23,25,27,85	instruct	3,5,34	Propagate audit warning to individual linked schedules, imported status and direct search results.
+design/production/post-house-travel.md	5,7,11,13	history	5,8	Retain superseded proposal outside discovery. One-way approval cannot be used as current guidance.
+design/production/world75.md	5,7,13,25,26,27,35,36,37,45,46,47,49	instruct	2,3,5,8,17	Retire ending-only, projected party and independent destination requirements. Require one round trip with same actions before and after resolution.
+design/production/world73.md	71,72,73,74,101,117,121	assert	2,3,17,34	Retain selected combat results. Reopen full action parity and require exact ownership proof for each earned ability.
+design/production/world74.md	43,51,69	assert	2,3,5,34	Keep room evidence. Recheck interior generation on shared path. Standard reader success cannot settle gameplay.
+design/production/world72.md	35	example	3,8	Retain migration and visual evidence. Two readers are not permanent gameplay owners.
+design/production/expedition65.md	3,7,13,15,17	instruct	2,3,6	Retire recommendation for expedition-owned combat, inventory and state. Preserve authored facts and save decoding.
+design/production/campaign-loader66.md	5,15,29,30,31,32	instruct	3,13,32	Keep data-only contract, replace reader-specific dispatch and screen expectations with one action authority.
+design/production/declarative-gameplay67.md	5,13	example	3,13,34	Keep representative mechanics as local checks, require conformance across every caller before promotion.
+design/production/forge63.md	28,29,39,68	example	5,13,17,34	Allow sourced one-way facts and explicit gaps. Sample reload and generated pack acceptance cannot clear missing content.
+design/production/overnight.md	79,129,137,149	instruct	3,7,8,32	Separate permit and restoration requirements from dedicated field gameplay. Keep opt-in counts separate from ordinary casting.
+design/production/integration-handoff.md	15,25	history	16,17	Historical build-specific exception for disabling selections. Expire with its build, keep coverage gaps open.
+evidence/production/world73/party/receipt.md	5,6,9,10,14	history	2,3,17,34	Explicit limit to selected actions. Carry that limit into every aggregate acceptance result.
+evidence/production/world75/party/receipt.md	7,12,13,14,18,22,23	history	2,3,5,8,17	Explicitly retained inactive powers, no return. Preserve evidence of loss, require reachable effects and lawful reverse crossing.
+tests/world75-journey.cjs	92,110,135,146,147,183	assert	5,7,8,34	Keep old-ending upgrade test. Add unresolved crossing, interrupt, lawful return and same actor/resources.
+tests/world75-house.cjs	12,19,21,36	assert	3,5,8	Projection privacy test only. Add persistent state continuity across scenes and prior-save recovery.
+tests/world75-party.cjs	37,96,165,170	assert	3,5,8,17	Separate defeat restrictions and pending choice preservation from blanket departure rejection. Require active powers for survivor.
+tests/world75-journey-slots.cjs	21,31,32,56	assert	3,8	Check old slots for migration, never require duplicate independent timelines for new travel.
+tests/world73-accept.cjs	6,7,8,9,10,11,18	assert	3,17,34	Require evidence manifest covering all actions and actual scopes selected. Keep targeted lanes.
+tests/world73-party.cjs	35,36,37,38,39,41,42,43	assert	3,17	Reconcile denied options and equipment against canonical eligibility. Resource counts alone do not prove activation.
+tests/pack-adventure66.cjs	5,8,12,15,20,24,29,33	example	3,5,8	Keep lawful lock and restore checks. Retarget fixture to shared action owner.
+tests/overnight-packs-field.cjs	18,19,32	example	3,7,16	Keep permit rejection test. Do not treat remote field-only action set as offline gameplay authority.
+tests/overnight-packs-play.cjs	27,41,62	example	3,32	Separate bundle inspection preview from gameplay. Replace separate field fixtures at integration boundary.
+tests/overnight-packs-retention.cjs	31,37,40	example	8	Keep revision retention, test old records decode without restoring prior gameplay rules.
+game/content-packs/play.js	3,19	example	3,4,7	Trace alternate client entry. Route permitted content through shared scene and local command dispatch.
+campaign/content-packs/field.cjs	8,12,16,20,25,29,39,45,53	example	3,7,17	Keep authority to verify grants. Retire synthetic actor defaults and parallel field gameplay host.
+campaign/adventures/pool-road-preview/manifest.json	1	instruct	2,17,32	Summary explicitly promises simplified encounter. Keep source content, withhold incomplete scenario from playable catalog.
+campaign/catalog66/index.cjs	10,23,24,31,32,34,43,45,65,73	instruct	3,13,32	Remove reader-based gameplay selection. Preserve manifest validation and decode old versions as data. Require complete content before packaging.
+game/campaign-catalog.js	1,2,5,7,8,9,12,13	example	3,5,8	Keep compatible slot reads. Retire separate reader entry and preview destination as mandatory journey.
+game/build.cjs	6,12,13,15,24,30,41,47,53,60,62,63,72	instruct	3,13,32	Reconcile copied resolver and release module list with canonical owners. Explicit boolean test editions alone are not a finding.
+tests/quest-bundle.cjs	8,13,26,35,44	assert	3,32,34	Keep static retired-name scan. Narrow PASS claim. Bind semantic writer and launcher census to final bytes.
+tests/movement-ownership.cjs	30,31,32,35,36,37,38,163,164,214	assert	3,5,34	Extend House-scoped source list to every movement owner and dynamically selected campaign. Require negative mutation.
+tests/release-audit.py	73,83,134,140,144,152	assert	3,8,32,34	Keep identity, hash, storage and packaging checks. Add decision mapping for executable payload and semantic negative controls.
+android/release.sh	16,18,24,25,28,30,31,32,34,37	instruct	3,8,32,34	Remove obsolete frozen launcher and bootstrap from active release route. Require candidate decision before all wrappers.
+android/build.sh	29,56,57,59,61,62,68,69	instruct	3,8,34	Fail closed on missing required worker. Gate direct build publication and dry-run on identical provenance.
+android/publish.py	61,63,68,70,78,79	instruct	8,34	Require approved exact payload and matching readers at final sink. Retain signature, byte and monotonic identity checks.
+campaign/mapmaking/v2/release/manage.cjs	31,44,57,82,105,113,119,128,143,148	instruct	3,8,22	Reject stale inherited modules and unchecked rollback. Reconcile copied field UI and old stage inventory before activation.
+tools/handoffs/catalog.py	156,177,180,338,339	instruct	22,27,34	Imported marker or evidence link is a scheduling fact. Require current independent decision for architectural dependencies.
+tools/handoffs/queue.py	176,181,184,185,186	instruct	22,27,34	Separate imported complete from validated dependency. Require current task, evidence and decision digest.
+tools/handoffs/work.py	20,26,27,35,38,45	instruct	22,29,34	Bind proof to full input closure, required checks, observed result, review and screenshots. Keep invalidation.
+tools/handoffs/publish.py	8,9,32,96,99,101	instruct	20,29,34	Retain independent reviewer. Require applicable evidence set in addition to supplied valid check flags.
+tools/local_agents/dispatch.py	33,91,94,100,113,128	instruct	12,19,20,27	Scope generated tasks to declared helper. Bind requirements to consumed output before integration. Never infer whole-game proof.
+tests/production-trees.py	117,118,120,132,136	assert	27,34	Keep stated schedule-only limitation in downstream counts. Links alone cannot unblock release.
+tests/remaining-trees.py	47,56,80	assert	27,34	Retain plan-only disclaimer when scheduling. Require executable proof outside plan.
+tools/campaign64/README.md	3,6,9,11,18,21	instruct	2,3,8,32,34	Retire alternate launch and replay instructions. Keep data preparation guidance, use real packaged controls.
+tools/campaign64/serve.cjs	4,5,8,10,12,13,15	instruct	3,32,34	Remove HTML injection from game validation path. Preserve independent inspection of input pack.
+tools/campaign64/play.js	1,2,5,7,10	example	3,4,32	Redirect injected desktop choices to one game. CSS and rendered familiarity do not establish ownership.
+tests/client64.cjs	5,17,22,23	assert	3,29,34	Keep phone-sized journey scenarios. Stop equating injected LocalAdventure with accepted packaged UI.
+design/production/campaign-runtime64.md	3,5,16,17,29,31,33,42	instruct	2,3,32,34	Supersede standalone runtime and launch contract. Preserve compiler, legal action checks and unmet exam facts.
+game/BUILD.md	5,7,11,17,39,47,53,59	instruct	3,8,32	Retire demo rebuild directions, AreaPlay authority and BellQuest or WolfDuel gameplay dependencies. Preserve migration facts.
+design/npc-agency-brain-tree.md	7,9,38,56,73,161	instruct	3,9,15	Replace AreaPlay prerequisite and snippet with canonical actor command and witness interfaces.
+design/exploration-brain-tree.md	36,54,125,364	instruct	3,5,6	Retire BellQuest command authority. Keep bakery route outcomes and interaction tests.
+design/campaign-engine-brain-tree.md	138,140	instruct	3,32,34	Retire CLI gameplay demo as acceptance example. Keep sourced retreat regression.
+design/encounters-brain-tree.md	37,38,126,153,321,383,479	instruct	3,6,8	Retire BellQuest and WolfDuel rule ownership, keep legal turn requirements and state migration.
+design/characters-brain-tree.md	226,279	instruct	3,8	Retain old save decode tests only. Remove current WolfDuel and BellQuest coupling.
+tests/expedition.sh	5,6,7,8	assert	3,32,34	Separate archived journey comparison from shared gameplay acceptance. Replace standalone demo execution.
+tests/area-lib.cjs	3,4,5,6	example	3,32	Retire executable assembly of legacy actor, movement and storage. Keep disposable synthetic fixtures.
+tests/dm-host.cjs	3	example	3,32	Use current action API in mocks. Preserve host verification.
+tests/dm-journal.cjs	3	example	3,8	Use migration-only legacy records. Preserve replay and refusal cases.
+campaign/catalog66/README.md	3,7,13,19,21,25,27,31	instruct	2,3,8,13,32	Supersede separate reducer guidance and automatic folder inclusion. Keep data-only validation, id and slot compatibility.
+campaign/content-packs/OPERATIONS.md	6,7,10	instruct	3,7,8,32	Retire pilot authorization as gameplay path. Retain independent data approval, download, retention and migration controls.
+campaign/forge63/compile/README.md	13,14,28	instruct	3,13,17	Do not drop combat details to fit reader limits. Keep reachability and structural validation, reject unavailable mechanics explicitly.
+campaign/playtesting70/README.md	6,10,12,14,18	example	16,17,31,34	Retain explicit sampling limits. Avoid using one goal or sampled paths as acceptance of a full campaign.
+campaign/compiler64/gameplay67.md	5,33,37,56	example	3,13,17	Retain declarative data examples. Identify actor and writer limitations and require common capability checks.
+evidence/production/campaign-runtime64/receipt.md	1,3,5	history	3,29,34	Preserve desktop experiment results. Explicitly supersede claim of unified gameplay because injection and alternate runtime do not prove it.
+campaign/offline/release/stage.cjs	15,32,49,52,53,58,64	instruct	3,7,8,22	Inventory every inherited desktop executable and deployed path substitution. Reject stale modules even on warm copy. Preserve prior save readers.
+campaign/offline/build-worker.cjs	9,10,14	example	3,7,8	Keep worker isolation. Verify bundled writer against the same owner proof as foreground and host.
+android/push.py	163,174,194,232,250,282,288	instruct	8,32,34	Retire historical direct transfer and alternate host bridge. Keep verification separate.
+draft/rebuild02/android/push.py	130,141,173,196,224	instruct	8,32,34	Retire earlier transfer implementation in draft. Preserve non-delivery checks.
+draft/rebuild02/android/release.sh	22	instruct	8,32,34	Remove obsolete direct delivery caller from draft.
+campaign/offline/release/unit.cjs	31,34,38,42,45,48,49,50,51,52	instruct	3,8,22,34	Disable unverified unit writes and rollback activation pending exact proof. Keep ownership and target checks.
+campaign/offline/release/README.md	38,41,42,43,44,49,52,53,54,55	instruct	3,8,22,34	Retire unchecked selection and rollback examples while retaining idle, identity and pending-save precautions.
+campaign/zero44.md	9,10	instruct	3,8,22,34	Retire stale deployment advice. Preserve original identity and credential safeguards.
+tests/review64.cjs	1,11,38,39,40	assert	3,29,34	Limit trace consistency claim. No screenshot, shared gameplay or packaged proof implied.
+tests/world73-pugilist.cjs	132	assert	2,3,17	Remove required club omissions. Keep actual club action, cost, legal target, replay and recovery checks.
+tests/world73-party.cjs	79	assert	2,3,17	Remove required Shield omission. Preserve unprepared denial and resource assertions.
+tests/world75-house.cjs	35,37,38,42,48,49	assert	3,5,8	Separate active award decisions, split-party state and defeat from a generic premature refusal.
+tests/world75-journey.cjs	95,100,104	assert	3,5,8	Retire hidden initial departure requirement. Preserve ongoing award guard.
+tests/world73-accept.cjs	62,64,67,68	assert	3,17,34	Keep selected checks. Avoid reporting the entire game accepted.
+tests/overnight-packs-field.cjs	58,65,70,73,75	assert	3,7,32	Retire separate remote party and step movement expectations, retain grant and download checks.
+design/production/world73.md	75,76,77,78,79,86,122	instruct	2,3,17,34	Retire direct recommendation to accept an imported game through the narrow suite.
+evidence/production/campaign-runtime64/operator/receipt.md	28,34,36,39	instruct	3,32,34	Retire local restart recipe as an acceptance path. Retain results.
+evidence/production/campaign-runtime64/client/receipt.md	3,5,11	history	3,32,34	Preserve stated limitations. Scope the launch link to the old experiment.
+evidence/production/campaign-loader66/receipt.md	5,13,21	history	3,13,34	Keep proven catalog and transfer results. They cannot approve multiple gameplay owners.
+evidence/production/world73/receipt.md	1,3	history	3,17,34	Retain measured results. Selected actions cannot prove full parity.
+evidence/production/world75/receipt.md	1,7	history	3,5,17	Retain previous successful completion. One-way journey cannot prove unresolved return.

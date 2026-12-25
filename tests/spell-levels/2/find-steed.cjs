@@ -1,0 +1,21 @@
+'use strict';
+const h=require('../../../campaign/spell-levels/2/find-steed.cjs');
+const {site,commit,assert,cold,sha,view,point}=require('../../dm-spell-ceremony.cjs');
+const {admit,event}=require('../../dm-spell-called.cjs');
+const f=site(h,'hero',2),{s,a,q,actor}=f;
+s.steedBonds={[actor]:null};s.units[actor].languages=['common'];s.summonSheets={};
+q.point=point(1);
+Object.assign(a,{position:q.point,language:'common',spirit:'celestial',bondsReviewed:true,
+  clearance:true,templatesApproved:true,contactFree:true,subjects:[],roster:[]});
+admit(f,'companion',{species:'pony',type:'beast',int:2,languages:[]});
+const out=commit(f),g=out.calls[0];
+assert.equal(out.clock,600);
+assert.equal(out.units.companion.scores.int,6);
+assert.equal(out.casters[actor].pools['slot-2'].remaining,s.casters[actor].pools['slot-2'].remaining-1);
+const away=h.finishGroup(out,event(out,g,{cause:'dismiss',gearClear:true,dismounted:true}));
+assert(away.steedBonds[actor].absent&&!away.units.companion);
+const mounted=cold(out);mounted.units.companion.rider=actor;
+const e=event(mounted,g,{shareable:true,singleSelf:true,targets:[actor],accepted:true});
+assert.equal(h.partner(mounted,e),'companion');assert.throws(()=>h.partner(out,e));
+s.steedBonds[actor]={active:true};assert.throws(()=>f.engine.quote(s,q));
+console.log(JSON.stringify({id:h.id,outputs:[{actor,rank:q.rank,context:s.context,digest:sha(out)}]}));

@@ -1,0 +1,296 @@
+{
+  "actor": {
+    "pageId": 999702948,
+    "body": "dc9e0707364ab4be5b28892bcaf69aab1d88228eded6cffc353c13671d319e9a",
+    "active": "c488f095c4d881c079016fa98c93a7706f5ed1707ccb09400eb65d1c9ac3c793",
+    "original": "9ee37e1d48fa993a4dffcafc181c6a976ea905d6189f1ac32f037e35245ba1a8",
+    "index": "3c743802aa2dc85c981f23b1a1950d276c57a9b04069ec046aae1243b8da8c9d"
+  },
+  "alert": {
+    "pageId": 999702951,
+    "body": "d25d69a8beff0917772143f89e8c34974a719e1dd8b80a126ad267a1345d76d0",
+    "active": "d25d69a8beff0917772143f89e8c34974a719e1dd8b80a126ad267a1345d76d0",
+    "original": null,
+    "index": "a496fa1496695363af45d55498da088933ba73a4fc182960db1791dee011b5a3"
+  },
+  "athlete": {
+    "pageId": 999702957,
+    "body": "b7f8717eb23dbe49863262142c0ebf227570422c64832905a6edfd9e5b97d8fd",
+    "active": "6db80f47ecb6a5fb25a08074f6848ac714873f86c57c37ee740f831ea8bce553",
+    "original": "0361963a5357f1ba965ad3e6d0c5e263f4a920e1853ff242a78eb38810d790b6",
+    "index": "ba865385d6d76b4e654f13361a0df17f2a50748e006e2d0cfa075e255fa08f11"
+  },
+  "charger": {
+    "pageId": 999702963,
+    "body": "a3b4e99508d4a87dd4f4bc94fefc63a3c3898c6052aa1beb9a67c2592bfceae3",
+    "active": "425aa29454e964c7b83514b535a29e4207f75c3f6e4ffb2adaf35cf5b1047487",
+    "original": "cfeb6bbc4e9863a0947e4da40b8a990b5d0e08cb02c46d15164bba9a0a17aedb",
+    "index": "0c8af31f4799a4dd96e0acbc9cc41b2508c0d05268af14cac7f66061f4db294f"
+  },
+  "crossbow-expert": {
+    "pageId": 999702964,
+    "body": "31abca8a03d1e8631041d073d58ea4860aa93ccd88335f67468699ef9c103e32",
+    "active": "31abca8a03d1e8631041d073d58ea4860aa93ccd88335f67468699ef9c103e32",
+    "original": null,
+    "index": "736be9bb44fe4d04b0a62927a3ca6dda12546f5fa508712535a986d6cec6fe6c"
+  },
+  "defensive-duelist": {
+    "pageId": 999702966,
+    "body": "13f9a2edec32e23cd2807a6cf5357095f4663e411da2fdfcb5ecc60ca6b07be1",
+    "active": "13f9a2edec32e23cd2807a6cf5357095f4663e411da2fdfcb5ecc60ca6b07be1",
+    "original": null,
+    "index": "5307af73583741f4ece8e5f2b79db890a3a32b9dff028c5c3839c6e91fd84fac"
+  },
+  "dual-wielder": {
+    "pageId": 999702971,
+    "body": "8aebcfedbd569a08054aa1c65bcb23e13ad13e5893b04bf51d5fa649abbd74a9",
+    "active": "8aebcfedbd569a08054aa1c65bcb23e13ad13e5893b04bf51d5fa649abbd74a9",
+    "original": null,
+    "index": "1c9aa87628cdda0c1dc64566d044195dd9ce4d243ef0c08a75129b2969cdb698"
+  },
+  "dungeon-delver": {
+    "pageId": 999702972,
+    "body": "cba6190960cccf54a34119ee0f5f864b783d467bdb8ee9369a6505448e6d73bb",
+    "active": "a317f9a8a4d3f6f9b8b00d5fbdf1af36ae65dd9181856b2a10f0ad72cc4d6012",
+    "original": "a32857dfd9d3c9ecf0085a3aed7a0f39ef9017de45ee35e321b272750f7882f3",
+    "index": "a723490619bce2d9489c73694139fb49c9ebb9f354f3243601844c5b5a1105ea"
+  },
+  "durable": {
+    "pageId": 999702974,
+    "body": "9dcfa4d37947d3aa0f9dd2179e2e998646c4f279ad10e7dd7bfc6bc60a481737",
+    "active": "4285fa4a6ac7e89c22cc5c669a4b24acbd2b5720c0512969fff6d57bc272360c",
+    "original": "ca162f675a011ce26a0b3fd657f400893bef0b1282b11778eaa02f0884db93d8",
+    "index": "52cf6e1e6d1f26f222149078a6e93d83278bb11126c76b2ef05a1acc77990c57"
+  },
+  "elemental-adept": {
+    "pageId": 999702977,
+    "body": "4b137235a4ae3ddb2c233d917faba8117644e8a7b70801830f38a8b1b0cbcec2",
+    "active": "a97e4e8d4025a17685be7a03086389076ee264e42f09e148e77411454e30ddbb",
+    "original": "9d1f3e14605f96606bb08b35669dcad29ed4c498340b9fa12b2e192464549b07",
+    "index": "a66a893cf276090db93e7d1a9408977ef326990b8576d9b6b0f5ed9976c4ff70"
+  },
+  "grappler": {
+    "pageId": 999703018,
+    "body": "18987abc68308a7e66bddcaa6598577f9b29fc29025e836f7c858fafd67087fd",
+    "active": "b4a2421a861a98ea3466bd62ff6df18696f23666bebae288d21705506374d074",
+    "original": "f3cb150f466e63016d55ec87f26bb1c6201a783828acf06203a66640bbb6eb00",
+    "index": "cc8ca11fb47804e4c0523c9d2aefd3772eb14fbb375d47882e8abfce16406302"
+  },
+  "great-weapon-master": {
+    "pageId": 999703024,
+    "body": "68596148d7eb4c061fb64b490f4b4510fa5746b510f95c0e88ff563ab5a938e0",
+    "active": "68596148d7eb4c061fb64b490f4b4510fa5746b510f95c0e88ff563ab5a938e0",
+    "original": null,
+    "index": "b1f2e417c3f49d75bfb4188858cb60c502fe1a8154b7d549d18f2daccb27bde4"
+  },
+  "healer": {
+    "pageId": 999703027,
+    "body": "7cd6da2bb8a76dd2ed7f542df8441f227e1d40853c3fe7dee4512abbd915a0e3",
+    "active": "7cd6da2bb8a76dd2ed7f542df8441f227e1d40853c3fe7dee4512abbd915a0e3",
+    "original": null,
+    "index": "d6065619f4fd34f72ab81324c98d57f7b3cf8532be1fdff60289bea923b6928f"
+  },
+  "heavily-armored": {
+    "pageId": 999703030,
+    "body": "ab88a201974c0aad1579a144ed1f99c6718f3a11e96f2cd774b54e8631804213",
+    "active": "ab88a201974c0aad1579a144ed1f99c6718f3a11e96f2cd774b54e8631804213",
+    "original": null,
+    "index": "eb3df28c311805b72bb9250db953f63cb69b88fb1e9054a42184b2d3e85fa8c7"
+  },
+  "heavy-armor-master": {
+    "pageId": 999703033,
+    "body": "85036972c0b748b2df60f895c09286f2967c2ea76919865976fdfbef354e9405",
+    "active": "85036972c0b748b2df60f895c09286f2967c2ea76919865976fdfbef354e9405",
+    "original": null,
+    "index": "1c06db3f85b2437ed3ef98fda63dc4ae7c0f4488541d966d6bd71ec17162e9e5"
+  },
+  "inspiring-leader": {
+    "pageId": 999703066,
+    "body": "c7cf78c43968256e9b8bb92e4dee0839ae00edba0d4d3082da83585f8034f491",
+    "active": "c7cf78c43968256e9b8bb92e4dee0839ae00edba0d4d3082da83585f8034f491",
+    "original": null,
+    "index": "d97c7eb4598964d2b67b9613fef0ba50aa128d1f9dda04aebe12607a81cc011c"
+  },
+  "keen-mind": {
+    "pageId": 999703113,
+    "body": "e83b71772bc151d9aba2b0dd7afe1ad5c3cc608497b9da067327ee3de856a774",
+    "active": "e83b71772bc151d9aba2b0dd7afe1ad5c3cc608497b9da067327ee3de856a774",
+    "original": null,
+    "index": "e28a5e608f398dcbd4e77410929f1a9d6afdaeebb07e4df95a10b0653810f5b8"
+  },
+  "lightly-armored": {
+    "pageId": 999703117,
+    "body": "e5eb025c24a23aead9c1483764cf822c24af64868512aaffa26ff163d7b3f007",
+    "active": "3ffdacb14d30bbfdeffb5c2276b17b52b71607d0f3cc173dd446df5dc0529129",
+    "original": "12a7b0862a498c8c5cbb046a2eeae133d265d9b97a944a23d1cb5c83fefa1040",
+    "index": "3e11022bfe8ebbfe8486527db91e34c88270c6c7b154ceaf84414f1f14bc4199"
+  },
+  "linguist": {
+    "pageId": 999703124,
+    "body": "6978ae1249c6aa266ac97b47bfb7fc8991ee58bf52a6e57514fcadb8c385be98",
+    "active": "2305c0405a3b9a0c0107431ea35581d1746cd66c12faa0bf938f4b6bcc809cdd",
+    "original": "d958f1e0245aded909650bd18003cd19d6e81f5ed30b264c5e2cc8318a0cbe7f",
+    "index": "aeb6ae708a8f4b35f7fa0b48d0c1050ca27261fda20349ed737333e9531623af"
+  },
+  "lucky": {
+    "pageId": 999703126,
+    "body": "95aeae1e2ca05058df4ff048eee7ffa67b5b70be9df38548a6563f171a0ec4a2",
+    "active": "95aeae1e2ca05058df4ff048eee7ffa67b5b70be9df38548a6563f171a0ec4a2",
+    "original": null,
+    "index": "79f290b56ad5d426aa31e1b4a99e8306a4de51da2dda23819c942593720fa965"
+  },
+  "mage-slayer": {
+    "pageId": 999703127,
+    "body": "ef66ebf772b83bea310949d1c4dc8a6812004344a927104b00794448e81e5b79",
+    "active": "ef66ebf772b83bea310949d1c4dc8a6812004344a927104b00794448e81e5b79",
+    "original": null,
+    "index": "271fff173893a96f37d4b94a74245038f0265f27cb222e1f9d8325a775ce3685"
+  },
+  "magic-initiate": {
+    "pageId": 999703132,
+    "body": "056da9b6f146184feec68a1d58940d58419e4c0e5b552777ce5c66566a605aad",
+    "active": "6df49d5e60b658ad666abdc44771eab5a6c55719bd8047d7daae1bc661ed3a24",
+    "original": "b9b7d95e2607ef806ea676027040a416beee095cbf24ef02ae6cc80d58032957",
+    "index": "518588ddd5f118779dde4037cb9287e986e7783612f845069e26847f04fdb750"
+  },
+  "martial-adept": {
+    "pageId": 999703134,
+    "body": "2fc72d5424f2068a1b3ccdb013a39ad41f003200ca8b05aa3c9b614ebd1bcef8",
+    "active": "2db9d33848db02cf434b69dd3a341a4a08308ee0a572ad4fa8cdc13acf686082",
+    "original": "d02b7b34b72c6f03ac16ab23c6f0134b505472ab4e727a7c87703931b5440006",
+    "index": "a88daccd8f6a298459dd9580644218e308c620821579b1985e22ef07bb789563"
+  },
+  "medium-armor-master": {
+    "pageId": 999703140,
+    "body": "00b3654b238d2d5d81559135848060884b956e3d6803c4b56e48fafd0c3f2858",
+    "active": "9549d929720a61e45528627b2fb8b798de8ee10722d1c1f17a2913a73286b2ba",
+    "original": "f9cfba3ed1d19d0cb9d8459124e228e646bed08e10d08497a69c6e72978dd71f",
+    "index": "d67e88966b5fd760030172612e477e3e6acb8db75c64de215a58f63de34518cb"
+  },
+  "mobile": {
+    "pageId": 999703147,
+    "body": "349f5b727c17fcfe2f8b3a204c2c1ef08e2d82156d63ba0af6d47fb66215851d",
+    "active": "349f5b727c17fcfe2f8b3a204c2c1ef08e2d82156d63ba0af6d47fb66215851d",
+    "original": null,
+    "index": "c68d05aafd141e8896e14d815d70ec0a68dcfbfdd3c235614da44cd1d254408b"
+  },
+  "moderately-armored": {
+    "pageId": 999703150,
+    "body": "596017bd9fd9bdeb29c31862c308a3ad71e25ae7b3a7a8843747cfb6b5eefab4",
+    "active": "596017bd9fd9bdeb29c31862c308a3ad71e25ae7b3a7a8843747cfb6b5eefab4",
+    "original": null,
+    "index": "3c2d94a0b3861e8b2725d64a108db95c41e446942e6141e935b2cb15e378bc64"
+  },
+  "mounted-combatant": {
+    "pageId": 999703151,
+    "body": "0bbc741d663b7ddf82abf0f1770ad760ba00a9982a22a827f3f79377b41ec43f",
+    "active": "25131d14e77105179be1fee70d8ba96bdad71aa751fe6b722caeda6f6a6d081c",
+    "original": "9c5c09c90b22dc5a89e49a8e592c8775ba146b56a9d85b54a3de45ad2a6acfb6",
+    "index": "ae83251acfa99ff5da8701fb74f4a9ce4002342722d5cc4562130052f46ed298"
+  },
+  "observant": {
+    "pageId": 999703159,
+    "body": "6210faccdb74b72405a5a1f64f4faf4cd0585b2e0709dbb45806a1d5e07a33a3",
+    "active": "6210faccdb74b72405a5a1f64f4faf4cd0585b2e0709dbb45806a1d5e07a33a3",
+    "original": null,
+    "index": "2e647aee8160f57791bc9aa38806660a435d02d8f2fe8c7898399c984aba4610"
+  },
+  "polearm-master": {
+    "pageId": 999703206,
+    "body": "a53b7a51faeafae45835c76fc5856dcb3fd1d1845bf2b8eb32a617f35ac59efa",
+    "active": "a53b7a51faeafae45835c76fc5856dcb3fd1d1845bf2b8eb32a617f35ac59efa",
+    "original": null,
+    "index": "7b813583e5188f7631da3adc048ab110d10637df02f81581bc4bce8b1438394c"
+  },
+  "resilient": {
+    "pageId": 999703210,
+    "body": "b27c318b7a9ce51d23faac4ea9b4a21cfee96c908b6d0e8ff5d2f7ebde795074",
+    "active": "b27c318b7a9ce51d23faac4ea9b4a21cfee96c908b6d0e8ff5d2f7ebde795074",
+    "original": null,
+    "index": "36e014d53ea302ba18e09eecce87460a3bd805999f25505949437b3a0a8abf27"
+  },
+  "ritual-caster": {
+    "pageId": 999703214,
+    "body": "3acdd0e3cf766d8be5569c92f47430a8a7e0ed0d80c146cf01c4112657abef58",
+    "active": "3acdd0e3cf766d8be5569c92f47430a8a7e0ed0d80c146cf01c4112657abef58",
+    "original": null,
+    "index": "53027c03fdd19fbf7394d3547208027ac230e7174c5a1bfa180d59b31e379246"
+  },
+  "savage-attacker": {
+    "pageId": 999703220,
+    "body": "58ea92a952e667f776314a665aaf7d35f12358269fca23a71e84a1ed1f1c537d",
+    "active": "1e7b5bb84b0c53c739f9d1654800dbd1364c847a540b57689c754909e2eb6add",
+    "original": "cb4ba896d9fb6c3e7baefff9c8da88af9331447fa3b59242c0f52c357cae86da",
+    "index": "5c8dc415b617baa28513e27e83a0bef61d4c9cefe84f49b6ea7c0f58ae1223a8"
+  },
+  "sentinel": {
+    "pageId": 999703222,
+    "body": "939c74776732f915b2aa8618bae47ee9b23078894ad0e6a4519a155665a2b555",
+    "active": "488b484a97488743a66722e250da2d9cf832c1d093b2f687e6bd0664188d7c1d",
+    "original": "31a566a5189d0934f79e59cebd96c812dc58aee87ccaf4b9bfa147680df355a0",
+    "index": "5a5b30721b869a1486ed336476e3fedc0b2b95940825a183a8f03c89dfd4185b"
+  },
+  "sharpshooter": {
+    "pageId": 999703223,
+    "body": "fecf42cd3188b72588901a0e17efe711517025a9ea037a681bfd0eb48f76e809",
+    "active": "fecf42cd3188b72588901a0e17efe711517025a9ea037a681bfd0eb48f76e809",
+    "original": null,
+    "index": "389b04f3aae0cd35c628f32f75d148bead9650f62e791d38c33006b5a1d6b981"
+  },
+  "shield-master": {
+    "pageId": 999703224,
+    "body": "816fa49c419f80c17aefacd9ed666ed0fb0d601fd629daa75d68ba854e47f57f",
+    "active": "816fa49c419f80c17aefacd9ed666ed0fb0d601fd629daa75d68ba854e47f57f",
+    "original": null,
+    "index": "1a6a7119eb1262077752d82e974eaae94f9e31c07e5c39d3c799da377490b70f"
+  },
+  "skilled": {
+    "pageId": 999703231,
+    "body": "550d0742125a884019c33713952ddf2c1d9034b171d8d10d8bb4dd20dd0ab0a8",
+    "active": "550d0742125a884019c33713952ddf2c1d9034b171d8d10d8bb4dd20dd0ab0a8",
+    "original": null,
+    "index": "24cf553bb770e3c249cd710974a896e96bb493732429e3a685d7a3b3bb895e36"
+  },
+  "skulker": {
+    "pageId": 999703233,
+    "body": "40f0923ded0bd6270fd4e08e3cc43a4bb1feb3545f757b59b5565c67f5f343b6",
+    "active": "04cbc0111582735442a7f14f326fe19a2f79352447d9b0df6e94f61292f715fe",
+    "original": "851cdebd83ea78643d20523403180a24fbfef67a637da3045b072f313f5a8f8d",
+    "index": "6e7fe73c73ebe25dfae494d95ff3173f6ae39eafc14113a357a1033a6ec28d6a"
+  },
+  "spell-sniper": {
+    "pageId": 999703274,
+    "body": "bad5541cb9e76837ad2389e59bcefa09f89e03542a9e007b0782dd3b80d472d4",
+    "active": "c6c76cebb51e6b974003359ab39a3d173e6e76062356ff5909db19e326707b06",
+    "original": "53cb60756153b0d514ac29df853246ae61c982d96fa5b7a665f28346ec6f7c08",
+    "index": "0c4ffe2397d4144bf4832b8615108c8b3c277cbc6f2e0982c1f6c36bbb9abde2"
+  },
+  "tavern-brawler": {
+    "pageId": 999703282,
+    "body": "2f5a8873f9e951dbd8490d0717c3b611658a64f20fa87d6caa2d6c11bb6e6cf5",
+    "active": "712622a7300b82fa8ee126c67721c1a38f870630497a63038568d2283a6f4aaf",
+    "original": "aa0bc920e928e6a29a97cdd0db908f7b15d80bb6b6cd56f7171385a155cdb63a",
+    "index": "7f2e5e1c0355cff4aa662358b69b16f5b3d6b3d585478473d72f94bd7889c4aa"
+  },
+  "tough": {
+    "pageId": 999703289,
+    "body": "6d13dec4ce3782aff207cf3989054a0a70a1eae19b3a043bf959feb4ce2544ea",
+    "active": "6d13dec4ce3782aff207cf3989054a0a70a1eae19b3a043bf959feb4ce2544ea",
+    "original": null,
+    "index": "84f317499aab10133226518b19afae2c534710983211437cfed5c4fad26678d5"
+  },
+  "war-caster": {
+    "pageId": 999703293,
+    "body": "05b26619a6bd23edeb745383dfb8ff6411136ed19675e4c14855cb519c2f264e",
+    "active": "05b26619a6bd23edeb745383dfb8ff6411136ed19675e4c14855cb519c2f264e",
+    "original": null,
+    "index": "55317d4bfd8fd16d1fcd47d8310899a2990aa0f1add735d1056d505c644d0296"
+  },
+  "weapon-master": {
+    "pageId": 999703297,
+    "body": "e36bd669679e6a1fcd8e728d0c17ad20201bc60f72854e6531ea9c68bf7e896c",
+    "active": "bd58a0018173984899020159164253fd519f1cf69c3f2f9ca323173749e07af5",
+    "original": "76aa2d27687aa60e17505fd5bddf225f85239cc078f740a8b0449a29747652ec",
+    "index": "f017f0400e7e58ac0e27a418aa9e7e0dbeff6c0d4fab5f47c3e3f8d92a974da4"
+  }
+}

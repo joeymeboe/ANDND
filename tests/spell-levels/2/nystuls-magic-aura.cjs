@@ -1,0 +1,14 @@
+'use strict';
+const {fixture,paid}=require('./arcane-lock.cjs');
+const {assert}=require('../../dm-spell-ceremony.cjs');
+const {advance}=require('../../../campaign/spell-engine/links.cjs');
+const h=require('../../../campaign/spell-levels/2/nystuls-magic-aura.cjs');
+const f=fixture(h);
+Object.assign(f.a,{historyReviewed:true,day:5,magical:false,aura:'conjuration',mask:null});
+const out=paid(f,n=>n.localChoice.aura='evocation');
+const fact={kind:'magic',permitted:true,id:'door',magical:false,school:null};
+assert.throws(()=>h.detect(out,{...fact,permitted:false}));
+assert.equal(h.detect(out,fact).school,'conjuration');
+assert.deepEqual(h.detect(advance(out,86400),fact),fact);
+assert.deepEqual(out.units.door,f.s.units.door);
+console.log('Magic Aura · authorized school only, unchanged object and original reading after 24 hours.');

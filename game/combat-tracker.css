@@ -1,0 +1,141 @@
+/* Initiative has its own alignment. Its flex parent reserves the remaining
+   height for the encounter, including when a reaction interrupts a turn. */
+.ct-tracker{
+  --ct-gold:#ffda8c;--ct-cream:#fff1d3;--ct-mint:#a6ffe2;
+  --ct-face:clamp(32px,10.4vw,42px);
+  width:100%;min-width:0;padding:8px clamp(9px,3.7vw,18px) 14px;
+  background:linear-gradient(#081721,#081721f2 70%,#08172100);
+  color:var(--ct-cream);text-shadow:0 1px 3px #0009;
+}
+.ct-tracker .ct-top{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:9px;white-space:nowrap;min-width:0;
+  font:690 1.07em/1.18 var(--face);letter-spacing:.015em;
+}
+.ct-top h1.ct-place{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;
+  margin:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;
+}
+.ct-round{flex:none;font-size:.93em;font-variant-numeric:tabular-nums}
+.ct-rule{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  margin:7px -2px 9px;min-height:1px;
+  background:linear-gradient(90deg,#c6a369,#e6c68f,#c6a369) center/100% 1px no-repeat;
+}
+.ct-rule::before,.ct-rule::after{
+  content:"";position:absolute;width:4px;height:4px;
+  background:#dbb778;transform:rotate(45deg);
+}
+.ct-rule::before{left:0}
+.ct-rule::after{right:0}
+.ct-rule:has(.ct-decision){margin-top:3px;margin-bottom:5px}
+.ct-rule .ct-decision{
+  background:#081721;padding:0 9px;color:var(--ct-mint);max-width:95%;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  font:700 .82em/1.25 system-ui,sans-serif;
+}
+.ct-order{
+  display:flex;align-items:center;gap:clamp(3px,1.35vw,7px);
+  margin-inline:auto;max-width:650px;
+}
+.ct-next{
+  flex:none;display:block;width:8px;height:8px;
+  transform:translateX(-1px) rotate(45deg);
+  border:solid var(--ct-cream);border-width:1.8px 1.8px 0 0;
+}
+.ct-order button.ct-card{
+  position:relative;flex:1 1 0;min-width:0;min-height:48px;
+  align-self:stretch;display:flex;align-items:center;justify-content:flex-start;
+  gap:6px;margin:0;padding:2px 7px 2px 2px;
+  border:1.5px solid #318b83;border-radius:7px;
+  background:linear-gradient(148deg,#193e43,#0d252d);
+  color:var(--ct-cream);box-shadow:inset 0 1px 1px #e4fffd18,0 3px 8px #0005;
+  text-align:left;font:680 1em/1.14 var(--face);text-shadow:inherit;
+}
+.ct-order button.ct-enemy{
+  background:linear-gradient(148deg,#4b3033,#211c26);border-color:#cd615b;
+}
+.ct-face{
+  width:var(--ct-face);height:var(--ct-face);display:grid;place-items:center;
+  border:1px solid #5bb7ad77;border-radius:5px;overflow:hidden;flex:none;
+  background:radial-gradient(ellipse at 40% 22%,#4e7a8b,#192e4b);
+}
+.ct-enemy .ct-face{
+  background:radial-gradient(ellipse at 40% 22%,#8a6662,#331f29);border-color:#db817b80;
+}
+.ct-order .ct-card .ct-face :is(img,svg){
+  display:block;object-fit:cover;width:100%;height:100%;
+}
+.ct-text{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.ct-text .ct-name{overflow:hidden;white-space:nowrap;font-size:.9em;text-overflow:ellipsis}
+.ct-text .ct-status{
+  font:640 .78em/1.1 system-ui,sans-serif;color:#ffd8ac;
+}
+.ct-hp,.ct-fill{display:block;overflow:hidden;border-radius:5px}
+.ct-hp{height:6px;background:#081518;box-shadow:0 1px 1px #ffffff21,0 -1px 2px #0009}
+.ct-fill{height:100%;background:linear-gradient(#9ee8bd,#51be94);box-shadow:inset 0 1px #d7ffdf85}
+
+/* A gold pointer always belongs to initiative. Selection marks the
+   portrait with distinct white corners, even on the current turn. */
+.ct-order button.ct-card[aria-current=true]{
+  border-color:#ffe8ab;box-shadow:0 0 0 1px #edb955,inset 0 0 0 1px #eabe72,0 4px 9px #0009;
+}
+.ct-card[aria-current=true]::after{
+  content:"";position:absolute;top:calc(100% + 5px);left:calc(50% - 8px);
+  width:16px;height:9px;background:linear-gradient(#ffebae,#eba443);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.ct-order button.ct-card[aria-pressed=true]{background:linear-gradient(130deg,#226063,#11424b)}
+.ct-order button.ct-enemy[aria-pressed=true]{background:linear-gradient(130deg,#773f39,#412331)}
+.ct-card[aria-pressed=true] .ct-face{position:relative}
+.ct-card[aria-pressed=true] .ct-face::after{
+  --mark:linear-gradient(#fff6d4,#fff6d4);
+  content:"";position:absolute;inset:0;
+  background:
+    var(--mark) left top,var(--mark) right top,var(--mark) left bottom,var(--mark) right bottom,
+    var(--mark) left top,var(--mark) right top,var(--mark) left bottom,var(--mark) right bottom;
+  background-size:9px 2px,9px 2px,9px 2px,9px 2px,2px 9px,2px 9px,2px 9px,2px 9px;
+  background-repeat:no-repeat;filter:drop-shadow(0 1px 1px #080f15);
+}
+.ct-order button.ct-card:focus-visible{outline:2px solid var(--ct-mint);outline-offset:2px}
+@media(max-width:365px){
+  .ct-tracker{--ct-face:32px;padding-inline:9px}
+  .ct-tracker .ct-top{font-size:.98em}
+  .ct-order{gap:4px}
+  .ct-order button.ct-card{padding-right:3px;gap:3px}
+  .ct-text .ct-name{font-size:.83em}
+  .ct-text .ct-status{font-size:.73em}
+}
+/* Give large print the width of the card instead of shrinking it to fit
+   the narrow column beside a portrait. The full name remains accessible. */
+@media(max-width:430px){
+  .ar-large .ct-order button.ct-card{flex-direction:column;gap:2px;padding:3px}
+  .ar-large .ct-tracker{--ct-face:31px}
+  .ar-large .ct-text{width:100%;gap:4px;text-align:center}
+  .ar-large .ct-text .ct-name{font-size:.83em}
+  .ar-large .ct-rule{margin-block:5px 7px}
+}
+@media(max-height:440px) and (orientation:landscape){
+  .ct-tracker{--ct-face:36px;padding-block:4px 12px}
+  .ct-tracker .ct-top{font-size:.94em}
+  .ct-rule{margin-block:4px 6px}
+}
+.ct-tracker .ct-face{position:relative}
+.ct-face .ct-number{
+  position:absolute;right:1px;bottom:1px;background:#6a2030;color:#fff6e4;
+  border:1px solid #ff8f83;border-radius:50%;width:19px;height:19px;
+  display:grid;place-items:center;font:720 12px/1 system-ui,sans-serif
+}
+.ct-order.ct-many{
+  gap:3px;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;
+  margin:0 auto -11px;padding:2px 1px 11px;pointer-events:auto;touch-action:pan-x
+}
+.ct-order.ct-many button.ct-card{
+  flex:1 0 44px;min-width:44px;flex-direction:column;gap:2px;padding:3px;
+  --ct-face:32px
+}
+.ct-many .ct-text{width:100%;gap:3px;text-align:center}
+.ct-many .ct-text .ct-name{font-size:.78em}
+@media(max-width:360px){
+  .ct-order.ct-many{margin-inline:-8px;gap:1px}
+}

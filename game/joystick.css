@@ -1,0 +1,25 @@
+#joystick{
+  position:fixed;z-index:7;touch-action:none;user-select:none;-webkit-user-select:none;
+  left:20px;bottom:148px;width:clamp(96px,27vw,120px);aspect-ratio:1;
+  border-radius:50%;display:grid;place-items:center;cursor:grab;
+  background:radial-gradient(closest-side,#07141db3 62%,#132836bf 64% 87%,#071622bf 89%);
+  box-shadow:inset 0 0 0 1px #f4d395cc,0 3px 9px #0209125e;
+}
+#joystick::after{
+  content:'';position:absolute;inset:5%;pointer-events:none;
+  background:#fae4b4;opacity:.8;
+  clip-path:polygon(50% 0,55% 6%,45% 6%,50% 0,50% 50%,100% 50%,94% 45%,94% 55%,100% 50%,50% 50%,50% 100%,55% 94%,45% 94%,50% 100%,50% 50%,0 50%,6% 45%,6% 55%,0 50%,50% 50%);
+}
+#joystick i{
+  width:42%;aspect-ratio:1;display:block;pointer-events:none;border-radius:50%;
+  border:1.5px solid #e9c795;background:linear-gradient(#46636a,#193544 67%,#142631);
+  box-shadow:inset 0 0 0 3px #102537,0 3px 5px #0009;
+}
+#joystick.held{cursor:grabbing;box-shadow:inset 0 0 0 1px var(--mint),0 0 12px #74c9ba5e}
+#joystick.held i{border-color:var(--mint)}
+@media(orientation:landscape){
+  #joystick{width:clamp(78px,25vh,110px);bottom:134px;left:19px}
+}
+@media(orientation:landscape) and (max-height:340px){
+  #joystick{width:78px;bottom:132px;left:15px}
+}

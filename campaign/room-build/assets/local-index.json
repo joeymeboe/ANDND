@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "units": "half-foot",
+  "authority": "measurements-only",
+  "models": [
+    {
+      "id": "local-bed",
+      "kind": "bed",
+      "support": "floor",
+      "note": "short stylized frame",
+      "triangles": 228,
+      "meshHash": "7b361cf5232c9e5321c0501016a88cbc2e9597994a76067584f8c2b29c53c33d",
+      "min": [
+        -4.15,
+        -3.22,
+        0
+      ],
+      "max": [
+        4.15,
+        3.85,
+        6.1
+      ],
+      "size": [
+        8.3,
+        7.07,
+        6.1
+      ],
+      "pivot": [
+        0,
+        0.315,
+        0
+      ],
+      "rawFront": [
+        0,
+        -1
+      ],
+      "normalizeTurns": 2,
+      "footprint": [
+        9,
+        8
+      ],
+      "height": 7,
+      "surfaces": []
+    },
+    {
+      "id": "local-cabinet",
+      "kind": "cabinet",
+      "support": "floor",
+      "note": "closed pair of doors",
+      "triangles": 108,
+      "meshHash": "6272f7c2deb52404fdf843e627152ea3f4f0f24408cbae8635c31decc006806b",
+      "min": [
+        -3.65,
+        -3.34,
+        0
+      ],
+      "max": [
+        3.65,
+        2.85,
+        10.11
+      ],
+      "size": [
+        7.3,
+        6.19,
+        10.11
+      ],
+      "pivot": [
+        0,
+        -0.245,
+        0
+      ],
+      "rawFront": [
+        0,
+        -1
+      ],
+      "normalizeTurns": 2,
+      "footprint": [
+        8,
+        7
+      ],
+      "height": 11,
+      "surfaces": []
+    },
+    {
+      "id": "local-chair",
+      "kind": "chair",
+      "support": "floor",
+      "note": "straight back",
+      "triangles": 216,
+      "meshHash": "318802c3dc8b02e49436af22c83b6583ade9d12d19a0dc359222c210a86b713d",
+      "min": [
+        -2.75,
+        -2.5,
+        0
+      ],
+      "max": [
+        2.75,
+        2.5,
+        7.6
+      ],
+      "size": [
+        5.5,
+        5,
+        7.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rawFront": [
+        0,
+        -1
+      ],
+      "normalizeTurns": 2,
+      "footprint": [
+        6,
+        5
+      ],
+      "height": 8,
+      "surfaces": []
+    },
+    {
+      "id": "local-desk",
+      "kind": "desk",
+      "support": "floor",
+      "note": "fixed paper and inkwell",
+      "triangles": 232,
+      "meshHash": "4317cb4f0ce14545fa92c79cf8dd740359294aa47fa6c57cb3f340f7031bbe1e",
+      "min": [
+        -4,
+        -3.2,
+        0
+      ],
+      "max": [
+        4,
+        3.2,
+        6.58
+      ],
+      "size": [
+        8,
+        6.4,
+        6.58
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rawFront": [
+        0,
+        -1
+      ],
+      "normalizeTurns": 2,
+      "footprint": [
+        8,
+        7
+      ],
+      "height": 7,
+      "surfaces": []
+    },
+    {
+      "id": "local-harp",
+      "kind": "harp",
+      "support": "floor",
+      "note": "two open sides",
+      "triangles": 474,
+      "meshHash": "c6bd1a607f8709d5ee2df5d2f2a4cfd4ad45131fd659899245162eec8b4bc72f",
+      "min": [
+        -3.75,
+        -1.5,
+        0
+      ],
+      "max": [
+        3.75,
+        1.5,
+        10.52
+      ],
+      "size": [
+        7.5,
+        3,
+        10.52
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rawFront": null,
+      "normalizeTurns": 0,
+      "footprint": [
+        8,
+        3
+      ],
+      "height": 11,
+      "surfaces": []
+    },
+    {
+      "id": "local-piano",
+      "kind": "piano",
+      "support": "floor",
+      "note": "keyboard silhouette only",
+      "triangles": 472,
+      "meshHash": "a3fc92a27003e831bb4485727683cc49224abf93a344e486f0b43d54220b0622",
+      "min": [
+        -3.92,
+        -3.48,
+        0
+      ],
+      "max": [
+        3.92,
+        4.27,
+        5.33
+      ],
+      "size": [
+        7.84,
+        7.75,
+        5.33
+      ],
+      "pivot": [
+        0,
+        0.395,
+        0
+      ],
+      "rawFront": [
+        0,
+        -1
+      ],
+      "normalizeTurns": 2,
+      "footprint": [
+        8,
+        8
+      ],
+      "height": 6,
+      "surfaces": []
+    },
+    {
+      "id": "local-stove",
+      "kind": "stove",
+      "support": "floor",
+      "note": "fixed pipe and burner",
+      "triangles": 252,
+      "meshHash": "7e1dd90152f3203aa29e9d21ec0adebbd735c211a6ebd4102fe14a83249f9e2b",
+      "min": [
+        -3.55,
+        -3.375,
+        0
+      ],
+      "max": [
+        3.55,
+        3.05,
+        10.65
+      ],
+      "size": [
+        7.1,
+        6.425,
+        10.65
+      ],
+      "pivot": [
+        0,
+        -0.1625,
+        0
+      ],
+      "rawFront": [
+        0,
+        -1
+      ],
+      "normalizeTurns": 2,
+      "footprint": [
+        8,
+        7
+      ],
+      "height": 11,
+      "surfaces": []
+    },
+    {
+      "id": "local-table",
+      "kind": "table",
+      "support": "floor",
+      "note": "fixed runner and settings",
+      "triangles": 192,
+      "meshHash": "ba766dd4cd6419248b482a8a590ddeb59c787862aba77cf2a26a0cc9104dcd5d",
+      "min": [
+        -4,
+        -3.2,
+        0
+      ],
+      "max": [
+        4,
+        3.2,
+        5.46
+      ],
+      "size": [
+        8,
+        6.4,
+        5.46
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rawFront": null,
+      "normalizeTurns": 0,
+      "footprint": [
+        8,
+        7
+      ],
+      "height": 6,
+      "surfaces": []
+    }
+  ]
+}

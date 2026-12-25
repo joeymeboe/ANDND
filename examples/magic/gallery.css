@@ -1,0 +1,65 @@
+@font-face{font-family:Cinzel;src:url(../../game/Cinzel.ttf) format('truetype');font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#eeebe2;--muted:#9cabb6;--gold:#e1b975;--edge:#343c46;color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 55% -35%,#233442 0,transparent 71%),#0c1017;color:var(--ink);font:15px/1.4 system-ui,sans-serif}
+main{max-width:1260px;width:93%;margin:auto;padding:clamp(20px,5vh,60px) 0}
+header,.tools,.heading,.transport,.options,footer,nav,#recipes,button,label{display:flex;align-items:center}
+header{gap:17px;flex-wrap:wrap;margin-bottom:30px}
+.seal{color:var(--gold);width:70px;height:70px}
+.eyebrow,.local,.heading>span{font-size:10px;letter-spacing:.2em;font-weight:650;text-transform:uppercase;color:var(--gold)}
+h1{font:500 clamp(26px,3.5vw,43px)/1.16 Cinzel,Georgia,serif;margin:2px 0 0;letter-spacing:.018em}
+.tools{margin-left:auto;gap:24px}
+label{gap:8px;font-size:14px;color:#d4d9de;cursor:pointer;white-space:nowrap}
+[hidden]{display:none!important}
+input[type=checkbox]{margin:0;accent-color:var(--gold);width:16px;height:16px;cursor:pointer}
+button,select{cursor:pointer;font:inherit;color:inherit;border-radius:5px;padding:9px 14px;background:transparent;border:1px solid transparent}
+button:hover,select:hover{background:#ffffff0c;color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #8ed5fa;outline-offset:3px}
+select{color:#e8e2d6;background-color:#121923;border-color:var(--edge);padding:8px 10px}
+option,optgroup{font:15px system-ui;background:#161f29;color:var(--ink)}
+#export{font-size:14px;color:var(--gold);border-color:#7d6747;gap:8px;min-height:42px}
+button svg{width:18px;height:18px}
+nav{border-block:1px solid var(--edge);padding:8px 0;margin-bottom:22px;gap:6px}
+#recipes{flex:1;gap:4px;flex-wrap:wrap;justify-content:space-between}
+#recipes button{color:#becad0;font-size:14px;font-weight:500;min-height:41px;justify-content:center;flex:auto}
+#recipes button[aria-pressed=true],#others.chosen{background:#e4bd7d16;color:#f8cc86;border-color:#ad8d5655}
+#others{font-size:14px}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{min-width:0;border:1px solid #45505b;border-radius:9px;overflow:hidden;background:#141c26;box-shadow:0 12px 30px #0002}
+.heading{padding:10px 17px;gap:10px;border-bottom:1px solid #303948}
+.heading>span{padding:1px 14px 1px 0;border-right:1px solid #404651;margin-right:4px;font-size:13px}
+.heading i{width:13px;height:13px;transform:rotate(45deg);border:1px solid #fff5;box-shadow:inset 3px 3px #fff2,inset -3px -3px #0001}
+.heading select{border:0;font:500 21px Cinzel,Georgia,serif;background-color:transparent;padding:4px 0}
+.heading small{font-size:12px;margin-left:auto;color:var(--muted);letter-spacing:.05em}
+canvas{display:block;width:100%;height:auto}
+.transport{gap:9px;margin:25px 0 18px;padding:6px 0 9px}
+.transport button{fill:currentColor;color:#c4cdd6;padding:9px}
+.transport #play{border-radius:50%;color:#181818;justify-content:center;width:44px;height:44px;flex-shrink:0;background:var(--gold)}
+.transport #play:hover{background:#ffdd9d}
+#stamp{width:85px;white-space:nowrap;text-align:center;color:#dce2e4;font:14px ui-monospace,monospace}
+#speed{font-size:14px}
+.timeline{position:relative;flex:1;min-width:0;margin:0 8px}
+#clock{display:block;cursor:ew-resize;margin:0;width:100%;accent-color:var(--gold)}
+#ticks{display:flex;position:absolute;top:22px;left:6px;right:6px;justify-content:space-between}
+#ticks button{font-size:11px;line-height:1;color:var(--muted);margin:0;padding:4px 0}
+#ticks button:hover{color:var(--gold)}
+.options{border-block:1px solid var(--edge);gap:clamp(12px,3vw,36px);padding:15px 0;flex-wrap:wrap}
+.options label:last-child{margin-left:auto}
+footer{gap:16px;color:var(--muted);margin-top:20px;justify-content:space-between;font-size:14px}
+.local{color:var(--muted);white-space:nowrap}
+@media(max-width:880px){
+  header{gap:12px;margin-bottom:18px}.seal{width:50px;height:50px}.tools{gap:12px}
+  nav{flex-wrap:wrap}#recipes{display:contents}#recipes button{padding:6px 10px}
+  .heading{padding:8px 11px}#pair{gap:10px}.heading select{font-size:17px}.heading small{font-size:10px}
+}
+@media(max-width:680px){
+  main{width:94%;padding:16px 0}.tools{width:100%;justify-content:space-between}
+  #pair{grid-template-columns:1fr}header{margin-bottom:11px}.local{display:none}
+  nav{gap:1px;margin-bottom:12px;padding:4px 0}#recipes button{font-size:13px;min-height:34px;padding:4px 8px}
+  label,#export,#others{font-size:12px}#export,#others{padding:6px 8px}
+  .heading{padding:4px 12px}.heading select{min-height:36px}
+  .transport{gap:2px;margin:10px 0 13px;padding:0 0 17px}.transport button{padding:5px}
+  .transport #play{width:34px;height:34px}#speed{padding:6px 3px}#stamp{width:56px;font-size:11px}
+  #ticks button:nth-child(even){visibility:hidden}#ticks button{font-size:10px}
+  .options{gap:13px;padding:10px 0}.options label:last-child{margin-left:0}footer{font-size:13px;margin-top:11px}
+}

@@ -1,0 +1,6 @@
+#areaRoot .oh-play .oh-original{display:none!important}
+#areaRoot .oh-play .ca-decision{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,450px);margin:0;max-height:65%;overflow:auto;overscroll-behavior:contain;z-index:12;box-shadow:0 6px 24px #020b12b0}
+#areaRoot .oh-play .oh-content p{font-size:1em;line-height:1.43;color:#ebf3ee;padding:6px 8px;white-space:pre-line}
+.oh-play .oh-row small{display:block;color:#e7c997;font-weight:500;margin-top:4px}
+.oh-play .oh-hud[inert]{opacity:.45}
+.oh-play #session-dice,.oh-play .magic-strip:not(.magic-on-map){position:absolute;z-index:5;top:18%;left:5%;width:90%;pointer-events:none}

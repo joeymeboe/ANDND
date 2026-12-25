@@ -1,0 +1,22 @@
+'use strict';
+// Pipe tests/atlas63_join.py into this script. No map acquisition or model required.
+const assert=require('node:assert/strict');
+const plan=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
+const {compile}=require('../campaign/mapmaking/v2/unified/index.cjs');
+const {create}=require('../campaign/mapmaking/v2/unified/reader.cjs');
+const {rehearse,regions}=require('../campaign/mapmaking/atlas63/index.cjs');
+const {preview}=require('../campaign/mapmaking/atlas63/preview.cjs');
+const {geo,report}=compile(plan);
+assert.deepEqual(report.errors,[]);
+const journey=rehearse(geo);
+assert.equal(journey.reachable,8);
+assert(journey.roundTrip&&journey.replay&&journey.path.some(p=>p[0]===2));
+assert.equal(create(geo).dispatch({type:'move',to:[1,0,0]}).path.length,3);
+assert.equal(preview(geo,journey.path).stats.length,2);
+const divided={...plan,stairs:[],floors:[{...plan.floors[0],marks:{},rows:['..']}]};
+const held=compile(divided,{inspection:true});
+assert(!held.ok && !held.geo && held.inspection && rehearse(held.inspection).reachable===1);
+assert.deepEqual(regions(held.inspection).map(p=>p.length),[1,1]);
+assert(!compile(divided).inspection);
+assert(!compile({...divided,doors:[{id:'collision',...divided.walls[0]}]}).ok);
+console.log('Two floors, distinct movement and sight lengths, barrier detour, round trip, replay and disconnected draft passed.');

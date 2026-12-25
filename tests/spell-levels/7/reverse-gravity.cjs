@@ -1,0 +1,40 @@
+'use strict';
+const gravity=require('../../../campaign/spell-levels/7/reverse-gravity.cjs');
+const {site,assert,point,cold,sha}=require('../../dm-spell-ceremony.cjs');
+const {scene,Links}=require('../../dm-spell-agents.cjs');
+const {library}=require('../../spell-engine/pilot.cjs');
+const {create}=require('../../../campaign/spell-decision.cjs');
+const {segment}=require('../../../campaign/spell-replay.cjs');
+const {s,q,a,actor,other}=site(gravity,'ally',7,'board');
+s.turnNo=1;
+const ceiling={...point(7),z:4},top={...point(10),z:20};
+s.places.room.cells.push(ceiling,top);
+s.units[other].saves.dex=0;
+Object.assign(s.units.guardian,{kind:'object',type:'object'});
+Object.assign(a,{center:point(14),surveyed:true,contactFree:true,columns:[
+  {id:other,mode:'grab',grip:point(8),fixed:true,reachable:true,ceiling:true,top:ceiling,floor:point(7)},
+  {id:'guardian',mode:'free',ceiling:false,top,floor:point(10)}
+]});
+const quote=create(library,scene,[gravity]).quote(s,q);
+const journal=segment(library,scene,s,[gravity]);
+const saved=journal.append(journal.begin(),{kind:'confirm',choice:q,quote,replace:null},()=>9);
+const cast=journal.restore(cold(saved));
+assert.deepEqual(cast,saved.state);
+assert.equal(cast.casters[actor].pools['slot-7'].remaining,s.casters[actor].pools['slot-7'].remaining-1);
+assert.equal(cast.last.events[0].save.passes,false);
+assert.deepEqual(cast.last.rolls,[{sides:20,value:9}]);
+assert.deepEqual(cast.units.guardian.position,top);
+assert.equal(cast.pendingFall[0].feet,20);
+const impact=(state,to)=>gravity.settle(state,state.revision,()=>to,()=>true,()=>3);
+const up=impact(cast,ceiling);
+assert.deepEqual(up.units[other].position,ceiling);
+assert.equal(up.units[other].hp,114);
+const ended=Links.advance(up,60);
+assert.deepEqual(ended.units.guardian.position,point(10));
+assert.equal(ended.lastGravityObjects[0].feet,100);
+assert.equal(ended.pendingFall.length,1);
+const down=impact(ended,point(7));
+assert.deepEqual(down.units[other].position,point(7));
+assert.equal(down.units[other].hp,108);
+assert(!down.pendingFall);
+console.log(JSON.stringify({id:q.id,actor,cast:sha(cast),down:sha(down)}));

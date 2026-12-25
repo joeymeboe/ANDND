@@ -1,0 +1,5408 @@
+{
+  "task": "C.3.1",
+  "revision": "2014.core.2",
+  "index": "evidence/production/death-house/classes43-options.json",
+  "runner": "tests/house-class-coverage43.cjs",
+  "totals": {
+    "actions": {
+      "total": 110,
+      "verified": 60,
+      "candidate": 18,
+      "missing": 32
+    },
+    "otherEffects": {
+      "total": 37,
+      "verified": 15,
+      "candidate": 20,
+      "missing": 2
+    },
+    "effects": {
+      "total": 147,
+      "verified": 75,
+      "candidate": 38,
+      "missing": 34
+    }
+  },
+  "pairs": {
+    "actions": 241,
+    "effects": 283,
+    "exercised": 197
+  },
+  "policy": {
+    "verified": "A scoped mechanical assertion for every listed class, with an illegal use or a negative control for a passive. No host acceptance implied.",
+    "candidate": "A working subset was observed. The named context or mechanic still needs proof.",
+    "missing": "No deterministic consumer established in the reviewed paths. No credit for grants, costs, strings or labels.",
+    "offers": "Exact ID on a public opening board and in a synthetic two-member power scene. A listed choice is not execution. Reactions, aliases and subject-dependent actions can be absent.",
+    "isolation": "Board checks reject the other seat and validate a clone on a fresh map. Personal powers reject changed prices and replay a clone. Subject checks inject a single synthetic target, reject stale choices and compare cloned outcomes.",
+    "exclusions": "No campaign inputs, saves, phone, live calls or release. Related suites are review pointers only. Only this runner contributes checks."
+  },
+  "inputsSHA256": {
+    "evidence/production/death-house/classes43-options.json": "da70710f8273d6f3f40ce337bdf6b54db4e9392faffc610ca83bb5d19bc7a6df",
+    "tests/house-class-coverage43.cjs": "c219d2f6c94209e1887e750096d7b67b66dd37ab151ade5596292e3c68643ddc",
+    "campaign/game-runtime.cjs": "a631e5762bb68b810508de2abf5b8012bb4586c437a5354bfa3f0e82c81b874f",
+    "campaign/square.json": "423d6e2c706ce6570eb1fd15d9de3cb15815ff00d549ff86947a48f66401e020",
+    "game/creator-classes.js": "c2b304433b855413a4ed77ebe594410dffb2377de6be030dffb7af596288ab22",
+    "game/creator-rules.js": "eacf2304904f9d4148584a6b1b53e063f2779debba5e588e5e905624296661ef",
+    "game/creator-gear.js": "da3d111dcf11af97aa0523af191cee8a7aaf9085a4b934bb1804ab94e7eb627a",
+    "game/creator-origins.js": "cc29e41aacddd6eb70b974f455fadf7287a0c68b01adcdb2f8e0e23f34aba6e2",
+    "game/characters.js": "1347e29c31be6c37f275c15d20ad4d4f314263cc78195cd7f842e02e5541eda1",
+    "game/creator-combat43.js": "6c2b77cbab479f726f0ef786b6a309ce24c2f89c17b8ad44e94997ed3e07d923",
+    "game/creator-casting43.js": "850e3a2aca10c0fdf2bc16937c6819c85f7ea965d24c964ebe21183fb7ea2841",
+    "game/creator-growth43.js": "e40455d735a390701d9858517d6aac04f6acb02e70c72f4916e4589bcee2a40d",
+    "game/tactics.js": "fcc004588df6ba677200402952dd8296669b965deb6e2664c4621a4c664f49f3",
+    "game/tactics-map.js": "e5fffbc57fcfeb72a045f95882958eb567500d2291367a78b60a91f6cd6d399d",
+    "game/square.js": "8927086f53fe934ec8c1e2fbe08ab67fcea4efb8037ff78d700be45a8752d861",
+    "game/square-map.js": "0482760939376ab91531827281abd717c225b12096e689f4d32575db1393dfe3",
+    "game/spell-data.js": "67f8eece05d01669f0f5053d205ce78f978fde66bee3116d858b120211a1f7e2",
+    "game/spell-practice.js": "edb26829421577327f3d0e39cad9845006383b9c4dfd2c58f3c6b3eabaca863c",
+    "game/dm-rules.js": "cc355088af19a4db66024f614282d5fb2c94b07a8d574042194dcb51a2d74065",
+    "campaign/session-powers43.cjs": "d90edabe7cbc0db7f93607c4430c39395c6fcf49c52c971edd0753d3f8aa8396",
+    "campaign/session-senses43.cjs": "e6f7ecb12f57b1aecfa588f3d6eaba3c25a6ac9e2cec5cee6172149ff056b329",
+    "campaign/session-signals43.cjs": "f7858687459a1c9a32bc262d0a1eb3b59d5f030da553be167beb64564bb7e6d7",
+    "campaign/session-rest43.cjs": "d0fe883b60bfe1910fd9a3b7dac493c07afb451a7ef4956885ac527f5dc0581c",
+    "campaign/session-kit43.cjs": "cdeb129d105ee8990eb4c32255a7c152c0cb646fa9c9304c435c1984d13ef9a0",
+    "campaign/dm-house-board43.cjs": "3525a96c0784ab24a49381e15a3b017c05473e51d40e58989d52896f7d841c43",
+    "campaign/dm-house-events43.cjs": "7af91d56d0d2c188e0204ed8b09c590e5f00fb3b729e42e483c2a287c4ff74a7",
+    "campaign/dm-house-lifecycle43.cjs": "cf72e552eff26500823ad733f818817b8ca024b9d25a974f96c59a515d74a839",
+    "campaign/dm-house-subjects43.cjs": "235dcae13bf88d8ffb33a80df32be4977bb1b0275a7c1cfa9d912841d3a2e438",
+    "campaign/dm-house-battle43.cjs": "1b3ae3fa79fe83b436c079ecc76c6745652eaf0699834fa8f3fa64a1c7d5fd06",
+    "campaign/dm-house-incidents43.cjs": "4ce7deb3687c27843e95c3b94acf909c447f015c036ec035124fca6905371f6f"
+  },
+  "actions": [
+    "acid-splash",
+    "alarm",
+    "animal-friendship",
+    "arcane-recovery",
+    "armor-of-agathys",
+    "arms-of-hadar",
+    "awakened-mind",
+    "bane",
+    "bardic-inspiration",
+    "blade-ward",
+    "bless",
+    "blessing-of-the-trickster",
+    "burning-hands",
+    "charm-person",
+    "chill-touch",
+    "chromatic-orb",
+    "color-spray",
+    "command",
+    "comprehend-languages",
+    "create-or-destroy-water",
+    "cure-wounds",
+    "dancing-lights",
+    "detect-evil-and-good",
+    "detect-magic",
+    "detect-poison-and-disease",
+    "disguise-self",
+    "dissonant-whispers",
+    "divine-favor",
+    "divine-sense",
+    "druidcraft",
+    "eldritch-blast",
+    "end-rage",
+    "entangle",
+    "expeditious-retreat",
+    "faerie-fire",
+    "false-life",
+    "feather-fall",
+    "fey-presence",
+    "find-familiar",
+    "fire-bolt",
+    "fog-cloud",
+    "friends",
+    "goodberry",
+    "grease",
+    "guidance",
+    "guiding-bolt",
+    "healing-word",
+    "hellish-rebuke",
+    "heroism",
+    "hex",
+    "identify",
+    "illusory-script",
+    "inflict-wounds",
+    "jump",
+    "lay-on-hands",
+    "light",
+    "longstrider",
+    "mage-armor",
+    "mage-hand",
+    "magic-missile",
+    "martial-arts",
+    "mending",
+    "message",
+    "minor-illusion",
+    "poison-spray",
+    "prestidigitation",
+    "produce-flame",
+    "protection",
+    "protection-from-evil-and-good",
+    "purify-food-and-drink",
+    "rage",
+    "ray-of-frost",
+    "ray-of-sickness",
+    "resistance",
+    "ritual-alarm",
+    "ritual-comprehend-languages",
+    "ritual-detect-magic",
+    "ritual-detect-poison-and-disease",
+    "ritual-find-familiar",
+    "ritual-identify",
+    "ritual-illusory-script",
+    "ritual-purify-food-and-drink",
+    "ritual-speak-with-animals",
+    "ritual-tensers-floating-disk",
+    "ritual-unseen-servant",
+    "sacred-flame",
+    "sanctuary",
+    "second-wind",
+    "shield",
+    "shield-of-faith",
+    "shillelagh",
+    "shocking-grasp",
+    "silent-image",
+    "sleep",
+    "sneak-attack",
+    "spare-the-dying",
+    "speak-with-animals",
+    "tashas-hideous-laughter",
+    "tensers-floating-disk",
+    "thaumaturgy",
+    "thorn-whip",
+    "thunderwave",
+    "tides-of-chaos",
+    "true-strike",
+    "unseen-servant",
+    "vicious-mockery",
+    "war-priest",
+    "warding-flare",
+    "witch-bolt",
+    "wrath-of-the-storm"
+  ],
+  "effects": [
+    {
+      "id": "acid-splash",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "1d6, HP delta, action and slot delta"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "1d6, HP delta, action and slot delta"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "acolyte-of-nature",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "skill check",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review → game/dm-rules.js → campaign/dm-house-events43.cjs test",
+      "remaining": "Check overlapping background grants and additional legal picks.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "check",
+          "evidence": "trained skill roll and bonus cantrip with invalid pick refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "alarm",
+      "action": true,
+      "classes": [
+        "wizard"
+      ],
+      "actionClasses": [
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "persistent world effect",
+      "handler": null,
+      "remaining": "Requires an approved location, trigger or entity, component checks, duration and cleanup.",
+      "offers": {
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "animal-friendship",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "status": "missing",
+      "context": "creature or communication",
+      "handler": null,
+      "remaining": "Needs an eligible recipient, range, communication or response rules and any required save or expiry.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "arcane-recovery",
+      "action": true,
+      "classes": [
+        "wizard"
+      ],
+      "actionClasses": [
+        "wizard"
+      ],
+      "status": "candidate",
+      "context": "rest",
+      "handler": "campaign/session-rest43.cjs slots → perform → game/characters.js shortRest",
+      "remaining": "Requires an authorized short rest and book. No current rest window.",
+      "alias": "after permitted short rest",
+      "limit": "Helper only. The House denies rest windows.",
+      "offers": {
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "wizard",
+          "scope": "rest helper",
+          "evidence": "one slot, budget and exhaustion without granting a rest"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-rest43.cjs"
+      ]
+    },
+    {
+      "id": "armor-of-agathys",
+      "action": true,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [
+        "warlock"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "additionalHandler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "offers": {
+        "warlock": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "power",
+          "evidence": "timed grant on recipient and temporary HP absorption"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "arms-of-hadar",
+      "action": true,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [
+        "warlock"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "warlock": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "2d6, HP delta, action and slot delta, reaction removed"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "awakened-mind",
+      "action": true,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [
+        "warlock"
+      ],
+      "status": "candidate",
+      "context": "companion signal",
+      "handler": "campaign/session-powers43.cjs → campaign/session-signals43.cjs options / perform",
+      "remaining": "Only preset exchanges on an approved edge. Verify the actual host switch and measured adjacency separately.",
+      "limit": "One-way preset signal to an adjacent companion. No broader recipient handling proved.",
+      "offers": {
+        "warlock": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "companion signal",
+          "evidence": "6 seconds, closed edge, distance, darkness and stale refusal, one-way, wrong patron refused"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-signals43.cjs"
+      ]
+    },
+    {
+      "id": "bane",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "hostile concentration",
+      "handler": "game/tactics.js cast → game/creator-casting43.js markFocus / clearFocus",
+      "remaining": "Check interrupted or overlapping focus and follow-up use on eligible targets.",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": false
+        },
+        "cleric": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "board",
+          "evidence": "hostile focus, slot, baned and explicit release"
+        },
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "hostile focus, slot, baned and explicit release"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "bardic-inspiration",
+      "action": true,
+      "classes": [
+        "bard"
+      ],
+      "actionClasses": [
+        "bard"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "additionalHandler": "game/creator-combat43.js perform / resolve",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "power",
+          "evidence": "one charge, timed ally die"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "blade-ward",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "support spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check status removal and interruption at boundary conditions.",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "warlock": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "board",
+          "evidence": "action, slot delta and owner ward"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "action, slot delta and owner ward"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "action, slot delta and owner ward"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "action, slot delta and owner ward"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "bless",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "concentration",
+      "handler": "game/tactics.js cast → breakFocus",
+      "remaining": "Check interruption, overlapping targets and all exit paths.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "action, slot delta and 10 round focus with recipient state"
+        },
+        {
+          "cls": "cleric",
+          "scope": "two casters",
+          "evidence": "separate dismissal, costs and clocks after withdrawal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs",
+        "tests/production-two-casters43.cjs"
+      ]
+    },
+    {
+      "id": "blessing-of-the-trickster",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "power",
+          "evidence": "ally Stealth advantage survives one-minute Guidance, expires at one hour"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "blessings-of-knowledge",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "skill check",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review → game/dm-rules.js → campaign/dm-house-events43.cjs test",
+      "remaining": "Check overlapping background grants and additional legal picks.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "check",
+          "evidence": "two skill totals use double proficiency, invalid choice refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "burning-hands",
+      "action": true,
+      "classes": [
+        "cleric",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "cleric",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "warlock": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "3d6, HP delta, action and slot delta"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "3d6, HP delta, action and slot delta"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "3d6, HP delta, action and slot delta"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "3d6, HP delta, action and slot delta"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "charm-person",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "creature or communication",
+      "handler": null,
+      "remaining": "Needs an eligible recipient, range, communication or response rules and any required save or expiry.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "chill-touch",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "warlock": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta, chilled"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta, chilled"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta, chilled"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "chromatic-orb",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js orbBlock / cast",
+      "remaining": "Check additional resistance and immunity cases with the purchased component.",
+      "offers": {
+        "sorcerer": {
+          "board": "conditional",
+          "power": false
+        },
+        "wizard": {
+          "board": "conditional",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "six explicit elements, owner purchase, one 3d8 hit without bounce, reusable diamond, other owner refused"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "six explicit elements, owner purchase, one 3d8 hit without bounce, reusable diamond, other owner refused"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-orb43.cjs"
+      ]
+    },
+    {
+      "id": "color-spray",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "combat resolution",
+      "handler": null,
+      "remaining": "Bind eligible target, cost, roll or save, resulting damage or condition and release.",
+      "offers": {
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "command",
+      "action": true,
+      "classes": [
+        "cleric",
+        "warlock"
+      ],
+      "actionClasses": [
+        "cleric",
+        "warlock"
+      ],
+      "status": "missing",
+      "context": "combat resolution",
+      "handler": null,
+      "remaining": "Bind eligible target, cost, roll or save, resulting damage or condition and release.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "comprehend-languages",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "object or text",
+      "handler": null,
+      "remaining": "Needs an approved object or text, components, elapsed time and a bounded result.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "create-or-destroy-water",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "candidate",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform → campaign/session-kit43.cjs waterskins / account",
+      "remaining": "Only a carried container is eligible. Other uses require a distinct approved context.",
+      "limit": "One personal four-pint waterskin. No broader water or weather changes established.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": true
+        },
+        "druid": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "power",
+          "evidence": "own four-pint waterskin emptied and refilled, container kept, load restored, wrong target and missing focus refused"
+        },
+        {
+          "cls": "druid",
+          "scope": "power",
+          "evidence": "own four-pint waterskin emptied and refilled, container kept, load restored, wrong target and missing focus refused"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "cure-wounds",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "additionalHandler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": true
+        },
+        "cleric": {
+          "board": "listed",
+          "power": true
+        },
+        "druid": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "power",
+          "evidence": "one die and owner modifier, capped at target maximum"
+        },
+        {
+          "cls": "cleric",
+          "scope": "power",
+          "evidence": "one die and owner modifier, capped at target maximum"
+        },
+        {
+          "cls": "druid",
+          "scope": "power",
+          "evidence": "one die and owner modifier, capped at target maximum"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "dancing-lights",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "perception or display",
+      "handler": null,
+      "remaining": "Needs a constrained local effect, observers, visibility and applicable duration.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "dark-ones-blessing",
+      "action": false,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "defeat trigger",
+      "handler": "game/creator-combat43.js damage → game/creator-casting43.js darkBlessing",
+      "remaining": "Check defeat attribution after reactions and reflected damage, then transfer in the host.",
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "controlled combat",
+          "evidence": "finisher only, no grant on other patron"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "ally finishes from a full-HP start in 18 decisions, only the finisher receives 4 temporary HP, replay rejects an early or reassigned grant"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "hero finishes from a full-HP start in 18 decisions, only the finisher receives 4 temporary HP, replay rejects an early or reassigned grant"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-combat43.cjs"
+      ]
+    },
+    {
+      "id": "detect-evil-and-good",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "candidate",
+      "context": "subject",
+      "handler": "campaign/session-powers43.cjs → campaign/session-senses43.cjs → campaign/dm-house-subjects43.cjs",
+      "remaining": "Compare against an eligible approved subject and a denied one in the host. Rituals require an uninterrupted interval.",
+      "limit": "Cost, timing and result delivery verified with a synthetic target. See separate host evidence for approved subjects.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "synthetic subject",
+          "evidence": "slot cost, elapsed time, personal result and stale target refusal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-senses43.cjs"
+      ]
+    },
+    {
+      "id": "detect-magic",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "candidate",
+      "context": "subject",
+      "handler": "campaign/session-powers43.cjs → campaign/session-senses43.cjs → campaign/dm-house-subjects43.cjs",
+      "remaining": "Compare against an eligible approved subject and a denied one in the host. Rituals require an uninterrupted interval.",
+      "limit": "Cost, timing and result delivery verified with a synthetic target. See separate host evidence for approved subjects.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "synthetic subject",
+          "evidence": "slot cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "cleric",
+          "scope": "synthetic subject",
+          "evidence": "slot cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "druid",
+          "scope": "synthetic subject",
+          "evidence": "slot cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "synthetic subject",
+          "evidence": "slot cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "wizard",
+          "scope": "synthetic subject",
+          "evidence": "slot cost, elapsed time, personal result and stale target refusal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-senses43.cjs"
+      ]
+    },
+    {
+      "id": "detect-poison-and-disease",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "candidate",
+      "context": "subject",
+      "handler": "campaign/session-powers43.cjs → campaign/session-senses43.cjs → campaign/dm-house-subjects43.cjs",
+      "remaining": "Compare against an eligible approved subject and a denied one in the host. Rituals require an uninterrupted interval.",
+      "limit": "Cost, timing and result delivery verified with a synthetic target. See separate host evidence for approved subjects.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "synthetic subject",
+          "evidence": "slot cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "druid",
+          "scope": "synthetic subject",
+          "evidence": "slot cost, elapsed time, personal result and stale target refusal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-senses43.cjs"
+      ]
+    },
+    {
+      "id": "disciple-of-life",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "healing rider",
+      "handler": "campaign/session-powers43.cjs perform → heal",
+      "remaining": "Check the same bonus in tactical healing and higher slots.",
+      "additionalHandler": "game/creator-casting43.js cast",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "power",
+          "evidence": "identical uncapped healing roll adds three only for Life"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "disguise-self",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "perception or display",
+      "handler": null,
+      "remaining": "Needs a constrained local effect, observers, visibility and applicable duration.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "dissonant-whispers",
+      "action": true,
+      "classes": [
+        "bard",
+        "warlock"
+      ],
+      "actionClasses": [
+        "bard",
+        "warlock"
+      ],
+      "status": "candidate",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "limit": "Audible wolf and safe retreat verified. Retreats needing an interrupted movement decision remain unavailable.",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": false
+        },
+        "warlock": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "board",
+          "evidence": "3d6, HP delta, action and slot delta, audible wolf retreat, save for half, silence, immunity and interrupted path refusals"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "3d6, HP delta, action and slot delta, audible wolf retreat, save for half, silence, immunity and interrupted path refusals"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "divine-domain",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "package",
+          "evidence": "seven prepared pairs and invalid domain refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "divine-favor",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "concentration",
+      "handler": "game/tactics.js cast → breakFocus",
+      "remaining": "Check interruption, overlapping targets and all exit paths.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "bonus, slot delta and 10 round focus with recipient state"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "divine-sense",
+      "action": true,
+      "classes": [
+        "paladin"
+      ],
+      "actionClasses": [
+        "paladin"
+      ],
+      "status": "candidate",
+      "context": "subject",
+      "handler": "campaign/session-powers43.cjs → campaign/session-senses43.cjs → campaign/dm-house-subjects43.cjs",
+      "remaining": "Compare against an eligible approved subject and a denied one in the host. Rituals require an uninterrupted interval.",
+      "alias": "feature on eligible subject",
+      "limit": "Cost, timing and result delivery verified with a synthetic target. See separate host evidence for approved subjects.",
+      "offers": {
+        "paladin": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "paladin",
+          "scope": "synthetic subject",
+          "evidence": "feature cost, elapsed time, personal result and stale target refusal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-senses43.cjs"
+      ]
+    },
+    {
+      "id": "domain-knowledge",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "package",
+          "evidence": "two extra prepared spells and duplicate refusal"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "domain-life",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "package",
+          "evidence": "two extra prepared spells and duplicate refusal"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "domain-light",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "package",
+          "evidence": "two extra prepared spells and duplicate refusal"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "domain-nature",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "package",
+          "evidence": "two extra prepared spells and duplicate refusal"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "domain-tempest",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "package",
+          "evidence": "two extra prepared spells and duplicate refusal"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "domain-trickery",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "package",
+          "evidence": "two extra prepared spells and duplicate refusal"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "domain-war",
+      "action": false,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "package",
+          "evidence": "two extra prepared spells and duplicate refusal"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "draconic-bloodline",
+      "action": false,
+      "classes": [
+        "sorcerer"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "package",
+          "evidence": "origin-specific resources and defense, invalid selection refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "draconic-resilience",
+      "action": false,
+      "classes": [
+        "sorcerer"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "equipment and profile",
+      "handler": "game/creator-gear.js → game/creator-rules.js review",
+      "remaining": "Check alternative loadouts, armor changes and derived values after growth.",
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "profile",
+          "evidence": "+1 HP, +3 unarmored AC and wrong origin HP cap refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "dragon-ancestor",
+      "action": false,
+      "classes": [
+        "sorcerer"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "language",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Needs an approved check or subject that consumes the grant.",
+      "limit": "Language only. No proven specialized social check.",
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "language",
+          "evidence": "Draconic granted and invalid choice refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "druidcraft",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "candidate",
+      "context": "lighting",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check other approved environmental effects and ownership.",
+      "limit": "Ignition of personal supplies only. Other uses have no demonstrated binding.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": true
+        },
+        "druid": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "lighting",
+          "evidence": "one own torch or candle without tinderbox, one hour, other owner and stale supply refused"
+        },
+        {
+          "cls": "druid",
+          "scope": "lighting",
+          "evidence": "one own torch or candle without tinderbox, one hour, other owner and stale supply refused"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "druidic",
+      "action": false,
+      "classes": [
+        "druid"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "companion signal",
+      "handler": "campaign/session-powers43.cjs → campaign/session-signals43.cjs options / perform",
+      "remaining": "Only preset exchanges on an approved edge. Verify the actual host switch and measured adjacency separately.",
+      "limit": "Both companions must share the secret language. No persistent message or decoding path proved.",
+      "checks": [
+        {
+          "cls": "druid",
+          "scope": "language",
+          "evidence": "trained language granted, absent on control"
+        },
+        {
+          "cls": "druid",
+          "scope": "companion signal",
+          "evidence": "6 seconds, closed edge, distance, darkness and stale refusal, both members must know the language"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-signals43.cjs"
+      ]
+    },
+    {
+      "id": "eldritch-blast",
+      "action": true,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [
+        "warlock"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "warlock": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "1d10, HP delta, action and slot delta"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "end-rage",
+      "action": true,
+      "classes": [
+        "barbarian"
+      ],
+      "actionClasses": [
+        "barbarian"
+      ],
+      "status": "verified",
+      "context": "class action",
+      "handler": "game/creator-combat43.js actions → perform",
+      "remaining": "Check optional timing, disabled circumstances and resource reset.",
+      "alias": "only while raging",
+      "offers": {
+        "barbarian": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "barbarian",
+          "scope": "board",
+          "evidence": "manual end next turn without refund"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-combat43.cjs"
+      ]
+    },
+    {
+      "id": "entangle",
+      "action": true,
+      "classes": [
+        "druid"
+      ],
+      "actionClasses": [
+        "druid"
+      ],
+      "status": "missing",
+      "context": "area control",
+      "handler": null,
+      "remaining": "Bind legal area and occupants, movement or sight effects, saves and expiry.",
+      "offers": {
+        "druid": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "expeditious-retreat",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "concentration",
+      "handler": "game/tactics.js cast → breakFocus",
+      "remaining": "Check interruption, overlapping targets and all exit paths.",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "warlock": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "bonus, slot delta and 100 round focus with recipient state"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "bonus, slot delta and 100 round focus with recipient state"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "bonus, slot delta and 100 round focus with recipient state"
+        },
+        {
+          "cls": "wizard",
+          "scope": "two casters",
+          "evidence": "separate dismissal, costs and clocks after withdrawal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs",
+        "tests/production-two-casters43.cjs"
+      ]
+    },
+    {
+      "id": "expertise",
+      "action": false,
+      "classes": [
+        "rogue"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "skill check",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review → game/dm-rules.js → campaign/dm-house-events43.cjs test",
+      "remaining": "Check overlapping background grants and additional legal picks.",
+      "checks": [
+        {
+          "cls": "rogue",
+          "scope": "check",
+          "evidence": "two skill totals use double proficiency, invalid choice refused"
+        },
+        {
+          "cls": "rogue",
+          "scope": "check",
+          "evidence": "tools double proficiency versus ordinary trained use"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "faerie-fire",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "warlock"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid",
+        "warlock"
+      ],
+      "status": "verified",
+      "context": "hostile concentration",
+      "handler": "game/tactics.js cast → game/creator-casting43.js markFocus / clearFocus",
+      "remaining": "Check interrupted or overlapping focus and follow-up use on eligible targets.",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": false
+        },
+        "cleric": {
+          "board": "listed",
+          "power": false
+        },
+        "druid": {
+          "board": "listed",
+          "power": false
+        },
+        "warlock": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "board",
+          "evidence": "hostile focus, slot, outlined and explicit release"
+        },
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "hostile focus, slot, outlined and explicit release"
+        },
+        {
+          "cls": "druid",
+          "scope": "board",
+          "evidence": "hostile focus, slot, outlined and explicit release"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "hostile focus, slot, outlined and explicit release"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "false-life",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "additionalHandler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": true
+        },
+        "wizard": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "power",
+          "evidence": "timed grant on recipient and temporary HP absorption"
+        },
+        {
+          "cls": "wizard",
+          "scope": "power",
+          "evidence": "timed grant on recipient and temporary HP absorption"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "favored-enemy",
+      "action": false,
+      "classes": [
+        "ranger"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "language",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Needs an approved check or subject that consumes the grant.",
+      "limit": "Language only. No matching enemy tracking or recall check proved.",
+      "checks": [
+        {
+          "cls": "ranger",
+          "scope": "language",
+          "evidence": "trained language granted, absent on control"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "feather-fall",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "reaction",
+      "handler": "game/tactics.js react",
+      "remaining": "Check trigger eligibility and combined pending choices in the target encounter.",
+      "alias": "reaction to falling",
+      "offers": {
+        "bard": {
+          "board": "conditional",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "conditional",
+          "power": false
+        },
+        "wizard": {
+          "board": "conditional",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "reaction",
+          "evidence": "fall, decline, ally pays instead, HP preserved"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "reaction",
+          "evidence": "fall, decline, ally pays instead, HP preserved"
+        },
+        {
+          "cls": "wizard",
+          "scope": "reaction",
+          "evidence": "fall, decline, ally pays instead, HP preserved"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs",
+        "tests/production-two-casters43.cjs"
+      ]
+    },
+    {
+      "id": "fey-presence",
+      "action": true,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [
+        "warlock"
+      ],
+      "status": "verified",
+      "context": "class action",
+      "handler": "game/creator-combat43.js actions → perform",
+      "remaining": "Check optional timing, disabled circumstances and resource reset.",
+      "alias": "fey-charm / fey-frighten",
+      "offers": {
+        "warlock": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "fey-charm mark, duration, action and use"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "fey-frighten mark, duration, action and use"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-combat43.cjs"
+      ]
+    },
+    {
+      "id": "fighting-style",
+      "action": false,
+      "classes": [
+        "fighter"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "fighter",
+          "scope": "package",
+          "evidence": "six differentiated styles and invalid selection refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "find-familiar",
+      "action": true,
+      "classes": [
+        "wizard"
+      ],
+      "actionClasses": [
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "persistent world effect",
+      "handler": null,
+      "remaining": "Requires an approved location, trigger or entity, component checks, duration and cleanup.",
+      "offers": {
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "fire-bolt",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast",
+      "remaining": "Check additional target, resistance and range cases where applicable.",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "1d10, HP delta, action and slot delta"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "1d10, HP delta, action and slot delta"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "fog-cloud",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "area control",
+      "handler": null,
+      "remaining": "Bind legal area and occupants, movement or sight effects, saves and expiry.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "friends",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "creature or communication",
+      "handler": null,
+      "remaining": "Needs an eligible recipient, range, communication or response rules and any required save or expiry.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "goodberry",
+      "action": true,
+      "classes": [
+        "druid"
+      ],
+      "actionClasses": [
+        "druid"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "offers": {
+        "druid": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "druid",
+          "scope": "power",
+          "evidence": "ten berries with expiry"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "grease",
+      "action": true,
+      "classes": [
+        "wizard"
+      ],
+      "actionClasses": [
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "area control",
+      "handler": null,
+      "remaining": "Bind legal area and occupants, movement or sight effects, saves and expiry.",
+      "offers": {
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "guidance",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": true
+        },
+        "druid": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "power",
+          "evidence": "one applicable d4 and consumption"
+        },
+        {
+          "cls": "druid",
+          "scope": "power",
+          "evidence": "one applicable d4 and consumption"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "guiding-bolt",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "4d6, HP delta, action and slot delta, guided"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "healing-word",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "additionalHandler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": true
+        },
+        "cleric": {
+          "board": "listed",
+          "power": true
+        },
+        "druid": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "power",
+          "evidence": "one die and owner modifier, capped at target maximum"
+        },
+        {
+          "cls": "cleric",
+          "scope": "power",
+          "evidence": "one die and owner modifier, capped at target maximum"
+        },
+        {
+          "cls": "druid",
+          "scope": "power",
+          "evidence": "one die and owner modifier, capped at target maximum"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "hellish-rebuke",
+      "action": true,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [
+        "warlock"
+      ],
+      "status": "verified",
+      "context": "reaction",
+      "handler": "game/tactics.js react",
+      "remaining": "Check trigger eligibility and combined pending choices in the target encounter.",
+      "alias": "after damage",
+      "offers": {
+        "warlock": {
+          "board": "conditional",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "reaction",
+          "evidence": "owner hero, accept vs decline, cost and changed roll or HP"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "heroism",
+      "action": true,
+      "classes": [
+        "bard"
+      ],
+      "actionClasses": [
+        "bard"
+      ],
+      "status": "verified",
+      "context": "concentration",
+      "handler": "game/tactics.js cast → breakFocus",
+      "remaining": "Check interruption, overlapping targets and all exit paths.",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "board",
+          "evidence": "action, slot delta and 10 round focus with recipient state"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "hex",
+      "action": true,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [
+        "warlock"
+      ],
+      "status": "verified",
+      "context": "hostile concentration",
+      "handler": "game/tactics.js cast → game/creator-casting43.js markFocus / clearFocus",
+      "remaining": "Check interrupted or overlapping focus and follow-up use on eligible targets.",
+      "offers": {
+        "warlock": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "ability choice, bonus, slot, focus and additional d6"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "identify",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "wizard"
+      ],
+      "status": "candidate",
+      "context": "personal identification",
+      "handler": "campaign/session-powers43.cjs → campaign/session-senses43.cjs personal / options / perform",
+      "remaining": "No general item, companion or other creature identification path established.",
+      "limit": "Active personal spells only. Pearl, material, time and Wizard ritual book checked independently.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "personal identification",
+          "evidence": "active self spell only, reusable pearl and material, 60 seconds, interruption and expiry refused"
+        },
+        {
+          "cls": "cleric",
+          "scope": "personal identification",
+          "evidence": "active self spell only, reusable pearl and material, 60 seconds, interruption and expiry refused"
+        },
+        {
+          "cls": "wizard",
+          "scope": "personal identification",
+          "evidence": "active self spell only, reusable pearl and material, 60 seconds, interruption and expiry refused"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-senses43.cjs"
+      ]
+    },
+    {
+      "id": "illusory-script",
+      "action": true,
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "warlock",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "object or text",
+      "handler": null,
+      "remaining": "Needs an approved object or text, components, elapsed time and a bounded result.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "inflict-wounds",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "3d10, HP delta, action and slot delta"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "jump",
+      "action": true,
+      "classes": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "movement",
+      "handler": "campaign/session-powers43.cjs options → perform → campaign/dm-house-lifecycle43.cjs enter",
+      "remaining": "The room adapter handles standing distance separately. Retain movement, discovery, occupancy and landing restrictions.",
+      "additionalHandler": "campaign/dm-house-incidents43.cjs jumpLanding → timed distance check only",
+      "offers": {
+        "druid": {
+          "board": "absent",
+          "power": true
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": true
+        },
+        "wizard": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "druid",
+          "scope": "power",
+          "evidence": "one slot, passable touch, duplicate and missing focus refused, no movement, combat transfer and withdrawal, 60s expiry"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "power",
+          "evidence": "one slot, passable touch, duplicate and missing focus refused, no movement, combat transfer and withdrawal, 60s expiry"
+        },
+        {
+          "cls": "wizard",
+          "scope": "power",
+          "evidence": "one slot, passable touch, duplicate and missing focus refused, no movement, combat transfer and withdrawal, 60s expiry"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-dm-house43.cjs",
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "lay-on-hands",
+      "action": true,
+      "classes": [
+        "paladin"
+      ],
+      "actionClasses": [
+        "paladin"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "alias": "amount-specific actions",
+      "additionalHandler": "game/creator-combat43.js perform",
+      "offers": {
+        "paladin": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "paladin",
+          "scope": "power",
+          "evidence": "one pool point heals one HP"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "light",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "lighting",
+      "handler": "campaign/dm-house-events43.cjs lights → ignite",
+      "remaining": "Check specific eligible light sources and replacement.",
+      "alias": "magic in lights",
+      "additionalHandler": "game/tactics.js cast",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": false
+        },
+        "cleric": {
+          "board": "listed",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "lighting",
+          "evidence": "illumination, duplicate refused and expiry"
+        },
+        {
+          "cls": "cleric",
+          "scope": "lighting",
+          "evidence": "illumination, duplicate refused and expiry"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "lighting",
+          "evidence": "illumination, duplicate refused and expiry"
+        },
+        {
+          "cls": "wizard",
+          "scope": "lighting",
+          "evidence": "illumination, duplicate refused and expiry"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "longstrider",
+      "action": true,
+      "classes": [
+        "bard",
+        "druid",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "druid",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "additionalHandler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": true
+        },
+        "druid": {
+          "board": "listed",
+          "power": true
+        },
+        "wizard": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "power",
+          "evidence": "timed grant on recipient only"
+        },
+        {
+          "cls": "druid",
+          "scope": "power",
+          "evidence": "timed grant on recipient only"
+        },
+        {
+          "cls": "wizard",
+          "scope": "power",
+          "evidence": "timed grant on recipient only"
+        },
+        {
+          "cls": "bard",
+          "scope": "board",
+          "evidence": "ten extra feet for the recipient only"
+        },
+        {
+          "cls": "druid",
+          "scope": "board",
+          "evidence": "ten extra feet for the recipient only"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "ten extra feet for the recipient only"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs",
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "mage-armor",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "additionalHandler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": true
+        },
+        "wizard": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "power",
+          "evidence": "timed grant on recipient and AC"
+        },
+        {
+          "cls": "wizard",
+          "scope": "power",
+          "evidence": "timed grant on recipient and AC"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "mage-hand",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "candidate",
+      "context": "subject",
+      "handler": "campaign/session-powers43.cjs → campaign/session-senses43.cjs → campaign/dm-house-subjects43.cjs",
+      "remaining": "Compare against an eligible approved subject and a denied one in the host. Rituals require an uninterrupted interval.",
+      "alias": "cast / move",
+      "additionalHandler": "game/square.js canMageHand (public fixture only)",
+      "limit": "Cost, timing and result delivery verified with a synthetic target. See separate host evidence for approved subjects.",
+      "offers": {
+        "bard": {
+          "board": "conditional",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "conditional",
+          "power": false
+        },
+        "warlock": {
+          "board": "conditional",
+          "power": false
+        },
+        "wizard": {
+          "board": "conditional",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "synthetic subject",
+          "evidence": "cast cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "synthetic subject",
+          "evidence": "cast cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "warlock",
+          "scope": "synthetic subject",
+          "evidence": "cast cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "wizard",
+          "scope": "synthetic subject",
+          "evidence": "cast cost, elapsed time, personal result and stale target refusal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-senses43.cjs"
+      ]
+    },
+    {
+      "id": "magic-missile",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast",
+      "remaining": "Check additional target, resistance and range cases where applicable.",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "1d4 shared by three darts, HP delta, action and slot delta"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "1d4 shared by three darts, HP delta, action and slot delta"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "martial-arts",
+      "action": true,
+      "classes": [
+        "monk"
+      ],
+      "actionClasses": [
+        "monk"
+      ],
+      "status": "verified",
+      "context": "class action",
+      "handler": "game/creator-combat43.js actions → perform",
+      "remaining": "Check optional timing, disabled circumstances and resource reset.",
+      "alias": "after qualifying Attack",
+      "offers": {
+        "monk": {
+          "board": "conditional",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "monk",
+          "scope": "board",
+          "evidence": "post-attack bonus with prerequisite and roll"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-combat43.cjs"
+      ]
+    },
+    {
+      "id": "mending",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "object change",
+      "handler": null,
+      "remaining": "Needs an eligible material or item and a durable bounded change.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "message",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "candidate",
+      "context": "companion signal",
+      "handler": "campaign/session-powers43.cjs → campaign/session-signals43.cjs options / perform",
+      "remaining": "Only preset exchanges on an approved edge. Verify the actual host switch and measured adjacency separately.",
+      "limit": "Adjacent companion only. One optional immediate reply. No remote or arbitrary message path proved.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": true
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": true
+        },
+        "wizard": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "companion signal",
+          "evidence": "6 seconds, closed edge, distance, darkness and stale refusal, one optional same-round reply with material check"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "companion signal",
+          "evidence": "6 seconds, closed edge, distance, darkness and stale refusal, one optional same-round reply with material check"
+        },
+        {
+          "cls": "wizard",
+          "scope": "companion signal",
+          "evidence": "6 seconds, closed edge, distance, darkness and stale refusal, one optional same-round reply with material check"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-signals43.cjs"
+      ]
+    },
+    {
+      "id": "minor-illusion",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "perception or display",
+      "handler": null,
+      "remaining": "Needs a constrained local effect, observers, visibility and applicable duration.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "natural-explorer",
+      "action": false,
+      "classes": [
+        "ranger"
+      ],
+      "actionClasses": [],
+      "status": "missing",
+      "context": "terrain",
+      "handler": null,
+      "remaining": "Selection persists. No matching terrain or travel check consumer demonstrated.",
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "otherworldly-patron",
+      "action": false,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "package",
+          "evidence": "three distinct lists and invalid patron refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "pact-magic",
+      "action": false,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "caster profile",
+      "handler": "game/creator-rules.js review / refresh → game/characters.js shortRest",
+      "remaining": "Individual spells and recovery permissions have separate coverage.",
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "profile",
+          "evidence": "casting modifier, DC, slot cap rejection and short rest helper"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "patron-archfey",
+      "action": false,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "package",
+          "evidence": "expanded known spell qualified, other patron refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "patron-fiend",
+      "action": false,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "package",
+          "evidence": "expanded known spell qualified, other patron refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "patron-great-old-one",
+      "action": false,
+      "classes": [
+        "warlock"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "warlock",
+          "scope": "package",
+          "evidence": "expanded known spell qualified, other patron refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "poison-spray",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        },
+        "druid": {
+          "board": "listed",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "warlock": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "1d12, HP delta, action and slot delta"
+        },
+        {
+          "cls": "druid",
+          "scope": "board",
+          "evidence": "1d12, HP delta, action and slot delta"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "1d12, HP delta, action and slot delta"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "1d12, HP delta, action and slot delta"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "1d12, HP delta, action and slot delta"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "prestidigitation",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "candidate",
+      "context": "lighting",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check other approved environmental effects and ownership.",
+      "limit": "Ignition of personal supplies only. Other uses have no demonstrated binding.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": true
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "lighting",
+          "evidence": "one own torch or candle without tinderbox, one hour, other owner and stale supply refused"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "lighting",
+          "evidence": "one own torch or candle without tinderbox, one hour, other owner and stale supply refused"
+        },
+        {
+          "cls": "warlock",
+          "scope": "lighting",
+          "evidence": "one own torch or candle without tinderbox, one hour, other owner and stale supply refused"
+        },
+        {
+          "cls": "wizard",
+          "scope": "lighting",
+          "evidence": "one own torch or candle without tinderbox, one hour, other owner and stale supply refused"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "produce-flame",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "additionalHandler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": true
+        },
+        "druid": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "power",
+          "evidence": "shared light and expiry"
+        },
+        {
+          "cls": "druid",
+          "scope": "power",
+          "evidence": "shared light and expiry"
+        },
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta"
+        },
+        {
+          "cls": "druid",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs",
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "protection",
+      "action": true,
+      "classes": [
+        "fighter"
+      ],
+      "actionClasses": [
+        "fighter"
+      ],
+      "status": "verified",
+      "context": "reaction",
+      "handler": "game/tactics.js react",
+      "remaining": "Check trigger eligibility and combined pending choices in the target encounter.",
+      "alias": "reaction from shielded ally",
+      "offers": {
+        "fighter": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "fighter",
+          "scope": "reaction",
+          "evidence": "owner ally, accept vs decline, cost and changed roll or HP"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-loadout43.cjs"
+      ]
+    },
+    {
+      "id": "protection-from-evil-and-good",
+      "action": true,
+      "classes": [
+        "cleric",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "cleric",
+        "warlock",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "protection",
+      "handler": null,
+      "remaining": "Check eligibility and material first, then enforce targeting or attack restrictions and end conditions.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "purify-food-and-drink",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "missing",
+      "context": "object change",
+      "handler": null,
+      "remaining": "Needs an eligible material or item and a durable bounded change.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "rage",
+      "action": true,
+      "classes": [
+        "barbarian"
+      ],
+      "actionClasses": [
+        "barbarian"
+      ],
+      "status": "verified",
+      "context": "class action",
+      "handler": "game/creator-combat43.js actions → perform",
+      "remaining": "Check optional timing, disabled circumstances and resource reset.",
+      "offers": {
+        "barbarian": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "barbarian",
+          "scope": "board",
+          "evidence": "one use, bonus action and +2 hit damage"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-combat43.cjs"
+      ]
+    },
+    {
+      "id": "ray-of-frost",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast",
+      "remaining": "Check additional target, resistance and range cases where applicable.",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta, slow"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta, slow"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "ray-of-sickness",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "2d8, HP delta, action and slot delta, poisoned"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "2d8, HP delta, action and slot delta, poisoned"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "resistance",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": true
+        },
+        "druid": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "power",
+          "evidence": "one applicable d4 and consumption"
+        },
+        {
+          "cls": "druid",
+          "scope": "power",
+          "evidence": "one applicable d4 and consumption"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "ritual-alarm",
+      "action": true,
+      "classes": [
+        "wizard"
+      ],
+      "actionClasses": [
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "ritual",
+      "handler": null,
+      "remaining": "Base effect unresolved. Bind ritual eligibility, additional time, interruption and no slot charge separately.",
+      "baseEffect": "alarm",
+      "offers": {
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "ritual-comprehend-languages",
+      "action": true,
+      "classes": [
+        "bard",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "ritual",
+      "handler": null,
+      "remaining": "Base effect unresolved. Bind ritual eligibility, additional time, interruption and no slot charge separately.",
+      "baseEffect": "comprehend-languages",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "ritual-detect-magic",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid",
+        "wizard"
+      ],
+      "status": "candidate",
+      "context": "subject",
+      "handler": "campaign/session-powers43.cjs → campaign/session-senses43.cjs → campaign/dm-house-subjects43.cjs",
+      "remaining": "Compare against an eligible approved subject and a denied one in the host. Rituals require an uninterrupted interval.",
+      "baseEffect": "detect-magic",
+      "alias": "detect-magic / ritual",
+      "limit": "Cost, timing and result delivery verified with a synthetic target. See separate host evidence for approved subjects.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "synthetic subject",
+          "evidence": "ritual cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "cleric",
+          "scope": "synthetic subject",
+          "evidence": "ritual cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "druid",
+          "scope": "synthetic subject",
+          "evidence": "ritual cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "wizard",
+          "scope": "synthetic subject",
+          "evidence": "ritual cost, elapsed time, personal result and stale target refusal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-senses43.cjs"
+      ]
+    },
+    {
+      "id": "ritual-detect-poison-and-disease",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "candidate",
+      "context": "subject",
+      "handler": "campaign/session-powers43.cjs → campaign/session-senses43.cjs → campaign/dm-house-subjects43.cjs",
+      "remaining": "Compare against an eligible approved subject and a denied one in the host. Rituals require an uninterrupted interval.",
+      "baseEffect": "detect-poison-and-disease",
+      "alias": "detect-poison-and-disease / ritual",
+      "limit": "Cost, timing and result delivery verified with a synthetic target. See separate host evidence for approved subjects.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "synthetic subject",
+          "evidence": "ritual cost, elapsed time, personal result and stale target refusal"
+        },
+        {
+          "cls": "druid",
+          "scope": "synthetic subject",
+          "evidence": "ritual cost, elapsed time, personal result and stale target refusal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-senses43.cjs"
+      ]
+    },
+    {
+      "id": "ritual-find-familiar",
+      "action": true,
+      "classes": [
+        "wizard"
+      ],
+      "actionClasses": [
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "ritual",
+      "handler": null,
+      "remaining": "Base effect unresolved. Bind ritual eligibility, additional time, interruption and no slot charge separately.",
+      "baseEffect": "find-familiar",
+      "offers": {
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "ritual-identify",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "wizard"
+      ],
+      "status": "candidate",
+      "context": "personal identification",
+      "handler": "campaign/session-powers43.cjs → campaign/session-senses43.cjs personal / options / perform",
+      "remaining": "No general item, companion or other creature identification path established.",
+      "baseEffect": "identify",
+      "alias": "identify / ritual",
+      "limit": "Active personal spells only. Pearl, material, time and Wizard ritual book checked independently.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "personal identification",
+          "evidence": "active self spell only, reusable pearl and material, 660 seconds, interruption and expiry refused"
+        },
+        {
+          "cls": "cleric",
+          "scope": "personal identification",
+          "evidence": "active self spell only, reusable pearl and material, 660 seconds, interruption and expiry refused"
+        },
+        {
+          "cls": "wizard",
+          "scope": "personal identification",
+          "evidence": "active self spell only, reusable pearl and material, 660 seconds, interruption and expiry refused, spellbook required"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-senses43.cjs"
+      ]
+    },
+    {
+      "id": "ritual-illusory-script",
+      "action": true,
+      "classes": [
+        "bard",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "ritual",
+      "handler": null,
+      "remaining": "Base effect unresolved. Bind ritual eligibility, additional time, interruption and no slot charge separately.",
+      "baseEffect": "illusory-script",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "ritual-purify-food-and-drink",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "missing",
+      "context": "ritual",
+      "handler": null,
+      "remaining": "Base effect unresolved. Bind ritual eligibility, additional time, interruption and no slot charge separately.",
+      "baseEffect": "purify-food-and-drink",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "ritual-speak-with-animals",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "status": "missing",
+      "context": "ritual",
+      "handler": null,
+      "remaining": "Base effect unresolved. Bind ritual eligibility, additional time, interruption and no slot charge separately.",
+      "baseEffect": "speak-with-animals",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "ritual-tensers-floating-disk",
+      "action": true,
+      "classes": [
+        "wizard"
+      ],
+      "actionClasses": [
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "ritual",
+      "handler": null,
+      "remaining": "Base effect unresolved. Bind ritual eligibility, additional time, interruption and no slot charge separately.",
+      "baseEffect": "tensers-floating-disk",
+      "offers": {
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "ritual-unseen-servant",
+      "action": true,
+      "classes": [
+        "bard",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "ritual",
+      "handler": null,
+      "remaining": "Base effect unresolved. Bind ritual eligibility, additional time, interruption and no slot charge separately.",
+      "baseEffect": "unseen-servant",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "sacred-flame",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "sanctuary",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "protection",
+      "handler": "game/tactics.js hostileTarget → game/creator-casting43.js permitsTarget / endSanctuary",
+      "remaining": "See separate room attack evidence for the approved profiles. Check area exclusions on applicable encounters.",
+      "additionalHandler": "campaign/session-powers43.cjs perform → campaign/dm-house-lifecycle43.cjs enter",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "self and ally wards, bonus and slot, duplicate refused, attacker WIS success and failure, ten rounds, hostile action removes ward"
+        },
+        {
+          "cls": "cleric",
+          "scope": "power",
+          "evidence": "passable edge, slot, keeps concentration, waiting caster, 54s transfer and expiry"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs",
+        "tests/production-sanctuary43.cjs"
+      ]
+    },
+    {
+      "id": "second-wind",
+      "action": true,
+      "classes": [
+        "fighter"
+      ],
+      "actionClasses": [
+        "fighter"
+      ],
+      "status": "verified",
+      "context": "personal power",
+      "handler": "campaign/session-powers43.cjs options → perform",
+      "remaining": "Check transfer into and out of an encounter and any interrupted duration.",
+      "alias": "wind in combat",
+      "additionalHandler": "game/tactics.js wind",
+      "offers": {
+        "fighter": {
+          "board": "absent",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "fighter",
+          "scope": "power",
+          "evidence": "self heal and one use"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "shield",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "reaction",
+      "handler": "game/tactics.js react",
+      "remaining": "Check trigger eligibility and combined pending choices in the target encounter.",
+      "alias": "on a qualifying hit",
+      "offers": {
+        "sorcerer": {
+          "board": "conditional",
+          "power": false
+        },
+        "wizard": {
+          "board": "conditional",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "reaction",
+          "evidence": "owner hero, accept vs decline, cost and changed roll or HP"
+        },
+        {
+          "cls": "wizard",
+          "scope": "reaction",
+          "evidence": "owner hero, accept vs decline, cost and changed roll or HP"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs",
+        "tests/production-two-casters43.cjs"
+      ]
+    },
+    {
+      "id": "shield-of-faith",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "concentration",
+      "handler": "game/tactics.js cast → breakFocus",
+      "remaining": "Check interruption, overlapping targets and all exit paths.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "bonus, slot delta and 100 round focus with recipient state"
+        },
+        {
+          "cls": "cleric",
+          "scope": "two casters",
+          "evidence": "separate dismissal, costs and clocks after withdrawal"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs",
+        "tests/production-two-casters43.cjs"
+      ]
+    },
+    {
+      "id": "shillelagh",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "verified",
+      "context": "equipment effect",
+      "handler": "game/creator-casting43.js grantBuff → enchanted / released",
+      "remaining": "Check weapon swaps and expiry across exit.",
+      "offers": {
+        "cleric": {
+          "board": "conditional",
+          "power": false
+        },
+        "druid": {
+          "board": "conditional",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "nonwood refusal, held club, ten rounds and d8 strike"
+        },
+        {
+          "cls": "druid",
+          "scope": "board",
+          "evidence": "nonwood refusal, held club, ten rounds and d8 strike"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "shocking-grasp",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta, reaction removed"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "1d8, HP delta, action and slot delta, reaction removed"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "silent-image",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "perception or display",
+      "handler": null,
+      "remaining": "Needs a constrained local effect, observers, visibility and applicable duration.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "sleep",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "combat resolution",
+      "handler": null,
+      "remaining": "Bind eligible target, cost, roll or save, resulting damage or condition and release.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "sneak-attack",
+      "action": true,
+      "classes": [
+        "rogue"
+      ],
+      "actionClasses": [
+        "rogue"
+      ],
+      "status": "verified",
+      "context": "strike rider",
+      "handler": "game/tactics.js sneakDice → finishStrike",
+      "remaining": "Check ranged and opportunity timing with separate owners.",
+      "alias": "strike versus plain-strike",
+      "offers": {
+        "rogue": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "rogue",
+          "scope": "board",
+          "evidence": "opt-in d6 versus plain strike"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-weapon-profile43.cjs"
+      ]
+    },
+    {
+      "id": "sorcerous-origin",
+      "action": false,
+      "classes": [
+        "sorcerer"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "package",
+          "evidence": "origin-specific resources and defense, invalid selection refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "spare-the-dying",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "support spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check status removal and interruption at boundary conditions.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "ally stabilizes dying hero without spending a slot"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "speak-with-animals",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid"
+      ],
+      "status": "missing",
+      "context": "creature or communication",
+      "handler": null,
+      "remaining": "Needs an eligible recipient, range, communication or response rules and any required save or expiry.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "cleric": {
+          "board": "absent",
+          "power": false
+        },
+        "druid": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "spellcasting",
+      "action": false,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "caster profile",
+      "handler": "game/creator-rules.js review / refresh → game/characters.js shortRest",
+      "remaining": "Individual spells and recovery permissions have separate coverage.",
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "profile",
+          "evidence": "casting modifier, DC, slot cap rejection and short rest helper"
+        },
+        {
+          "cls": "cleric",
+          "scope": "profile",
+          "evidence": "casting modifier, DC, slot cap rejection and short rest helper"
+        },
+        {
+          "cls": "druid",
+          "scope": "profile",
+          "evidence": "casting modifier, DC, slot cap rejection and short rest helper"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "profile",
+          "evidence": "casting modifier, DC, slot cap rejection and short rest helper"
+        },
+        {
+          "cls": "wizard",
+          "scope": "profile",
+          "evidence": "casting modifier, DC, slot cap rejection and short rest helper"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "style-archery",
+      "action": false,
+      "classes": [
+        "fighter"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "equipment and profile",
+      "handler": "game/creator-gear.js → game/creator-rules.js review",
+      "remaining": "Check alternative loadouts, armor changes and derived values after growth.",
+      "checks": [
+        {
+          "cls": "fighter",
+          "scope": "profile",
+          "evidence": "isolated AC, ranged bonus and melee damage versus other style"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "style-defense",
+      "action": false,
+      "classes": [
+        "fighter"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "equipment and profile",
+      "handler": "game/creator-gear.js → game/creator-rules.js review",
+      "remaining": "Check alternative loadouts, armor changes and derived values after growth.",
+      "checks": [
+        {
+          "cls": "fighter",
+          "scope": "profile",
+          "evidence": "isolated AC, ranged bonus and melee damage versus other style"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "style-dueling",
+      "action": false,
+      "classes": [
+        "fighter"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "equipment and profile",
+      "handler": "game/creator-gear.js → game/creator-rules.js review",
+      "remaining": "Check alternative loadouts, armor changes and derived values after growth.",
+      "checks": [
+        {
+          "cls": "fighter",
+          "scope": "profile",
+          "evidence": "isolated AC, ranged bonus and melee damage versus other style"
+        },
+        {
+          "cls": "fighter",
+          "scope": "board",
+          "evidence": "offhand damage modifier and bonus timing"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-loadout43.cjs"
+      ]
+    },
+    {
+      "id": "style-great-weapon-fighting",
+      "action": false,
+      "classes": [
+        "fighter"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "strike rider",
+      "handler": "game/tactics.js strike → finishStrike",
+      "remaining": "Check alternate weapons, eligibility and repeated attacks.",
+      "checks": [
+        {
+          "cls": "fighter",
+          "scope": "board",
+          "evidence": "optional reroll outcome and wrong style refused"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-loadout43.cjs"
+      ]
+    },
+    {
+      "id": "style-protection",
+      "action": false,
+      "classes": [
+        "fighter"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "reaction",
+      "handler": "game/tactics.js react",
+      "remaining": "Check trigger eligibility and combined pending choices in the target encounter.",
+      "checks": [
+        {
+          "cls": "fighter",
+          "scope": "reaction",
+          "evidence": "owner ally, accept vs decline, cost and changed roll or HP"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-loadout43.cjs"
+      ]
+    },
+    {
+      "id": "style-two-weapon-fighting",
+      "action": false,
+      "classes": [
+        "fighter"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "strike rider",
+      "handler": "game/tactics.js strike → finishStrike",
+      "remaining": "Check alternate weapons, eligibility and repeated attacks.",
+      "checks": [
+        {
+          "cls": "fighter",
+          "scope": "board",
+          "evidence": "offhand damage modifier and bonus timing"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-loadout43.cjs"
+      ]
+    },
+    {
+      "id": "tashas-hideous-laughter",
+      "action": true,
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "warlock",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "combat resolution",
+      "handler": null,
+      "remaining": "Bind eligible target, cost, roll or save, resulting damage or condition and release.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "tensers-floating-disk",
+      "action": true,
+      "classes": [
+        "wizard"
+      ],
+      "actionClasses": [
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "persistent world effect",
+      "handler": null,
+      "remaining": "Requires an approved location, trigger or entity, component checks, duration and cleanup.",
+      "offers": {
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "thaumaturgy",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "candidate",
+      "context": "lighting",
+      "handler": "campaign/session-powers43.cjs options → perform → describe",
+      "remaining": "Check the other environmental uses before granting them.",
+      "limit": "Temporary color on the caster’s own torch, candle or oil only. Early removal and fuel expiry checked.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "lighting",
+          "evidence": "three colors on own torch, candle and oil, restore, expiry capped by fuel, ally-only and stale use refused"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "thieves-cant",
+      "action": false,
+      "classes": [
+        "rogue"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "companion signal",
+      "handler": "campaign/session-powers43.cjs → campaign/session-signals43.cjs options / perform",
+      "remaining": "Only preset exchanges on an approved edge. Verify the actual host switch and measured adjacency separately.",
+      "limit": "Both companions must share the secret language. No persistent message or decoding path proved.",
+      "checks": [
+        {
+          "cls": "rogue",
+          "scope": "language",
+          "evidence": "trained language granted, absent on control"
+        },
+        {
+          "cls": "rogue",
+          "scope": "companion signal",
+          "evidence": "24 seconds, closed edge, distance, darkness and stale refusal, both members must know the language"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-signals43.cjs"
+      ]
+    },
+    {
+      "id": "thorn-whip",
+      "action": true,
+      "classes": [
+        "cleric",
+        "druid"
+      ],
+      "actionClasses": [
+        "cleric",
+        "druid"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "cleric": {
+          "board": "listed",
+          "power": false
+        },
+        "druid": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "1d6, HP delta, action and slot delta"
+        },
+        {
+          "cls": "druid",
+          "scope": "board",
+          "evidence": "1d6, HP delta, action and slot delta"
+        },
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "optional 0, 5 and 10 ft pull, direct and confirmed, free cancel, adjacent and excessive pulls refused"
+        },
+        {
+          "cls": "druid",
+          "scope": "board",
+          "evidence": "optional 0, 5 and 10 ft pull, direct and confirmed, free cancel, adjacent and excessive pulls refused"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "thunderwave",
+      "action": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "cleric",
+        "druid",
+        "sorcerer",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": false
+        },
+        "cleric": {
+          "board": "listed",
+          "power": false
+        },
+        "druid": {
+          "board": "listed",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "board",
+          "evidence": "2d8, HP delta, action and slot delta, push"
+        },
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "2d8, HP delta, action and slot delta, push"
+        },
+        {
+          "cls": "druid",
+          "scope": "board",
+          "evidence": "2d8, HP delta, action and slot delta, push"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "2d8, HP delta, action and slot delta, push"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "2d8, HP delta, action and slot delta, push"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "tides-of-chaos",
+      "action": true,
+      "classes": [
+        "sorcerer"
+      ],
+      "actionClasses": [
+        "sorcerer"
+      ],
+      "status": "verified",
+      "context": "class action",
+      "handler": "game/creator-combat43.js actions → perform",
+      "remaining": "Check host persistence and resource reset separately. Wild Magic Surge has its own effect ID.",
+      "alias": "primary attack / tides-attack / tides-save / tides-hold / tidesReady on initiative",
+      "additionalHandler": "campaign/session-powers43.cjs perform / prepareCheck → campaign/dm-house-lifecycle43.cjs enter / sync → game/tactics.js create / preview / testRoll",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": true
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "check",
+          "evidence": "hold, rearm, ignore passive and ally, one active room check with advantage"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "check",
+          "evidence": "hold, rearm, ignore passive and ally, one active room save with advantage"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "initiative opt-in per seat, two dice use the higher, no automatic payment, tie before first action, replay and invalid owners"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "attack and save plans, cancel preview, hold, withdraw unspent, spell attack spends only attack plan, explicit primary overrides save plan"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "Dexterity save halves damage and spends once, existing Dodge advantage preserves the plan"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "ally Medicine check spends only the ally use and stabilizes the hero"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "True Strike already grants advantage, so the attack reservation stays armed"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "redundant explicit primary refused under True Strike, regular attack cancels disadvantage without charge"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "one use removes disadvantage"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-combat43.cjs",
+        "tests/production-powers43.cjs"
+      ]
+    },
+    {
+      "id": "true-strike",
+      "action": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "hostile concentration",
+      "handler": "game/tactics.js cast → game/creator-casting43.js markFocus / clearFocus",
+      "remaining": "Check interrupted or overlapping focus and follow-up use on eligible targets.",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": false
+        },
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "warlock": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "board",
+          "evidence": "next turn advantage used once, concentration clears"
+        },
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "next turn advantage used once, concentration clears"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "next turn advantage used once, concentration clears"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "next turn advantage used once, concentration clears"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "unarmored-defense",
+      "action": false,
+      "classes": [
+        "barbarian",
+        "monk"
+      ],
+      "actionClasses": [],
+      "status": "verified",
+      "context": "equipment and profile",
+      "handler": "game/creator-gear.js → game/creator-rules.js review",
+      "remaining": "Check alternative loadouts, armor changes and derived values after growth.",
+      "checks": [
+        {
+          "cls": "barbarian",
+          "scope": "profile",
+          "evidence": "AC uses con and Dex, forged armor refused"
+        },
+        {
+          "cls": "monk",
+          "scope": "profile",
+          "evidence": "AC uses wis and Dex, forged armor refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "unseen-servant",
+      "action": true,
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "bard",
+        "warlock",
+        "wizard"
+      ],
+      "status": "missing",
+      "context": "persistent world effect",
+      "handler": null,
+      "remaining": "Requires an approved location, trigger or entity, component checks, duration and cleanup.",
+      "offers": {
+        "bard": {
+          "board": "absent",
+          "power": false
+        },
+        "warlock": {
+          "board": "absent",
+          "power": false
+        },
+        "wizard": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "vicious-mockery",
+      "action": true,
+      "classes": [
+        "bard"
+      ],
+      "actionClasses": [
+        "bard"
+      ],
+      "status": "verified",
+      "context": "attack spell",
+      "handler": "game/tactics.js cast → game/creator-casting43.js cast",
+      "remaining": "Check other saves, immunity and secondary effects not exercised here.",
+      "offers": {
+        "bard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "bard",
+          "scope": "board",
+          "evidence": "1d4, HP delta, action and slot delta, mocked"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "war-priest",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "class action",
+      "handler": "game/creator-combat43.js actions → perform",
+      "remaining": "Check optional timing, disabled circumstances and resource reset.",
+      "alias": "after Attack",
+      "offers": {
+        "cleric": {
+          "board": "conditional",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "board",
+          "evidence": "post-attack bonus with prerequisite and roll"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-combat43.cjs"
+      ]
+    },
+    {
+      "id": "warding-flare",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "candidate",
+      "context": "reaction",
+      "handler": "game/creator-combat43.js offerFlare / offerWrath → reaction",
+      "remaining": "Check eligible and excluded attackers and secondary damage choices in the host.",
+      "alias": "before an eligible attack",
+      "limit": "Public trigger works. The current House opponent is ineligible per the DM handoff.",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "reaction",
+          "evidence": "owner hero, accept vs decline, cost and changed roll or HP"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-combat43.cjs"
+      ]
+    },
+    {
+      "id": "wild-magic",
+      "action": false,
+      "classes": [
+        "sorcerer"
+      ],
+      "actionClasses": [],
+      "status": "candidate",
+      "context": "grant package",
+      "handler": "game/creator-classes.js resolve → game/creator-rules.js review",
+      "remaining": "Review each child effect independently. The package does not execute the child actions.",
+      "limit": "Verified selection constraint and derived grant only. Never infer playability of descendants.",
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "package",
+          "evidence": "origin-specific resources and defense, invalid selection refused"
+        }
+      ],
+      "relatedSuites": []
+    },
+    {
+      "id": "wild-magic-surge",
+      "action": false,
+      "classes": [
+        "sorcerer"
+      ],
+      "actionClasses": [],
+      "status": "missing",
+      "context": "trigger",
+      "handler": null,
+      "remaining": "No deterministic trigger, roll or resolution binding established.",
+      "checks": [],
+      "relatedSuites": []
+    },
+    {
+      "id": "witch-bolt",
+      "action": true,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "actionClasses": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "status": "verified",
+      "context": "hostile concentration",
+      "handler": "game/tactics.js cast → game/creator-casting43.js markFocus / clearFocus",
+      "remaining": "Check interrupted or overlapping focus and follow-up use on eligible targets.",
+      "offers": {
+        "sorcerer": {
+          "board": "listed",
+          "power": false
+        },
+        "warlock": {
+          "board": "listed",
+          "power": false
+        },
+        "wizard": {
+          "board": "listed",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "sorcerer",
+          "scope": "board",
+          "evidence": "hostile focus, slot, arced and explicit release"
+        },
+        {
+          "cls": "warlock",
+          "scope": "board",
+          "evidence": "hostile focus, slot, arced and explicit release"
+        },
+        {
+          "cls": "wizard",
+          "scope": "board",
+          "evidence": "hostile focus, slot, arced and explicit release"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-casting43.cjs"
+      ]
+    },
+    {
+      "id": "wrath-of-the-storm",
+      "action": true,
+      "classes": [
+        "cleric"
+      ],
+      "actionClasses": [
+        "cleric"
+      ],
+      "status": "verified",
+      "context": "reaction",
+      "handler": "game/creator-combat43.js offerFlare / offerWrath → reaction",
+      "remaining": "Check eligible and excluded attackers and secondary damage choices in the host.",
+      "alias": "reaction → wrath-type",
+      "offers": {
+        "cleric": {
+          "board": "absent",
+          "power": false
+        }
+      },
+      "checks": [
+        {
+          "cls": "cleric",
+          "scope": "reaction",
+          "evidence": "owner hero, accept vs decline, cost and changed roll or HP"
+        }
+      ],
+      "relatedSuites": [
+        "tests/production-combat43.cjs"
+      ]
+    }
+  ]
+}

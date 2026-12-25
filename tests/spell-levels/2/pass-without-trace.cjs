@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {ready,cast,scene,p,suppress,Links}=require('./protection-from-poison.cjs');
+const h=require('../../../campaign/spell-levels/2/pass-without-trace.cjs');
+const f=ready(h,2,'mistletoe-ash-and-spruce','hero',['hero','ally']),{s,q,engine}=f;
+s.units.ally.position=p(7,0);assert.throws(()=>engine.quote(s,q));
+s.units.ally.position=p(6,0);
+const n=cast(f),read=(t,k='ally')=>h.benefits(t,k,scene(t,'hero'));
+assert.deepEqual(read(n),{stealth:10,preventsMundaneTracking:true,leavesNoTraces:true});
+assert.equal(read(n,'hero').stealth,10);assert.equal(read(n,'watcher').stealth,0);
+const roll=h.stealth(n,{actor:'ally',kind:'stealth',reviewed:true,dc:20,mod:3,revision:n.revision,
+  stamp:n.sceneStamp},scene(n,'hero'),d=>{assert.equal(d,20);return 8});
+assert.equal(roll.total,21);assert(!n.units.ally.hidden);
+assert.equal(read(suppress(n)).stealth,0);
+n.units.hero.position=p(13,0);
+assert(!read(n).leavesNoTraces);
+n.units.hero.position=p(12,0);
+assert.equal(read(n).stealth,10);
+n.blocked=6;assert(!read(n).preventsMundaneTracking);delete n.blocked;
+assert.equal(read(Links.advance(n,3600)).stealth,0);
+console.log('Pass without Trace · paid replay, caster and ally, Stealth 21, live 30-foot coverage, obstruction and expiry');

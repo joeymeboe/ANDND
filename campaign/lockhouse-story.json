@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "campaign": "floodgate",
+  "area": "sluice",
+  "revision": 1,
+  "rules": "5e-2014",
+  "title": "The Floodgate",
+  "entry": "quay",
+  "clock": null,
+  "places": [
+    {"id":"quay","name":"Lockhouse Quay","text":"River water spills over the quay. Ivo, the lock keeper, braces a plank against the gate."}
+  ],
+  "people": [
+    {
+      "id":"ivo",
+      "name":"Ivo",
+      "at":"quay",
+      "text":"Help me get this gate moving. Bring back the brass crank from the gear room.",
+      "reactions":[
+        {"ending":"market","line":"The stalls are dry. I’ll take a boat out to the orchard and see what we can save."},
+        {"ending":"orchard","line":"The trees will bear fruit this year. Come on, the traders need a hand moving their stock."},
+        {"ending":"spillway","line":"My cottage can be rebuilt. Those trees took my father thirty years to grow."},
+        {"returned":true,"heard":"I promise Ivo I will return.","line":"You kept your word. Fit the crank here. Which way shall we send the water?"},
+        {"returned":true,"shown":"show-key","line":"The crank fits. If you choose the spillway, I’ll open my cottage door and let the water through."},
+        {"returned":true,"line":"Good, you’ve brought the crank. We can send the river toward the market or the orchard."},
+        {"shown":"show-key","line":"I trust you with that key. It opens the spillway through my cottage garden."},
+        {"heard":"I promise Ivo I will return.","line":"I’ll hold the plank until you get back. The crank is in the gear room."},
+        {"met":true,"line":"Take the stairs from the gear room to the winch loft. Make sure the machinery is running before you come back."}
+      ]
+    }
+  ],
+  "items": [
+    {"id":"key","name":"Old iron key","at":"quay"}
+  ],
+  "routes": [],
+  "facts": [
+    {"id":"briefed","knows":["ivo"],"text":"The crank turns the gate once the winch loft has power."},
+    {"id":"bypass","knows":["ivo"],"text":"A buried spillway can spare both the orchard and market, but the water would flood Ivo’s cottage."},
+    {"id":"power-restored","knows":[],"text":"Back on the quay, you fit the crank. The gate shudders to life."}
+  ],
+  "events": [
+    {"id":"voyage","on":"talk","person":"ivo","fact":"briefed"},
+    {"id":"survey","on":"check","at":"quay","label":"Study the old channel","skill":"Investigation","dc":13,"fact":"bypass"},
+    {"id":"show-key","on":"show","person":"ivo","item":"key","fact":"bypass"},
+    {"id":"market","on":"finish","at":"quay","label":"Save the market, flood the orchard","needs":["power-restored"],"text":"The gate opens toward the orchard. Apples spin past the quay as the market bells ring for the morning trade."},
+    {"id":"orchard","on":"finish","at":"quay","label":"Save the orchard, flood the market","needs":["power-restored"],"text":"The gate opens toward the market. Traders pull their carts uphill. Across the river, the orchard stays dry."},
+    {"id":"spillway","on":"finish","at":"quay","label":"Spare both, flood Ivo’s cottage","needs":["power-restored","bypass"],"text":"The old spillway takes the flood. The market and orchard are safe. Ivo watches a kitchen chair drift out of his cottage."}
+  ],
+  "guidance":[
+    {"at":"quay","needs":["power-restored","bypass"],"text":"Choose where to send the water. The old spillway is open too."},
+    {"at":"quay","needs":["power-restored"],"text":"Choose which bank to save, or look for another channel."},
+    {"at":"quay","needs":["bypass"],"text":"Enter the lockhouse. Find the crank, restore power in the winch loft and return here."},
+    {"at":"quay","needs":[],"holding":"key","text":"Show Ivo the old key or enter the lockhouse."},
+    {"at":"quay","needs":[],"attempted":"survey","text":"Ivo may recognize the old key. You can still enter the lockhouse."},
+    {"at":"quay","needs":["briefed"],"text":"Enter the lockhouse. Find the crank, restore power in the winch loft and return here."},
+    {"at":"quay","needs":[],"text":"Talk to Ivo or enter the lockhouse."}
+  ]
+}

@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const {model,begin,replay,checked}=require('../../../campaign/playtesting70/model.cjs');
+const {fixture}=require('./journey54.cjs');
+const m=model('mine'),s=begin(m,7),f=fixture({play:s.cp.play});
+assert.throws(()=>m.reader.act(s,'not-issued'));
+const edited=structuredClone(m.reader.save(s));edited.cp.snapshot.head='0'.repeat(64);
+assert.throws(()=>m.reader.restore(JSON.stringify(edited)));
+f.train();f.reach('mine-den-patrol-charge');
+const route=replay(m,{seed:7,party:'standard',ids:f.commands});
+assert.equal(route.s.mode,'combat');
+assert.deepEqual(route.s.commands,f.commands);
+const cold=model('mine').reader.restore(JSON.stringify(m.reader.save(route.s)));
+assert.deepEqual(cold,route.s);
+const house=model('house'),initial=checked(house,begin(house,7,'reverse'));
+assert.throws(()=>house.reader.restore(JSON.stringify(m.reader.save(route.s))));
+assert.throws(()=>model('unregistered'));
+const hash=f=>require('node:crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const proof={source:hash('campaign/playtesting70/registered.cjs'),steps:f.commands.length,checkpoints:route.checkpoints.length,
+ start:s.cp.digest,combat:route.s.cp.digest,house:initial.cp.digest,refusals:['unissued','corrupt','foreign campaign','unregistered'],scope:'Shared session and canonical issued commands, creator default growth and real encounter entry. No exhaustive coverage claim.'};
+fs.writeFileSync('private/architecture-audit/5.4/code/driver70.json',JSON.stringify(proof,null,1)+'\n');console.log(proof.steps,proof.checkpoints);

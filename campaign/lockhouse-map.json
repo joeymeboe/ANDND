@@ -1,0 +1,40 @@
+{
+  "format":"andnd.square.1",
+  "id":"lockhouse",
+  "revision":1,
+  "feet":5,
+  "entry":"quay",
+  "start":{"hero":[2,4],"ally":[3,4]},
+  "encounter":{"floor":"quay","objective":"clear","template":"dire-wolf","at":[3,1],"effects":{"victory":"quay-clear","withdrawal":"quay-retreat","defeat":"quay-lost"}},
+  "encounters":[
+    {"floor":"loft","objective":"clear","template":"animated-armor","at":[5,4],"effects":{"victory":"loft-clear","withdrawal":"loft-retreat","defeat":"loft-lost"}}
+  ],
+  "item":{"id":"crank","name":"Brass crank","floor":"works","at":[5,3]},
+  "floors":[
+    {
+      "id":"quay","name":"Floodgate Wharf","theme":"quay",
+      "rows":[".......",".l...l.",".......","~....f.","......."],
+      "scale":{"x":[7,336,35],"y":[5,240,25],"tolerance":0},
+      "links":[
+        {"id":"enter","kind":"door","label":"Gear room","from":[6,2],"via":[7,2],"to":"works","back":"leave"}
+      ]
+    },
+    {
+      "id":"works","name":"Gear Room","theme":"hall",
+      "rows":["...##..",".#.....","......#",".......","..#...."],
+      "scale":{"x":[7,280,35],"y":[5,200,25],"tolerance":0},
+      "links":[
+        {"id":"leave","kind":"door","label":"Wharf","from":[0,2],"via":[-1,2],"to":"quay","back":"enter"},
+        {"id":"ascend","kind":"up","label":"Stairs up","from":[2,0],"via":[3,0],"to":"loft","back":"descend"}
+      ]
+    },
+    {
+      "id":"loft","name":"Winch Loft","theme":"study",
+      "rows":["...##..",".......",".#.....","...#...","......."],
+      "scale":{"x":[7,224,35],"y":[5,160,25],"tolerance":0},
+      "links":[
+        {"id":"descend","kind":"down","label":"Stairs down","from":[5,0],"via":[4,0],"to":"works","back":"ascend"}
+      ]
+    }
+  ]
+}

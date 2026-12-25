@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; font-src 'self' file:; img-src 'self' data: blob: file:">
+<title>Spell Gallery · ANDND</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<main>
+  <header>
+    <svg class="seal" viewBox="-36 -36 72 72" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle r="26"/><circle r="23" stroke-dasharray="1 4"/><path d="M0-34 7-8 24 0 7 8 0 34-7 8-24 0-7-8Z M-16-16 0-9 16-16 9 0 16 16 0 9-16 16-9 0Z"/>
+      <path fill="currentColor" d="M0-20 3-3 13 0 3 3 0 20-3 3-13 0-3-3Z"/><circle r="2" fill="#0c1017"/>
+    </svg>
+    <div class="title"><span class="eyebrow">ANDND &nbsp; / &nbsp; Effects workshop</span><h1>Spell Gallery</h1></div>
+    <div class="tools">
+      <label><input id="reduced" type="checkbox">Reduced motion</label>
+      <button id="export"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 12v5h14v-5"/></svg>Save contact sheet</button>
+    </div>
+  </header>
+  <nav aria-label="Effect recipes">
+    <div id="recipes"></div>
+    <select id="others" aria-label="Directed and impact effects"><option value="">More effects</option></select>
+  </nav>
+  <section id="pair" aria-label="Synchronized material previews">
+    <article>
+      <div class="heading"><span>A</span><i></i><select id="a" aria-label="First material"></select><small></small></div>
+      <canvas width="960" height="390" aria-label="First preview"></canvas>
+    </article>
+    <article>
+      <div class="heading"><span>B</span><i></i><select id="b" aria-label="Second material"></select><small></small></div>
+      <canvas width="960" height="390" aria-label="Second preview"></canvas>
+    </article>
+  </section>
+  <section class="transport" aria-label="Animation clock">
+    <button id="back" title="Previous keyframe" aria-label="Previous keyframe"><svg viewBox="0 0 20 20"><path d="M4 3h2v14H4zM16 3 7 10l9 7z"/></svg></button>
+    <button id="play" aria-label="Play" title="Play"><svg viewBox="0 0 20 20"><path d="M5 2.5v15L17 10z"/></svg></button>
+    <button id="next" title="Next keyframe" aria-label="Next keyframe"><svg viewBox="0 0 20 20"><path d="M16 3h-2v14h2zM4 3l9 7-9 7z"/></svg></button>
+    <div class="timeline"><input id="clock" type="range" aria-label="Time in milliseconds" min="0" max="2400" value="1370" step="1"><div id="ticks"></div></div>
+    <output for="clock" id="stamp"></output>
+    <select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+  </section>
+  <section class="options" aria-label="Appearance">
+    <label id="bendLabel"><input id="bend" type="checkbox" checked>Bend wall</label>
+    <label id="breachLabel"><input id="breach" type="checkbox">Open breach</label>
+    <label id="frostLabel"><input id="frost" type="checkbox" checked>Frost</label>
+    <label id="wrapLabel" hidden><input id="wrap" type="checkbox" checked>Restraint</label>
+    <label id="revealLabel" hidden><input id="reveal" type="checkbox" checked>Glyph visible</label>
+    <label id="grayLabel"><input id="gray" type="checkbox">Grayscale</label>
+    <label>Detail <select id="detail"><option value="0">Low</option><option value="1">Medium</option><option value="2" selected>High</option></select></label>
+  </section>
+  <footer><span id="note"></span><span class="local">Offline · Fixed seed</span></footer>
+</main>
+<script src="../../game/magic-materials.js"></script>
+<script src="../../game/magic-directed.js"></script>
+<script src="../../game/magic-area.js"></script>
+<script src="../../game/magic-burst.js"></script>
+<script src="../../game/magic-draw.js"></script>
+<script src="scene.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

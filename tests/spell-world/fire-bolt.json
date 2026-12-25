@@ -1,0 +1,17 @@
+{
+  "edition": "2014",
+  "caster": "other wizard in quote-r3, either seat",
+  "bonus": 5,
+  "target": "guardian",
+  "ac": 14,
+  "hp": 15,
+  "range": 120,
+  "distance": 20,
+  "cases": [
+    {"id":"short","concealed":false,"cover":0,"draws":[[20,8]],"total":13,"hit":false,"hp":15},
+    {"id":"tie","concealed":false,"cover":0,"draws":[[20,9],[10,6]],"total":14,"hit":true,"hp":9},
+    {"id":"cover","concealed":true,"cover":2,"draws":[[20,10]],"total":15,"hit":false,"hp":15},
+    {"id":"covered-tie","concealed":true,"cover":2,"draws":[[20,11],[10,4]],"total":16,"hit":true,"hp":11},
+    {"id":"critical","concealed":true,"cover":2,"draws":[[20,20],[10,4],[10,7]],"total":25,"hit":true,"hp":4}
+  ]
+}

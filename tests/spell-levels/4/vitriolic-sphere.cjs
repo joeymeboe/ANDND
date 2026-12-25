@@ -1,0 +1,38 @@
+'use strict';
+const assert=require('node:assert/strict');
+const h=require('../../../campaign/spell-levels/4/vitriolic-sphere.cjs');
+const {cold,seats,confirm}=require('../../dm-spell-upper.cjs');
+const {start,p}=require('../../dm-spell-mage.cjs');
+const turn=require('../../../game/spell-timing.js');
+const no=()=>assert.fail('unearned damage');
+let count=0;
+for(const actor of seats)for(const context of ['field','board','room'])for(const rank of [4,5,6,7]){
+  const f=start(h,actor,rank,context),{state:s,q,other}=f;
+  q.point=p(30);
+  s.units[other].position=p(26);s.units.guardian.position=p(34);s.units.guardian.saves.dex=20;
+  s.units.far={...cold(s.units[other]),position:p(35)};
+  const paid=confirm(f,d=>d===4?3:1);
+  const hit=3*(2*rank+2);
+  assert.equal(paid.units[other].hp,100-hit);
+  assert.equal(paid.units.guardian.hp,100-Math.floor(hit/2));
+  assert.equal(paid.units.far.hp,100);
+  const pending=h.schedule(s,paid);
+  assert.deepEqual(pending.acidDue.map(t=>t.target),[other]);
+  const event={kind:'end-turn',actor:other,turn:3,revision:pending.revision};
+  assert.throws(()=>h.settle(pending,event,no));
+  pending.turn=turn.next(pending.turn,other);pending.turnNo++;
+  pending.units[other].position=p(66);
+  pending.units[other].resist=['acid'];
+  const resolve=()=>h.settle(cold(pending),event,d=>{assert.equal(d,4);return 2});
+  const result=resolve();
+  assert.deepEqual(result,resolve());
+  assert.equal(result.events[0].part.values.length,5);
+  assert.equal(result.state.units[other].hp,100-hit-5);
+  assert.deepEqual(h.settle(result.state,event,no).events,[]);
+  const ended=cold(pending);ended.units[other].dead=true;
+  assert.equal(h.settle(ended,event,no).state.acidDue,undefined);
+  assert.throws(()=>f.engine.quote(s,{...q,point:p(31)}));
+  assert.equal(h.schedule(s,{...paid,last:{...paid.last,countered:true}}).acidDue,undefined);
+  count++;
+}
+console.log('Vitriolic Sphere',count,'base/upcast, saved half, delayed fixed 5d4, movement, resistance, end timing, cancellation');

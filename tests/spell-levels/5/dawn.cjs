@@ -1,0 +1,30 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fixture,turn,follow,p,cold}=require('../3/wall-of-sand.cjs');
+const {scene}=require('../../spell-world/authority.cjs');
+const H=require('../../../campaign/spell-levels/5/dawn.cjs');
+const actor='hero',rank=7;
+const {s,q,engine,journal,other}=fixture(H,actor,rank,{center:p(11,0)});
+s.units[other].position=p(8,0);
+const pendant=s.casters[actor].components.items[0];
+assert.equal(pendant.type,'sunburst-pendant');assert.equal(pendant.copper,10000);
+const log=journal(),quote=engine.quote(s,q);
+const record=log.append(log.begin(),{kind:'confirm',choice:q,quote,replace:null},
+  (sides,i)=>sides===10?3:i===4?1:20);
+const after=log.restore(cold(record)),source=after.effects[0];
+assert.deepEqual(after,record.state);
+assert.deepEqual(after.casters[actor].components.items,[pendant]);
+assert.equal(after.casters[actor].pools[quote.pool].remaining,s.casters[actor].pools[quote.pool].remaining-1);
+assert.equal(after.turn.actions,0);assert.deepEqual([source.target,source.caster,source.rank,source.until],
+  [actor,actor,rank,s.clock+60]);
+assert.deepEqual(after.last.rolls.map(x=>x.sides),[10,10,10,10,20,20]);
+assert.deepEqual(after.last.events.map(x=>[x.id,x.delta.damage]),[[other,12],['watcher',6]]);
+assert(H.sunlight(after,'room',p(5,0)));
+const moved=H.move(after,follow(after,actor,{kind:'move',center:p(14,0)}),scene);
+assert.deepEqual(moved.events,[]);assert.deepEqual(moved.world.units,after.units);
+assert(!moved.world.turn.bonus);assert(!H.sunlight(moved.world,'room',p(5,0)));
+const active=turn(moved.world,other);
+const result=H.end(active,follow(active,other,{kind:'end'}),n=>n===10?4:1,scene);
+assert.equal(result.events[0].delta.damage,16);assert.equal(result.world.units[other].hp,72);
+assert.deepEqual(result.world.casters,after.casters);
+console.log('PASS Dawn rank 7: retained pendant, recovery, appearance, relocation, turn end');

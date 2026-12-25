@@ -1,0 +1,12 @@
+{
+  "source":"Room mill: Wind Mill\nPlayer: Flour drifts across the boards.\nSearching the bin with a successful DC 2 Intelligence check yields 2 ammo.\nTake brass key.\nDoor to loft requires brass-key.\nRoom loft: Pigeon Loft\nPlayer: A pigeon rustles in the rafters.\nDoor to mill.\nGoal: Send the message.",
+  "plan":{"version":1,"feet":5,"entry":["mill",0,0],
+    "floors":[{"id":"mill","layer":1,"height":0,"rows":[".",".","."],"marks":{"light":[2,0]}},
+              {"id":"loft","layer":2,"height":1,"rows":[".","."],"marks":{"light":[0,0]}}],
+    "stairs":[{"id":"ladder","at":["mill",2,0],"direction":"both","feet":15},
+              {"id":null,"at":["loft",0,0],"direction":"both","feet":15}]},
+  "options":{"access":{"ladder":{"requires":["brass-key"],"reverseRequires":[]}},
+             "protected":[{"at":["loft",0,0],"keys":[],"allowed":false}]},
+  "sheet":{"id":"message","title":"Wings","points":{"3":[0,0],"4":[0,1],"9":[0,1]}},
+  "play":{"budget":300,"seeds":[11]}
+}

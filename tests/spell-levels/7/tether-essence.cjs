@@ -1,0 +1,36 @@
+'use strict';
+const {site,assert,cold,add}=require('../../dm-spell-ceremony.cjs');
+const {library}=require('../../spell-engine/pilot.cjs');
+const {view}=require('../../dm-spell-instant.cjs');
+const {segment}=require('../../../campaign/spell-replay.cjs');
+const {injury}=require('../../../campaign/spell-engine/attacks.cjs');
+const {restore}=require('../../../campaign/spell-support.cjs');
+const links=require('../../../campaign/spell-engine/links.cjs');
+const h=require('../../../campaign/spell-levels/7/tether-essence.cjs');
+const f=site(h,'hero',7,'board'),{s,q,a,other,engine}=f;
+const none=()=>assert.fail('unexpected roll');
+add(f,'platinum-cord',25000);
+q.targets=[other,'guardian'];Object.assign(a,{subjects:q.targets.slice(),voluntary:[true,false]});
+s.units[other].temp=3;
+const quote=engine.quote(s,q);
+const changed=cold(s);changed.localChoice.voluntary[1]=true;
+assert.throws(()=>engine.commit(changed,q,quote,null,none));
+const reader=segment(library,view,s,[h]),dice=[20,2];
+const log=reader.append(reader.begin(),{kind:'confirm',choice:q,quote,replace:null},
+  sides=>{assert.equal(sides,20);return dice.shift()});
+const out=reader.restore(cold(log));
+assert.equal(out.casters.hero.pools[quote.pool].remaining,s.casters.hero.pools[quote.pool].remaining-1);
+assert(!out.casters.hero.components.items.some(i=>i.type==='platinum-cord'&&i.quantity>0));
+assert(out.last.local.linked);assert.deepEqual(out.last.events[1].save.die,[20,2]);
+const hit=(w,sum)=>injury(w,{revision:w.revision,reviewed:true,actor:other,part:{type:'fire',sum}},none);
+const next=hit(out,10);
+assert.equal(next.units[other].hp,113);assert.equal(next.units.guardian.hp,110);
+assert.equal(next.lastDamage.tether.delta.damage,10);
+assert.equal(restore(next,other,12),7);assert.equal(next.units.guardian.hp,117);
+assert.equal(links.advance(next,3600).effects.length,0);
+const dispelled=links.event(next,{kind:'dispel',actor:'hero',target:'guardian',rank:7,mod:4,
+  revision:next.revision,reviewed:true},none);
+assert.equal(dispelled.effects.length,0);
+const end=hit(next,117);
+assert.equal(end.units[other].hp,3);assert.equal(end.units.guardian.hp,0);assert.equal(end.effects.length,0);
+console.log('Tether Essence · one voluntary failure, close save, consumed cord, linked damage, restoration and paired cleanup.');

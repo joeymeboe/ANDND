@@ -1,0 +1,45 @@
+'use strict';
+const assert=require('node:assert/strict');
+const h=require('../../../campaign/spell-levels/4/ice-storm.cjs');
+const {start,p,scene}=require('../../dm-spell-mage.cjs');
+const {cold,seats,confirm}=require('../../dm-spell-upper.cjs');
+const {step,area}=require('../../../campaign/spell-world/movement.cjs');
+const {grid,rail}=require('../../spell-world/geometry.cjs');
+let count=0;
+for(const actor of seats)for(const context of ['board','room','field'])for(const rank of [4,5,6,7]){
+  const f=start(h,actor,rank,context),{state:s,other,q,engine}=f;
+  q.point=p(60);
+  s.cells.push(p(60,0,7),p(60,0,8));
+  s.units[other].position=p(56);s.units[other].resist=['cold'];
+  Object.assign(s.units.guardian,{position:p(64),saves:{dex:20},immune:['cold']});
+  s.units.high={...cold(s.units[other]),position:p(60,0,7),hidden:true};
+  s.units.extra={...cold(s.units[other]),position:p(60,0,8)};
+  s.areas.mud=area([p(57)],{difficult:true});
+  const out=confirm(f,d=>d===8?4:d===6?2:1);
+  assert.equal(out.units[other].hp,100-4*(rank-2)-4);
+  assert.equal(out.units.guardian.hp,100-2*(rank-2));
+  assert.equal(out.units.high.hp,out.units[other].hp);assert.equal(out.units.extra.hp,100);
+  for(const [d,n] of [[8,rank-2],[6,4],[20,3]])assert.equal(out.last.rolls.filter(r=>r.sides===d).length,n);
+  const next=h.ground(s,out,scene(s)),mask=next.areas['hail-2'];
+  assert.equal(mask.cells.length,9);assert(mask.difficult&&mask.cells.every(c=>!c.z));
+  assert.deepEqual(next,h.ground(cold(s),cold(out),scene(s)));
+  const end=state=>h.expire(state,{kind:'end-turn',actor:state.turn.active,turn:state.turnNo,revision:state.revision});
+  assert.deepEqual(end(next),next);
+  const late=cold(next);late.turnNo=3;late.turn.active=other;
+  assert.deepEqual(end(late),late);
+  late.turn.active=actor;late.turnNo=4;
+  const free=end(late);
+  assert.deepEqual(free.areas,s.areas);assert.deepEqual(end(free),free);
+  const walk=(state,to)=>{
+    const u={...state.units[other],remaining:20,position:p(to-1)};
+    const input={...state,units:{[other]:u}};
+    return step(input,grid([rail(66)]),{kind:'walk',subject:other,revision:input.revision,path:[p(to)]}).world.units[other].remaining;
+  };
+  assert.equal(walk(next,56),10);assert.equal(walk(free,56),15);
+  assert.equal(walk(next,57),10);assert.equal(walk(free,57),10);
+  assert.throws(()=>engine.quote(s,{...q,point:p(61)}));
+  assert.throws(()=>h.ground(s,out,{...scene(s),revision:0}));
+  assert.deepEqual(h.ground(s,{...out,last:{...out.last,countered:true}},scene(s)).areas,s.areas);
+  count++;
+}
+console.log('Ice Storm',count,'one shared pair, defenses, ground only, path cost, expiry, overlap and interrupted cast');

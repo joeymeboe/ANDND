@@ -1,0 +1,8 @@
+.pack-play label{display:block;margin:12px 0;color:var(--ar-gold)}
+.pack-play select{display:block;width:100%;margin-top:5px;padding:9px;min-height:46px;font:16px system-ui;border:1px solid var(--ar-line);border-radius:9px;background:#112b3a;color:var(--ivory)}
+.pack-play summary{color:var(--ar-accent);cursor:pointer;line-height:44px}
+.pack-play .pp-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.pack-play .pp-skills button{margin:0;padding:9px 4px}
+.pack-play .pp-map{display:grid;grid-template:repeat(3,56px)/repeat(3,1fr);gap:3px;margin:8px auto;width:min(100%,228px)}
+.pack-play .pp-map>*{display:grid;place-items:center;min-width:0;margin:0;padding:0;border:2px solid;border-radius:8px;background:#142b3a}
+.pack-play .pp-map .pp-here{font-weight:700;color:var(--ar-gold);background:#392d24}

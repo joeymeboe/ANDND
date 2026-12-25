@@ -1,0 +1,5 @@
+.roll-prompt{margin:14px 0 8px}
+.roll-prompt .ar-main{min-height:54px;font-size:1.12em}
+.roll-prompt button[aria-pressed]{border-color:transparent;background:transparent;font-size:.94em}
+.roll-prompt button[aria-pressed=true]{color:var(--ar-gold)}
+.roll-prompt p[role=status]{text-align:center;font-size:.93em}

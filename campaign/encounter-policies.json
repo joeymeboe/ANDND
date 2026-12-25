@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "policies": {
+    "ambush": {"policy":"near","mark":"single-square-recess","radius":1,"overflow":"approach"},
+    "armor": {"policy":"near","mark":"wall-object","radius":1},
+    "broom": {"policy":"near","behavior":"guard","overflow":"door"},
+    "children": {"policy":"spread","behavior":"guard","mobile":true},
+    "copy": {"policy":"threshold","behavior":"guard","fixed":true},
+    "mound": {"policy":"region","behavior":"guard","pursuit":true},
+    "pack": {"policy":"marked","mark":"printed-X","radius":0},
+    "parents": {"policy":"marked","mark":"printed-X"},
+    "rats": {"policy":"breach","behavior":"guard","share":true},
+    "shadows": {"policy":"spread","pursuit":true},
+    "spirit": {"policy":"near"},
+    "swarm": {"policy":"near","behavior":"guard","share":true}
+  }
+}

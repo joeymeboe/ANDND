@@ -1,0 +1,8 @@
+# Keep the same source and runtime bytes under Windows autocrlf.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.bin binary
+*.ttf binary
+*.jar binary

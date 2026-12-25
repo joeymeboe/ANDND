@@ -1,0 +1,66 @@
+# Combat engine requirements · Placing encounters on the exploration map
+
+December 16, 2026 · Revision 2 · Original requirements before the Brain Tree. See the [executed tree and remaining scope](combat-engine.md#execution-and-continuation) for Android 0.123.
+
+## Goal
+
+Describe an encounter once. The program should place its participants on the existing map, run their turns there and leave the world in the resulting state. A new encounter using supported creatures and behavior should require **data only**. Death House is the first target. The next map should use the same machinery.
+
+## What the armor encounter taught us
+
+The [0.122 journey](../../evidence/production/seamless-combat/receipt.md) proved that one room canvas, camera, turn overlay and Game Log can survive an encounter. The [connected movement code](../../campaign/combat-space.cjs) already supports doors, stairs, reaction interruptions and pursuit. It also assumes one particular enemy, a fixed set of House floors and one fallback search. The [House trigger](../../campaign/dm-house-incidents43.cjs) selects that board only for the armor fight when the primary hero participates. The [tactical rules](../../game/tactics.js) already support some multi-enemy layouts, but several abilities and the [map model](../../game/combat-markers.js) still refer to a single guardian. Placement alone cannot convert the remaining fights.
+
+A read-only count of the current fight definitions, profiles and [placement records](../../campaign/room-geometry43.cjs) found 12 encounter types. Four can have multiple enemies, up to five in one profile. Two types have explicit enemy start marks. Two more have other reference marks. Eight have neither marks nor a trigger coordinate in those records. Four can involve multiple locations. These are definition counts. A single definition can produce multiple encounters. Missing coordinates do not imply missing story instructions.
+
+## Authoring and placement
+
+| Requirement | What the program must do |
+|---|---|
+| Separate the trigger from the starting positions | Preserve the existing conditions for entering combat, including proximity, interaction and story state. A trigger square may be occupied by the player. It is never an automatic enemy destination. Distinguish a visible creature that becomes hostile from one that appears later. |
+| Accept a reusable encounter description | Read the encounter and occurrence IDs, prerequisites, roster and counts, creature profiles, footprints, map references, entry conditions, position constraints, behavior and aftermath. Support a fixed square, a region, a named object or doorway, and relative instructions such as near, behind or spread out. Distinguish mandatory constraints from preferences. |
+| Use the existing room measurements | Use the mapmaking engine's floors, cells, walls, real passages, furniture footprints and interactive anchors. Represent movement, sight, cover and difficult terrain separately. A decoration does not automatically block a square. Flag missing gameplay classifications once per reusable object. Avoid hard-coded room names, floor counts or coordinate limits in reusable logic. |
+| Keep the party where it is | Stop travel at the actual trigger. Preserve the last committed positions of the leader, a following companion, a waiting companion and existing creatures. Permit either character to start a fight. Do not bring a distant party member into the room. |
+| Place the whole roster together | Restore surviving creatures first. For new creatures, respect mandatory positions, then approved regions and relative preferences. Check all footprints together, including occupied cells, door clearance and reachable approaches. Try alternate layouts before declaring a failure. Never silently move the party, move a foe through a wall, spill into another room, omit an enemy or reduce a count to force a fit. Allow explicit story exceptions. |
+| Produce reproducible results | Resolve ties in a stable order using the campaign seed and occurrence ID if variety is needed. Placement must never consume combat rolls. Save the chosen positions and rules version. A change in camera, menu, device, reload or network must never reroll placement. |
+
+**Example author input.** Two opponents enter when the player examines an object. One guards a specified doorway. The other starts beside the table on the far side of the room. Both must start in that room. The author identifies the doorway, table and intent. The program finds legal squares for both, considering which side the player approached from. If the doorway is occupied, only an explicitly flexible placement may move to another legal square.
+
+## Runtime behavior
+
+- **Individual creatures.** Give each creature a stable identity, occupied cells, health, movement, conditions, actions, reactions and targeting. A shared initiative roll can remain shared. A tap, spell, health bar and log entry must all identify the same creature, including identical enemies. Use a distinguishable fallback token when art is unavailable.
+- **One world.** Keep the exploration canvas, lighting, camera projection, zoom, rotation, pan, dimmed memory and aligned floors. Change the controls and overlays. Allow translation to the next actor when needed. Keep movement, range, cover, line of sight and area effects consistent with the map. Remembered scenery cannot grant sight of a moving enemy.
+- **Connected turns.** Honor current doors, stairs, permissions, movement costs and hazards. A reaction may interrupt a path. Record only distance actually traveled. A newly encountered threat joins the same turn order according to its trigger, without resetting existing turns or spawning twice. Define when a separated companion can join.
+- **Behavior.** Reuse a small set of configurable behaviors such as guarding, pursuing, holding position or retreating. Apply each creature's abilities, senses and encounter restrictions. Track the last witnessed location. Do not grant automatic knowledge of a hidden target. Prevent a turn from stalling when its preferred action becomes impossible.
+- **Rule coverage.** Preserve existing monster traits, action options, initiative, class abilities, spells, concentration and persistent ground effects. Check each current group encounter for mechanics that would be lost in conversion. Add a reusable capability when needed. Do not silently replace a special creature with a generic attack.
+- **Feedback and exit.** Use the existing tracker, two-line results, roll details, spell descriptions and Game Log. Resolve victory, withdrawal, separation, pursuit, defeat, rewards and story consequences exactly once. Keep survivors at their real positions with remaining health and effects. Return control to exploration where appropriate. A cleared encounter stays cleared unless explicitly reset by the story.
+- **Offline operation.** All placement and turn decisions must work locally. Keep background sync and deterministic desktop replay. Preserve active legacy fights and pending decisions under their original rules until they resolve.
+
+## Lessons to carry into implementation
+
+**Start with a real fight.** Keep the armor journey as the reference. Take one currently abstract group fight through the ordinary trigger, placement, turn controls, save, reload and return to exploration. Then add a second fight using only encounter data. If the second needs a room-specific code branch, identify the missing reusable rule before converting the rest of the house. Build additional capabilities when a real encounter calls for them.
+
+| What we learned | Implementation requirement |
+|---|---|
+| The [mapmaker](../../campaign/mapmaking/v2/generate/README.md) made repeat builds practical by separating author decisions from generated work. | Store story constraints, preferred regions and approved exceptions as durable inputs. Generate candidate squares and distances separately. If a moved table invalidates a required start, flag the conflict with a diagram and preserve the author's decision. Rebuild only dependent encounters. Keep already saved creature positions intact. |
+| In the [mapmaking V2.2 benchmark](../../evidence/production/mapmaking/v22/root/receipt.md), all 18 proposals eventually compiled, 15 passed the technical journey and six showed furniture in the captured view. | Record separate results for placement, actual activation, turn play, visible scene, recovery and exit. At phone size, check the scenery and expected visible actors on entry, during a pending decision and after confirmation. Respect sight and camera framing. Never reveal a hidden enemy or adjust zoom to make a check pass. |
+| The [spell batch](../../evidence/production/engine-batch/receipt.md) had 479 bound spells and evidence of ordinary play through the reader for 66. | Validate creature, action, spell, effect and map references automatically. Report an untested interaction separately from a broken one. Exercise the real player controls and enemy decisions before counting a fight as playable. A reference to an ability alone cannot establish that a creature can use it. |
+| The [magic and character batches](../../evidence/production/engine-batch/receipt.md) grouped 713 effect uses into 141 distinct combinations and checked characters in both party roles. | Reuse trigger, formation, behavior and outcome rules across encounters. Check every occurrence against its own geometry. Group repeated rules checks by meaningful differences such as creature size, movement and reactions. Generate examples with either character leading and a companion following or waiting. |
+| The [armor journey](../../evidence/production/seamless-combat/receipt.md) exposed a second scene check that could drop furniture during a decision. | Keep a single map and a single action result. Capture dice, modifiers, defenses and effects when the rules resolve them. Publish confirmed events once to the tracker, animation and Game Log using stable campaign, revision and event IDs. Keep presentation out of authoritative save checksums. Check that enabling feedback leaves movement, rolls and saved outcomes unchanged. |
+
+### Keep repeat work on the computer
+
+Reuse the [offline batch runner](../../campaign/engine-batch/README.md) for inventory, cached results and grouped exceptions. Keep the following behavior when adding an encounter adapter.
+
+- Freeze the inputs and record the first unassisted pass before applying corrections. Track manual interventions separately from automated retries. Count one shared fix once and list every occurrence it unblocks. Report token usage only when measured.
+- Track dependencies by stage, including geometry, object classifications, creature rules and authored overrides. Changing an icon should repeat the affected visual checks without rerunning placement. A failed rebuild must remain visible even while the previous playable version stays available.
+- Group failures by cause and show one reproducible example with the affected occurrences. Let the computer search legal alternatives and flag impossible fits. Reserve author review for ambiguous intent, missing mechanics and changes to required constraints. Keep unrelated encounters moving.
+
+## Automation and acceptance
+
+1. **Inventory automatically.** Join the encounter definitions, placement evidence, trigger conditions, current behavior and map references. Report each occurrence as ready, missing evidence, impossible to place or missing a rules capability. Avoid guessing which missing details are intentional.
+2. **Prepare on the desktop.** Precompute legal footprints, candidate regions and reusable movement data. On the phone, check actual occupancy and world state again at activation. Never send hidden placements to the player interface. No live AI call should be required.
+3. **Validate before shipping.** Exercise supported entrances, both leaders, solo and paired play, occupied starts, cramped groups, blocked routes, interruptions, withdrawal, re-entry, save recovery and offline sync. Test that camera changes cannot affect placement and that previews cannot spend resources. Reuse the armor journey as the baseline.
+4. **Show exceptions.** Generate an annotated overhead view with origins, legal squares, chosen footprints and rejected alternatives. Give the author the smallest unresolved decision. Keep the prior playable encounter available until its replacement passes. A fallback does not count as converted.
+5. **Measure automation.** Count definitions and occurrences separately. Track automatic placements, manual decisions, failed layouts, reused rules and measured phone preparation time. Separate unsupported creature mechanics from placement failures. Recheck affected encounters when a room, prop or rule changes.
+
+**Done for Death House** means every eligible occurrence has a verified placement or a documented reason it is intentionally non-spatial. An unresolved spatial encounter remains open. Demonstrate at least one previously abstract multi-enemy fight with distinct targets, an occupied preferred start, pursuit or disengagement, and a save/reload with unchanged positions. Demonstrate a second encounter of a supported type by changing data alone.

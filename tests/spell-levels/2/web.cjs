@@ -1,0 +1,27 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {fixture,follow,commit,denied,p,turn,none,cold,ray}=require('../3/wall-of-sand.cjs');
+const {scene}=require('../../spell-world/authority.cjs');
+const {list}=require('../../../campaign/spell-engine/conditions.cjs');
+const {advance}=require('../../../campaign/spell-engine/links.cjs');
+const h=require('../../../campaign/spell-levels/2/web.cjs');
+test('Web · own-turn restraint, action escape, forced exit, a burning five-foot cube',()=>{
+  const actor='ally',a={corner:p(2,0),support:'layer-z'};
+  const f=fixture(h,actor,2,a,8,4),{s,other}=f;
+  s.units[other].mods={str:2};denied(f);a.supportReviewed=true;
+  const {next}=commit(f),n=turn(next,other);
+  const held=w=>list(w,other).some(c=>c.kind==='restrained');
+  const leg=(w,q,kind='walk')=>h.step(w,follow(w,other,{kind,to:p(q,0),feet:5}),()=>1,scene).world;
+  assert(h.sight(n,'room',[p(1,0),p(2,0)],ray).lightlyObscured);
+  const first=leg(n,2);assert(held(first));assert.equal(first.units[other].remaining,20);
+  const free=h.escape(cold(first),follow(first,other,{kind:'escape'}),()=>20).world;
+  assert(!held(free));assert.equal(free.turn.actions,0);
+  const again=leg(leg(free,1),2);assert(held(again));assert(!held(leg(again,1,'forced')));
+  const lit=h.fire(again,follow(again,other,{kind:'fire',cell:p(2,0),fireContact:true}));
+  const later=turn(lit,other),begin=w=>follow(w,other,{kind:'start',fireFirst:true});
+  const hit=h.start(later,begin(later),d=>d===4?3:20,scene).world;
+  assert.equal(hit.units[other].hp,94);assert(held(hit));
+  assert.throws(()=>h.start(hit,begin(hit),none,scene));
+  const gone=advance(hit,6);assert(!held(gone));
+  assert.equal(gone.effects.find(x=>x.spell==='web').surface.cells.length,15);
+});

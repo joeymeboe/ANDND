@@ -1,0 +1,16 @@
+[
+  {
+    "task": "3.4",
+    "agent": "chat1-wire",
+    "repeat": "Compare the staged desktop with the worker and replay pending decisions through the next and previous reader.",
+    "solution": "Use the pinned worker inputs, a temporary sibling and a disposable save in campaign/offline/release/stage.cjs. Reuse check to validate the same bytes without a second journey.",
+    "status": "implemented"
+  },
+  {
+    "task": "root",
+    "agent": "chat1-wire",
+    "repeat": "Retarget just the selected desktop release and check the service after a switch or rollback.",
+    "solution": "Use the guarded, dry-run-first unit.cjs selector with the existing overnight_check.py ready command. Keep the idle and release decisions with the coordinator.",
+    "status": "implemented"
+  }
+]

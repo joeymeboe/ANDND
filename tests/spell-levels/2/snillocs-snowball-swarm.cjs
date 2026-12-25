@@ -1,0 +1,22 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {setup}=require('../../spell-world/bursts-paid.cjs');
+const {pay}=require('../../spell-world/authority.cjs');
+const {p}=require('../../spell-world/geometry.cjs');
+const h=require('../../../campaign/spell-levels/2/snillocs-snowball-swarm.cjs');
+test('Snowball Swarm · recovered five-foot burst, total cover, cold resistance and no freezing',()=>{
+  const f=setup(h,'ally',7),{s,q,a,engine,other}=f;
+  assert.equal(s.casters.ally.cls,'wizard');
+  a.center=p(19,0);assert.throws(()=>engine.quote(s,q));
+  a.center=p(5,0);s.blocked=6;
+  s.units.covered={...structuredClone(s.units[other]),position:p(6,0)};
+  s.units.bottle={kind:'object',place:'room',position:p(5,0),liquid:true,occupies:false};
+  s.units[other].resist=['cold'];
+  s.casters.ally.components.items[0].type='piece-of-ice';
+  const saves=[20,1];
+  const {next}=pay(f,d=>d===6?3:saves.shift());
+  assert.deepEqual(next.last.rolls.map(r=>r.sides),[6,6,6,6,6,6,6,6,20,20]);
+  assert.deepEqual(next.last.local.report.events.map(e=>[e.id,e.delta.damage]),[[other,6],['watcher',24]]);
+  assert.deepEqual(next.units.covered,s.units.covered);assert.deepEqual(next.units.bottle,s.units.bottle);
+  assert.deepEqual(next.places,s.places);assert.deepEqual(next.casters.ally.components,s.casters.ally.components);
+});

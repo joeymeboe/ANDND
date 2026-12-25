@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.joey.briarwick'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'io.joey.briarwick.debug'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName 'studio'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    buildFeatures { buildConfig true }
+    sourceSets.main.res.srcDir rootProject.file('android/res')
+}
+
+// The Linux build uses a literal authority. Adapt only the generated Studio copy.
+abstract class StudioJava extends Sync {
+    @OutputDirectory abstract DirectoryProperty getOutputDir()
+}
+
+def sharedJava = tasks.register('prepareStudioJava', StudioJava) {
+    from(rootProject.file('android/src')) {
+        exclude '**/UpdatePanel.java', '**/Replaced.java'
+        filesMatching('**/UpdateFile.java') {
+            filteringCharset = 'UTF-8'
+            filter { line -> line.replace('content://io.joey.briarwick.updates/',
+                    'content://" + BuildConfig.APPLICATION_ID + ".updates/') }
+        }
+    }
+    into outputDir
+}
+
+abstract class StudioAssets extends DefaultTask {
+    @OutputDirectory abstract DirectoryProperty getOutputDir()
+    @Inject abstract ExecOperations getExecOperations()
+
+    // The producer resolves a dynamic graph of local modules. Always run it so
+    // adding a dependency cannot silently leave an old game in the APK.
+    @TaskAction void generate() {
+        execOperations.exec {
+            workingDir project.rootDir
+            commandLine 'node', 'tools/studio/assets.cjs', outputDir.get().asFile.absolutePath
+        }
+    }
+}
+
+def game = tasks.register('generateStudioAssets', StudioAssets) {
+    outputs.upToDateWhen { false }
+}
+
+androidComponents {
+    beforeVariants(selector().all()) { variant ->
+        variant.enable = variant.buildType == 'debug'
+    }
+    onVariants(selector().all()) { variant ->
+        variant.sources.java.addGeneratedSourceDirectory(sharedJava) { it.outputDir }
+        variant.sources.assets.addGeneratedSourceDirectory(game) { it.outputDir }
+    }
+}

@@ -1,0 +1,61 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {earned}=require('../../dm-spell-earned.cjs');
+const {library}=require('../../spell-engine/pilot.cjs');
+const {setup}=require('../../spell-world/cast.cjs');
+const {create}=require('../../../campaign/spell-decision.cjs');
+const {segment}=require('../../../campaign/spell-replay.cjs');
+const Timing=require('../../../game/spell-timing.js');
+const spell=require('../../../campaign/spell-levels/1/magnify-gravity.cjs');
+const cold=x=>JSON.parse(JSON.stringify(x));
+const no=()=>assert.fail('unexpected die');
+test('Chronurgy · one measured cast, cold replay, separate object and creature deadlines',()=>{
+  const actor='hero',rank=7;
+  const {state:s,choice,other,scene,geometry}=setup('room',actor);
+  const {caster,record}=earned(actor,spell.id);
+  assert.equal(record.ref,'subclass-egw-wizard-chronurgy/2');
+  assert.equal(spell.formula(1,17).damage.count,2);
+  s.casters[actor]={...cold(caster),components:{freeHands:1,items:[],focusTypes:[],
+    armorProficient:true,canSpeak:true}};
+  s.turnNo=2;
+  for(const u of Object.values(s.units))Object.assign(u,{hp:60,maxHp:60,place:'room',saves:{con:2}});
+  s.units.book={...geometry.objects.pop(),kind:'object',place:'room',wornBy:null,carriedBy:null};
+  s.localChoice={actor,spell:spell.id,rank,stamp:s.sceneStamp,revision:s.revision,token:'zone',
+    reviewed:true,origin:cold(s.units[other].position),nextCasterTurn:5,nextTurns:{[other]:3}};
+  const q={...choice,id:spell.id,rank,targets:[],decision:s.localChoice.token};
+  const engine=create(library,scene,[spell]),quote=engine.quote(s,q);
+  assert(!/nextTurns|origin|nextCasterTurn|guardian/.test(JSON.stringify(quote)));
+  const missing=cold(s);missing.casters[actor].grants=[];
+  assert.throws(()=>engine.quote(missing,q));
+  const stale=cold(s);stale.localChoice.nextCasterTurn++;
+  assert.throws(()=>engine.commit(stale,q,quote,null,no));
+  assert.deepEqual(stale.casters,s.casters);
+  const journal=segment(library,scene,s,[spell]),values=[3,3,3,3,3,3,3,4,14,15];
+  const saved=journal.append(journal.begin(),{kind:'confirm',choice:q,quote,replace:null},(sides,i)=>{
+    assert.equal(sides,i<8?8:20);return values[i];
+  });
+  const out=journal.restore(cold(saved));
+  assert.deepEqual(out,saved.state);
+  assert.deepEqual(out.last.rolls.map(r=>r.value),values);
+  assert.equal(out.casters[actor].pools['slot-7'].remaining,s.casters[actor].pools['slot-7'].remaining-1);
+  assert.equal(out.turn.actions,0);
+  assert.equal(out.units[actor].hp,35);
+  assert.equal(out.units[other].hp,48);
+  assert.equal(out.units.guardian.hp,60);
+  assert.equal(spell.speed(out,actor,30),15);
+  assert.equal(spell.speed(out,other,30),30);
+  const next={...out,turnNo:3,turn:Timing.next(out.turn,other),revision:out.revision+1};
+  const check=(x,kind,draw)=>spell.objectCheck(x,{kind,actor:x.turn.active,object:'book',instance:2,
+    stamp:x.sceneStamp,revision:x.revision,turn:x.turnNo,reviewed:true,mod:2},scene(x,x.turn.active),draw);
+  const move=check(next,'move',sides=>{assert.equal(sides,20);return 14});
+  assert(move.required&&!move.passes);
+  const pickup=check(move.world,'pickup',()=>15);
+  assert(pickup.required&&pickup.passes);
+  assert.deepEqual(pickup.world.units.book,s.units.book);
+  assert.deepEqual(pickup.world.casters,out.casters);
+  const start={...pickup.world,turn:Timing.next(next.turn,actor),turnNo:5,revision:pickup.world.revision+1};
+  assert.deepEqual(check(start,'pickup',no),{required:false});
+  assert.equal(spell.speed(start,actor,30),15);
+  assert.equal(spell.speed({...start,turnNo:6},actor,30),30);
+});

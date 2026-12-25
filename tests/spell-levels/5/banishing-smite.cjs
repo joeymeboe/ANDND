@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict');
+const h=require('../../../campaign/spell-levels/5/banishing-smite.cjs');
+const C=require('../../../campaign/spell-engine/conditions.cjs');
+const {run,no,cold,p,release,advance}=require('../../../evidence/production/spells/6.6/phone-b4/fixtures.cjs');
+run(h,{verify({after,actor,other,event,suppressed,expired}){
+  const draw=d=>{assert.equal(d,10);return 2};
+  event.melee=false;
+  for(const patch of [{hit:false},{weaponAttack:false},{revision:0},{stamp:'wrong'}])
+    assert.throws(()=>h.strike(after,{...event,...patch},no));
+  for(const off of [suppressed,expired])assert(!h.eligible(off,event));
+  const away=h.strike(after,event,draw);
+  assert.deepEqual(away,h.strike(cold(after),cold(event),draw));
+  assert.equal(away.units[other].hp,50);
+  assert.equal(away.lastSmite.rolls.length,5);
+  assert(C.traits(away,other).incapacitated);assert(!away.units[other].position);
+  assert.throws(()=>h.strike(away,{...event,revision:away.revision},no));
+  const restored=h.reconcile(release(away,actor));
+  assert.deepEqual(restored.units[other].position,p(2));
+  assert.deepEqual(h.reconcile(restored),restored);
+  const end=cold(away);end.units.guardian.position=p(2);advance(end,60);
+  assert.deepEqual(h.reconcile(end).units[other].position,p(1));
+  const above=cold(after);above.units[other].hp=65;
+  const stayed=h.strike(above,event,draw);assert.equal(stayed.units[other].hp,51);
+  assert(!stayed.lastSmite.result.banished);
+  const temp=cold(after);Object.assign(temp.units[other],{hp:50,temp:15});
+  assert(!h.strike(temp,event,draw).lastSmite.result.banished);
+  const foreign=cold(after);foreign.units[other].nativePlane='away';
+  assert.throws(()=>h.strike(foreign,event,no));
+  foreign.units[other].nativeAnchor={reviewed:true,place:'home',position:p(4)};
+  const returned=h.strike(foreign,{...event,critical:true},draw);
+  assert.equal(returned.lastSmite.rolls.length,10);
+  assert.equal(returned.units[other].place,'home');assert(!C.traits(returned,other).incapacitated);
+  assert.equal(h.reconcile(release(returned,actor)).units[other].place,'home');
+  return {damage:14,removedAt:50,remainedAt:51,nearest:1,foreign:'home'};
+}});

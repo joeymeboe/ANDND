@@ -1,0 +1,26 @@
+'use strict';
+const spell=require('../../../campaign/spell-levels/2/wither-and-bloom.cjs');
+const {site,assert,cold,sha,point}=require('../../dm-spell-ceremony.cjs');
+const {scene}=require('../../dm-spell-agents.cjs');
+const {library}=require('../../spell-engine/pilot.cjs');
+const {create}=require('../../../campaign/spell-decision.cjs');
+const {segment}=require('../../../campaign/spell-replay.cjs');
+const {s,q,a,actor,other}=site(spell,'ally',3,'room');
+q.targets=['guardian',other];
+Object.assign(a,{center:point(9),harm:['guardian'],healing:{target:other,count:2,approved:true}});
+Object.assign(s.units[other],{hp:90,hitDice:{sides:8,total:4,remaining:3}});
+Object.assign(s.places.room,{vegetationComplete:true,vegetation:{
+  fern:{at:point(8),normal:true},charmed:{at:point(9),normal:false},tree:{at:point(12),normal:true}}});
+const quote=create(library,scene,[spell]).quote(s,q),reader=segment(library,scene,s,[spell]);
+const saved=reader.append(reader.begin(),{kind:'confirm',choice:q,quote,replace:null},(n,i)=>[2,3,4,2,4,5][i]);
+const cast=reader.restore(cold(saved));
+assert.deepEqual(cast,saved.state);
+assert.equal(cast.casters[actor].pools['slot-3'].remaining,s.casters[actor].pools['slot-3'].remaining-1);
+assert.deepEqual(cast.last.rolls.map(r=>r.sides),[6,6,6,20,8,8]);
+assert.equal(cast.units.guardian.hp,111);
+assert.equal(cast.units[other].hp,103);
+assert.equal(cast.units[other].hitDice.remaining,1);
+assert.equal(s.units[other].hitDice.remaining,3);
+const {fern,charmed,tree}=cast.places.room.vegetation;
+assert(fern.withered&&!charmed.withered&&!tree.withered);
+console.log(JSON.stringify({id:q.id,actor,rank:q.rank,journal:sha(saved),out:sha(cast)}));

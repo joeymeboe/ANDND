@@ -1,0 +1,525 @@
+{
+  "version": 2,
+  "id": "cistern",
+  "title": "Cistern",
+  "start": "room",
+  "areas": [
+    {
+      "id": "room",
+      "name": "Cistern",
+      "text": "Two copper rims glint beneath the water. The pedestal bears the number four.",
+      "spawn": [
+        0,
+        1
+      ],
+      "grid": [
+        ".....",
+        ".....",
+        "....."
+      ],
+      "source": "notes:295"
+    }
+  ],
+  "links": [],
+  "items": [],
+  "npcs": [],
+  "events": [
+    {
+      "id": "salvage",
+      "name": "Retrieve jugs and weapon parts",
+      "text": "Retrieve jugs and weapon parts",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:296"
+    },
+    {
+      "id": "fill-5",
+      "name": "Fill 5 gal jug",
+      "text": "Fill 5 gal jug",
+      "area": "room",
+      "at": [
+        1,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:302"
+    },
+    {
+      "id": "empty-5",
+      "name": "Empty 5 gal jug",
+      "text": "Empty 5 gal jug",
+      "area": "room",
+      "at": [
+        1,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:302"
+    },
+    {
+      "id": "pour-5",
+      "name": "Pour from 5 into 3 gal jug",
+      "text": "Pour from 5 into 3 gal jug",
+      "area": "room",
+      "at": [
+        1,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:303"
+    },
+    {
+      "id": "place-5",
+      "name": "Weigh 5 gal jug",
+      "text": "The basin drains. A stair emerges.",
+      "area": "room",
+      "at": [
+        1,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:313"
+    },
+    {
+      "id": "wrong-5",
+      "name": "Weigh 5 gal jug",
+      "text": "The weight is wrong. Lift the jug back off.",
+      "area": "room",
+      "at": [
+        1,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:313"
+    },
+    {
+      "id": "fill-3",
+      "name": "Fill 3 gal jug",
+      "text": "Fill 3 gal jug",
+      "area": "room",
+      "at": [
+        1,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:302"
+    },
+    {
+      "id": "empty-3",
+      "name": "Empty 3 gal jug",
+      "text": "Empty 3 gal jug",
+      "area": "room",
+      "at": [
+        1,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:302"
+    },
+    {
+      "id": "pour-3",
+      "name": "Pour from 3 into 5 gal jug",
+      "text": "Pour from 3 into 5 gal jug",
+      "area": "room",
+      "at": [
+        1,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:303"
+    },
+    {
+      "id": "wrong-3",
+      "name": "Weigh 3 gal jug",
+      "text": "The weight is wrong. Lift the jug back off.",
+      "area": "room",
+      "at": [
+        1,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:313"
+    }
+  ],
+  "encounters": [],
+  "sources": [
+    {
+      "id": "notes",
+      "sha256": "538a2779cecdbc0f62f446ff87018b99b97c96a7e1b0482e351212410824f7e1"
+    }
+  ],
+  "rules": {
+    "facts": {
+      "jugs": false,
+      "parts": 0,
+      "five": 0,
+      "three": 0,
+      "drained": false
+    }
+  },
+  "gameplay": {
+    "version": 1,
+    "actions": [
+      {
+        "id": "salvage",
+        "actor": "active",
+        "repeat": "once",
+        "effects": [
+          {
+            "fact": "jugs",
+            "value": true
+          },
+          {
+            "fact": "parts",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "id": "fill-5",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "five",
+            "value": 5
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "jugs",
+                  "eq": true
+                },
+                {
+                  "fact": "drained",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "not": {
+                "fact": "five",
+                "eq": 5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "empty-5",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "five",
+            "value": 0
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "jugs",
+                  "eq": true
+                },
+                {
+                  "fact": "drained",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "not": {
+                "fact": "five",
+                "eq": 0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "pour-5",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "pour": "five",
+            "into": "three",
+            "capacity": 3
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "jugs",
+                  "eq": true
+                },
+                {
+                  "fact": "drained",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "not": {
+                "fact": "five",
+                "eq": 0
+              }
+            },
+            {
+              "not": {
+                "fact": "three",
+                "eq": 3
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "place-5",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "drained",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "jugs",
+                  "eq": true
+                },
+                {
+                  "fact": "drained",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "fact": "five",
+              "eq": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": "wrong-5",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "jugs",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "jugs",
+                  "eq": true
+                },
+                {
+                  "fact": "drained",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "not": {
+                "fact": "five",
+                "eq": 4
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "fill-3",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "three",
+            "value": 3
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "jugs",
+                  "eq": true
+                },
+                {
+                  "fact": "drained",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "not": {
+                "fact": "three",
+                "eq": 3
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "empty-3",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "three",
+            "value": 0
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "jugs",
+                  "eq": true
+                },
+                {
+                  "fact": "drained",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "not": {
+                "fact": "three",
+                "eq": 0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "pour-3",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "pour": "three",
+            "into": "five",
+            "capacity": 5
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "jugs",
+                  "eq": true
+                },
+                {
+                  "fact": "drained",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "not": {
+                "fact": "three",
+                "eq": 0
+              }
+            },
+            {
+              "not": {
+                "fact": "five",
+                "eq": 5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "wrong-3",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "jugs",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "jugs",
+                  "eq": true
+                },
+                {
+                  "fact": "drained",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "not": {
+                "fact": "three",
+                "eq": 4
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "parts": "Weapon parts",
+      "five": "Gallons in large jug",
+      "three": "Gallons in small jug"
+    }
+  },
+  "objective": {
+    "id": "goal",
+    "name": "Descend the stair",
+    "area": "room",
+    "at": [
+      4,
+      1
+    ],
+    "cost": 6,
+    "requires": [],
+    "source": "notes:314",
+    "when": {
+      "fact": "drained",
+      "eq": true
+    }
+  },
+  "revision": "97e8a88704428d39dcc4805d1ac0b5354eef2aeeacaff6dcec9d2dc35aa177b7"
+}

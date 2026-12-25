@@ -1,0 +1,18 @@
+{
+  "source": "Room dock: Dry Dock\nPlayer: Rain beats on the awning.\nTake zinc key.\nSearching the locker with a successful DC 1 Intelligence check yields 3 ammo.\nDoor to tower requires zinc-key.\nRoom tower: Beacon\nPlayer: A lamp flickers.\nDoor to dock.\nGoal: Light the beacon.",
+  "plan": {
+    "version":1,"feet":5,"entry":["dock",0,0],
+    "floors":[
+      {"id":"dock","layer":1,"height":0,"rows":[".."],"marks":{"light":[0,1]}},
+      {"id":"tower","layer":2,"height":1,"rows":[".."],"marks":{"light":[0,0]}}
+    ],
+    "stairs":[
+      {"id":"rise","at":["dock",0,1],"direction":"both","feet":10},
+      {"id":null,"at":["tower",0,0],"direction":"both","feet":10}
+    ]
+  },
+  "options":{"access":{"rise":{"requires":["zinc-key"],"reverseRequires":[]}},
+             "protected":[{"at":["tower",0,0],"keys":[],"allowed":false}]},
+  "sheet":{"id":"lamp","title":"Rain Watch","points":{"3":[0,0],"4":[0,0],"9":[1,0]}},
+  "play":{"budget":300,"seeds":[11]}
+}

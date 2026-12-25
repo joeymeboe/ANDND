@@ -1,0 +1,4189 @@
+{
+  "revision": "2014.core.2",
+  "moduleSHA256": "c2b304433b855413a4ed77ebe594410dffb2377de6be030dffb7af596288ab22",
+  "matrix": 2184,
+  "selections": 521,
+  "seatReconstructions": 1042,
+  "scoreCases": 112,
+  "invalidChoices": 228,
+  "classes": 12,
+  "fields": 44,
+  "actions": 110,
+  "effects": 147,
+  "groups": {
+    "barbarian": {
+      "class-skills": 6
+    },
+    "bard": {
+      "class-skills": 18,
+      "class-tools": 10,
+      "class-cantrips": 11,
+      "class-known": 21
+    },
+    "cleric": {
+      "class-skills": 5,
+      "class-subclass": 7,
+      "class-cantrips": 7,
+      "class-prepared": 15,
+      "class-knowledge": 4,
+      "class-languages": 7,
+      "class-knowledge-replacement": 18,
+      "class-nature-skill": 3,
+      "class-nature-cantrip": 8,
+      "class-replacement": 13,
+      "class-nature-replacement": 15
+    },
+    "druid": {
+      "class-skills": 8,
+      "class-cantrips": 8,
+      "class-prepared": 16
+    },
+    "fighter": {
+      "class-skills": 8,
+      "class-style": 6
+    },
+    "monk": {
+      "class-skills": 6,
+      "class-tools": 27
+    },
+    "paladin": {
+      "class-skills": 6
+    },
+    "ranger": {
+      "class-skills": 8,
+      "class-enemy": 14,
+      "class-languages": 20,
+      "class-terrain": 8,
+      "class-humanoids": 16
+    },
+    "rogue": {
+      "class-skills": 11,
+      "class-expertise": 19
+    },
+    "sorcerer": {
+      "class-skills": 6,
+      "class-subclass": 2,
+      "class-dragon": 10,
+      "class-cantrips": 16,
+      "class-known": 20
+    },
+    "warlock": {
+      "class-skills": 7,
+      "class-subclass": 3,
+      "class-cantrips": 9,
+      "class-known": 17
+    },
+    "wizard": {
+      "class-skills": 6,
+      "class-cantrips": 16,
+      "class-book": 30,
+      "class-prepared": 30
+    }
+  },
+  "examples": {
+    "barbarian": {
+      "picks": {
+        "class-skills": [
+          "Intimidation",
+          "Animal Handling"
+        ]
+      },
+      "skills": [
+        "Intimidation",
+        "Animal Handling"
+      ],
+      "expertise": [],
+      "tools": [],
+      "languages": [],
+      "traits": [
+        "Rage",
+        "Unarmored Defense"
+      ],
+      "cantrips": [],
+      "learned": [],
+      "prepared": [],
+      "features": [
+        "rage",
+        "unarmored-defense"
+      ],
+      "hitDie": 12,
+      "saves": [
+        "str",
+        "con"
+      ],
+      "casting": null,
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "subclass": null,
+      "fightingStyle": null,
+      "armor": [
+        "light",
+        "medium",
+        "shields"
+      ],
+      "weapons": [
+        "simple",
+        "martial"
+      ],
+      "resources": {
+        "rage": {
+          "max": 2,
+          "reset": "long-rest"
+        }
+      },
+      "actions": [
+        "rage",
+        "end-rage"
+      ],
+      "effects": [
+        "rage",
+        "unarmored-defense",
+        "end-rage"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": null
+    },
+    "bard": {
+      "picks": {
+        "class-skills": [
+          "Animal Handling",
+          "Arcana",
+          "Athletics"
+        ],
+        "class-tools": [
+          "drum",
+          "dulcimer",
+          "flute"
+        ],
+        "class-cantrips": [
+          "vicious-mockery",
+          "mage-hand"
+        ],
+        "class-known": [
+          "healing-word",
+          "dissonant-whispers",
+          "faerie-fire",
+          "sleep"
+        ]
+      },
+      "skills": [
+        "Animal Handling",
+        "Arcana",
+        "Athletics"
+      ],
+      "expertise": [],
+      "tools": [
+        "drum",
+        "dulcimer",
+        "flute"
+      ],
+      "languages": [],
+      "traits": [
+        "Spellcasting",
+        "Bardic Inspiration"
+      ],
+      "cantrips": [
+        "vicious-mockery",
+        "mage-hand"
+      ],
+      "learned": [
+        "healing-word",
+        "dissonant-whispers",
+        "faerie-fire",
+        "sleep"
+      ],
+      "prepared": [
+        "healing-word",
+        "dissonant-whispers",
+        "faerie-fire",
+        "sleep"
+      ],
+      "features": [
+        "spellcasting",
+        "bardic-inspiration"
+      ],
+      "hitDie": 8,
+      "saves": [
+        "dex",
+        "cha"
+      ],
+      "casting": "cha",
+      "slots": [
+        2,
+        0,
+        0
+      ],
+      "subclass": null,
+      "fightingStyle": null,
+      "armor": [
+        "light"
+      ],
+      "weapons": [
+        "simple",
+        "hand-crossbow",
+        "longsword",
+        "rapier",
+        "shortsword"
+      ],
+      "resources": {
+        "bardic-inspiration": {
+          "max": 3,
+          "reset": "long-rest"
+        }
+      },
+      "actions": [
+        "bardic-inspiration",
+        "vicious-mockery",
+        "mage-hand",
+        "healing-word",
+        "dissonant-whispers",
+        "faerie-fire",
+        "sleep"
+      ],
+      "effects": [
+        "spellcasting",
+        "bardic-inspiration",
+        "vicious-mockery",
+        "mage-hand",
+        "healing-word",
+        "dissonant-whispers",
+        "faerie-fire",
+        "sleep"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": "long-rest"
+    },
+    "cleric": {
+      "picks": {
+        "class-skills": [
+          "Medicine",
+          "History"
+        ],
+        "class-subclass": [
+          "life"
+        ],
+        "class-cantrips": [
+          "sacred-flame",
+          "guidance",
+          "spare-the-dying"
+        ],
+        "class-prepared": [
+          "guiding-bolt",
+          "healing-word",
+          "inflict-wounds",
+          "shield-of-faith"
+        ]
+      },
+      "skills": [
+        "Medicine",
+        "History"
+      ],
+      "expertise": [],
+      "tools": [],
+      "languages": [],
+      "traits": [
+        "Spellcasting",
+        "Divine Domain",
+        "Domain Life",
+        "Disciple Of Life"
+      ],
+      "cantrips": [
+        "sacred-flame",
+        "guidance",
+        "spare-the-dying"
+      ],
+      "learned": [
+        "guiding-bolt",
+        "healing-word",
+        "bless",
+        "inflict-wounds",
+        "shield-of-faith",
+        "bane",
+        "command",
+        "create-or-destroy-water",
+        "cure-wounds",
+        "detect-evil-and-good",
+        "detect-magic",
+        "detect-poison-and-disease",
+        "protection-from-evil-and-good",
+        "purify-food-and-drink",
+        "sanctuary"
+      ],
+      "prepared": [
+        "guiding-bolt",
+        "healing-word",
+        "inflict-wounds",
+        "shield-of-faith",
+        "bless",
+        "cure-wounds"
+      ],
+      "features": [
+        "spellcasting",
+        "divine-domain",
+        "domain-life",
+        "disciple-of-life"
+      ],
+      "hitDie": 8,
+      "saves": [
+        "wis",
+        "cha"
+      ],
+      "casting": "wis",
+      "slots": [
+        2,
+        0,
+        0
+      ],
+      "subclass": "life",
+      "fightingStyle": null,
+      "armor": [
+        "light",
+        "medium",
+        "shields",
+        "heavy"
+      ],
+      "weapons": [
+        "simple"
+      ],
+      "resources": {},
+      "actions": [
+        "sacred-flame",
+        "guidance",
+        "spare-the-dying",
+        "guiding-bolt",
+        "healing-word",
+        "inflict-wounds",
+        "shield-of-faith",
+        "bless",
+        "cure-wounds"
+      ],
+      "effects": [
+        "spellcasting",
+        "divine-domain",
+        "domain-life",
+        "disciple-of-life",
+        "sacred-flame",
+        "guidance",
+        "spare-the-dying",
+        "guiding-bolt",
+        "healing-word",
+        "inflict-wounds",
+        "shield-of-faith",
+        "bless",
+        "cure-wounds"
+      ],
+      "book": [],
+      "alwaysPrepared": [
+        "bless",
+        "cure-wounds"
+      ],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": "long-rest"
+    },
+    "druid": {
+      "picks": {
+        "class-skills": [
+          "Nature",
+          "Survival"
+        ],
+        "class-cantrips": [
+          "produce-flame",
+          "guidance"
+        ],
+        "class-prepared": [
+          "entangle",
+          "healing-word",
+          "faerie-fire",
+          "cure-wounds"
+        ]
+      },
+      "skills": [
+        "Nature",
+        "Survival"
+      ],
+      "expertise": [],
+      "tools": [
+        "herbalism"
+      ],
+      "languages": [
+        "Druidic"
+      ],
+      "traits": [
+        "Druidic",
+        "Spellcasting"
+      ],
+      "cantrips": [
+        "produce-flame",
+        "guidance"
+      ],
+      "learned": [
+        "entangle",
+        "healing-word",
+        "faerie-fire",
+        "cure-wounds",
+        "animal-friendship",
+        "charm-person",
+        "create-or-destroy-water",
+        "detect-magic",
+        "detect-poison-and-disease",
+        "fog-cloud",
+        "goodberry",
+        "jump",
+        "longstrider",
+        "purify-food-and-drink",
+        "speak-with-animals",
+        "thunderwave"
+      ],
+      "prepared": [
+        "entangle",
+        "healing-word",
+        "faerie-fire",
+        "cure-wounds"
+      ],
+      "features": [
+        "druidic",
+        "spellcasting"
+      ],
+      "hitDie": 8,
+      "saves": [
+        "int",
+        "wis"
+      ],
+      "casting": "wis",
+      "slots": [
+        2,
+        0,
+        0
+      ],
+      "subclass": null,
+      "fightingStyle": null,
+      "armor": [
+        "light",
+        "medium",
+        "shields"
+      ],
+      "weapons": [
+        "club",
+        "dagger",
+        "dart",
+        "javelin",
+        "mace",
+        "quarterstaff",
+        "scimitar",
+        "sickle",
+        "sling",
+        "spear"
+      ],
+      "resources": {},
+      "actions": [
+        "produce-flame",
+        "guidance",
+        "entangle",
+        "healing-word",
+        "faerie-fire",
+        "cure-wounds"
+      ],
+      "effects": [
+        "druidic",
+        "spellcasting",
+        "produce-flame",
+        "guidance",
+        "entangle",
+        "healing-word",
+        "faerie-fire",
+        "cure-wounds"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": "long-rest"
+    },
+    "fighter": {
+      "picks": {
+        "class-skills": [
+          "Acrobatics",
+          "Animal Handling"
+        ],
+        "class-style": [
+          "defense"
+        ]
+      },
+      "skills": [
+        "Acrobatics",
+        "Animal Handling"
+      ],
+      "expertise": [],
+      "tools": [],
+      "languages": [],
+      "traits": [
+        "Fighting Style",
+        "Second Wind",
+        "Fighting Style · Defense"
+      ],
+      "cantrips": [],
+      "learned": [],
+      "prepared": [],
+      "features": [
+        "fighting-style",
+        "second-wind",
+        "style-defense"
+      ],
+      "hitDie": 10,
+      "saves": [
+        "str",
+        "con"
+      ],
+      "casting": null,
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "subclass": null,
+      "fightingStyle": "defense",
+      "armor": [
+        "light",
+        "medium",
+        "heavy",
+        "shields"
+      ],
+      "weapons": [
+        "simple",
+        "martial"
+      ],
+      "resources": {
+        "second-wind": {
+          "max": 1,
+          "reset": "short-rest"
+        }
+      },
+      "actions": [
+        "second-wind"
+      ],
+      "effects": [
+        "fighting-style",
+        "second-wind",
+        "style-defense"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": null
+    },
+    "monk": {
+      "picks": {
+        "class-skills": [
+          "Acrobatics",
+          "Stealth"
+        ],
+        "class-tools": [
+          "alchemist"
+        ]
+      },
+      "skills": [
+        "Acrobatics",
+        "Stealth"
+      ],
+      "expertise": [],
+      "tools": [
+        "alchemist"
+      ],
+      "languages": [],
+      "traits": [
+        "Unarmored Defense",
+        "Martial Arts"
+      ],
+      "cantrips": [],
+      "learned": [],
+      "prepared": [],
+      "features": [
+        "unarmored-defense",
+        "martial-arts"
+      ],
+      "hitDie": 8,
+      "saves": [
+        "str",
+        "dex"
+      ],
+      "casting": null,
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "subclass": null,
+      "fightingStyle": null,
+      "armor": [],
+      "weapons": [
+        "simple",
+        "shortsword"
+      ],
+      "resources": {},
+      "actions": [
+        "martial-arts"
+      ],
+      "effects": [
+        "unarmored-defense",
+        "martial-arts"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": null
+    },
+    "paladin": {
+      "picks": {
+        "class-skills": [
+          "Athletics",
+          "Insight"
+        ]
+      },
+      "skills": [
+        "Athletics",
+        "Insight"
+      ],
+      "expertise": [],
+      "tools": [],
+      "languages": [],
+      "traits": [
+        "Divine Sense",
+        "Lay On Hands"
+      ],
+      "cantrips": [],
+      "learned": [],
+      "prepared": [],
+      "features": [
+        "divine-sense",
+        "lay-on-hands"
+      ],
+      "hitDie": 10,
+      "saves": [
+        "wis",
+        "cha"
+      ],
+      "casting": null,
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "subclass": null,
+      "fightingStyle": null,
+      "armor": [
+        "light",
+        "medium",
+        "heavy",
+        "shields"
+      ],
+      "weapons": [
+        "simple",
+        "martial"
+      ],
+      "resources": {
+        "divine-sense": {
+          "max": 3,
+          "reset": "long-rest"
+        },
+        "lay-on-hands": {
+          "max": 5,
+          "reset": "long-rest"
+        }
+      },
+      "actions": [
+        "divine-sense",
+        "lay-on-hands"
+      ],
+      "effects": [
+        "divine-sense",
+        "lay-on-hands"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": null
+    },
+    "ranger": {
+      "picks": {
+        "class-skills": [
+          "Stealth",
+          "Perception",
+          "Animal Handling"
+        ],
+        "class-enemy": [
+          "aberrations"
+        ],
+        "class-languages": [
+          "Deep Speech"
+        ],
+        "class-terrain": [
+          "arctic"
+        ]
+      },
+      "skills": [
+        "Stealth",
+        "Perception",
+        "Animal Handling"
+      ],
+      "expertise": [],
+      "tools": [],
+      "languages": [
+        "Deep Speech"
+      ],
+      "traits": [
+        "Favored terrain · Arctic",
+        "Favored enemy · Aberrations",
+        "Favored Enemy",
+        "Natural Explorer"
+      ],
+      "cantrips": [],
+      "learned": [],
+      "prepared": [],
+      "features": [
+        "favored-enemy",
+        "natural-explorer"
+      ],
+      "hitDie": 10,
+      "saves": [
+        "str",
+        "dex"
+      ],
+      "casting": null,
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "subclass": null,
+      "fightingStyle": null,
+      "armor": [
+        "light",
+        "medium",
+        "shields"
+      ],
+      "weapons": [
+        "simple",
+        "martial"
+      ],
+      "resources": {},
+      "actions": [],
+      "effects": [
+        "favored-enemy",
+        "natural-explorer"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": null,
+      "favoredEnemy": {
+        "kind": "aberrations",
+        "races": []
+      },
+      "terrain": "arctic"
+    },
+    "rogue": {
+      "picks": {
+        "class-skills": [
+          "Acrobatics",
+          "Investigation",
+          "Athletics",
+          "Deception"
+        ],
+        "class-expertise": [
+          "Acrobatics",
+          "Investigation"
+        ]
+      },
+      "skills": [
+        "Acrobatics",
+        "Investigation",
+        "Athletics",
+        "Deception"
+      ],
+      "expertise": [
+        "Acrobatics",
+        "Investigation"
+      ],
+      "tools": [
+        "thieves"
+      ],
+      "languages": [
+        "Thieves’ Cant"
+      ],
+      "traits": [
+        "Expertise",
+        "Sneak Attack",
+        "Thieves’ Cant"
+      ],
+      "cantrips": [],
+      "learned": [],
+      "prepared": [],
+      "features": [
+        "expertise",
+        "sneak-attack",
+        "thieves-cant"
+      ],
+      "hitDie": 8,
+      "saves": [
+        "dex",
+        "int"
+      ],
+      "casting": null,
+      "slots": [
+        0,
+        0,
+        0
+      ],
+      "subclass": null,
+      "fightingStyle": null,
+      "armor": [
+        "light"
+      ],
+      "weapons": [
+        "simple",
+        "hand-crossbow",
+        "longsword",
+        "rapier",
+        "shortsword"
+      ],
+      "resources": {},
+      "actions": [
+        "sneak-attack"
+      ],
+      "effects": [
+        "expertise",
+        "sneak-attack",
+        "thieves-cant"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": null
+    },
+    "sorcerer": {
+      "picks": {
+        "class-skills": [
+          "Arcana",
+          "Persuasion"
+        ],
+        "class-subclass": [
+          "draconic-bloodline"
+        ],
+        "class-dragon": [
+          "black"
+        ],
+        "class-cantrips": [
+          "fire-bolt",
+          "light",
+          "ray-of-frost",
+          "acid-splash"
+        ],
+        "class-known": [
+          "magic-missile",
+          "shield"
+        ]
+      },
+      "skills": [
+        "Arcana",
+        "Persuasion"
+      ],
+      "expertise": [],
+      "tools": [],
+      "languages": [
+        "Draconic"
+      ],
+      "traits": [
+        "Dragon ancestor · Black",
+        "Spellcasting",
+        "Sorcerous Origin",
+        "Draconic Bloodline",
+        "Dragon Ancestor",
+        "Draconic Resilience"
+      ],
+      "cantrips": [
+        "fire-bolt",
+        "light",
+        "ray-of-frost",
+        "acid-splash"
+      ],
+      "learned": [
+        "magic-missile",
+        "shield"
+      ],
+      "prepared": [
+        "magic-missile",
+        "shield"
+      ],
+      "features": [
+        "spellcasting",
+        "sorcerous-origin",
+        "draconic-bloodline",
+        "dragon-ancestor",
+        "draconic-resilience"
+      ],
+      "hitDie": 6,
+      "saves": [
+        "con",
+        "cha"
+      ],
+      "casting": "cha",
+      "slots": [
+        2,
+        0,
+        0
+      ],
+      "subclass": "draconic-bloodline",
+      "fightingStyle": null,
+      "armor": [],
+      "weapons": [
+        "dagger",
+        "dart",
+        "sling",
+        "quarterstaff",
+        "crossbow"
+      ],
+      "resources": {},
+      "actions": [
+        "fire-bolt",
+        "light",
+        "ray-of-frost",
+        "acid-splash",
+        "magic-missile",
+        "shield"
+      ],
+      "effects": [
+        "spellcasting",
+        "sorcerous-origin",
+        "draconic-bloodline",
+        "dragon-ancestor",
+        "draconic-resilience",
+        "fire-bolt",
+        "light",
+        "ray-of-frost",
+        "acid-splash",
+        "magic-missile",
+        "shield"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": "long-rest",
+      "ancestor": {
+        "kind": "black",
+        "damage": "acid"
+      },
+      "hpPerLevel": 1
+    },
+    "warlock": {
+      "picks": {
+        "class-skills": [
+          "Arcana",
+          "History"
+        ],
+        "class-subclass": [
+          "fiend"
+        ],
+        "class-cantrips": [
+          "eldritch-blast",
+          "minor-illusion"
+        ],
+        "class-known": [
+          "hex",
+          "armor-of-agathys"
+        ]
+      },
+      "skills": [
+        "Arcana",
+        "History"
+      ],
+      "expertise": [],
+      "tools": [],
+      "languages": [],
+      "traits": [
+        "Otherworldly Patron",
+        "Pact Magic",
+        "Patron Fiend",
+        "Dark One’s Blessing"
+      ],
+      "cantrips": [
+        "eldritch-blast",
+        "minor-illusion"
+      ],
+      "learned": [
+        "hex",
+        "armor-of-agathys"
+      ],
+      "prepared": [
+        "hex",
+        "armor-of-agathys"
+      ],
+      "features": [
+        "otherworldly-patron",
+        "pact-magic",
+        "patron-fiend",
+        "dark-ones-blessing"
+      ],
+      "hitDie": 8,
+      "saves": [
+        "wis",
+        "cha"
+      ],
+      "casting": "cha",
+      "slots": [
+        1,
+        0,
+        0
+      ],
+      "subclass": "fiend",
+      "fightingStyle": null,
+      "armor": [
+        "light"
+      ],
+      "weapons": [
+        "simple"
+      ],
+      "resources": {},
+      "actions": [
+        "eldritch-blast",
+        "minor-illusion",
+        "hex",
+        "armor-of-agathys"
+      ],
+      "effects": [
+        "otherworldly-patron",
+        "pact-magic",
+        "patron-fiend",
+        "dark-ones-blessing",
+        "eldritch-blast",
+        "minor-illusion",
+        "hex",
+        "armor-of-agathys"
+      ],
+      "book": [],
+      "alwaysPrepared": [],
+      "rituals": [],
+      "expanded": [
+        "burning-hands",
+        "command"
+      ],
+      "bonusCantrips": [],
+      "slotReset": "short-rest"
+    },
+    "wizard": {
+      "picks": {
+        "class-skills": [
+          "Insight",
+          "Investigation"
+        ],
+        "class-cantrips": [
+          "fire-bolt",
+          "light",
+          "ray-of-frost"
+        ],
+        "class-book": [
+          "magic-missile",
+          "shield",
+          "feather-fall",
+          "detect-magic",
+          "identify",
+          "unseen-servant"
+        ],
+        "class-prepared": [
+          "magic-missile",
+          "shield",
+          "feather-fall",
+          "detect-magic"
+        ]
+      },
+      "skills": [
+        "Insight",
+        "Investigation"
+      ],
+      "expertise": [],
+      "tools": [],
+      "languages": [],
+      "traits": [
+        "Spellcasting",
+        "Arcane Recovery"
+      ],
+      "cantrips": [
+        "fire-bolt",
+        "light",
+        "ray-of-frost"
+      ],
+      "learned": [
+        "magic-missile",
+        "shield",
+        "feather-fall",
+        "detect-magic",
+        "identify",
+        "unseen-servant"
+      ],
+      "prepared": [
+        "magic-missile",
+        "shield",
+        "feather-fall",
+        "detect-magic"
+      ],
+      "features": [
+        "spellcasting",
+        "arcane-recovery"
+      ],
+      "hitDie": 6,
+      "saves": [
+        "int",
+        "wis"
+      ],
+      "casting": "int",
+      "slots": [
+        2,
+        0,
+        0
+      ],
+      "subclass": null,
+      "fightingStyle": null,
+      "armor": [],
+      "weapons": [
+        "dagger",
+        "dart",
+        "sling",
+        "quarterstaff",
+        "crossbow"
+      ],
+      "resources": {
+        "arcane-recovery": {
+          "max": 1,
+          "reset": "day"
+        }
+      },
+      "actions": [
+        "arcane-recovery",
+        "fire-bolt",
+        "light",
+        "ray-of-frost",
+        "magic-missile",
+        "shield",
+        "feather-fall",
+        "detect-magic",
+        "ritual-detect-magic",
+        "ritual-identify",
+        "ritual-unseen-servant"
+      ],
+      "effects": [
+        "spellcasting",
+        "arcane-recovery",
+        "fire-bolt",
+        "light",
+        "ray-of-frost",
+        "magic-missile",
+        "shield",
+        "feather-fall",
+        "detect-magic",
+        "ritual-detect-magic",
+        "ritual-identify",
+        "ritual-unseen-servant"
+      ],
+      "book": [
+        "magic-missile",
+        "shield",
+        "feather-fall",
+        "detect-magic",
+        "identify",
+        "unseen-servant"
+      ],
+      "alwaysPrepared": [],
+      "rituals": [
+        "detect-magic",
+        "identify",
+        "unseen-servant"
+      ],
+      "expanded": [],
+      "bonusCantrips": [],
+      "slotReset": "long-rest"
+    }
+  },
+  "actionIds": {
+    "barbarian": [
+      "end-rage",
+      "rage"
+    ],
+    "bard": [
+      "animal-friendship",
+      "bane",
+      "bardic-inspiration",
+      "blade-ward",
+      "charm-person",
+      "comprehend-languages",
+      "cure-wounds",
+      "dancing-lights",
+      "detect-magic",
+      "disguise-self",
+      "dissonant-whispers",
+      "faerie-fire",
+      "feather-fall",
+      "friends",
+      "healing-word",
+      "heroism",
+      "identify",
+      "illusory-script",
+      "light",
+      "longstrider",
+      "mage-hand",
+      "mending",
+      "message",
+      "minor-illusion",
+      "prestidigitation",
+      "ritual-comprehend-languages",
+      "ritual-detect-magic",
+      "ritual-identify",
+      "ritual-illusory-script",
+      "ritual-speak-with-animals",
+      "ritual-unseen-servant",
+      "silent-image",
+      "sleep",
+      "speak-with-animals",
+      "tashas-hideous-laughter",
+      "thunderwave",
+      "true-strike",
+      "unseen-servant",
+      "vicious-mockery"
+    ],
+    "cleric": [
+      "animal-friendship",
+      "bane",
+      "bless",
+      "blessing-of-the-trickster",
+      "burning-hands",
+      "charm-person",
+      "command",
+      "create-or-destroy-water",
+      "cure-wounds",
+      "detect-evil-and-good",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "disguise-self",
+      "divine-favor",
+      "druidcraft",
+      "faerie-fire",
+      "fog-cloud",
+      "guidance",
+      "guiding-bolt",
+      "healing-word",
+      "identify",
+      "inflict-wounds",
+      "light",
+      "mending",
+      "poison-spray",
+      "produce-flame",
+      "protection-from-evil-and-good",
+      "purify-food-and-drink",
+      "resistance",
+      "ritual-detect-magic",
+      "ritual-detect-poison-and-disease",
+      "ritual-identify",
+      "ritual-purify-food-and-drink",
+      "ritual-speak-with-animals",
+      "sacred-flame",
+      "sanctuary",
+      "shield-of-faith",
+      "shillelagh",
+      "spare-the-dying",
+      "speak-with-animals",
+      "thaumaturgy",
+      "thorn-whip",
+      "thunderwave",
+      "war-priest",
+      "warding-flare",
+      "wrath-of-the-storm"
+    ],
+    "druid": [
+      "animal-friendship",
+      "charm-person",
+      "create-or-destroy-water",
+      "cure-wounds",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "druidcraft",
+      "entangle",
+      "faerie-fire",
+      "fog-cloud",
+      "goodberry",
+      "guidance",
+      "healing-word",
+      "jump",
+      "longstrider",
+      "mending",
+      "poison-spray",
+      "produce-flame",
+      "purify-food-and-drink",
+      "resistance",
+      "ritual-detect-magic",
+      "ritual-detect-poison-and-disease",
+      "ritual-purify-food-and-drink",
+      "ritual-speak-with-animals",
+      "shillelagh",
+      "speak-with-animals",
+      "thorn-whip",
+      "thunderwave"
+    ],
+    "fighter": [
+      "protection",
+      "second-wind"
+    ],
+    "monk": [
+      "martial-arts"
+    ],
+    "paladin": [
+      "divine-sense",
+      "lay-on-hands"
+    ],
+    "ranger": [],
+    "rogue": [
+      "sneak-attack"
+    ],
+    "sorcerer": [
+      "acid-splash",
+      "blade-ward",
+      "burning-hands",
+      "charm-person",
+      "chill-touch",
+      "chromatic-orb",
+      "color-spray",
+      "comprehend-languages",
+      "dancing-lights",
+      "detect-magic",
+      "disguise-self",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "fire-bolt",
+      "fog-cloud",
+      "friends",
+      "jump",
+      "light",
+      "mage-armor",
+      "mage-hand",
+      "magic-missile",
+      "mending",
+      "message",
+      "minor-illusion",
+      "poison-spray",
+      "prestidigitation",
+      "ray-of-frost",
+      "ray-of-sickness",
+      "shield",
+      "shocking-grasp",
+      "silent-image",
+      "sleep",
+      "thunderwave",
+      "tides-of-chaos",
+      "true-strike",
+      "witch-bolt"
+    ],
+    "warlock": [
+      "armor-of-agathys",
+      "arms-of-hadar",
+      "awakened-mind",
+      "blade-ward",
+      "burning-hands",
+      "charm-person",
+      "chill-touch",
+      "command",
+      "comprehend-languages",
+      "dissonant-whispers",
+      "eldritch-blast",
+      "expeditious-retreat",
+      "faerie-fire",
+      "fey-presence",
+      "friends",
+      "hellish-rebuke",
+      "hex",
+      "illusory-script",
+      "mage-hand",
+      "minor-illusion",
+      "poison-spray",
+      "prestidigitation",
+      "protection-from-evil-and-good",
+      "sleep",
+      "tashas-hideous-laughter",
+      "true-strike",
+      "unseen-servant",
+      "witch-bolt"
+    ],
+    "wizard": [
+      "acid-splash",
+      "alarm",
+      "arcane-recovery",
+      "blade-ward",
+      "burning-hands",
+      "charm-person",
+      "chill-touch",
+      "chromatic-orb",
+      "color-spray",
+      "comprehend-languages",
+      "dancing-lights",
+      "detect-magic",
+      "disguise-self",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "find-familiar",
+      "fire-bolt",
+      "fog-cloud",
+      "friends",
+      "grease",
+      "identify",
+      "illusory-script",
+      "jump",
+      "light",
+      "longstrider",
+      "mage-armor",
+      "mage-hand",
+      "magic-missile",
+      "mending",
+      "message",
+      "minor-illusion",
+      "poison-spray",
+      "prestidigitation",
+      "protection-from-evil-and-good",
+      "ray-of-frost",
+      "ray-of-sickness",
+      "ritual-alarm",
+      "ritual-comprehend-languages",
+      "ritual-detect-magic",
+      "ritual-find-familiar",
+      "ritual-identify",
+      "ritual-illusory-script",
+      "ritual-tensers-floating-disk",
+      "ritual-unseen-servant",
+      "shield",
+      "shocking-grasp",
+      "silent-image",
+      "sleep",
+      "tashas-hideous-laughter",
+      "tensers-floating-disk",
+      "thunderwave",
+      "true-strike",
+      "unseen-servant",
+      "witch-bolt"
+    ]
+  },
+  "effectIds": {
+    "barbarian": [
+      "end-rage",
+      "rage",
+      "unarmored-defense"
+    ],
+    "bard": [
+      "animal-friendship",
+      "bane",
+      "bardic-inspiration",
+      "blade-ward",
+      "charm-person",
+      "comprehend-languages",
+      "cure-wounds",
+      "dancing-lights",
+      "detect-magic",
+      "disguise-self",
+      "dissonant-whispers",
+      "faerie-fire",
+      "feather-fall",
+      "friends",
+      "healing-word",
+      "heroism",
+      "identify",
+      "illusory-script",
+      "light",
+      "longstrider",
+      "mage-hand",
+      "mending",
+      "message",
+      "minor-illusion",
+      "prestidigitation",
+      "ritual-comprehend-languages",
+      "ritual-detect-magic",
+      "ritual-identify",
+      "ritual-illusory-script",
+      "ritual-speak-with-animals",
+      "ritual-unseen-servant",
+      "silent-image",
+      "sleep",
+      "speak-with-animals",
+      "spellcasting",
+      "tashas-hideous-laughter",
+      "thunderwave",
+      "true-strike",
+      "unseen-servant",
+      "vicious-mockery"
+    ],
+    "cleric": [
+      "acolyte-of-nature",
+      "animal-friendship",
+      "bane",
+      "bless",
+      "blessing-of-the-trickster",
+      "blessings-of-knowledge",
+      "burning-hands",
+      "charm-person",
+      "command",
+      "create-or-destroy-water",
+      "cure-wounds",
+      "detect-evil-and-good",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "disciple-of-life",
+      "disguise-self",
+      "divine-domain",
+      "divine-favor",
+      "domain-knowledge",
+      "domain-life",
+      "domain-light",
+      "domain-nature",
+      "domain-tempest",
+      "domain-trickery",
+      "domain-war",
+      "druidcraft",
+      "faerie-fire",
+      "fog-cloud",
+      "guidance",
+      "guiding-bolt",
+      "healing-word",
+      "identify",
+      "inflict-wounds",
+      "light",
+      "mending",
+      "poison-spray",
+      "produce-flame",
+      "protection-from-evil-and-good",
+      "purify-food-and-drink",
+      "resistance",
+      "ritual-detect-magic",
+      "ritual-detect-poison-and-disease",
+      "ritual-identify",
+      "ritual-purify-food-and-drink",
+      "ritual-speak-with-animals",
+      "sacred-flame",
+      "sanctuary",
+      "shield-of-faith",
+      "shillelagh",
+      "spare-the-dying",
+      "speak-with-animals",
+      "spellcasting",
+      "thaumaturgy",
+      "thorn-whip",
+      "thunderwave",
+      "war-priest",
+      "warding-flare",
+      "wrath-of-the-storm"
+    ],
+    "druid": [
+      "animal-friendship",
+      "charm-person",
+      "create-or-destroy-water",
+      "cure-wounds",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "druidcraft",
+      "druidic",
+      "entangle",
+      "faerie-fire",
+      "fog-cloud",
+      "goodberry",
+      "guidance",
+      "healing-word",
+      "jump",
+      "longstrider",
+      "mending",
+      "poison-spray",
+      "produce-flame",
+      "purify-food-and-drink",
+      "resistance",
+      "ritual-detect-magic",
+      "ritual-detect-poison-and-disease",
+      "ritual-purify-food-and-drink",
+      "ritual-speak-with-animals",
+      "shillelagh",
+      "speak-with-animals",
+      "spellcasting",
+      "thorn-whip",
+      "thunderwave"
+    ],
+    "fighter": [
+      "fighting-style",
+      "protection",
+      "second-wind",
+      "style-archery",
+      "style-defense",
+      "style-dueling",
+      "style-great-weapon-fighting",
+      "style-protection",
+      "style-two-weapon-fighting"
+    ],
+    "monk": [
+      "martial-arts",
+      "unarmored-defense"
+    ],
+    "paladin": [
+      "divine-sense",
+      "lay-on-hands"
+    ],
+    "ranger": [
+      "favored-enemy",
+      "natural-explorer"
+    ],
+    "rogue": [
+      "expertise",
+      "sneak-attack",
+      "thieves-cant"
+    ],
+    "sorcerer": [
+      "acid-splash",
+      "blade-ward",
+      "burning-hands",
+      "charm-person",
+      "chill-touch",
+      "chromatic-orb",
+      "color-spray",
+      "comprehend-languages",
+      "dancing-lights",
+      "detect-magic",
+      "disguise-self",
+      "draconic-bloodline",
+      "draconic-resilience",
+      "dragon-ancestor",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "fire-bolt",
+      "fog-cloud",
+      "friends",
+      "jump",
+      "light",
+      "mage-armor",
+      "mage-hand",
+      "magic-missile",
+      "mending",
+      "message",
+      "minor-illusion",
+      "poison-spray",
+      "prestidigitation",
+      "ray-of-frost",
+      "ray-of-sickness",
+      "shield",
+      "shocking-grasp",
+      "silent-image",
+      "sleep",
+      "sorcerous-origin",
+      "spellcasting",
+      "thunderwave",
+      "tides-of-chaos",
+      "true-strike",
+      "wild-magic",
+      "wild-magic-surge",
+      "witch-bolt"
+    ],
+    "warlock": [
+      "armor-of-agathys",
+      "arms-of-hadar",
+      "awakened-mind",
+      "blade-ward",
+      "burning-hands",
+      "charm-person",
+      "chill-touch",
+      "command",
+      "comprehend-languages",
+      "dark-ones-blessing",
+      "dissonant-whispers",
+      "eldritch-blast",
+      "expeditious-retreat",
+      "faerie-fire",
+      "fey-presence",
+      "friends",
+      "hellish-rebuke",
+      "hex",
+      "illusory-script",
+      "mage-hand",
+      "minor-illusion",
+      "otherworldly-patron",
+      "pact-magic",
+      "patron-archfey",
+      "patron-fiend",
+      "patron-great-old-one",
+      "poison-spray",
+      "prestidigitation",
+      "protection-from-evil-and-good",
+      "sleep",
+      "tashas-hideous-laughter",
+      "true-strike",
+      "unseen-servant",
+      "witch-bolt"
+    ],
+    "wizard": [
+      "acid-splash",
+      "alarm",
+      "arcane-recovery",
+      "blade-ward",
+      "burning-hands",
+      "charm-person",
+      "chill-touch",
+      "chromatic-orb",
+      "color-spray",
+      "comprehend-languages",
+      "dancing-lights",
+      "detect-magic",
+      "disguise-self",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "find-familiar",
+      "fire-bolt",
+      "fog-cloud",
+      "friends",
+      "grease",
+      "identify",
+      "illusory-script",
+      "jump",
+      "light",
+      "longstrider",
+      "mage-armor",
+      "mage-hand",
+      "magic-missile",
+      "mending",
+      "message",
+      "minor-illusion",
+      "poison-spray",
+      "prestidigitation",
+      "protection-from-evil-and-good",
+      "ray-of-frost",
+      "ray-of-sickness",
+      "ritual-alarm",
+      "ritual-comprehend-languages",
+      "ritual-detect-magic",
+      "ritual-find-familiar",
+      "ritual-identify",
+      "ritual-illusory-script",
+      "ritual-tensers-floating-disk",
+      "ritual-unseen-servant",
+      "shield",
+      "shocking-grasp",
+      "silent-image",
+      "sleep",
+      "spellcasting",
+      "tashas-hideous-laughter",
+      "tensers-floating-disk",
+      "thunderwave",
+      "true-strike",
+      "unseen-servant",
+      "witch-bolt"
+    ]
+  },
+  "ability": {
+    "method": "standard",
+    "base": {
+      "str": 15,
+      "dex": 14,
+      "con": 13,
+      "int": 12,
+      "wis": 10,
+      "cha": 8
+    },
+    "rolls": []
+  },
+  "seeds": [
+    [
+      "Human",
+      "Acolyte",
+      {}
+    ],
+    [
+      "Human",
+      "Charlatan",
+      {}
+    ],
+    [
+      "Human",
+      "Entertainer",
+      {}
+    ],
+    [
+      "Human",
+      "FolkHero",
+      {}
+    ],
+    [
+      "Human",
+      "GuildArtisan",
+      {}
+    ],
+    [
+      "Human",
+      "Hermit",
+      {}
+    ],
+    [
+      "Human",
+      "Noble",
+      {}
+    ],
+    [
+      "Human",
+      "Sage",
+      {}
+    ],
+    [
+      "Human",
+      "Sailor",
+      {}
+    ],
+    [
+      "Human",
+      "Soldier",
+      {}
+    ],
+    [
+      "Human",
+      "Acolyte",
+      {
+        "class-subclass": [
+          "knowledge"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Sage",
+      {
+        "class-subclass": [
+          "knowledge"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "FolkHero",
+      {
+        "class-subclass": [
+          "knowledge"
+        ]
+      }
+    ],
+    [
+      "Half-Orc",
+      "FolkHero",
+      {
+        "class-subclass": [
+          "knowledge"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Acolyte",
+      {
+        "class-subclass": [
+          "nature"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Acolyte",
+      {
+        "class-subclass": [
+          "archfey"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Acolyte",
+      {
+        "class-subclass": [
+          "great-old-one"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Sage",
+      {
+        "bg-plan": [
+          "custom"
+        ],
+        "bg-skills": [
+          "Nature"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "burning-hands"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "charm-person"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "chromatic-orb"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "color-spray"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "comprehend-languages"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "disguise-self"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "expeditious-retreat"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "false-life"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "fog-cloud"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "jump"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "mage-armor"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "ray-of-sickness"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "silent-image"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "sleep"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "thunderwave"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "witch-bolt"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "alarm"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "find-familiar"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "grease"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "illusory-script"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "longstrider"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "protection-from-evil-and-good"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "tashas-hideous-laughter"
+        ]
+      }
+    ],
+    [
+      "Gnome",
+      "Urchin",
+      {
+        "class-book": [
+          "tensers-floating-disk"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "beasts"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "celestials"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "constructs"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "dragons"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "elementals"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "fey"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "fiends"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "giants"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "monstrosities"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "undead"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "humanoids"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "humanoids"
+        ],
+        "class-humanoids": [
+          "goblin"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "humanoids"
+        ],
+        "class-humanoids": [
+          "halfling"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Soldier",
+      {
+        "class-enemy": [
+          "humanoids"
+        ],
+        "class-humanoids": [
+          "gnome"
+        ]
+      }
+    ],
+    [
+      "Half-Orc",
+      "Soldier",
+      {
+        "class-enemy": [
+          "fey"
+        ]
+      }
+    ],
+    [
+      "Half-Elf",
+      "Acolyte",
+      {
+        "origin-skills": [
+          "History",
+          "Medicine"
+        ]
+      }
+    ],
+    [
+      "Half-Elf",
+      "FolkHero",
+      {
+        "class-subclass": [
+          "nature"
+        ],
+        "origin-skills": [
+          "Nature",
+          "Acrobatics"
+        ]
+      }
+    ],
+    [
+      "Half-Elf",
+      "FolkHero",
+      {
+        "class-subclass": [
+          "nature"
+        ],
+        "origin-skills": [
+          "Nature",
+          "History"
+        ],
+        "class-skills": [
+          "Medicine",
+          "Religion"
+        ]
+      }
+    ],
+    [
+      "Half-Elf",
+      "FolkHero",
+      {
+        "class-subclass": [
+          "nature"
+        ],
+        "origin-skills": [
+          "Nature",
+          "History"
+        ],
+        "class-skills": [
+          "Persuasion",
+          "Religion"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Acolyte",
+      {
+        "class-subclass": [
+          "knowledge"
+        ],
+        "class-knowledge": [
+          "Nature",
+          "Religion"
+        ],
+        "class-skills": [
+          "Medicine",
+          "Persuasion"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "Sage",
+      {
+        "class-subclass": [
+          "knowledge"
+        ],
+        "class-skills": [
+          "Medicine",
+          "Persuasion"
+        ]
+      }
+    ],
+    [
+      "Human",
+      "FolkHero",
+      {
+        "class-subclass": [
+          "knowledge"
+        ],
+        "bg-plan": [
+          "custom"
+        ],
+        "bg-skills": [
+          "Nature",
+          "Religion"
+        ],
+        "class-skills": [
+          "History",
+          "Insight"
+        ]
+      }
+    ]
+  ],
+  "coverage": {
+    "barbarian": {
+      "class-skills": {
+        "Athletics": 0,
+        "Intimidation": 0,
+        "Animal Handling": 0,
+        "Nature": 0,
+        "Perception": 0,
+        "Survival": 0
+      }
+    },
+    "bard": {
+      "class-skills": {
+        "Acrobatics": 0,
+        "Animal Handling": 0,
+        "Arcana": 0,
+        "Athletics": 0,
+        "Deception": 0,
+        "History": 0,
+        "Intimidation": 0,
+        "Investigation": 0,
+        "Medicine": 0,
+        "Nature": 0,
+        "Perception": 0,
+        "Performance": 0,
+        "Persuasion": 0,
+        "Sleight of Hand": 0,
+        "Stealth": 0,
+        "Survival": 0,
+        "Insight": 1,
+        "Religion": 1
+      },
+      "class-tools": {
+        "bagpipes": 0,
+        "drum": 0,
+        "dulcimer": 0,
+        "flute": 0,
+        "lute": 0,
+        "lyre": 0,
+        "horn": 0,
+        "shawm": 0,
+        "viol": 0,
+        "panflute": 0
+      },
+      "class-cantrips": {
+        "vicious-mockery": 0,
+        "mage-hand": 0,
+        "blade-ward": 0,
+        "dancing-lights": 0,
+        "friends": 0,
+        "light": 0,
+        "mending": 0,
+        "message": 0,
+        "minor-illusion": 0,
+        "prestidigitation": 0,
+        "true-strike": 0
+      },
+      "class-known": {
+        "healing-word": 0,
+        "dissonant-whispers": 0,
+        "faerie-fire": 0,
+        "sleep": 0,
+        "animal-friendship": 0,
+        "bane": 0,
+        "charm-person": 0,
+        "comprehend-languages": 0,
+        "cure-wounds": 0,
+        "detect-magic": 0,
+        "disguise-self": 0,
+        "feather-fall": 0,
+        "heroism": 0,
+        "identify": 0,
+        "illusory-script": 0,
+        "longstrider": 0,
+        "silent-image": 0,
+        "speak-with-animals": 0,
+        "tashas-hideous-laughter": 0,
+        "thunderwave": 0,
+        "unseen-servant": 0
+      }
+    },
+    "cleric": {
+      "class-skills": {
+        "Medicine": 0,
+        "History": 0,
+        "Persuasion": 0,
+        "Insight": 1,
+        "Religion": 1
+      },
+      "class-subclass": {
+        "life": 0,
+        "knowledge": 0,
+        "light": 0,
+        "nature": 0,
+        "tempest": 0,
+        "trickery": 0,
+        "war": 0
+      },
+      "class-cantrips": {
+        "sacred-flame": 0,
+        "guidance": 0,
+        "spare-the-dying": 0,
+        "light": 0,
+        "mending": 0,
+        "resistance": 0,
+        "thaumaturgy": 0
+      },
+      "class-prepared": {
+        "guiding-bolt": 0,
+        "healing-word": 0,
+        "inflict-wounds": 0,
+        "shield-of-faith": 0,
+        "bane": 0,
+        "command": 0,
+        "create-or-destroy-water": 0,
+        "detect-evil-and-good": 0,
+        "detect-magic": 0,
+        "detect-poison-and-disease": 0,
+        "protection-from-evil-and-good": 0,
+        "purify-food-and-drink": 0,
+        "sanctuary": 0,
+        "bless": 10,
+        "cure-wounds": 10
+      },
+      "class-knowledge": {
+        "Arcana": 10,
+        "Nature": 10,
+        "Religion": 10,
+        "History": 11
+      },
+      "class-languages": {
+        "Gnomish": 10,
+        "Goblin": 10,
+        "Halfling": 10,
+        "Orc": 10,
+        "Dwarvish": 12,
+        "Giant": 12,
+        "Elvish": 13
+      },
+      "class-knowledge-replacement": {
+        "Acrobatics": 11,
+        "Animal Handling": 11,
+        "Athletics": 11,
+        "Deception": 11,
+        "Intimidation": 11,
+        "Investigation": 11,
+        "Nature": 11,
+        "Perception": 11,
+        "Performance": 11,
+        "Persuasion": 11,
+        "Religion": 11,
+        "Sleight of Hand": 11,
+        "Stealth": 11,
+        "Survival": 11,
+        "Arcana": 61,
+        "History": 61,
+        "Insight": 62,
+        "Medicine": 63
+      },
+      "class-nature-skill": {
+        "Animal Handling": 14,
+        "Nature": 14,
+        "Survival": 14
+      },
+      "class-nature-cantrip": {
+        "produce-flame": 14,
+        "guidance": 14,
+        "druidcraft": 14,
+        "mending": 14,
+        "poison-spray": 14,
+        "resistance": 14,
+        "shillelagh": 14,
+        "thorn-whip": 14
+      },
+      "class-replacement": {
+        "Acrobatics": 57,
+        "Animal Handling": 57,
+        "Arcana": 57,
+        "Athletics": 57,
+        "Deception": 57,
+        "Intimidation": 57,
+        "Investigation": 57,
+        "Nature": 57,
+        "Perception": 57,
+        "Performance": 57,
+        "Sleight of Hand": 57,
+        "Stealth": 57,
+        "Survival": 57
+      },
+      "class-nature-replacement": {
+        "Arcana": 58,
+        "Athletics": 58,
+        "Deception": 58,
+        "History": 58,
+        "Intimidation": 58,
+        "Investigation": 58,
+        "Perception": 58,
+        "Performance": 58,
+        "Persuasion": 58,
+        "Religion": 58,
+        "Sleight of Hand": 58,
+        "Stealth": 58,
+        "Acrobatics": 59,
+        "Insight": 59,
+        "Medicine": 60
+      }
+    },
+    "druid": {
+      "class-skills": {
+        "Nature": 0,
+        "Survival": 0,
+        "Arcana": 0,
+        "Animal Handling": 0,
+        "Medicine": 0,
+        "Perception": 0,
+        "Insight": 1,
+        "Religion": 1
+      },
+      "class-cantrips": {
+        "produce-flame": 0,
+        "guidance": 0,
+        "druidcraft": 0,
+        "mending": 0,
+        "poison-spray": 0,
+        "resistance": 0,
+        "shillelagh": 0,
+        "thorn-whip": 0
+      },
+      "class-prepared": {
+        "entangle": 0,
+        "healing-word": 0,
+        "faerie-fire": 0,
+        "cure-wounds": 0,
+        "animal-friendship": 0,
+        "charm-person": 0,
+        "create-or-destroy-water": 0,
+        "detect-magic": 0,
+        "detect-poison-and-disease": 0,
+        "fog-cloud": 0,
+        "goodberry": 0,
+        "jump": 0,
+        "longstrider": 0,
+        "purify-food-and-drink": 0,
+        "speak-with-animals": 0,
+        "thunderwave": 0
+      }
+    },
+    "fighter": {
+      "class-skills": {
+        "Athletics": 0,
+        "Intimidation": 0,
+        "Acrobatics": 0,
+        "Animal Handling": 0,
+        "History": 0,
+        "Perception": 0,
+        "Survival": 0,
+        "Insight": 1
+      },
+      "class-style": {
+        "defense": 0,
+        "archery": 0,
+        "dueling": 0,
+        "great-weapon-fighting": 0,
+        "protection": 0,
+        "two-weapon-fighting": 0
+      }
+    },
+    "monk": {
+      "class-skills": {
+        "Acrobatics": 0,
+        "Stealth": 0,
+        "Athletics": 0,
+        "History": 0,
+        "Insight": 1,
+        "Religion": 1
+      },
+      "class-tools": {
+        "alchemist": 0,
+        "brewer": 0,
+        "calligrapher": 0,
+        "carpenter": 0,
+        "cartographer": 0,
+        "cobbler": 0,
+        "cook": 0,
+        "glassblower": 0,
+        "jeweler": 0,
+        "leatherworker": 0,
+        "mason": 0,
+        "painter": 0,
+        "potter": 0,
+        "smith": 0,
+        "tinker": 0,
+        "weaver": 0,
+        "woodcarver": 0,
+        "bagpipes": 0,
+        "drum": 0,
+        "dulcimer": 0,
+        "flute": 0,
+        "lute": 0,
+        "lyre": 0,
+        "horn": 0,
+        "shawm": 0,
+        "viol": 0,
+        "panflute": 0
+      }
+    },
+    "paladin": {
+      "class-skills": {
+        "Athletics": 0,
+        "Persuasion": 0,
+        "Intimidation": 0,
+        "Medicine": 0,
+        "Insight": 1,
+        "Religion": 1
+      }
+    },
+    "ranger": {
+      "class-skills": {
+        "Stealth": 0,
+        "Survival": 0,
+        "Perception": 0,
+        "Animal Handling": 0,
+        "Athletics": 0,
+        "Investigation": 0,
+        "Nature": 0,
+        "Insight": 1
+      },
+      "class-enemy": {
+        "aberrations": 0,
+        "beasts": 0,
+        "celestials": 0,
+        "constructs": 0,
+        "dragons": 0,
+        "elementals": 0,
+        "fey": 0,
+        "fiends": 0,
+        "giants": 0,
+        "monstrosities": 0,
+        "oozes": 0,
+        "plants": 0,
+        "undead": 0,
+        "humanoids": 0
+      },
+      "class-languages": {
+        "Deep Speech": 0,
+        "Giant Eagle": 42,
+        "Giant Elk": 42,
+        "Giant Owl": 42,
+        "Celestial": 43,
+        "Modron": 44,
+        "Draconic": 45,
+        "Primordial": 46,
+        "Sylvan": 47,
+        "Abyssal": 48,
+        "Infernal": 48,
+        "Giant": 49,
+        "Sphinx": 50,
+        "Dwarvish": 51,
+        "Orc": 51,
+        "Gnoll": 52,
+        "Goblin": 53,
+        "Halfling": 54,
+        "Gnomish": 55,
+        "Elvish": 56
+      },
+      "class-terrain": {
+        "arctic": 0,
+        "coast": 0,
+        "desert": 0,
+        "forest": 0,
+        "grassland": 0,
+        "mountain": 0,
+        "swamp": 0,
+        "underdark": 0
+      },
+      "class-humanoids": {
+        "gnoll": 52,
+        "orc": 52,
+        "goblin": 52,
+        "bugbear": 52,
+        "hobgoblin": 52,
+        "kobold": 52,
+        "lizardfolk": 52,
+        "human": 52,
+        "elf": 52,
+        "dwarf": 52,
+        "halfling": 52,
+        "gnome": 52,
+        "dragonborn": 52,
+        "half-elf": 52,
+        "half-orc": 52,
+        "tiefling": 52
+      }
+    },
+    "rogue": {
+      "class-skills": {
+        "Stealth": 0,
+        "Acrobatics": 0,
+        "Investigation": 0,
+        "Sleight of Hand": 0,
+        "Athletics": 0,
+        "Deception": 0,
+        "Intimidation": 0,
+        "Perception": 0,
+        "Performance": 0,
+        "Persuasion": 0,
+        "Insight": 1
+      },
+      "class-expertise": {
+        "Stealth": 0,
+        "Acrobatics": 0,
+        "Investigation": 0,
+        "Sleight of Hand": 0,
+        "Insight": 0,
+        "Religion": 0,
+        "thieves": 0,
+        "Athletics": 1,
+        "Deception": 1,
+        "Performance": 2,
+        "Animal Handling": 3,
+        "Survival": 3,
+        "Persuasion": 4,
+        "Medicine": 5,
+        "History": 6,
+        "Arcana": 7,
+        "Perception": 8,
+        "Intimidation": 9,
+        "Nature": 17
+      }
+    },
+    "sorcerer": {
+      "class-skills": {
+        "Arcana": 0,
+        "Persuasion": 0,
+        "Deception": 0,
+        "Intimidation": 0,
+        "Insight": 1,
+        "Religion": 1
+      },
+      "class-subclass": {
+        "draconic-bloodline": 0,
+        "wild-magic": 0
+      },
+      "class-dragon": {
+        "black": 0,
+        "blue": 0,
+        "brass": 0,
+        "bronze": 0,
+        "copper": 0,
+        "gold": 0,
+        "green": 0,
+        "red": 0,
+        "silver": 0,
+        "white": 0
+      },
+      "class-cantrips": {
+        "fire-bolt": 0,
+        "light": 0,
+        "ray-of-frost": 0,
+        "acid-splash": 0,
+        "blade-ward": 0,
+        "chill-touch": 0,
+        "dancing-lights": 0,
+        "friends": 0,
+        "mage-hand": 0,
+        "mending": 0,
+        "message": 0,
+        "minor-illusion": 0,
+        "poison-spray": 0,
+        "prestidigitation": 0,
+        "shocking-grasp": 0,
+        "true-strike": 0
+      },
+      "class-known": {
+        "magic-missile": 0,
+        "shield": 0,
+        "feather-fall": 0,
+        "detect-magic": 0,
+        "burning-hands": 0,
+        "charm-person": 0,
+        "chromatic-orb": 0,
+        "color-spray": 0,
+        "comprehend-languages": 0,
+        "disguise-self": 0,
+        "expeditious-retreat": 0,
+        "false-life": 0,
+        "fog-cloud": 0,
+        "jump": 0,
+        "mage-armor": 0,
+        "ray-of-sickness": 0,
+        "silent-image": 0,
+        "sleep": 0,
+        "thunderwave": 0,
+        "witch-bolt": 0
+      }
+    },
+    "warlock": {
+      "class-skills": {
+        "Arcana": 0,
+        "Deception": 0,
+        "History": 0,
+        "Intimidation": 0,
+        "Investigation": 0,
+        "Nature": 0,
+        "Religion": 1
+      },
+      "class-subclass": {
+        "fiend": 0,
+        "archfey": 0,
+        "great-old-one": 0
+      },
+      "class-cantrips": {
+        "eldritch-blast": 0,
+        "minor-illusion": 0,
+        "blade-ward": 0,
+        "chill-touch": 0,
+        "friends": 0,
+        "mage-hand": 0,
+        "poison-spray": 0,
+        "prestidigitation": 0,
+        "true-strike": 0
+      },
+      "class-known": {
+        "hex": 0,
+        "armor-of-agathys": 0,
+        "arms-of-hadar": 0,
+        "charm-person": 0,
+        "comprehend-languages": 0,
+        "expeditious-retreat": 0,
+        "hellish-rebuke": 0,
+        "illusory-script": 0,
+        "protection-from-evil-and-good": 0,
+        "unseen-servant": 0,
+        "witch-bolt": 0,
+        "burning-hands": 0,
+        "command": 0,
+        "faerie-fire": 15,
+        "sleep": 15,
+        "dissonant-whispers": 16,
+        "tashas-hideous-laughter": 16
+      }
+    },
+    "wizard": {
+      "class-skills": {
+        "Investigation": 0,
+        "Arcana": 0,
+        "History": 0,
+        "Medicine": 0,
+        "Insight": 1,
+        "Religion": 1
+      },
+      "class-cantrips": {
+        "fire-bolt": 0,
+        "light": 0,
+        "ray-of-frost": 0,
+        "acid-splash": 0,
+        "blade-ward": 0,
+        "chill-touch": 0,
+        "dancing-lights": 0,
+        "friends": 0,
+        "mage-hand": 0,
+        "mending": 0,
+        "message": 0,
+        "minor-illusion": 0,
+        "poison-spray": 0,
+        "prestidigitation": 0,
+        "shocking-grasp": 0,
+        "true-strike": 0
+      },
+      "class-book": {
+        "magic-missile": 0,
+        "shield": 0,
+        "feather-fall": 0,
+        "detect-magic": 0,
+        "identify": 0,
+        "unseen-servant": 0,
+        "burning-hands": 0,
+        "charm-person": 0,
+        "chromatic-orb": 0,
+        "color-spray": 0,
+        "comprehend-languages": 0,
+        "disguise-self": 0,
+        "expeditious-retreat": 0,
+        "false-life": 0,
+        "fog-cloud": 0,
+        "jump": 0,
+        "mage-armor": 0,
+        "ray-of-sickness": 0,
+        "silent-image": 0,
+        "sleep": 0,
+        "thunderwave": 0,
+        "witch-bolt": 0,
+        "alarm": 0,
+        "find-familiar": 0,
+        "grease": 0,
+        "illusory-script": 0,
+        "longstrider": 0,
+        "protection-from-evil-and-good": 0,
+        "tashas-hideous-laughter": 0,
+        "tensers-floating-disk": 0
+      },
+      "class-prepared": {
+        "magic-missile": 0,
+        "shield": 0,
+        "feather-fall": 0,
+        "detect-magic": 0,
+        "identify": 0,
+        "unseen-servant": 0,
+        "burning-hands": 18,
+        "charm-person": 19,
+        "chromatic-orb": 20,
+        "color-spray": 21,
+        "comprehend-languages": 22,
+        "disguise-self": 23,
+        "expeditious-retreat": 24,
+        "false-life": 25,
+        "fog-cloud": 26,
+        "jump": 27,
+        "mage-armor": 28,
+        "ray-of-sickness": 29,
+        "silent-image": 30,
+        "sleep": 31,
+        "thunderwave": 32,
+        "witch-bolt": 33,
+        "alarm": 34,
+        "find-familiar": 35,
+        "grease": 36,
+        "illusory-script": 37,
+        "longstrider": 38,
+        "protection-from-evil-and-good": 39,
+        "tashas-hideous-laughter": 40,
+        "tensers-floating-disk": 41
+      }
+    }
+  },
+  "rejections": [
+    [
+      "barbarian",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "barbarian",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "barbarian",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "barbarian",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "barbarian",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "bard",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "bard",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "bard",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "bard",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "bard",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "bard",
+      "class-tools",
+      "missing"
+    ],
+    [
+      "bard",
+      "class-tools",
+      "excess"
+    ],
+    [
+      "bard",
+      "class-tools",
+      "wrong list"
+    ],
+    [
+      "bard",
+      "class-tools",
+      "scalar"
+    ],
+    [
+      "bard",
+      "class-tools",
+      "duplicate"
+    ],
+    [
+      "bard",
+      "class-cantrips",
+      "missing"
+    ],
+    [
+      "bard",
+      "class-cantrips",
+      "excess"
+    ],
+    [
+      "bard",
+      "class-cantrips",
+      "wrong list"
+    ],
+    [
+      "bard",
+      "class-cantrips",
+      "scalar"
+    ],
+    [
+      "bard",
+      "class-cantrips",
+      "duplicate"
+    ],
+    [
+      "bard",
+      "class-known",
+      "missing"
+    ],
+    [
+      "bard",
+      "class-known",
+      "excess"
+    ],
+    [
+      "bard",
+      "class-known",
+      "wrong list"
+    ],
+    [
+      "bard",
+      "class-known",
+      "scalar"
+    ],
+    [
+      "bard",
+      "class-known",
+      "duplicate"
+    ],
+    [
+      "cleric",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "cleric",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "cleric",
+      "class-subclass",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-subclass",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-subclass",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-subclass",
+      "scalar"
+    ],
+    [
+      "cleric",
+      "class-cantrips",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-cantrips",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-cantrips",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-cantrips",
+      "scalar"
+    ],
+    [
+      "cleric",
+      "class-cantrips",
+      "duplicate"
+    ],
+    [
+      "cleric",
+      "class-prepared",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-prepared",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-prepared",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-prepared",
+      "scalar"
+    ],
+    [
+      "druid",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "druid",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "druid",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "druid",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "druid",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "druid",
+      "class-cantrips",
+      "missing"
+    ],
+    [
+      "druid",
+      "class-cantrips",
+      "excess"
+    ],
+    [
+      "druid",
+      "class-cantrips",
+      "wrong list"
+    ],
+    [
+      "druid",
+      "class-cantrips",
+      "scalar"
+    ],
+    [
+      "druid",
+      "class-cantrips",
+      "duplicate"
+    ],
+    [
+      "druid",
+      "class-prepared",
+      "missing"
+    ],
+    [
+      "druid",
+      "class-prepared",
+      "excess"
+    ],
+    [
+      "druid",
+      "class-prepared",
+      "wrong list"
+    ],
+    [
+      "druid",
+      "class-prepared",
+      "scalar"
+    ],
+    [
+      "fighter",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "fighter",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "fighter",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "fighter",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "fighter",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "fighter",
+      "class-style",
+      "missing"
+    ],
+    [
+      "fighter",
+      "class-style",
+      "excess"
+    ],
+    [
+      "fighter",
+      "class-style",
+      "wrong list"
+    ],
+    [
+      "fighter",
+      "class-style",
+      "scalar"
+    ],
+    [
+      "monk",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "monk",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "monk",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "monk",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "monk",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "monk",
+      "class-tools",
+      "missing"
+    ],
+    [
+      "monk",
+      "class-tools",
+      "excess"
+    ],
+    [
+      "monk",
+      "class-tools",
+      "wrong list"
+    ],
+    [
+      "monk",
+      "class-tools",
+      "scalar"
+    ],
+    [
+      "paladin",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "paladin",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "paladin",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "paladin",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "paladin",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "ranger",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "ranger",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "ranger",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "ranger",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "ranger",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "ranger",
+      "class-enemy",
+      "missing"
+    ],
+    [
+      "ranger",
+      "class-enemy",
+      "excess"
+    ],
+    [
+      "ranger",
+      "class-enemy",
+      "wrong list"
+    ],
+    [
+      "ranger",
+      "class-enemy",
+      "scalar"
+    ],
+    [
+      "ranger",
+      "class-languages",
+      "missing"
+    ],
+    [
+      "ranger",
+      "class-languages",
+      "excess"
+    ],
+    [
+      "ranger",
+      "class-languages",
+      "wrong list"
+    ],
+    [
+      "ranger",
+      "class-languages",
+      "scalar"
+    ],
+    [
+      "ranger",
+      "class-terrain",
+      "missing"
+    ],
+    [
+      "ranger",
+      "class-terrain",
+      "excess"
+    ],
+    [
+      "ranger",
+      "class-terrain",
+      "wrong list"
+    ],
+    [
+      "ranger",
+      "class-terrain",
+      "scalar"
+    ],
+    [
+      "rogue",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "rogue",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "rogue",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "rogue",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "rogue",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "rogue",
+      "class-expertise",
+      "missing"
+    ],
+    [
+      "rogue",
+      "class-expertise",
+      "excess"
+    ],
+    [
+      "rogue",
+      "class-expertise",
+      "wrong list"
+    ],
+    [
+      "rogue",
+      "class-expertise",
+      "scalar"
+    ],
+    [
+      "rogue",
+      "class-expertise",
+      "duplicate"
+    ],
+    [
+      "sorcerer",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "sorcerer",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "sorcerer",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "sorcerer",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "sorcerer",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "sorcerer",
+      "class-subclass",
+      "missing"
+    ],
+    [
+      "sorcerer",
+      "class-subclass",
+      "excess"
+    ],
+    [
+      "sorcerer",
+      "class-subclass",
+      "wrong list"
+    ],
+    [
+      "sorcerer",
+      "class-subclass",
+      "scalar"
+    ],
+    [
+      "sorcerer",
+      "class-dragon",
+      "missing"
+    ],
+    [
+      "sorcerer",
+      "class-dragon",
+      "excess"
+    ],
+    [
+      "sorcerer",
+      "class-dragon",
+      "wrong list"
+    ],
+    [
+      "sorcerer",
+      "class-dragon",
+      "scalar"
+    ],
+    [
+      "sorcerer",
+      "class-cantrips",
+      "missing"
+    ],
+    [
+      "sorcerer",
+      "class-cantrips",
+      "excess"
+    ],
+    [
+      "sorcerer",
+      "class-cantrips",
+      "wrong list"
+    ],
+    [
+      "sorcerer",
+      "class-cantrips",
+      "scalar"
+    ],
+    [
+      "sorcerer",
+      "class-cantrips",
+      "duplicate"
+    ],
+    [
+      "sorcerer",
+      "class-known",
+      "missing"
+    ],
+    [
+      "sorcerer",
+      "class-known",
+      "excess"
+    ],
+    [
+      "sorcerer",
+      "class-known",
+      "wrong list"
+    ],
+    [
+      "sorcerer",
+      "class-known",
+      "scalar"
+    ],
+    [
+      "sorcerer",
+      "class-known",
+      "duplicate"
+    ],
+    [
+      "warlock",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "warlock",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "warlock",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "warlock",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "warlock",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "warlock",
+      "class-subclass",
+      "missing"
+    ],
+    [
+      "warlock",
+      "class-subclass",
+      "excess"
+    ],
+    [
+      "warlock",
+      "class-subclass",
+      "wrong list"
+    ],
+    [
+      "warlock",
+      "class-subclass",
+      "scalar"
+    ],
+    [
+      "warlock",
+      "class-cantrips",
+      "missing"
+    ],
+    [
+      "warlock",
+      "class-cantrips",
+      "excess"
+    ],
+    [
+      "warlock",
+      "class-cantrips",
+      "wrong list"
+    ],
+    [
+      "warlock",
+      "class-cantrips",
+      "scalar"
+    ],
+    [
+      "warlock",
+      "class-cantrips",
+      "duplicate"
+    ],
+    [
+      "warlock",
+      "class-known",
+      "missing"
+    ],
+    [
+      "warlock",
+      "class-known",
+      "excess"
+    ],
+    [
+      "warlock",
+      "class-known",
+      "wrong list"
+    ],
+    [
+      "warlock",
+      "class-known",
+      "scalar"
+    ],
+    [
+      "warlock",
+      "class-known",
+      "duplicate"
+    ],
+    [
+      "wizard",
+      "class-skills",
+      "missing"
+    ],
+    [
+      "wizard",
+      "class-skills",
+      "excess"
+    ],
+    [
+      "wizard",
+      "class-skills",
+      "wrong list"
+    ],
+    [
+      "wizard",
+      "class-skills",
+      "scalar"
+    ],
+    [
+      "wizard",
+      "class-skills",
+      "duplicate"
+    ],
+    [
+      "wizard",
+      "class-cantrips",
+      "missing"
+    ],
+    [
+      "wizard",
+      "class-cantrips",
+      "excess"
+    ],
+    [
+      "wizard",
+      "class-cantrips",
+      "wrong list"
+    ],
+    [
+      "wizard",
+      "class-cantrips",
+      "scalar"
+    ],
+    [
+      "wizard",
+      "class-cantrips",
+      "duplicate"
+    ],
+    [
+      "wizard",
+      "class-book",
+      "missing"
+    ],
+    [
+      "wizard",
+      "class-book",
+      "excess"
+    ],
+    [
+      "wizard",
+      "class-book",
+      "wrong list"
+    ],
+    [
+      "wizard",
+      "class-book",
+      "scalar"
+    ],
+    [
+      "wizard",
+      "class-book",
+      "duplicate"
+    ],
+    [
+      "wizard",
+      "class-prepared",
+      "missing"
+    ],
+    [
+      "wizard",
+      "class-prepared",
+      "excess"
+    ],
+    [
+      "wizard",
+      "class-prepared",
+      "wrong list"
+    ],
+    [
+      "wizard",
+      "class-prepared",
+      "scalar"
+    ],
+    [
+      "wizard",
+      "class-prepared",
+      "duplicate"
+    ],
+    [
+      "cleric",
+      "class-knowledge",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-knowledge",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-knowledge",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-knowledge",
+      "scalar"
+    ],
+    [
+      "cleric",
+      "class-knowledge",
+      "duplicate"
+    ],
+    [
+      "cleric",
+      "class-languages",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-languages",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-languages",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-languages",
+      "scalar"
+    ],
+    [
+      "cleric",
+      "class-languages",
+      "duplicate"
+    ],
+    [
+      "cleric",
+      "class-knowledge-replacement",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-knowledge-replacement",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-knowledge-replacement",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-knowledge-replacement",
+      "scalar"
+    ],
+    [
+      "cleric",
+      "class-knowledge-replacement",
+      "duplicate"
+    ],
+    [
+      "cleric",
+      "class-nature-skill",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-nature-skill",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-nature-skill",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-nature-skill",
+      "scalar"
+    ],
+    [
+      "cleric",
+      "class-nature-cantrip",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-nature-cantrip",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-nature-cantrip",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-nature-cantrip",
+      "scalar"
+    ],
+    [
+      "ranger",
+      "class-humanoids",
+      "missing"
+    ],
+    [
+      "ranger",
+      "class-humanoids",
+      "excess"
+    ],
+    [
+      "ranger",
+      "class-humanoids",
+      "wrong list"
+    ],
+    [
+      "ranger",
+      "class-humanoids",
+      "scalar"
+    ],
+    [
+      "ranger",
+      "class-humanoids",
+      "duplicate"
+    ],
+    [
+      "cleric",
+      "class-replacement",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-replacement",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-replacement",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-replacement",
+      "scalar"
+    ],
+    [
+      "cleric",
+      "class-nature-replacement",
+      "missing"
+    ],
+    [
+      "cleric",
+      "class-nature-replacement",
+      "excess"
+    ],
+    [
+      "cleric",
+      "class-nature-replacement",
+      "wrong list"
+    ],
+    [
+      "cleric",
+      "class-nature-replacement",
+      "scalar"
+    ],
+    [
+      "barbarian",
+      "class-subclass",
+      "premature subclass"
+    ],
+    [
+      "barbarian",
+      "class-cantrips",
+      "premature casting"
+    ],
+    [
+      "bard",
+      "class-subclass",
+      "premature subclass"
+    ],
+    [
+      "druid",
+      "class-subclass",
+      "premature subclass"
+    ],
+    [
+      "fighter",
+      "class-subclass",
+      "premature subclass"
+    ],
+    [
+      "fighter",
+      "class-cantrips",
+      "premature casting"
+    ],
+    [
+      "monk",
+      "class-subclass",
+      "premature subclass"
+    ],
+    [
+      "monk",
+      "class-cantrips",
+      "premature casting"
+    ],
+    [
+      "paladin",
+      "class-subclass",
+      "premature subclass"
+    ],
+    [
+      "paladin",
+      "class-cantrips",
+      "premature casting"
+    ],
+    [
+      "ranger",
+      "class-subclass",
+      "premature subclass"
+    ],
+    [
+      "ranger",
+      "class-cantrips",
+      "premature casting"
+    ],
+    [
+      "rogue",
+      "class-subclass",
+      "premature subclass"
+    ],
+    [
+      "rogue",
+      "class-cantrips",
+      "premature casting"
+    ],
+    [
+      "wizard",
+      "class-subclass",
+      "premature subclass"
+    ],
+    [
+      "wizard",
+      "class-book",
+      "wrong spell list"
+    ],
+    [
+      "wizard",
+      "class-prepared",
+      "absent from spellbook"
+    ],
+    [
+      "cleric",
+      "class-prepared",
+      "already always prepared"
+    ],
+    [
+      "rogue",
+      "class-expertise",
+      "untrained skill"
+    ],
+    [
+      "cleric",
+      "class-knowledge",
+      "duplicate cleric skill"
+    ],
+    [
+      "warlock",
+      "class-known",
+      "different patron"
+    ],
+    [
+      "warlock",
+      "class-subclass",
+      "different class"
+    ],
+    [
+      "rogue",
+      "class-style",
+      "another class style"
+    ]
+  ]
+}

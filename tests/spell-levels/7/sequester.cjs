@@ -1,0 +1,58 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fixture,scene,none}=require('../../spell-world/authority.cjs');
+const {cold,p}=require('../3/wall-of-sand.cjs');
+const h=require('../../../campaign/spell-levels/7/sequester.cjs');
+const Greater=require('../../../campaign/spell-levels/4/greater-invisibility.cjs');
+const {permits}=require('../../../campaign/spell-levels/3/nondetection.cjs');
+const Conditions=require('../../../campaign/spell-engine/conditions.cjs');
+const Links=require('../../../campaign/spell-engine/links.cjs');
+const Attacks=require('../../../campaign/spell-engine/attacks.cjs');
+const {current}=require('../../../campaign/spell-focus.cjs');
+const {s,q,a,other,engine,journal}=fixture('hero',h.id,7,{build:h.handler});
+assert.equal(s.casters.hero.cls,'wizard');
+s.casters.hero.components.items[0].type='sequester-gem-powder';
+s.effects.push({spell:'guidance',instance:1,caster:other,target:other,rank:0,concentration:true,start:100,until:160});
+Object.assign(a,{kind:'creature',clocksReviewed:true,item:'material',trigger:{kind:'event',token:'bell'}});
+// Two isolated measured points on the same plane, 5280 and 5285 feet from the subject.
+s.places.room.cells.push(p(1057,0),p(1058,0));
+const before=cold(s),quote=engine.quote(s,q);
+assert.equal(quote.material,'material');
+assert.doesNotMatch(JSON.stringify(quote),/bell|clocksReviewed|willing/);
+const denied=cold(s);denied.units[other].willing=false;
+assert.throws(()=>engine.quote(denied,q));
+const short=cold(s);short.casters.hero.components.items[0].copper=499999;
+assert.throws(()=>engine.quote(short,q));
+a.trigger.token='different';
+assert.throws(()=>engine.commit(s,q,quote,null,none));
+a.trigger.token='bell';
+const reader=journal(),rec=reader.append(reader.begin(),{kind:'confirm',choice:q,quote,replace:null},none);
+const out=reader.restore(cold(rec));
+assert.deepEqual(out,rec.state);
+assert.deepEqual(s,before);
+assert.equal(out.turn.actions,0);
+assert.equal(out.casters.hero.pools['slot-7'].remaining,s.casters.hero.pools['slot-7'].remaining-1);
+assert.equal(out.casters.hero.components.items[0].quantity,0);
+assert.equal(current(out,other),null);
+const n=Links.advance(out,86400),traits=Conditions.traits(n,other);
+assert(!traits.canAct&&!traits.canMove&&!traits.canSpeak);
+assert(h.suspended(n,other)&&!h.traits(n,other).ages&&Greater.invisible(n,other));
+assert(!Greater.view(n,scene(n,'hero'),'hero').ray(n.units.hero.position,n.units[other].position,other).visible);
+const allows=method=>permits(n,{method,subject:other,kind:'creature',permitted:true,reviewed:true,
+  revision:n.revision,stamp:n.sceneStamp});
+assert(!allows('divination-target')&&!allows('scrying-sensor')&&allows('ordinary'));
+const wake={actor:'hero',target:other,caster:'hero',instance:2,kind:'occurrence',token:'bell',place:'room',
+  point:p(1057,0),reviewed:true,occurred:true,stamp:n.sceneStamp,revision:n.revision};
+assert.throws(()=>h.occurrence(n,{...wake,point:p(1058,0)}));
+const awake=h.occurrence(n,wake);
+assert(Conditions.traits(awake,other).canAct&&!Greater.invisible(awake,other));
+assert.throws(()=>h.occurrence(awake,wake));
+const damaged=cold(n);
+assert(!h.damaged(damaged,other,0)&&h.suspended(damaged,other));
+Attacks.damage(damaged,{id:other},{type:'cold',sum:1},{magical:true},none);
+assert.equal(damaged.units[other].hp,n.units[other].hp-1);
+assert(!h.active(damaged,other));
+const dispelled=Links.event(n,{revision:n.revision,kind:'dispel',reviewed:true,rank:7,mod:4,
+  actor:'hero',target:other},none);
+assert.deepEqual(dispelled.effects,[]);
+console.log('Sequester · Wizard rank 7 replay, consumed 500000 cp, suspended, protected, one-mile boundary, damage and dispel');

@@ -1,0 +1,35 @@
+'use strict';
+const mischief=require('../../../campaign/spell-levels/2/nathairs-mischief.cjs');
+const {site,point,assert,sha,cold}=require('../../dm-spell-ceremony.cjs');
+const {scene,Links,absent,Conditions}=require('../../dm-spell-agents.cjs');
+const {turn}=require('../3/magic-circle.cjs');
+const {library}=require('../../spell-engine/pilot.cjs');
+const {create}=require('../../../campaign/spell-decision.cjs');
+const {segment}=require('../../../campaign/spell-replay.cjs');
+const {s,q,a,actor,other}=site(mischief,'ally',2,'board');
+s.areas={};s.turnNo=1;s.units[actor].remaining=30;
+s.units.guardian.position=point(4);s.units[other].position=point(6);
+for(const u of Object.values(s.units))Object.assign(u.saves,{dex:0,wis:0});
+Object.assign(a,{center:point(5),contactFree:true,volumeReviewed:true});
+const quote=create(library,scene,[mischief]).quote(s,q);
+const reader=segment(library,scene,s,[mischief]);
+const saved=reader.append(reader.begin(),{kind:'confirm',choice:q,quote,replace:null},(n,i)=>[2,8,19][i]);
+const cast=reader.restore(cold(saved));
+assert.deepEqual(saved.state,cast);
+assert.equal(cast.casters[actor].pools['slot-2'].remaining,s.casters[actor].pools['slot-2'].remaining-1);
+assert.deepEqual(cast.last.rolls.map(r=>r.sides),[4,20,20]);
+assert(Conditions.traits(cast,other).blinded&&!Conditions.traits(cast,'guardian').blinded);
+const fresh=turn(cast,actor),instance=cast.last.local.instance;
+const e={actor,kind:'start',instance,turn:fresh.turnNo,place:'room',stamp:fresh.sceneStamp,revision:fresh.revision,
+  from:a.center,center:point(3),reviewed:true,contactFree:true,volumeReviewed:true};
+const surge=mischief.start(fresh,e,scene(fresh),()=>4);
+assert(!Conditions.traits(surge,other).blinded);
+assert.deepEqual(surge.casters,cast.casters);
+assert.deepEqual(surge.lastMischief.rolls,[{sides:4,value:4}]);
+assert(mischief.difficult(surge,'room',point(1)));
+const step=mischief.step(surge,{actor,kind:'walk',to:point(1),turn:surge.turnNo,
+  stamp:surge.sceneStamp,revision:surge.revision,reviewed:true},absent);
+assert.equal(step.world.units[actor].remaining,20);
+assert.deepEqual(step.world.areas,{});
+assert(!mischief.difficult(Links.advance(step.world,60),'room',point(1)));
+console.log(JSON.stringify({id:q.id,actor,rank:q.rank,journal:sha(saved),step:sha(step.world)}));

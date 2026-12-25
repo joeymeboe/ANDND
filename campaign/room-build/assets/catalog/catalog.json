@@ -1,0 +1,3390 @@
+{
+  "authority": "visual-only",
+  "front": [
+    "south",
+    "west",
+    "north",
+    "east"
+  ],
+  "groupContract": {
+    "missing": [],
+    "required": [
+      "chair:floor",
+      "hearth:floor",
+      "pitcher:top",
+      "table:floor",
+      "taper:top",
+      "wall-art:wall"
+    ],
+    "revision": "88b9b2fbde561b7dfc28c53b4c29a899cab2d1f6f283a3d9bdbab1f791cdb4a3"
+  },
+  "models": [
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.84,
+          2.6025,
+          8.528476
+        ],
+        "min": [
+          -2.84,
+          -2.6025,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "f7c767e15ef940172098c6cb1502e89264dd8651739eff0274d6a93f04acbaa5",
+          "triangles": 556
+        },
+        "near": {
+          "sha256": "c953c28acf28c950748693b51e32bc309377d5f58e8485834e1ff40884ce7cff",
+          "triangles": 692
+        }
+      },
+      "footprint": [
+        6,
+        6
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 9,
+      "id": "armchair",
+      "interactionFaces": [],
+      "kind": "armchair",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "b74c3fc67470385edabb82ad159cf5569102f9e30f4052c46f021f1127a15606",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        5.68,
+        5.205,
+        8.528476
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          3.4,
+          2.891608,
+          5.2
+        ],
+        "min": [
+          -3.4,
+          -2.891608,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "64620d21a63b8cef45be5dedd8e80aef149d8a73981652fb027f99b91cf60bd9",
+          "triangles": 678
+        },
+        "near": {
+          "sha256": "67c8731d6e42d0237cefae7ecf0968e20b2803e11f6d1751289c202228aa3685",
+          "triangles": 728
+        }
+      },
+      "footprint": [
+        7,
+        6
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 6,
+      "id": "banded-trunk",
+      "interactionFaces": [
+        "front"
+      ],
+      "kind": "chest",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "45930c1c1acf0289dbc7e5f7030b996338c4b59d0c8d866fcaaa483eee8f495d",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        6.8,
+        5.783216,
+        5.2
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 4,
+        "sources": [
+          {
+            "files": [
+              [
+                "chest.obj",
+                "73d99fd9572eb22a396c3eecc6a67248d29d2b6835a319299835f446bfe5e043"
+              ],
+              [
+                "chest.mtl",
+                "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd"
+              ],
+              [
+                "dungeon_texture.png",
+                "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+              ],
+              [
+                "d-LICENSE.txt",
+                "c5f17abf619731f57f6bbff450f6484214605c13aa96bb75bbcfc70930941ff7"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "dungeon-remastered",
+            "revision": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+            "stem": "chest"
+          },
+          {
+            "files": [
+              [
+                "chest_lid.obj",
+                "31dddf4acc98eb528328f390904eea83692288c5a7848d496cd33cff0f0c6390"
+              ],
+              [
+                "chest_lid.mtl",
+                "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd"
+              ],
+              [
+                "dungeon_texture.png",
+                "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+              ],
+              [
+                "d-LICENSE.txt",
+                "c5f17abf619731f57f6bbff450f6484214605c13aa96bb75bbcfc70930941ff7"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "dungeon-remastered",
+            "revision": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+            "stem": "chest_lid"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          12.4,
+          11.105,
+          0.2
+        ],
+        "min": [
+          -12.4,
+          -11.105,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "overlay",
+      "detail": {
+        "far": {
+          "sha256": "75c48c263b029f485e3323f5d0ce2c45e845a4c2f5b6c2e3a1ce21e8631c49a0",
+          "triangles": 760
+        },
+        "near": {
+          "sha256": "14bb87fb61aaed5b659296389d59af336e33b8ae614e24f5fd1f8590eb2f83fc",
+          "triangles": 1376
+        }
+      },
+      "footprint": [
+        25,
+        23
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 1,
+      "id": "border-rug",
+      "interactionFaces": [],
+      "kind": "rug",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "d9b2ba0d0f0ea0bf8ff7fcb640a62c7e0a8eac99d291ef4561e992211af3b1ed",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        24.8,
+        22.21,
+        0.2
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          1.56,
+          0.73,
+          2
+        ],
+        "min": [
+          -1.56,
+          -0.73,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "59c48b7fe006f3b80a9675c3ee954f4215db8c6902899128e1a1fbbdea99737f",
+          "triangles": 172
+        },
+        "near": {
+          "sha256": "2cb366e4cc6132adf7dd57883e36420443f64b2a02a48262135d2d5ff7c4aaf0",
+          "triangles": 196
+        }
+      },
+      "footprint": [
+        4,
+        2
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 2,
+      "id": "bound-books",
+      "interactionFaces": [],
+      "kind": "books",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "726fab86ed3b55e8257746dbc8011dbf2da4b5ef21b2e01fe78deda7850e9d3d",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        3.12,
+        1.46,
+        2
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 4,
+        "sources": [
+          {
+            "files": [
+              [
+                "book_set.obj",
+                "d90d71899658aaab3942217d439b6282a1c7f2c1661ec1bdac84ce2aad8d2609"
+              ],
+              [
+                "book_set.mtl",
+                "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86"
+              ],
+              [
+                "furniturebits_texture.png",
+                "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+              ],
+              [
+                "f-LICENSE.txt",
+                "cd675f2adc31eb5fedaedc1072d8ddc27b917f523682f0561837c03dc56393cb"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "furniture-bits",
+            "revision": "96d5930a8dbdb363409bbc2d3341718b00e17c9c",
+            "stem": "book_set"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "top",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "back": [
+          0,
+          -1.200614,
+          1.9041145
+        ],
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "wick": [
+          0,
+          0.58,
+          3.34
+        ]
+      },
+      "bounds": {
+        "max": [
+          0.69,
+          1.200614,
+          3.808229
+        ],
+        "min": [
+          -0.69,
+          -1.200614,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "a06923918b69078de6f760d4a82bd0b2420dc96ecafc455e88eafe8802711f37",
+          "triangles": 136
+        },
+        "near": {
+          "sha256": "b94a4ad0d23d1751cd3b2ebc310dbdcbe65dd841a296748a4712c57e57d21c70",
+          "triangles": 212
+        }
+      },
+      "footprint": [
+        2,
+        3
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 4,
+      "id": "brass-sconce",
+      "interactionFaces": [],
+      "kind": "sconce",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "dfbae5a512a952e1a79d36793543ca8034d86bcdabdfc3f793b4af44c0df2ede",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        1.38,
+        2.401228,
+        3.808229
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "wall",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0,
+          8
+        ]
+      },
+      "bounds": {
+        "max": [
+          4.415,
+          2.5675,
+          8
+        ],
+        "min": [
+          -4.415,
+          -2.5675,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "c9531bb931dfb605a25a4839efc02208b5186afa527801efb682507da52fbc85",
+          "triangles": 612
+        },
+        "near": {
+          "sha256": "44361d238d18fa38c48eb18292b2a248770d7c3ca562ceda8d6f1ec16bad3cc3",
+          "triangles": 788
+        }
+      },
+      "footprint": [
+        9,
+        6
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 8,
+      "id": "cabinet-low",
+      "interactionFaces": [
+        "front"
+      ],
+      "kind": "cabinet",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "63e16eb3d7cfe89d46145da4db20a2666b2eab8ca7883120bb3a24af90ede14e",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        8.83,
+        5.135,
+        8
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [
+        {
+          "center": [
+            0,
+            0,
+            8
+          ],
+          "id": "top",
+          "size": [
+            7,
+            3
+          ]
+        }
+      ],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          4.415,
+          2.5675,
+          15.837487
+        ],
+        "min": [
+          -4.415,
+          -2.5675,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "8c2dcd897f4eed16771eb5d599aedb20b8b0106b89d38b0d1ac6ef83aad44aba",
+          "triangles": 684
+        },
+        "near": {
+          "sha256": "b8a1a8ad25113328a177afc90c6a95ba58ab77cd4ebc73004424b58f617481c3",
+          "triangles": 940
+        }
+      },
+      "footprint": [
+        9,
+        6
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 16,
+      "id": "cabinet-tall",
+      "interactionFaces": [
+        "front"
+      ],
+      "kind": "cabinet",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "af7f27de46a025da0bacb4d1c7ca3128a5e88407015f6de832eedf3ab117c1a3",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        8.83,
+        5.135,
+        15.837487
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          4.415,
+          2,
+          15.837487
+        ],
+        "min": [
+          -4.415,
+          -2,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "2a435b9960cce5e1c60e2afa51621dfe675e4d1e9b58dd9a05add669a9d033bb",
+          "triangles": 684
+        },
+        "near": {
+          "sha256": "bb163485c1f0a27fc50bc2654b683c09f256c26f7771204bf1dcf7b00c2cabf5",
+          "triangles": 940
+        }
+      },
+      "footprint": [
+        9,
+        4
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 16,
+      "id": "cabinet-tall-shallow",
+      "interactionFaces": [
+        "front"
+      ],
+      "kind": "cabinet",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "0303a117c356dc04e324952194997bfeb649d9cd868816611c6d08a840dbc498",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        8.83,
+        4,
+        15.837487
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.4,
+          2,
+          6.998476
+        ],
+        "min": [
+          -2.4,
+          -2,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "4d9b8973fdd7a4001957f3ec675277ee4c0496988f84d91479eac67e2afdb10b",
+          "triangles": 240
+        },
+        "near": {
+          "sha256": "3e07c4713a1e2c433bc76875ad863c508b761ba9a051c6f1231c264d5581e5f6",
+          "triangles": 344
+        }
+      },
+      "footprint": [
+        5,
+        4
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 7,
+      "id": "chair",
+      "interactionFaces": [],
+      "kind": "chair",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "42a30e6c8db018ab883a5f6564ce88353fae62ffdcc0861d4036397a8679eb58",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        4.8,
+        4,
+        6.998476
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          0.901945,
+          0.684761,
+          1.93
+        ],
+        "min": [
+          -0.901945,
+          -0.684761,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "ade8d83d966d5ffac71908f8a662c6c3a8f316229662c8aa8b8f2e72d18826a9",
+          "triangles": 92
+        },
+        "near": {
+          "sha256": "655bf3b71f46dc39c7d2c19922a073188a75c9fcd21c224dfe38282cd98be50c",
+          "triangles": 156
+        }
+      },
+      "footprint": [
+        2,
+        2
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 2,
+      "id": "earthen-pitcher",
+      "interactionFaces": [],
+      "kind": "pitcher",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "583444e42a2a1f701e459218a3a88a1d45bf31f77bcc51ed0d31100717784c1d",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        1.80389,
+        1.369522,
+        1.93
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "top",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "firebox": [
+          0,
+          2.8,
+          3.5
+        ]
+      },
+      "bounds": {
+        "max": [
+          8.65,
+          4,
+          18
+        ],
+        "min": [
+          -8.65,
+          -4,
+          0
+        ]
+      },
+      "builtInArt": true,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "31631839aa8fdcf7c98143917c2276fec08a969fc3a23b6abf23e1ccd2479a69",
+          "triangles": 1717
+        },
+        "near": {
+          "sha256": "5f4d40bcb1614a23f8273dce735a69c60b761b242c63002b9273d8846a672e4a",
+          "triangles": 2133
+        }
+      },
+      "footprint": [
+        18,
+        8
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 18,
+      "id": "hearth-antlers",
+      "interactionFaces": [],
+      "kind": "hearth",
+      "measurements": {
+        "mantelZ": 11,
+        "trophyBaseZ": 11.65
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "d2ce582e7ebc3863e85e4927cd30db8b843db4ade8556ceac5a47ac20e22752b",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        17.3,
+        8,
+        18
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "firebox": [
+          0,
+          2.8,
+          3.5
+        ],
+        "top": [
+          0,
+          1,
+          11
+        ]
+      },
+      "bounds": {
+        "max": [
+          8.65,
+          4,
+          11
+        ],
+        "min": [
+          -8.65,
+          -4,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "26dce1e5c56316ad5ba4c645f0d2702527e3db64a5ed7057378baf19b215d85e",
+          "triangles": 877
+        },
+        "near": {
+          "sha256": "27725a3973325e81fb72aeda65800f2330c57b9652eefa3cf7188fdced6f8636",
+          "triangles": 909
+        }
+      },
+      "footprint": [
+        18,
+        8
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 11,
+      "id": "hearth-plain",
+      "interactionFaces": [],
+      "kind": "hearth",
+      "measurements": {
+        "mantelZ": 11
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "2b29e95e7db0b72b77bcd4bc8e4dcdc782c291a2ba3acb6b3266f110418cdbcf",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        17.3,
+        8,
+        11
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [
+        {
+          "center": [
+            0,
+            1,
+            11
+          ],
+          "id": "top",
+          "size": [
+            14,
+            2
+          ]
+        }
+      ],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "firebox": [
+          0,
+          1.4,
+          3.5
+        ],
+        "top": [
+          0,
+          0,
+          11
+        ]
+      },
+      "bounds": {
+        "max": [
+          8.65,
+          2,
+          11
+        ],
+        "min": [
+          -8.65,
+          -2,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "1ac734bb824a485d6b98392647d4bd4148089d993358f4aae0c2e875a93f01db",
+          "triangles": 877
+        },
+        "near": {
+          "sha256": "59bb52d45b69277560799fa2440f1c46d07d9ce38b5405b1994555a371799467",
+          "triangles": 909
+        }
+      },
+      "footprint": [
+        18,
+        4
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 11,
+      "id": "hearth-shallow",
+      "interactionFaces": [],
+      "kind": "hearth",
+      "measurements": {
+        "mantelZ": 11
+      },
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "4d84d6f6484abab79c3a0cf159be9cd3553167bf583ee0997113a1bf4b961133",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        17.3,
+        4,
+        11
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [
+        {
+          "center": [
+            0,
+            0,
+            11
+          ],
+          "id": "top",
+          "size": [
+            14,
+            2
+          ]
+        }
+      ],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "back": [
+          0,
+          -0.7375,
+          5.48478
+        ],
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          4.295,
+          0.7375,
+          10.96956
+        ],
+        "min": [
+          -4.295,
+          -0.7375,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "5b2b0022b3e481d5e82145d85be374c8b1f3aca3e36c77e9ed9c81b4559cc039",
+          "triangles": 321
+        },
+        "near": {
+          "sha256": "45baacaf508b5684c2f7bd0ede933c7ac75c924a972a667ff9346e2b7453b37b",
+          "triangles": 417
+        }
+      },
+      "footprint": [
+        9,
+        2
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 11,
+      "id": "leaded-panel",
+      "interactionFaces": [],
+      "kind": "glass-panel",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "ea49452047c5fdc0ed909d82bed42150b317e1e59aa65702f3dbfec41a299223",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        8.59,
+        1.475,
+        10.96956
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "wall",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0,
+          5
+        ]
+      },
+      "bounds": {
+        "max": [
+          10,
+          5,
+          5
+        ],
+        "min": [
+          -10,
+          -5,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "e12d1538d8b360772fc8440a2a6615f46992a2fa46c389aefe51a81bb42709c4",
+          "triangles": 240
+        },
+        "near": {
+          "sha256": "6dd57ab15cae540d3ac8784af56718a388cae59da7b38c4167ef96042c6e9e7c",
+          "triangles": 280
+        }
+      },
+      "footprint": [
+        20,
+        10
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 5,
+      "id": "long-table",
+      "interactionFaces": [],
+      "kind": "table",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "ace4ccf0a5cff3522ea7d212fa567219511cc4da7e7b0edc88fb61102d4d0669",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        20,
+        10,
+        5
+      ],
+      "source": {
+        "lateral": true,
+        "scale": 5,
+        "sources": [
+          {
+            "files": [
+              [
+                "table_long.obj",
+                "7bfcb9ec6df21eeaaaa55af0672475a095f78348ddba163b9d75b97214fbc5d1"
+              ],
+              [
+                "table_long.mtl",
+                "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd"
+              ],
+              [
+                "dungeon_texture.png",
+                "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+              ],
+              [
+                "d-LICENSE.txt",
+                "c5f17abf619731f57f6bbff450f6484214605c13aa96bb75bbcfc70930941ff7"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "dungeon-remastered",
+            "revision": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+            "stem": "table_long"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "floor",
+      "surfaces": [
+        {
+          "center": [
+            0,
+            0,
+            5
+          ],
+          "id": "top",
+          "size": [
+            18,
+            8
+          ]
+        }
+      ],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "back": [
+          0,
+          -0.34,
+          4.5
+        ],
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          5,
+          0.34,
+          9
+        ],
+        "min": [
+          -5,
+          -0.34,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "trim",
+      "detail": {
+        "far": {
+          "sha256": "f01013d926a0ed8c9891dda2fb9aed3db0bcad7082a50268247fb3b9dbf1bf12",
+          "triangles": 84
+        },
+        "near": {
+          "sha256": "efbfb57062d08f11c08a644b04732ce20f8dd15293fb24d2ef7f578311064e1d",
+          "triangles": 132
+        }
+      },
+      "footprint": [
+        10,
+        1
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 9,
+      "id": "oak-panel",
+      "interactionFaces": [],
+      "kind": "wall-panel",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "bd051cf2bb6a97dc804b383731b9861dec5e6eead30c505bd5d18159f16fd0d2",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        10,
+        0.68,
+        9
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "wall",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "back": [
+          0,
+          -0.9875,
+          7.86
+        ],
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          4.91,
+          0.9875,
+          15.72
+        ],
+        "min": [
+          -4.91,
+          -0.9875,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "trim",
+      "detail": {
+        "far": {
+          "sha256": "8ffd922e7b2b3bcf12889dc67d11f2d975be346ed53012892f99a2f7d04e23ac",
+          "triangles": 120
+        },
+        "near": {
+          "sha256": "b9b06d9266698950febc46857db5e1764bccd4fca0044193868cb0df19a1eeb5",
+          "triangles": 144
+        }
+      },
+      "footprint": [
+        10,
+        2
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 16,
+      "id": "oak-reveal",
+      "interactionFaces": [],
+      "kind": "door-trim",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "07b73c62a1e39673bf9bc7390e528200c066b57e31c457ba55dd99972d05e7ef",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        9.82,
+        1.975,
+        15.72
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "wall",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "back": [
+          0,
+          -1.66667,
+          1.5
+        ],
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0,
+          3
+        ]
+      },
+      "bounds": {
+        "max": [
+          6.666681,
+          1.666671,
+          3
+        ],
+        "min": [
+          -6.666681,
+          -1.66667,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "5732ef7caabd9244cae1d1cac6dc80fa23a17c6e4b188ba078e1ffe2a4c16d62",
+          "triangles": 67
+        },
+        "near": {
+          "sha256": "78f47c0d3b20c5680687b1d8e7a9d0df8f135df2bcf575fb91277f82fdbe1011",
+          "triangles": 76
+        }
+      },
+      "footprint": [
+        14,
+        4
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 3,
+      "id": "oak-shelf",
+      "interactionFaces": [
+        "front"
+      ],
+      "kind": "shelf",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "f32241d42296c2f5b79b4874a892d786b249a04667b545bd9e80d250cd637423",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        13.333362,
+        3.333341,
+        3
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 6.666681481514404,
+        "sources": [
+          {
+            "files": [
+              [
+                "shelf_large.obj",
+                "7574753012f603b38cb0626ead89a02ec359ac81b567469c4d9427d3e3ca5972"
+              ],
+              [
+                "shelf_large.mtl",
+                "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd"
+              ],
+              [
+                "dungeon_texture.png",
+                "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+              ],
+              [
+                "d-LICENSE.txt",
+                "c5f17abf619731f57f6bbff450f6484214605c13aa96bb75bbcfc70930941ff7"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "dungeon-remastered",
+            "revision": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+            "stem": "shelf_large"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "wall",
+      "surfaces": [
+        {
+          "center": [
+            0,
+            0,
+            3
+          ],
+          "id": "top",
+          "size": [
+            12,
+            2
+          ]
+        }
+      ],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0,
+          5
+        ]
+      },
+      "bounds": {
+        "max": [
+          5,
+          2.503898,
+          5
+        ],
+        "min": [
+          -5,
+          -2.503897,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "dcb063b7907cb8f536bede23de18f722b535367eb6bbbc810fa02614fd1db222",
+          "triangles": 410
+        },
+        "near": {
+          "sha256": "232fa7bfda916b6af42a032098b0ac356e188d92fcf4399dccc911788a777561",
+          "triangles": 428
+        }
+      },
+      "footprint": [
+        10,
+        6
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 5,
+      "id": "panel-low",
+      "interactionFaces": [
+        "front"
+      ],
+      "kind": "cabinet",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "e55b64d2383141753599234c9e90acbc1f338b943231835385ab4ea2c958466a",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        10,
+        5.007795,
+        5
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 5,
+        "sources": [
+          {
+            "files": [
+              [
+                "cabinet_medium.obj",
+                "77bdb9ad8baee59b67cb9b192d0e17a68434a5e9a9bf46a658943bc0a9287672"
+              ],
+              [
+                "cabinet_medium.mtl",
+                "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86"
+              ],
+              [
+                "furniturebits_texture.png",
+                "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+              ],
+              [
+                "f-LICENSE.txt",
+                "cd675f2adc31eb5fedaedc1072d8ddc27b917f523682f0561837c03dc56393cb"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "furniture-bits",
+            "revision": "96d5930a8dbdb363409bbc2d3341718b00e17c9c",
+            "stem": "cabinet_medium"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "floor",
+      "surfaces": [
+        {
+          "center": [
+            0,
+            0,
+            5
+          ],
+          "id": "top",
+          "size": [
+            9,
+            4
+          ]
+        }
+      ],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          5,
+          2.503898,
+          14
+        ],
+        "min": [
+          -5,
+          -2.503897,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "20f420be02128615a9e9f8da81275e2be1ec9ce2c5e4eef32c9e76f9941b38ba",
+          "triangles": 1214
+        },
+        "near": {
+          "sha256": "88847457c48c9ee323dbf06b68871bb3781e6dbb01ec8fb97c2c5a7f1114eb1c",
+          "triangles": 1250
+        }
+      },
+      "footprint": [
+        10,
+        6
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 14,
+      "id": "panel-tall",
+      "interactionFaces": [
+        "front"
+      ],
+      "kind": "cabinet",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "74fe5ce95fe5a6bea921cbeb69e32d697fd4bf4e701dfa998cd4dc98433bad58",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        10,
+        5.007795,
+        14
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 5,
+        "sources": [
+          {
+            "files": [
+              [
+                "cabinet_medium.obj",
+                "77bdb9ad8baee59b67cb9b192d0e17a68434a5e9a9bf46a658943bc0a9287672"
+              ],
+              [
+                "cabinet_medium.mtl",
+                "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86"
+              ],
+              [
+                "furniturebits_texture.png",
+                "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+              ],
+              [
+                "f-LICENSE.txt",
+                "cd675f2adc31eb5fedaedc1072d8ddc27b917f523682f0561837c03dc56393cb"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "furniture-bits",
+            "revision": "96d5930a8dbdb363409bbc2d3341718b00e17c9c",
+            "stem": "cabinet_medium"
+          }
+        ],
+        "tiers": 4,
+        "type": "kaykit"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          3.6,
+          6.75,
+          4.5
+        ],
+        "min": [
+          -3.6,
+          -6.75,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "442794d33d2095ec5c20689418d9a7828381db60e46b62517b38294af7b922f6",
+          "triangles": 456
+        },
+        "near": {
+          "sha256": "5e6582c425e9bca61e07ca94811a525addcc0d4fad482d8275f7bea746130d70",
+          "triangles": 474
+        }
+      },
+      "footprint": [
+        8,
+        14
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 5,
+      "id": "single-bed",
+      "interactionFaces": [],
+      "kind": "bed",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "2918cf6ad38ed6fe1eb4e42e49e3407df4ea9ede61ca11bbea76da4d7e7aff1b",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        7.2,
+        13.5,
+        4.5
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 4.5,
+        "sources": [
+          {
+            "files": [
+              [
+                "bed_single_A.obj",
+                "6aed140b7029218b06e2a4b4fb3709a5d4b91f292eb5e170385c83be31a1465f"
+              ],
+              [
+                "bed_single_A.mtl",
+                "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86"
+              ],
+              [
+                "furniturebits_texture.png",
+                "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+              ],
+              [
+                "f-LICENSE.txt",
+                "cd675f2adc31eb5fedaedc1072d8ddc27b917f523682f0561837c03dc56393cb"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "furniture-bits",
+            "revision": "96d5930a8dbdb363409bbc2d3341718b00e17c9c",
+            "stem": "bed_single_A"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "hanger": [
+          0,
+          0,
+          6.50481
+        ],
+        "wick": [
+          0,
+          0,
+          3.41
+        ]
+      },
+      "bounds": {
+        "max": [
+          3.22,
+          2.83877,
+          6.50481
+        ],
+        "min": [
+          -3.22,
+          -2.83877,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "51d30544f87c0f1d0b6f67c6d1017e4cc3f0d72c81b6fda71c6adf296b78c80e",
+          "triangles": 812
+        },
+        "near": {
+          "sha256": "009485afa7db340b4960f226281a1fdf86a3a1a4d890a79958e3e033b6b7ec5e",
+          "triangles": 1388
+        }
+      },
+      "footprint": [
+        7,
+        6
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 7,
+      "id": "six-light",
+      "interactionFaces": [],
+      "kind": "chandelier",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "b7da4db7ec7ec8642a0ad42f29522f81f06f81c5540bd9cfc34116ae42e4abda",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        6.44,
+        5.67754,
+        6.50481
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "ceiling",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          1.001364,
+          1.001364,
+          2.035328
+        ],
+        "min": [
+          -1.001364,
+          -1.001364,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "ad07dd8a8aad286ad93a3a41383d36eb42db97f4d251c59cbea433a7de47c79c",
+          "triangles": 199
+        },
+        "near": {
+          "sha256": "aa13fd614c04379bdd4315ed937169fb710f7f1ddb9ab4d3ec1ba43588ef1399",
+          "triangles": 207
+        }
+      },
+      "footprint": [
+        3,
+        3
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 3,
+      "id": "small-cask",
+      "interactionFaces": [],
+      "kind": "cask",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "9e4d7bf59917f40056ba067348eb591970b303425b743b4f44cd781aa702370d",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        2.002728,
+        2.002728,
+        2.035328
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 2,
+        "sources": [
+          {
+            "files": [
+              [
+                "barrel_small.obj",
+                "2e121beb323a517b40874c03cb76d4e953b692f12d2008e26efd8f75283d7fea"
+              ],
+              [
+                "barrel_small.mtl",
+                "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd"
+              ],
+              [
+                "dungeon_texture.png",
+                "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+              ],
+              [
+                "d-LICENSE.txt",
+                "c5f17abf619731f57f6bbff450f6484214605c13aa96bb75bbcfc70930941ff7"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "dungeon-remastered",
+            "revision": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+            "stem": "barrel_small"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "top",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          1.4625,
+          1.183657,
+          2.728229
+        ],
+        "min": [
+          -1.4625,
+          -1.183657,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "145429768d2922f3d8c789ecaba7d0df756cbbfa2468d7a231e27101a35c48f0",
+          "triangles": 468
+        },
+        "near": {
+          "sha256": "4237c402fe73e7fc295b540340e9ae4bef47a48b2ff18078bb3ebf6180c33cd7",
+          "triangles": 804
+        }
+      },
+      "footprint": [
+        3,
+        3
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 3,
+      "id": "small-service",
+      "interactionFaces": [],
+      "kind": "service",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "05a2d7ed3b46a91e15657c246e4f411ecd41bb294ee85abeab80fe05945e6764",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        2.925,
+        2.367314,
+        2.728229
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "top",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          5.9,
+          2.5,
+          8.528476
+        ],
+        "min": [
+          -5.9,
+          -2.5,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "9a07eb56bfbe9ebc5fc34ce442ecb85203f38ffbe1ea411925baddb859cfe233",
+          "triangles": 604
+        },
+        "near": {
+          "sha256": "69be808fea6de0e3d7b463db43c4759f976dbf2247992c26af2d6b388e080119",
+          "triangles": 880
+        }
+      },
+      "footprint": [
+        12,
+        5
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 9,
+      "id": "sofa",
+      "interactionFaces": [],
+      "kind": "sofa",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "cf99da940ecdfdf7ae725b35a56c50161ca14296c44a2312ee0a1f6769f6630d",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        11.8,
+        5,
+        8.528476
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "back": [
+          0,
+          -1.3919,
+          2.935322
+        ],
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.967857,
+          1.3919,
+          5.870644
+        ],
+        "min": [
+          -2.967857,
+          -1.3919,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "916059a51e8184de07a54c30c4de0747dfaf5a600c586996f49fc6de894fcfd7",
+          "triangles": 552
+        },
+        "near": {
+          "sha256": "a283c770265b8fc5a085338a564a8b502631cad1b08539cbd641f242962df1de",
+          "triangles": 936
+        }
+      },
+      "footprint": [
+        6,
+        3
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 6,
+      "id": "stag-plaque",
+      "interactionFaces": [],
+      "kind": "wall-art",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "09f6a9a6542e200fa89b359e9c0396f1f92285bd3085b69a1c9f638835e9840d",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        5.935714,
+        2.7838,
+        5.870644
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "wall",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          0.751769,
+          0.584888,
+          2.618946
+        ],
+        "min": [
+          -0.751768,
+          -0.584887,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "a27addf65fb5d6b0a7b428e1d88ff5de907457504aff7fb639efc90d4b74acf8",
+          "triangles": 171
+        },
+        "near": {
+          "sha256": "0143e326c6784ec42002b53782cc2c85f613e25bb318bd38c2cac29f3218971f",
+          "triangles": 198
+        }
+      },
+      "footprint": [
+        2,
+        2
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 3,
+      "id": "table-candles",
+      "interactionFaces": [],
+      "kind": "candelabrum",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "94ca3de5a3f1ba7ec087de6e6955a14bccff12eb7ebe6dc604f9f9189284a970",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        1.503537,
+        1.169775,
+        2.618946
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 3,
+        "sources": [
+          {
+            "files": [
+              [
+                "candle_triple.obj",
+                "1b28bd7b42b724c3fd7ea51ac8a543ba2d0384c867a5f56cb5f56796f4e2bde1"
+              ],
+              [
+                "candle_triple.mtl",
+                "2e395bb13001b41b2a36f36c6e96d105a45b134294dd1b26f8960b7f015e73dd"
+              ],
+              [
+                "dungeon_texture.png",
+                "f9ae182518f908bd09461a56a430b9ca7369812ac10890224cc6f32e7da3e1ee"
+              ],
+              [
+                "d-LICENSE.txt",
+                "c5f17abf619731f57f6bbff450f6484214605c13aa96bb75bbcfc70930941ff7"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "dungeon-remastered",
+            "revision": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+            "stem": "candle_triple"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "top",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.835,
+          2.875,
+          2.718229
+        ],
+        "min": [
+          -2.835,
+          -2.875,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "43380707fc2ec72792f20f5a387321643a4f18017f85530e6f23fcf08a14bebb",
+          "triangles": 240
+        },
+        "near": {
+          "sha256": "d28d9062fb90c6e68548086196eaa8da7b5f85ab32d73ba121bdebb9ea807c17",
+          "triangles": 308
+        }
+      },
+      "footprint": [
+        6,
+        6
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 3,
+      "id": "table-games",
+      "interactionFaces": [],
+      "kind": "game-set",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "19bbf8fea9fcbe4035ba23ffc72d930cc8cb0bb3e8659dd6c5ee5ea26ad34e13",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        5.67,
+        5.75,
+        2.718229
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "top",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0,
+          6
+        ]
+      },
+      "bounds": {
+        "max": [
+          5.25,
+          5.25,
+          6
+        ],
+        "min": [
+          -5.25,
+          -5.25,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "75954d57c6a62803a781da67c78e9fb1bf11fe545d1d09b25b69fe5e791187bb",
+          "triangles": 204
+        },
+        "near": {
+          "sha256": "12bdd639c367b69cbad95bd257fdb1dad76b65e4c415d97bec852e9babf6cbe2",
+          "triangles": 420
+        }
+      },
+      "footprint": [
+        11,
+        11
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 6,
+      "id": "table-normal",
+      "interactionFaces": [],
+      "kind": "table",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "761f6cb10b9cb504a3a6871cb8d4c488606bb3fc3d36b12902c2e8018e36723e",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        10.5,
+        10.5,
+        6
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [
+        {
+          "center": [
+            0,
+            0,
+            6
+          ],
+          "id": "top",
+          "size": [
+            7,
+            7
+          ]
+        }
+      ],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0,
+          5
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.5,
+          2.5,
+          5
+        ],
+        "min": [
+          -2.5,
+          -2.5,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "703acf2702cd9b310bf4f620972fdcce881c60cbd12b4ae57893a5ad3b852435",
+          "triangles": 168
+        },
+        "near": {
+          "sha256": "0394d6f30e017f3e7c7f89d6a7a821eb106495ceaf5e84bd27e854ca6fa54d46",
+          "triangles": 344
+        }
+      },
+      "footprint": [
+        5,
+        5
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 5,
+      "id": "table-small",
+      "interactionFaces": [],
+      "kind": "table",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "69a2f92b52f3d9bebe12313842f7fce7203543e24d047b34d8509486e6174738",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        5,
+        5,
+        5
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [
+        {
+          "center": [
+            0,
+            0,
+            5
+          ],
+          "id": "top",
+          "size": [
+            3,
+            3
+          ]
+        }
+      ],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "wick": [
+          0,
+          0,
+          1.7
+        ]
+      },
+      "bounds": {
+        "max": [
+          0.44,
+          0.418465,
+          2.208229
+        ],
+        "min": [
+          -0.44,
+          -0.418465,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "e43c77d38674c87b27dd7957b78a0176014dfda9262b97b0cedcee70ee631c60",
+          "triangles": 76
+        },
+        "near": {
+          "sha256": "1e2913c4385658f2fd6ed682b65906af83b14cb0c3887dab6ae2079030682bea",
+          "triangles": 128
+        }
+      },
+      "footprint": [
+        1,
+        1
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 3,
+      "id": "taper",
+      "interactionFaces": [],
+      "kind": "taper",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "787ad846ebf3c6cee0f2aeb6a529a35c9473f24b3f6a7f7f4751d69a28d1dc14",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        0.88,
+        0.83693,
+        2.208229
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "top",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.4,
+          2.704413,
+          8.053286
+        ],
+        "min": [
+          -2.4,
+          -2.704413,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "a0dc18fc61c69a5bc118fc1b1e1dc8e16c1a2bf449cbb728576cc64b6c8038bb",
+          "triangles": 298
+        },
+        "near": {
+          "sha256": "eaed82217776d6535130b42ff7f68a5dd7f309c7f2c83c36a2ee07d4552b7f3a",
+          "triangles": 308
+        }
+      },
+      "footprint": [
+        5,
+        6
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 9,
+      "id": "timber-chair",
+      "interactionFaces": [],
+      "kind": "chair",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "9fcbb03256aa611b166995aa681bb79acf69e8718a4ba279282ebf8c26396dc1",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        4.8,
+        5.408826,
+        8.053286
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 6.4,
+        "sources": [
+          {
+            "files": [
+              [
+                "chair_A_wood.obj",
+                "80748cfd02e794d831c701ea1e21f29ff2cfc1a75eab4ecba39191232e353eec"
+              ],
+              [
+                "chair_A_wood.mtl",
+                "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86"
+              ],
+              [
+                "furniturebits_texture.png",
+                "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+              ],
+              [
+                "f-LICENSE.txt",
+                "cd675f2adc31eb5fedaedc1072d8ddc27b917f523682f0561837c03dc56393cb"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "furniture-bits",
+            "revision": "96d5930a8dbdb363409bbc2d3341718b00e17c9c",
+            "stem": "chair_A_wood"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.25,
+          2.25,
+          3
+        ],
+        "min": [
+          -2.25,
+          -2.25,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "8cbf48632d8077abfc4e071126d2b488a64f4692a6e21cbb5fdbe4557822e9bb",
+          "triangles": 206
+        },
+        "near": {
+          "sha256": "38a397edf20168f17423081bc6641036de8e9f8370cfbb8c2ffd45027c9cc860",
+          "triangles": 216
+        }
+      },
+      "footprint": [
+        5,
+        5
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 3,
+      "id": "timber-stool",
+      "interactionFaces": [],
+      "kind": "stool",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "59ae316546d17a531afc373c9f24f29a663a59ea7a9ab8492f2df1cba75ad1a4",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        4.5,
+        4.5,
+        3
+      ],
+      "source": {
+        "lateral": false,
+        "scale": 6,
+        "sources": [
+          {
+            "files": [
+              [
+                "chair_stool_wood.obj",
+                "13df999488f95779604c81f3aed6ab9a5d91162499432bbac2def050725c315a"
+              ],
+              [
+                "chair_stool_wood.mtl",
+                "37d28375dd75cb7363cf5b31b7100f64ecfe4037db4777750e0f73ce03442b86"
+              ],
+              [
+                "furniturebits_texture.png",
+                "de62db37a80d1801c3d9eb674890ae04b04469e0c149481a51fa250562c628dc"
+              ],
+              [
+                "f-LICENSE.txt",
+                "cd675f2adc31eb5fedaedc1072d8ddc27b917f523682f0561837c03dc56393cb"
+              ]
+            ],
+            "license": "CC0-1.0",
+            "pack": "furniture-bits",
+            "revision": "96d5930a8dbdb363409bbc2d3341718b00e17c9c",
+            "stem": "chair_stool_wood"
+          }
+        ],
+        "tiers": 1,
+        "type": "kaykit"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.06,
+          4.847198,
+          8.310084
+        ],
+        "min": [
+          -2.06,
+          -4.847198,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "0eab8ab074b37be5cd952b1821ee92c80c7ca86fe188e3a77fc27e5054b0ec07",
+          "triangles": 976
+        },
+        "near": {
+          "sha256": "8bd9a537e8500a6c9b605b3c2bb03b25b4ee6c0b4fe622308b230a556aaaa418",
+          "triangles": 1768
+        }
+      },
+      "footprint": [
+        5,
+        10
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 9,
+      "id": "wolf-high",
+      "interactionFaces": [],
+      "kind": "mounted-wolf",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "1d1433d434a2c9531522d3237a37899be00b63f661194900fbf5dd2890961069",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        4.12,
+        9.694396,
+        8.310084
+      ],
+      "source": {
+        "design": "carved-animal-1",
+        "pose": 1,
+        "scale": 0.691,
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.06,
+          6.3272,
+          10.1816
+        ],
+        "min": [
+          -2.06,
+          -6.3272,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "99c4b3474173b09840a72cdc5ffbb14f047298823fba194f768e123715c14240",
+          "triangles": 976
+        },
+        "near": {
+          "sha256": "e19150947a825a8b656d6995eda6a735af84220dd10dae6499c16077dda7e8f2",
+          "triangles": 1768
+        }
+      },
+      "footprint": [
+        5,
+        13
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 11,
+      "id": "wolf-long",
+      "interactionFaces": [],
+      "kind": "mounted-wolf",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "f5087fc215298866f8b9ef4d1b4de594c3853de87b15565cf4cbfde632da4c7e",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        4.12,
+        12.6544,
+        10.1816
+      ],
+      "source": {
+        "design": "carved-animal-1",
+        "pose": 0,
+        "scale": 0.88,
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.06,
+          5.73762,
+          9.41736
+        ],
+        "min": [
+          -2.06,
+          -5.73762,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "ad8b61c9b262381f705435fe2afd288cc1dad1ea6059b2cad8917c988a172412",
+          "triangles": 976
+        },
+        "near": {
+          "sha256": "3934d36a72781360820058227228b25a39a98a73b288e34f0a3c166f7b9a5e9c",
+          "triangles": 1768
+        }
+      },
+      "footprint": [
+        5,
+        12
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 10,
+      "id": "wolf-medium",
+      "interactionFaces": [],
+      "kind": "mounted-wolf",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "4d3014367464463ebedd252f68346025c8794849f251ae422914d6e391873a99",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        4.12,
+        11.47524,
+        9.41736
+      ],
+      "source": {
+        "design": "carved-animal-1",
+        "pose": 0,
+        "scale": 0.798,
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          0.95,
+          0.445,
+          1.16
+        ],
+        "min": [
+          -0.95,
+          -0.445,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "8c5b42bd645e5036fffa6006b40100a6fac86d8582b5d06713b51dc510987fb6",
+          "triangles": 64
+        },
+        "near": {
+          "sha256": "290ea13cb2cc11cb8d94e6834e7acc0f25384a3893ea82c5ebe6139d68b2759b",
+          "triangles": 96
+        }
+      },
+      "footprint": [
+        2,
+        1
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 2,
+      "id": "wood-rack",
+      "interactionFaces": [],
+      "kind": "rack",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "86325f753ad0b9f25738909d46b444c0a473f1fc4c5fdca01a75c26a03f29dfe",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        1.9,
+        0.89,
+        1.16
+      ],
+      "source": {
+        "design": "woodwork-1",
+        "type": "original"
+      },
+      "support": "top",
+      "surfaces": [],
+      "units": "half-foot"
+    }
+  ],
+  "revision": "1b3df01d7ac40fad8d06dd07c22973c83299d7c1e359dcd1febfb6773379cca5",
+  "units": "half-foot",
+  "unitsPerSquare": 10,
+  "variants": {
+    "armchair:floor": [
+      "armchair"
+    ],
+    "bed:floor": [
+      "single-bed"
+    ],
+    "books:top": [
+      "bound-books"
+    ],
+    "cabinet:floor": [
+      "cabinet-low",
+      "cabinet-tall",
+      "cabinet-tall-shallow",
+      "panel-low",
+      "panel-tall"
+    ],
+    "candelabrum:top": [
+      "table-candles"
+    ],
+    "cask:top": [
+      "small-cask"
+    ],
+    "chair:floor": [
+      "chair",
+      "timber-chair"
+    ],
+    "chandelier:ceiling": [
+      "six-light"
+    ],
+    "chest:floor": [
+      "banded-trunk"
+    ],
+    "door-trim:wall": [
+      "oak-reveal"
+    ],
+    "game-set:top": [
+      "table-games"
+    ],
+    "glass-panel:wall": [
+      "leaded-panel"
+    ],
+    "hearth:floor": [
+      "hearth-antlers",
+      "hearth-plain",
+      "hearth-shallow"
+    ],
+    "mounted-wolf:floor": [
+      "wolf-high",
+      "wolf-long",
+      "wolf-medium"
+    ],
+    "pitcher:top": [
+      "earthen-pitcher"
+    ],
+    "rack:top": [
+      "wood-rack"
+    ],
+    "rug:floor": [
+      "border-rug"
+    ],
+    "sconce:wall": [
+      "brass-sconce"
+    ],
+    "service:top": [
+      "small-service"
+    ],
+    "shelf:wall": [
+      "oak-shelf"
+    ],
+    "sofa:floor": [
+      "sofa"
+    ],
+    "stool:floor": [
+      "timber-stool"
+    ],
+    "table:floor": [
+      "long-table",
+      "table-normal",
+      "table-small"
+    ],
+    "taper:top": [
+      "taper"
+    ],
+    "wall-art:wall": [
+      "stag-plaque"
+    ],
+    "wall-panel:wall": [
+      "oak-panel"
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const candidate=require('../../../campaign/offline/release/candidate.cjs');
+const folder='private/architecture-audit/5.4/inventory/';
+const prior=JSON.parse(fs.readFileSync(folder+'candidate.json')),apk=JSON.parse(fs.readFileSync(folder+'unsigned.json'));
+const first=candidate.assemble(),again=candidate.assemble();
+assert.deepEqual(first.receipt.artifacts,prior.artifacts);
+assert.deepEqual(first.receipt.inventory,prior.inventory);
+assert.deepEqual(first.receipt.inputs,prior.inputs);
+assert.deepEqual(again.receipt,first.receipt);
+assert(first.html===again.html&&first.worker===again.worker);
+for(const [name,body] of first.desktop)assert(Buffer.from(again.desktop.get(name)).equals(Buffer.from(body)));
+for(const name of ['ANDND-Play.html','house-worker.js'])assert.equal(apk.assets['assets/'+name],first.receipt.artifacts[name]);
+assert(apk.fixtureRefused&&!apk.published&&!apk.signed);
+const check={artifacts:first.receipt.artifacts,desktopFiles:first.desktop.size,cold:true,warm:true,unsignedMatches:true,installed:false};
+fs.writeFileSync(folder+'warm.json',JSON.stringify(check)+'\n');
+console.log(check);

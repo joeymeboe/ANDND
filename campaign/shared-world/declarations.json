@@ -1,0 +1,7 @@
+{
+ "version":1,
+ "joins":[{"route":"gate","anchor":"e7","approach":[98,45],"returnLabel":"Enter Death House"}],
+ "profiles":{
+  "Bandit":{"source":"Wizards of the Coast LLC, System Reference Document 5.1 pp. 396–397, https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=396, CC BY 4.0. Adapted to authored melee equipment.","ac":12,"hp":11,"attack":3,"damage":"1d6+1","scores":{"str":11,"dex":12,"con":12,"int":10,"wis":10,"cha":10},"speed":30,"size":"medium","passive":10,"weapon":"scimitar","damageType":"slashing","reach":5}
+ }
+}

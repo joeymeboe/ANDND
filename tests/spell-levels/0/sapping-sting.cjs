@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {room,cast}=require('../../spell-engine/cantrips.cjs');
+const h=require('../../../campaign/spell-levels/0/sapping-sting.cjs');
+const f=room(h,'ally'),{s,q,other,engine}=f;
+assert.equal(s.casters.ally.subclass,'subclass-egw-wizard-chronurgy');
+s.units[other].hidden=true;
+assert.throws(()=>engine.quote(s,q));
+delete s.units[other].hidden;
+const out=cast(f,[[4,2],[4,3],[4,4],[20,12]]);
+assert.equal(out.units[other].hp,36);
+assert.deepEqual(out.units[other].conditions.map(x=>x.kind),['prone']);
+console.log('Sapping Sting · restricted access, unseen refusal, 9 necrotic and one prone condition');

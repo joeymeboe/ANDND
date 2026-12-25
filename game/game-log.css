@@ -1,0 +1,68 @@
+/* Use the panel's fill, not element opacity, so the map shows through
+   without fading the writing, dice or action links. */
+.gl-panel{
+  position:fixed;inset:0;margin:auto;padding:0;width:min(92vw,444px);max-width:none;
+  max-height:68vh;overflow:hidden;background:rgb(6 22 34 / 84%);color:#f9f3e2;
+  border:1px solid #d7b675bf;border-radius:18px;
+  box-shadow:0 14px 42px #01091280,inset 0 0 18px #28475438;
+  font:15px/1.42 system-ui,sans-serif;text-shadow:0 1px 2px #01121c;
+}
+.gl-panel[open]{display:flex;flex-direction:column}
+.gl-panel::backdrop{background:transparent}
+.gl-panel.gl-history{height:min(58vh,480px)}
+.gl-header{
+  flex:none;display:flex;align-items:center;gap:10px;margin:0 12px 0 16px;
+  min-height:50px;border-bottom:1px solid #dfbf8070;color:#ffdf9b
+}
+.gl-heading{margin:0;flex:1;min-width:0;font:650 1.16em/1.3 var(--face,Georgia,serif);overflow-wrap:anywhere}
+.gl-icon,.gl-panel .gl-close{color:#a4efde}
+.gl-panel .gl-close{width:44px;min-height:44px;flex:none;border-radius:50%;margin-right:-6px}
+.gl-list,.gl-text{
+  margin:3px 5px 8px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+  scrollbar-width:thin;scrollbar-color:#9adfd299 transparent;overflow-anchor:none;
+  padding:0 12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+.gl-list{position:relative;flex:1;min-height:0}
+.gl-list:focus-visible{outline:1px solid #99ecd388}
+.gl-list .gl-entry{padding:9px 0}
+.gl-list .gl-entry+.gl-entry{border-top:1px solid #a1d1cf30}
+.gl-list .gl-line{color:#dfefe9}
+.gl-blank,.gl-warning{padding:6px 12px;margin:0;color:#cee0e9}
+.gl-warning{font-size:.92em;color:#ffe0ac}
+.gl-panel.gl-detail{width:min(86vw,370px);background:#0c2632fa}
+.gl-detail::backdrop{background:#02111d55}
+.gl-text p{margin:.75em 0;white-space:pre-line}
+.gl-entry .gl-result{color:#c1d6d5;font-size:.96em}
+.gl-entry .gl-link,.ar-page .gl-feedback button.gl-link{
+  display:inline;color:var(--gl-color,#aff2e3);background:none;border:0;border-radius:3px;
+  font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:currentColor;text-decoration-thickness:1px;
+  min-height:0;min-width:0;line-height:inherit;text-shadow:inherit;padding:0;
+}
+.gl-entry .gl-good{--gl-color:#9bf5cd;color:#9bf5cd}
+.gl-entry .gl-other{--gl-color:#ffb1a3;color:#ffb1a3}
+.gl-entry .gl-damage{--gl-color:#ffdc9b;color:#ffdc9b}
+.gl-list .gl-link{line-height:1.75}
+.gl-feedback{
+  display:flex;align-items:center;flex:none;min-width:0;height:54px;
+  padding-left:8px;border:1px solid #76cdb67a;border-radius:10px;
+  background:#061c28e6;pointer-events:auto;color:#fff4db;font:clamp(13px,3.6vw,16px)/1.3 system-ui,sans-serif
+}
+.gl-slot{flex:1;min-width:0;overflow:hidden}
+.gl-slot .gl-title,.gl-slot .gl-result{
+  white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  overscroll-behavior:contain;touch-action:pan-x;line-height:25px;height:25px
+}
+.gl-slot .gl-title::-webkit-scrollbar,.gl-slot .gl-result::-webkit-scrollbar{display:none}
+.gl-slot .gl-line{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.gl-feedback .gl-entry button.gl-link{white-space:nowrap}
+.ar-page .gl-feedback button.gl-shortcut{
+  flex:none;border:0;background:none;display:flex;width:44px;min-height:48px;padding:0;
+  color:#9cecd8;align-items:center;justify-content:center
+}
+.ar-page .gl-feedback button.gl-shortcut svg{width:18px;height:18px}
+.gl-shortcut[data-more]{position:relative}
+.gl-shortcut[data-more]::after{
+  content:attr(data-more);position:absolute;top:1px;right:2px;min-width:18px;
+  border-radius:8px;background:#ffdc91;color:#071d26;font:700 11px/16px system-ui,sans-serif
+}

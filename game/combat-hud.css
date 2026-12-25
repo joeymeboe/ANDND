@@ -1,0 +1,146 @@
+/* Phone combat occupies the same inset-safe viewport as exploration. */
+#areaRoot .ar-page.ch-play{overflow:clip;background:#071620}
+#areaRoot .ch-play>.ar-inner{
+ position:relative;isolation:isolate;height:100%;width:100%;padding:0;
+ --ch-cream:#fff1cf;--ch-mint:#9cf4da;--ch-gold:#f4c67e;
+ --ch-edge:clamp(10px,4vw,20px);--ch-gap:clamp(6px,1.2vh,12px)
+}
+.ch-hud{display:flex;flex-direction:column;width:100%;height:100%;min-width:0}
+.ch-head{position:relative;flex:none;z-index:1;pointer-events:none}
+.ch-head button{pointer-events:auto}
+.ch-field{position:relative;isolation:isolate;flex:auto;min-height:0;margin:-10px 0 -18px}
+.ch-surface{position:absolute;inset:0}
+.ch-field>.magic-strip{position:absolute;left:var(--ch-edge);right:var(--ch-edge);bottom:26px;margin:0}
+.ch-field>.magic-strip canvas{height:clamp(60px,12vh,98px)}
+.ch-field:has(.magic-strip:not([hidden])) .ch-toast{display:none}
+.ch-tools{position:absolute;top:14px;right:var(--ch-edge);display:flex;flex-direction:column;gap:6px;max-height:calc(100% - 38px);overflow-y:auto;scrollbar-width:none}
+.ch-tools button,.ch-row button{
+ display:inline-flex;justify-content:center;align-items:center;gap:7px;background:linear-gradient(154deg,#17383ef7,#0a1e29f7);
+ color:var(--ch-cream);border:1px solid #85b5ab;border-radius:13px;
+ box-shadow:inset 0 1px 0 #fff3,0 4px 10px #02081066;min-height:44px;
+ padding:6px 3px;font-size:1em;text-align:center
+}
+.ch-tools button{border-radius:50%;width:44px;height:44px;flex:none;color:var(--ch-mint);border-color:#a1dfd19c}
+.ch-tools button[aria-pressed=false]{background:#091826b3;color:#b6cad1;border-color:#5a787e}
+.ch-toast{
+ position:absolute;bottom:26px;left:var(--ch-edge);right:var(--ch-edge);margin:auto;max-width:34em;
+ pointer-events:none;background:#071926e8;padding:6px 10px;border-left:2px solid var(--ch-mint);
+ border-radius:4px;color:#e7f6ec;font-size:.94em;display:-webkit-box;-webkit-line-clamp:2;
+ -webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px #000
+}
+.ch-sheet,.ch-drawer{
+ background:radial-gradient(ellipse at 35% -15%,#1e4148 0,#0f2832 43%,#071520 94%);
+ border-radius:20px 20px 0 0;border:1px solid #b7a3777a;border-bottom:none;border-top:2px solid var(--ch-gold);
+ color:var(--ch-cream);box-shadow:0 -5px 16px #02090e59,inset 0 1px 1px #fff1
+}
+.ch-sheet{
+ position:relative;flex:none;max-height:49%;overflow:auto;overscroll-behavior:contain;
+ padding:6px var(--ch-edge) clamp(10px,2.5vh,24px);font-size:clamp(1em,4vw,1.15em)
+}
+.ch-sheet::before{content:"";display:block;margin:0 auto 3px;width:34px;height:4px;border-radius:4px;background:#bdd7d7b3}
+.ch-stats,.ch-target,.ch-stat,.ch-bar{display:flex;align-items:center}
+.ch-stats{min-height:42px;gap:9px;border-bottom:1px solid #b1c6c375;padding-bottom:4px}
+.ch-whose,.ch-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-whose{font:680 1.12em/1.3 var(--face)}
+.ch-stat{gap:5px;font-size:.93em;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.ch-stat+.ch-stat{border-left:1px solid #82959c;padding-left:9px}
+.ch-stat svg,.ch-target svg,.ch-row svg{color:var(--ch-mint);width:1.28em;height:1.28em}
+.ch-target{gap:10px;min-height:46px;font-size:1.08em;font-weight:650}
+.ch-target.ch-enemy>svg{color:#ff836d}
+.ch-target .ch-clear,.ch-bar .ch-close{background:none;border:0;width:44px;height:44px;min-height:44px;padding:0;margin-right:-7px;color:#a5c0ca}
+.ch-target .ch-clear svg{color:inherit}
+.ch-sheet button.ch-main{
+ background:linear-gradient(166deg,#ffdc91,#f5c06a 65%,#e8ad52);
+ font-weight:720;font-size:1.15em;width:100%;min-height:48px;padding:9px 13px;
+ box-shadow:inset 0 1px 2px #fff6ba,0 3px 6px #02060aa3;border:1px solid #ffe2a5;color:#082031;border-radius:12px;gap:10px
+}
+.ch-main svg{width:1.36em;height:1.36em}
+.ch-main span:first-of-type{flex:1}
+.ch-cost{font-size:.82em;white-space:nowrap;border-left:1px solid #50371563;padding-left:10px;font-weight:620}
+.ch-row{display:flex;gap:var(--ch-gap);margin-top:var(--ch-gap)}
+.ch-row button{flex:1 0 auto}
+.ch-shade{position:absolute;inset:0;z-index:3;background:#01081055}
+.ch-hud[inert] .ch-sheet{visibility:hidden}
+.ch-drawer{position:absolute;bottom:0;left:0;right:0;z-index:4;max-height:77%;display:flex;flex-direction:column;overflow:hidden}
+.ch-bar{flex:none;justify-content:space-between;padding:2px var(--ch-edge);border-bottom:1px solid #c5ddcf33}
+.ch-bar .ch-title{margin:0;font-size:1.1em}
+.ch-list{padding:0 var(--ch-edge) 12px;overflow:auto;overscroll-behavior:contain;min-height:0}
+.ch-options>header,.ch-options>.ar-cap,.ch-options>.ar-rule>.ar-cap{display:none}
+.ch-options{display:flex;flex-direction:column}
+.ch-options>.ar-rule{border:none;margin:0;padding:0;order:-1}
+.ch-options>#session-roll,.ch-options>#session-dice,.ch-options>.magic-strip{order:-2}
+.ch-options>#session-carry{order:1}
+.ch-options>.ar-copy{font:1em/1.4 system-ui,sans-serif;margin:10px 0}
+.ch-drawer[data-mode=decision]{max-height:58%}
+.ch-drawer[data-mode=decision] .ch-options>:not(.ar-rule,#session-roll),
+.ch-drawer[data-mode=decision] .ch-options:has(.roll-prompt)>.ar-rule{display:none}
+.ch-drawer[data-mode=decision] .ar-rule{margin:4px 0}
+.ch-drawer[data-mode=decision] .ar-rule button.ar-main{background:linear-gradient(166deg,#ffdc91,#e8ad52);color:#082031}
+.ch-drawer[data-mode=result] .ch-options>:not(#session-dice){display:none}
+.ch-drawer[data-mode=result] .ch-options>#session-dice{order:-3}
+@media(max-width:355px),(max-height:640px){
+ .ch-sheet{padding:4px 10px 10px;font-size:1em}
+ .ch-stats{min-height:34px;gap:6px}.ch-whose{font-size:1.04em}
+ .ch-stat+.ch-stat{padding-left:6px}.ch-target{min-height:44px}
+ .ch-sheet button.ch-main{font-size:1.08em;min-height:44px;padding:8px 11px}
+ .ch-row{gap:7px;margin-top:8px}.ch-row button{gap:4px;font-size:.94em}
+}
+.ar-large .ch-row svg{display:none}
+@media(max-height:470px) and (orientation:landscape){
+ .ch-hud{display:grid;grid-template-columns:55% 45%;grid-template-rows:auto minmax(0,1fr)}
+ .ch-head{grid-column:1/-1}.ch-field{margin-bottom:0}.ch-sheet{max-height:100%;height:100%}
+}
+
+/* RoomView remains edge-to-edge. Tracker, controls and log are independent
+   overlays and never participate in the map's layout or touch gestures. */
+.ch-play .ch-hud{position:absolute;inset:0;pointer-events:none}
+.ch-play .ch-hud :is(.ch-tools,.ch-sheet,.gl-feedback){pointer-events:auto}
+.ch-play .ch-head{background:linear-gradient(#06101cf5,transparent)}
+.ch-play .ch-tools{right:calc(var(--oh-axis) - 22px);top:18px}
+.ch-play .ch-sheet{padding-bottom:7px;max-height:39%;background:linear-gradient(#102635ed,#081924fa)}
+.ch-play .ch-feedback{margin:5px calc(var(--oh-axis) + var(--oh-round) / 2 + 5px) calc(var(--oh-bottom) - 2px) var(--oh-edge)}
+.ch-play .ch-hud[inert] .ch-feedback{visibility:hidden}
+.ch-play .ch-tools button svg{width:22px;height:22px}
+.ch-play .ch-tool[hidden]{display:none}
+.ch-play .ch-stats,.ch-play .ch-target{min-height:34px}
+.ch-play .ch-target .ch-clear{height:36px;min-height:36px}
+.ch-play .ch-field{margin:0}
+.ch-play .ch-tools{max-height:calc(100% - 18px)}
+.ch-play .ch-row .ch-end{color:var(--ch-gold)}
+@media(max-height:680px){
+ .ch-play .ch-sheet{padding-top:3px}
+ .ch-play .ch-stats{min-height:30px}
+ .ch-play .ch-main{min-height:44px}
+ .ch-play .ch-target{min-height:30px}
+}
+/* Keep the large journal on the exploration rail. The summary sits above
+   the action sheet so a thumb on an action never hides the result. */
+@media (orientation:portrait),(min-height:471px){
+ .ch-play .ch-sheet{order:1;padding-bottom:calc(var(--oh-bottom) + 3px)}
+ .ch-play .ch-row,.ch-play .ch-aim{margin-right:calc(var(--oh-axis) + var(--oh-round) / 2 - var(--ch-edge) + 8px)}
+ .ch-play .ch-feedback{margin:4px var(--oh-edge) 7px}
+ .ch-play .ch-row button{font-size:.96em;gap:4px}
+ .ch-play .ch-sheet::-webkit-scrollbar{width:0}
+}
+@media (max-width:369px){
+ .ch-play .ch-row button svg{display:none}
+ .ch-play .ch-row button{font-size:.91em}
+}
+@media (max-height:470px) and (orientation:landscape){
+ .ch-play .ch-hud{grid-template-rows:auto minmax(0,1fr) auto}
+ .ch-play .ch-sheet{grid-column:2;grid-row:2/4;max-height:100%;padding-bottom:70px}
+ .ch-play .ch-feedback{margin:6px}
+ .ch-play .ch-row svg{display:none}
+}
+
+/* The combat map dispatches the original destination buttons. */
+.ch-play .ch-options .cp-walk{display:none}
+#areaRoot .ch-play .ch-original{display:none}
+.ch-play .ct-card.ch-legal{outline:2px solid #ffda81;outline-offset:-3px}
+.ch-aim{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:3px 0}
+.ch-aim button{flex:none;min-height:44px;padding:8px 12px;border-radius:12px;color:#ffe2a3;background:#193645;border:1px solid #c9a664}
+.ch-aim .ch-cancel{margin-left:auto;color:#bcece2;border-color:#578281;display:flex;align-items:center;gap:5px}
+.ch-aim svg{width:18px;height:18px}
+.ch-blocked p{color:#b9cbd1;line-height:1.4}
+.ch-drawer[data-mode=actions] .ch-options>:not(.ar-rule){display:none}
+.ch-name .ch-reason{display:block;font-size:.76em;font-weight:400;color:#cbdce1}

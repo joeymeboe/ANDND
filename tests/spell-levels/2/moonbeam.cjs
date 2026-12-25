@@ -1,0 +1,26 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {fixture,follow,commit,p,turn,none}=require('../3/wall-of-sand.cjs');
+const {scene}=require('../../spell-world/authority.cjs');
+const h=require('../../../campaign/spell-levels/2/moonbeam.cjs');
+test('Moonbeam · entry, reversion, start and moving the beam without an additional hit',()=>{
+  const actor='hero',f=fixture(h,actor,3,{center:p(3,0)},12,1),{s,other}=f;
+  assert.equal(s.casters[actor].cls,'druid');
+  Object.assign(s.units[other],{shapechanger:true,appearanceOnly:true,form:'wolf',originalForm:'human'});
+  const {next}=commit(f);
+  const move=n=>h.move(n,follow(n,actor,{kind:'move',pathReviewed:true,path:[p(4,0),p(5,0)]}),scene(n,actor));
+  assert.throws(()=>move(next));
+  const walk=(n,q,draw=none)=>h.step(n,follow(n,other,{kind:'walk',to:p(q,0),feet:5}),draw,scene);
+  const rolls=[20,1];
+  const hit=walk(turn(next,other),2,d=>d===10?4:rolls.shift());
+  assert.deepEqual(hit.events[0].save.die,[20,1]);
+  assert.equal(hit.world.units[other].hp,88);assert(h.preventsChange(hit.world,other));
+  assert.equal(hit.world.units[other].form,'human');
+  const left=walk(hit.world,1).world;assert(!h.preventsChange(left,other));
+  const back=walk(left,2);assert.deepEqual(back.events,[]);assert(!h.preventsChange(back.world,other));
+  const n=turn(back.world,other),started=h.start(n,follow(n,other,{kind:'start'}),d=>d===10?4:20,scene);
+  assert.equal(started.world.units[other].hp,82);
+  const moved=move(turn(started.world,actor));
+  assert.equal(moved.turn.actions,0);assert.equal(moved.units.watcher.hp,100);
+  assert(h.lit(moved,'room',p(5,0))&&!h.lit(moved,'room',p(2,0)));
+});

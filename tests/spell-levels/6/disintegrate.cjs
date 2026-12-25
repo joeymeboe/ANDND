@@ -1,0 +1,52 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {objects}=require('../../spell-world/objects.cjs');
+const {cold}=require('../../spell-world/knowledge.cjs');
+const {one}=require('../../spell-levels.cjs');
+const {id,object,endForce,spec,finish}=require('../../../campaign/spell-levels/6/disintegrate.cjs');
+const {setup,p}=require('../../spell-world/space.cjs');
+const {wall,blocked}=require('../../../campaign/spell-world/space.cjs');
+const H=require('../../../campaign/spell-levels/5/wall-of-force.cjs');
+const results=[];
+for(const actor of ['hero','ally'])for(const rank of one(id).scope.castRanks){
+  const {s,cmd,proof}=objects(actor),site=setup(),door=s.units.door;
+  Object.assign(s,{walls:{},places:site.places});
+  Object.assign(door,{mundane:true,massive:false,magicItem:false,barrier:'door'});
+  const from=p(1,0),to=p(2,0);
+  const closed=wall(s,1,'door',{place:'room',edges:[[from,to]]});
+  closed.walls.door.object='door';
+  const e=cmd(closed,id,'door','destroy',rank);
+  const gone=object(cold(closed),e,proof(e));
+  assert(blocked(closed,'room',from,to));assert(!blocked(gone,'room',from,to));
+  assert(gone.units.door.destroyed);assert.deepEqual(gone.units[actor],closed.units[actor]);
+  const enchant=cold(closed);enchant.units.door.magicItem=true;
+  assert.deepEqual(object(enchant,e,proof(e)).units,enchant.units);
+  assert.throws(()=>object(closed,e,proof(e,{visible:false})));
+  const huge=cold(closed);
+  Object.assign(huge.units.door,{massive:true,parts:['one','two'].map(id=>({id,feet:10,occupied:true}))});
+  const part=object(huge,e,proof(e,{part:'one',measuredCube:true}));
+  assert.deepEqual(part.units.door.parts.map(x=>x.occupied),[false,true]);assert(blocked(part,'room',from,to));
+  const force=H.place({...site,sceneStamp:'room',clock:100},{actor,rank:5,id:H.id,place:'room',
+    axis:'q',panels:[p(2,0)],revision:1},{clearOrigin:true});
+  const end=endForce(force.state,{...e,targets:[]},{...proof(e),point:p(2,0),instance:force.instance});
+  assert.deepEqual(end.walls,{});assert.deepEqual(end.units,force.state.units);
+  const {damage}=spec({rank});
+  assert.equal(damage.count,rank===6?10:13);assert.equal(damage.flat,40);
+  // The zero-HP rule consumes a trusted resolution, separately from rolling.
+  const recipient=s.units.guardian;recipient.gear=[{magic:false},{magic:true}];
+  const request={actor,id,rank,targets:['guardian'],revision:1};
+  const values=Array(damage.count).fill(2),sum=40+2*values.length;
+  const event={id:'guardian',save:{passes:false},part:{type:'force',values,sum},delta:{damage:sum}};
+  const after={...cold(s),revision:2,last:{choice:request,events:[event]}};
+  after.units.guardian.hp=0;
+  const approved={actor,instance:2,target:'guardian',resolvedForm:true,equipmentComplete:true};
+  const dust=finish(s,after,approved);
+  assert(dust.units.guardian.dead&&dust.units.guardian.dust);
+  assert.deepEqual(dust.units.guardian.gear,[{magic:true}]);
+  assert.throws(()=>finish(s,after,{...approved,resolvedForm:false}));
+  const ward=cold(after);ward.last.events[0].ward=true;ward.units.guardian.hp=1;
+  assert.deepEqual(finish(s,ward,approved),ward);
+  const partial=cold(after);partial.last.events[0].part.sum-=40;assert.throws(()=>finish(s,partial,approved));
+  results.push({actor,rank,sum,retainedMagic:1,forceWall:false,moved:false,syntheticDamage:true});
+}
+console.log(JSON.stringify(results));

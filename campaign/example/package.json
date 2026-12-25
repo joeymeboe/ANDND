@@ -1,0 +1,59 @@
+{
+  "format": 1, "campaign": "last-ferry", "revision": "r1",
+  "scope": ["topological travel", "story rehearsal"],
+  "sources": [
+    {"id":"book","layer":"base","enabled":true,"locator":"source.md#book","containerFingerprint":"13860aeb036fba47d036cb8adcc940fdd2403d40b7ac5ceee97bb306d2fb6868","fingerprint":"128e35461440b21c7934ab4c78ebbec83f1201bbb1666715d2f5e1c1daca55cf"},
+    {"id":"long","layer":"supplement","enabled":false,"locator":"source.md#supplement","containerFingerprint":"13860aeb036fba47d036cb8adcc940fdd2403d40b7ac5ceee97bb306d2fb6868","fingerprint":"858f70945a5b8606b2e8c0cbc3762fea2b1ada8c9c903b2a2744a7a0a503b96b"}
+  ],
+  "units": [
+    {"id":"u.open","source":"book","locator":"Page 1 · Opening","status":"reviewed","reason":"Starting state and clock"},
+    {"id":"u.plan","source":"book","locator":"Page 2 · Tower plan","status":"reviewed","reason":"Diagram including both endpoints and annotations"},
+    {"id":"u.end","source":"book","locator":"Page 3 · Keeper’s instructions","status":"reviewed","reason":"Identity, disclosure, deadline and both endings"},
+    {"id":"u.alt","source":"long","locator":"Optional supplement · Long tide","status":"excluded","reason":"Base edition selected. See issue.variant"}
+  ],
+  "records": [
+    {"id":"overview.crossing","kind":"overview","basis":"explicit","access":"gm",
+     "evidence":["u.open","u.end"],"refs":["quest.ferry"],
+     "data":{"quest":"quest.ferry","premise":"A keeper wants a waiting ferry brought in before the tide turns.","outcomes":["arrived","diverted"]}},
+    {"id":"npc.tess","kind":"npc","basis":"explicit","access":"gm",
+     "evidence":["u.open","u.end"],"refs":["place.pier","quest.ferry"],
+     "data":{"name":"Tess","aliases":["Reed"],"role":"keeper","at":"place.pier","goal":"quest.ferry","manner":"Impatient. Taps two fingers.","limits":null}},
+    {"id":"faction.guild","kind":"faction","basis":"explicit","access":"gm",
+     "evidence":["u.end"],"refs":[],"data":{"name":"Lantern Guild","aims":null}},
+    {"id":"relation.member","kind":"relation","basis":"explicit","access":"gm",
+     "evidence":["u.end"],"refs":["npc.tess","faction.guild"],
+     "data":{"subject":"npc.tess","predicate":"member_of","target":"faction.guild"}},
+    {"id":"place.pier","kind":"place","basis":"explicit","access":"gm",
+     "evidence":["u.open","u.plan"],"refs":[],"data":{"name":"Pier","start":true}},
+    {"id":"place.loft","kind":"place","basis":"explicit","access":"gm",
+     "evidence":["u.plan","u.end"],"refs":["place.pier"],"data":{"name":"Bell loft","above":"place.pier"}},
+    {"id":"item.token","kind":"item","basis":"explicit","access":"gm",
+     "evidence":["u.open"],"refs":["place.pier"],
+     "data":{"name":"Brass token","quantity":1,"at":"place.pier","unique":true,"visibility":"plain sight","takeableBy":"traveler","takeable":true,"consumedOnShow":false}},
+    {"id":"map.tower","kind":"map","basis":"explicit","access":"gm",
+     "evidence":["u.plan"],"refs":["place.pier","place.loft"],
+     "data":{"keys":{"A":"place.pier","B":"place.loft"},"frame":"vertical diagram","scale":null,"height":null}},
+    {"id":"route.ladder","kind":"route","basis":"explicit","access":"gm",
+     "evidence":["u.plan","u.open"],"refs":["place.pier","place.loft","map.tower"],
+     "data":{"map":"map.tower","from":"place.pier","to":"place.loft","mode":"climb","fixed":true,"actors":"any","twoWay":true,"visibleAtBothEnds":true,"sight":false,"obstruction":"fog","distance":null,"ticks":0}},
+    {"id":"quest.ferry","kind":"quest","basis":"explicit","access":"gm",
+     "evidence":["u.open","u.end"],"refs":["npc.tess","event.ring","event.divert"],
+     "data":{"seeker":"npc.tess","terminalEvents":["event.ring","event.divert"],"initial":"waiting","outcomes":["arrived","diverted"],"clock":{"unit":"tide tick","start":0,"advance":"explicit","step":"positive integer","otherActionsCost":0,"deadline":3,"priority":"deadline first"}}},
+    {"id":"fact.signal","kind":"fact","basis":"explicit","access":"gm",
+     "evidence":["u.end"],"refs":["npc.tess","event.show"],
+     "data":{"pattern":["short","short"],"initialKnowers":["npc.tess"],"reveal":"event.show","recipient":"presenter"}},
+    {"id":"event.show","kind":"event","basis":"explicit","access":"gm",
+     "evidence":["u.open","u.end"],"refs":["place.pier","item.token","npc.tess","fact.signal","quest.ferry"],
+     "data":{"trigger":"show","actor":"traveler","at":"place.pier","to":"npc.tess","requiresHeld":"item.token","clockOf":"quest.ferry","window":"before","effect":"teach presenter","fact":"fact.signal","repeat":"idempotent per presenter"}},
+    {"id":"event.ring","kind":"event","basis":"explicit","access":"gm",
+     "evidence":["u.end"],"refs":["place.loft","fact.signal","quest.ferry"],
+     "data":{"trigger":"ring","at":"place.loft","match":"fact.signal","requiresKnowledge":false,"clockOf":"quest.ferry","window":"before","requires":"waiting","effect":"arrived","repeat":"once"}},
+    {"id":"event.divert","kind":"event","basis":"explicit","access":"gm",
+     "evidence":["u.end"],"refs":["quest.ferry"],
+     "data":{"trigger":"deadline","clockOf":"quest.ferry","window":"at or crossing","requires":"waiting","effect":"diverted","repeat":"once"}}
+  ],
+  "issues": [
+    {"id":"issue.scale","severity":"review","targets":["map.tower","route.ladder"],"disposition":"limited","reason":"No measured scale or rise. Allow topological traversal only. Reopen for a measured export."},
+    {"id":"issue.variant","severity":"review","targets":["u.alt","quest.ferry"],"disposition":"excluded","reason":"Tick five is an optional replacement. Keep tick three unless rebuilding with that supplement."}
+  ]
+}

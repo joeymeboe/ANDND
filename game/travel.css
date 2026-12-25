@@ -1,0 +1,60 @@
+/* Exploration. The Route chip is independently editable in each orientation. */
+#route { right: 18px; bottom: 89px; }
+@media (max-width: 350px) { #route { right: 12px; } }
+@media (orientation: landscape) { #route { bottom: 81px; } }
+
+/* During route selection the action strip replaces the normal bottom row.
+   The stick stays live so a player can immediately take over movement. */
+.isRouting :is(#route, #journal, #mode, #interact, #mara) { display: none; }
+#travelPlan {
+  z-index: 2;
+  pointer-events: auto;
+  inset: auto 10px max(9px,env(safe-area-inset-bottom));
+  margin-inline: auto;
+  max-width: 366px;
+  display: grid;
+  grid-template-columns: .82fr 1fr 1.2fr;
+  gap: 6px 8px;
+  padding: 7px 10px 9px;
+  border: 1px solid #b69465;
+  border-radius: 12px;
+  background: linear-gradient(#192e3bf7, #07141ffa);
+  box-shadow: var(--bezel);
+}
+#travelPlan .travelHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1/-1;
+  gap: 8px;
+  color: var(--ivory);
+  line-height: 18px;
+  font-size: 13px;
+}
+#travelPlan .travelHint svg { width: 18px; height: 18px; color: var(--mint); }
+#travelPlan button {
+  min-width: 0;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 14px;
+  gap: 6px;
+  padding: 0 5px;
+}
+#travelPlan button svg { width: 18px; }
+#travelPlan #routeCancel { color: var(--gold); }
+#travelPlan #routeMove { font-size: 16px; }
+@media (orientation: landscape) {
+  #travelPlan {
+    left: auto;
+    right: max(14px,env(safe-area-inset-right));
+    width: min(324px, 100vw - 165px);
+  }
+}
+@media (max-width: 450px) and (orientation: landscape) {
+  #travelPlan { width: calc(100% - 20px); right: 10px; }
+  .isRouting #stick { bottom: 107px; }
+}
+@media (max-width: 350px) {
+  #travelPlan { padding-inline: 7px; gap: 6px; }
+  #travelPlan .travelHint { font-size: 12px; }
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "campaign": "lantern",
+  "revision": 1,
+  "wearers": {
+    "hero": {"cls": "wizard", "hp": 8},
+    "ally": {"cls": "fighter", "hp": 10}
+  },
+  "startingCopper": 60,
+  "bagCapacity": 4,
+  "merchant": {"person": "ison", "copper": 40, "opens": 0, "closes": 18},
+  "stock": [
+    {
+      "id": "boots",
+      "name": "Tidewalker boots",
+      "description": "Attune and wear to save one watch on the climb to the light. Spend a charge to save one watch on the return from the works to the pier. Recharges at dawn while carried.",
+      "sell": 35,
+      "buy": 18,
+      "slots": ["feet"],
+      "classes": ["wizard", "fighter"],
+      "bind": true,
+      "discount": "up",
+      "passage": "back",
+      "charges": 1
+    },
+    {
+      "id": "ticket",
+      "name": "Workshop ferry ticket",
+      "description": "One journey from the pier to the works takes one watch less. The ticket is collected on use.",
+      "sell": 8,
+      "buy": 3,
+      "slots": [],
+      "classes": ["wizard", "fighter"],
+      "bind": false,
+      "passage": "out",
+      "charges": 1
+    }
+  ]
+}

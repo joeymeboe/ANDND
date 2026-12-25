@@ -1,0 +1,126 @@
+.sq-root{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:#081721;color:var(--ivory);font-variant-numeric:tabular-nums;isolation:isolate}
+.sq-board .sq-cell{fill:transparent;cursor:pointer;outline:none}
+.sq-board :is(.sq-cell,.b3-opening):focus-visible{outline:0;stroke:var(--mint);stroke-width:3px;stroke-linejoin:round}
+.sq-root #tactics .t-armor{--ink:#ffa886}
+.sq-tools,.sq-actions,.sq-layer section{background:linear-gradient(145deg,#152e3c,#081721);padding:9px 12px}
+.sq-tools,.sq-layer header{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sq-tools{border-bottom:1px solid #ceac6b80}
+.sq-tools>div{text-align:center;min-width:0}
+.sq-tools>.sq-map{flex:1 1 180px;max-width:260px;container-type:inline-size}
+.sq-map .cm-hint::after{content:' · 5 ft/sq'}
+/* A short list stays centered on tall screens. Keep a pair of floor
+   names readable side by side even when the phone is rotated. */
+@media(orientation:portrait),(min-height:501px){
+ .sq-map .cm-root .cm-sheet[open]{height:fit-content}
+}
+.sq-map .cm-root .cm-tabs button.cm-tab:where(:first-child:nth-last-child(2),:nth-child(2):last-child){
+ flex:1 1 0;min-width:0;white-space:normal;padding:5px
+}
+@container (max-width:158px){
+ .sq-map .cm-hint::after{content:none}
+ .sq-map .cm-root .cm-trigger .cm-preview{width:38%}
+}
+.sq-tools b,.sq-actions strong,.sq-layer h2{font:650 18px var(--face);color:var(--ivory);overflow-wrap:anywhere}
+.sq-tools small{display:block;color:var(--soft);font:550 12px system-ui;margin-top:3px}
+.sq-tools>i,.sq-tools>button{min-width:60px}
+.sq-tools button,.sq-layer header button{color:var(--gold);font-size:14px}
+.sq-root :is(.sq-tools,.sq-layer,.sq-actions) button{gap:5px;min-height:44px;font-weight:600;overflow-wrap:anywhere;line-height:1.2}
+.sq-root :is(.sq-tools,.sq-layer,.sq-actions) svg{width:18px;height:18px}
+.sq-actions{border-top:1px solid #ceac6b80;text-align:center;max-height:43vh;overflow:auto}
+.sq-actions :is(.sq-people,.sq-route){display:flex;flex-wrap:wrap;gap:7px}
+.sq-actions button,.sq-layer section>button{font-size:14px;flex:1 1 75px;padding:6px 8px;color:var(--ivory);border:1px solid #7ca7b175;border-radius:7px;background:#173444}
+.sq-actions .active{color:var(--mint);border-color:var(--mint);background:#144344}
+.sq-actions .main{color:#2e190d;background:linear-gradient(#ffe4ae,#dca055);border-color:#ffe3a3}
+.sq-actions strong{margin-right:20px}
+.sq-actions p,.sq-layer p{margin:8px 0;color:#bfd2dc;font-size:14px}
+.sq-layer{position:absolute;z-index:5;inset:0;background:#030915a8;display:grid;align-items:end}
+.sq-layer section{border:1px solid #b59969;border-radius:15px 15px 0 0;margin:0 auto;max-width:440px;width:100%;max-height:96vh;overflow:auto;padding:12px 18px 22px;box-shadow:0 -6px 15px #03091566}
+.sq-layer h2{margin:0}
+.sq-layer section>button{margin-top:7px;width:100%}
+.sq-notice{position:absolute;left:50%;bottom:28%;max-width:90%;width:max-content;transform:translateX(-50%);border:1px solid var(--gold);border-radius:8px;color:var(--ivory);background:#071922ef;box-shadow:0 6px 22px #02081096;padding:12px 18px;z-index:20;pointer-events:none}
+/* Fixed action rows keep the camera viewport independent of changing labels,
+   including after a walk changes line of sight, door actions or item access. */
+@media(orientation:portrait){
+ .sq-actions:not(.sq-lost){--row:48px;--hint:36px;height:calc(2 * var(--row) + var(--hint) + 19px);display:grid;grid-template-rows:var(--row) var(--hint) minmax(var(--row),auto);align-content:start}
+ .sq-actions p{align-self:center;line-height:1.2;margin:0;overflow:auto;max-height:100%}
+ .sq-actions .sq-route{align-content:start}
+ .sq-actions .sq-route button{min-height:var(--row)}
+ #areaRoot.ar-large .sq-actions{--row:54px;--hint:40px}
+}
+.sq-actions .sq-route [data-sq=stop]{flex:1 0 100%;min-height:48px}
+@media(orientation:landscape){
+ .sq-root{grid-template-columns:minmax(0,1fr) clamp(185px,33vw,295px);grid-template-rows:auto minmax(0,1fr) auto}
+ .sq-root .sq-tools{grid-column:1;grid-row:1;padding:3px 8px}
+ .sq-root .sq-field{grid-column:1;grid-row:2/4}
+ .sq-root .sq-actions{grid-column:2;grid-row:1/4;align-self:stretch;border-top:0;border-left:1px solid #ceac6b80;max-height:none;align-content:center;padding:8px}
+ .sq-root .sq-actions button{font-size:13px}
+ .sq-root .sq-actions svg{display:none}
+ .sq-layer{align-items:center}
+ .sq-layer section{border-radius:12px}
+}
+@media(max-width:360px){
+ .sq-root .sq-tools{padding:6px}
+ .sq-root .sq-tools b{font-size:15px}
+ .sq-root .sq-actions{padding:9px 7px}
+ .sq-root .sq-actions button{font-size:13px}
+ .sq-root .sq-actions svg{display:none}
+}
+
+#areaRoot.ar-large .sq-actions button,#areaRoot.ar-large .sq-actions p,#areaRoot.ar-large .sq-tools button{font-size:16px}
+#areaRoot.ar-large .sq-actions{max-height:49vh}
+#areaRoot.ar-large .sq-tools svg,#areaRoot.ar-large .sq-actions svg{display:none}
+@media(orientation:landscape){#areaRoot.ar-large .sq-actions{max-height:none}}
+
+.sq-tools>[data-sq=ask],#tactics .t-tools>[data-tac=ask]{color:var(--mint);white-space:nowrap}
+.sq-root #tactics .t-tools button{flex-shrink:0;min-width:44px}
+.sq-root #tactics .t-tools b{min-width:0;overflow-wrap:anywhere}
+.sq-root .sq-dm{z-index:12;grid-template:minmax(0,1fr) / minmax(0,1fr);
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sq-root .sq-dm section{max-height:97%;padding:10px 16px 18px;overscroll-behavior:contain}
+.sq-root .sq-dm h2{outline:none}
+.sq-root .sq-dm header button{min-width:48px}
+.sq-root .sq-dm h3{font-size:17px;margin:15px 0 9px;overflow-wrap:anywhere}
+.sq-dm .dm-speaker{color:var(--mint);font-weight:600;font-size:14px;margin-bottom:12px}
+.sq-dm .dm-choices{display:grid;gap:6px;margin-bottom:14px}
+.sq-dm .dm-row{display:flex;gap:10px;margin-top:18px}
+.sq-dm .dm-choices button,.sq-dm .dm-row button,.sq-dm section>button{
+  padding:9px 14px;font-size:15px;border-radius:8px;
+  border:1px solid #73949e90;background:#173444;color:var(--ivory)
+}
+.sq-dm .dm-choices button{text-align:left;justify-content:start}
+.sq-dm .dm-row button{flex:1}
+.sq-dm section>button.dm-go,.sq-dm .dm-row button.dm-go{color:#2e190d;background:linear-gradient(#ffe4ae,#dca055);border-color:#ffe3a3}
+.sq-dm textarea{display:block;width:100%;resize:none;user-select:text;-webkit-user-select:text;
+  font:400 16px/1.3 system-ui,sans-serif;color:var(--ivory);padding:10px 12px;
+  background:#05151f;border:1px solid #88a0ab;border-radius:8px;margin:5px 0;outline-color:var(--mint)}
+.sq-dm textarea::placeholder{color:#a1b6c7}
+.sq-dm [role=status]:empty{display:none}
+#areaRoot.ar-large .sq-dm :is(button,p,textarea,label){font-size:18px}
+@media(max-width:440px),(orientation:landscape) and (max-width:730px){
+ .sq-root .sq-tools>button,.sq-root #tactics .t-tools button{min-width:44px}
+ .sq-root .sq-tools>button svg,.sq-root #tactics .t-tools button svg{display:none}
+ .sq-root #tactics .t-tools b{font-size:14px}
+ .sq-root #tactics .t-tools small{display:block}
+}
+@media(max-height:420px) and (orientation:landscape){
+ .sq-root .sq-dm section{max-width:620px;padding:4px 12px 10px}
+ .sq-dm .dm-choices{display:flex;gap:8px;margin-bottom:6px}
+ .sq-dm .dm-choices button{flex:1;font-size:14px;padding:6px}
+ .sq-dm .dm-speaker{margin:0 0 6px}
+ .sq-root .sq-dm textarea{height:46px}
+}
+.sq-root .sq-people button.active{box-shadow:inset 0 -3px 0 currentColor}
+.sq-root .sq-layer:not(.sq-dm){padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sq-root .sq-layer:not(.sq-dm) section{max-height:100%;overscroll-behavior:contain}
+.sq-root .sq-tools,.sq-root .sq-actions{
+ padding-left:max(9px,env(safe-area-inset-left));padding-right:max(9px,env(safe-area-inset-right));
+}
+.sq-root .sq-tools{padding-top:max(6px,env(safe-area-inset-top))}
+.sq-root .sq-actions{padding-bottom:max(9px,env(safe-area-inset-bottom))}
+@media(orientation:portrait){
+ .sq-root .sq-actions:not(.sq-lost){height:calc(2 * var(--row) + var(--hint) + 19px + max(0px,env(safe-area-inset-bottom) - 9px))}
+}
+@media(orientation:landscape){
+ .sq-root .sq-tools{padding-right:8px}
+ .sq-root .sq-actions{padding-left:8px;padding-top:max(8px,env(safe-area-inset-top))}
+}

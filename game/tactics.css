@@ -1,0 +1,147 @@
+/* The encounter surface stays mounted over Bell Lane. No document scrolling
+   or canvas pointer capture during a decision. */
+#tactics{
+ position:fixed;inset:0;z-index:6;
+ background:linear-gradient(#04101bec,#10262beb 50%,#04101bf7),var(--lane) center/cover;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ font-variant-numeric:tabular-nums;isolation:isolate
+}
+#tactics .t-layout{height:100%;margin:auto;max-width:650px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#tactics button{font-weight:600;min-width:0;font-size:14px}
+#tactics button:disabled{opacity:.65}
+#tactics .t-header{background:linear-gradient(#06121e,#102634);border-bottom:1px solid #b991575c;padding:3px 12px 11px;box-shadow:0 10px 32px #02091644}
+#tactics .t-tools,#tactics .t-heading,#tactics .t-stat,#tactics .t-account,#tactics .t-title{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#tactics .t-tools b{font:650 16px/1.15 var(--face);text-align:center}
+#tactics .t-tools small{font:600 12px system-ui;color:var(--soft);white-space:nowrap}
+#tactics .t-tools button,#tactics .t-heading button{color:var(--gold);gap:5px;font-size:13px}
+#tactics .t-tools svg,#tactics .t-heading svg,#tactics .t-row svg{width:17px;height:17px}
+#tactics .t-track,#tactics .t-row{display:flex;gap:6px}
+#tactics .t-fighter{--ink:#92e4cf}
+#tactics .t-wizard{--ink:#b6ccff}
+#tactics .t-wolf{--ink:#ffaa8f}
+#tactics .t-track button{
+ position:relative;flex:1;flex-direction:column;gap:4px;
+ color:var(--ink);background:#050e18a8;
+ border-radius:7px;border:1px solid #63818e66;
+ min-height:57px;padding:6px 5px 8px
+}
+#tactics .t-track button[aria-current=true]{background:linear-gradient(#3c4d4d,#19323e);border-color:var(--gold);box-shadow:inset 0 0 0 2px #20343b,inset 0 0 0 3px #f5d47f33}
+#tactics .t-track button[aria-current=true]:after{content:'';position:absolute;top:100%;border:6px solid transparent;border-top-color:var(--gold)}
+#tactics .t-track b{display:flex;align-items:center;gap:4px;font-size:13px;max-width:100%;line-height:1.25}
+#tactics .t-track span,#tactics .t-title b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tactics .t-track svg{width:15px;height:15px}
+#tactics .t-track small{font-size:12px;color:var(--ivory);font-weight:550}
+#tactics .t-track i{width:84%;height:3px;border-radius:2px;background:linear-gradient(90deg,currentColor var(--life),#081822 var(--life))}
+#tactics .t-field{min-width:0;min-height:0}
+.t-board3d{position:relative;overflow:hidden;isolation:isolate;touch-action:none;background:#081420}
+.t-board3d canvas,.t-board3d .t-board{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.t-board3d canvas{display:block}
+.t-board3d .t-board{pointer-events:auto}
+.t-board3d .t-hex{fill:transparent;cursor:pointer;outline:none}
+.t-board3d .t-hex:focus-visible{stroke:var(--mint);stroke-width:2px}
+.t-board3d text{font:700 11px system-ui;text-anchor:middle;fill:#fff9e8;paint-order:stroke;stroke:#091620;stroke-width:3;stroke-linejoin:round}
+.t-board3d .b3-reset{position:absolute;left:8px;top:8px;border-radius:50%;background:#091620ef;color:var(--gold);border:1px solid #be9568;width:44px;height:44px}
+#tactics .t-footer{display:flex;flex-direction:column;gap:8px;background:linear-gradient(#19313f,#071420);border-top:1px solid #957751;padding:14px 14px max(12px,2vh);box-shadow:0 -12px 32px #050f1844;min-width:0}
+#tactics .t-title b{font:650 20px var(--face)}
+#tactics .t-title span{color:var(--gold);font-size:13px;font-weight:650;white-space:nowrap}
+#tactics .t-effects{font-size:12.5px;color:#ffdb9c}
+#tactics .t-account{font-size:12.5px;line-height:1.4;color:var(--soft)}
+#tactics .t-account span:first-child{color:var(--mint);font-weight:700}
+#tactics .t-message,#tactics .t-prompt{font-size:14px;line-height:1.38;color:#dbe7eb;overflow-wrap:anywhere}
+#tactics .t-message{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.76em}
+#tactics .t-prompt{max-height:18vh;overflow-y:auto}
+#tactics .t-prompt strong{color:var(--ivory)}
+#tactics .t-prompt p{margin:3px 0}
+#tactics .t-risk{display:block;color:#ffb38f}
+#tactics .t-wait{text-align:center;font:600 16px var(--face);color:var(--gold);padding:15px}
+#tactics .t-buttons{display:grid;grid-template-columns:1.32fr 1fr 1fr 1fr 1.27fr;gap:6px}
+#tactics :is(.t-buttons,.t-row) button,#tactics .t-option{
+ background:var(--panel);border:1px solid #59717c;border-radius:8px;
+ min-height:50px;gap:6px;padding:5px 3px;line-height:1.2
+}
+#tactics .t-buttons button{flex-direction:column;font-size:13px;min-height:62px}
+#tactics .t-buttons svg{color:var(--gold)}
+#tactics .t-buttons .t-main{border-color:#96d4c9;background:linear-gradient(#275358,#133f48)}
+#tactics .t-buttons .t-main svg{color:var(--mint)}
+#tactics .t-row button{flex:1;overflow-wrap:anywhere}
+#tactics .t-buttons .t-end,#tactics .t-row .t-end,#tactics .t-option.t-end{
+ background:linear-gradient(#ffe8b6,#ecc179 55%,#dda153);color:#382215;
+ box-shadow:inset 0 0 0 2px #ffe4a4,inset 0 0 0 3px #955c29;
+ border-color:#ffe4ae;font-weight:750
+}
+#tactics .t-end svg{color:inherit}
+#tactics .t-overlay{position:absolute;inset:0;padding:inherit;z-index:1;display:flex;align-items:end;justify-content:center;background:#02111dbc;backdrop-filter:blur(3px)}
+#tactics .t-drawer{background:linear-gradient(#1e3442,#081721);padding:0 18px max(24px,env(safe-area-inset-bottom));border:1px solid #bfa270;border-bottom:none;border-radius:18px 18px 0 0;max-height:95%;width:min(100%,450px);overflow:auto;overflow-wrap:anywhere;animation:t-rise .16s ease-out}
+#tactics .t-heading{position:sticky;top:0;background:#1e3442;padding:12px 0 6px;z-index:1}
+#tactics .t-heading button{flex:none}
+#tactics .t-heading h2{font:600 22px var(--face);margin:0;line-height:1.2}
+#tactics .t-drawer p,#tactics .t-drawer li{color:#dbebef;line-height:1.45;font-size:14px;margin:8px 0 14px}
+#tactics .t-drawer li::marker{color:var(--gold)}
+#tactics .t-drawer ol{margin:0;padding-left:22px}
+#tactics .t-drawer details{margin-top:14px}
+#tactics .t-drawer summary{color:var(--gold);cursor:pointer}
+#tactics .t-stat{border-top:1px solid #839c9f3d;padding:9px 0;font-size:14px}
+#tactics .t-stat span{color:var(--soft)}
+#tactics .t-option{width:100%;text-align:left;justify-content:flex-start;padding:11px 15px;margin-top:7px}
+#tactics .t-option small{display:block;font-size:13px;margin-top:4px;font-weight:450;color:#bdd2d9}
+@keyframes t-rise{from{transform:translateY(16px);opacity:.7}}
+@media(prefers-reduced-motion:reduce){#tactics .t-drawer{animation:none}}
+@media(max-width:365px),(max-height:660px) and (orientation:portrait){
+ #tactics .t-header{padding:0 7px 8px}
+ #tactics .t-track{gap:3px}
+ #tactics .t-track button{min-height:46px;padding:4px;gap:2px}
+ #tactics .t-track b{font-size:12px}
+ #tactics .t-footer{padding:8px;gap:5px}
+ #tactics .t-buttons{gap:3px}
+ #tactics .t-buttons button{font-size:11.5px;min-height:55px;gap:4px;padding:4px 1px}
+ #tactics .t-title b{font-size:18px}
+ #tactics .t-message{font-size:13px}
+}
+@media(orientation:landscape){
+ #tactics .t-layout{max-width:1120px;grid-template-columns:minmax(0,1fr) clamp(260px,42vw,390px);grid-template-rows:auto minmax(0,1fr)}
+ #tactics .t-header,#tactics .t-footer{grid-column:2;padding:0 8px 8px}
+ #tactics .t-header{border-bottom:0}
+ #tactics .t-field{grid-area:1/1/3/2}
+ #tactics .t-footer{height:100%;justify-content:safe center;overflow:auto;padding:8px;gap:6px}
+ #tactics .t-title b{font-size:17px}
+ #tactics .t-message,#tactics .t-prompt,#tactics .t-effects{font-size:13px}
+ #tactics .t-prompt{max-height:none;flex-shrink:0}
+ #tactics .t-account{font-size:11.5px;gap:3px}
+ #tactics .t-tools b{font-size:14px}
+ #tactics .t-track{gap:4px}
+ #tactics .t-track button{padding:4px;gap:3px;min-height:47px}
+ #tactics .t-track b{font-size:12px;gap:3px}
+ #tactics .t-buttons{gap:3px}
+ #tactics .t-buttons button{font-size:11.5px;min-height:52px;padding:5px 0}
+ #tactics .t-overlay{align-items:center}
+ #tactics .t-drawer{border-bottom:1px solid #bfa270;border-radius:14px}
+}
+@media(orientation:landscape) and (max-width:660px){
+ #tactics .t-tools button{font-size:12px;gap:2px}
+ #tactics .t-buttons button{font-size:11px}
+ #tactics .t-buttons svg{width:17px;height:17px}
+ #tactics .t-track svg{display:none}
+}
+#tactics .t-screen{display:contents}
+#tactics .t-live,.sq-root .sq-live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;pointer-events:none}
+#tactics .t-unknown{--ink:#e1ddcd}
+#tactics .t-row button{overflow-wrap:anywhere;min-width:0}
+#tactics .t-drawer summary{padding-block:12px;min-height:44px}
+/* Gold actions and the active portrait have their own inset trim. Replace
+   it during keyboard focus so the ring always has a dark backing. */
+#tactics :is(.t-layout,.t-overlay) :is(button,summary):focus-visible,
+#areaRoot .sq-root button:focus-visible,.sq-root button:focus-visible{
+ outline:3px solid #ffdf93;outline-offset:-3px;border-color:#122332;box-shadow:inset 0 0 0 5px #122332
+}
+#tactics .t-drawer{scroll-padding-block:72px 18px}
+#areaRoot.ar-still .t-drawer{animation:none}
+#areaRoot.ar-large #tactics :is(.t-message,.t-prompt,.t-drawer p,.t-option,.t-drawer li,.t-effects){font-size:16px}
+#areaRoot.ar-large #tactics .t-option small{font-size:15px}
+#areaRoot.ar-large #tactics .t-footer{max-height:53vh;overflow:auto}
+#areaRoot.ar-large #tactics .t-footer>*{flex-shrink:0}
+@media(orientation:landscape){
+ #areaRoot.ar-large #tactics .t-footer{max-height:none;min-height:0}
+}
+@media(forced-colors:active){
+ #tactics button[aria-current=true],.sq-root [aria-pressed=true]{outline:3px solid Highlight;outline-offset:-4px}
+}

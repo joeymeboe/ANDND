@@ -1,0 +1,82 @@
+'use strict';
+const assert=require('node:assert/strict');
+const R=require('../campaign/dm-spell-rights.cjs'),A=require('../campaign/spell-access.cjs');
+const {digest:revision}=require('../campaign/dm-spell-lists.cjs'),lib=require('./spell-source-join.cjs');
+const {mods}=require('./dm-spell-actors.cjs');
+const cold=v=>JSON.parse(JSON.stringify(v));
+const edition=lib.edition;
+const traces=[];
+for(const actor of ['hero','ally']){
+ const other=actor==='hero'?'ally':'hero';
+ const base=level=>A.derive(lib,{actor,level,cls:'warlock',mods,learned:['hex']});
+ const feat={group:'feat-tce-fey-touched',selected:'hex',ability:'wis'};
+ const host={edition,actor,revision,mods:{...mods,wis:2},feats:[feat],ancestry:'race-phb-tiefling'};
+ const bind=(level=3,data=host)=>R.bind(lib,base(level),data);
+ const p=bind(),original=cold(p);
+ const hex=A.funding(p,'hex');
+ assert.deepEqual(hex.map(g=>[g.provider,g.mode,g.stat,g.rank]),[
+   ['class','slot','cha',2],[feat.group,'use','wis',1],[feat.group,'slot','wis',2]]);
+ assert.equal(hex[0].dc-hex[1].dc,2);
+ assert.deepEqual(A.funding(bind(2),'hellish-rebuke'),[]);
+ const innate=A.funding(p,'hellish-rebuke')[0];assert.equal(innate.rank,2);
+ assert.equal(A.funding(bind(5),'darkness').length,1);
+ const spent=[hex[1],hex[2],innate].reduce((q,g)=>A.spend(q,g),p);
+ assert.equal(spent.pools.pact.remaining,1);assert.equal(A.funding(spent,'hex').length,2);
+ assert.throws(()=>A.spend(spent,hex[1]));
+ assert.throws(()=>A.spend(p,{...hex[0],actor:other}));
+ assert.deepEqual(p,original);
+ for(const change of [{revision:'unknown'},{actor:other},{ancestry:'race-vgm-aasimar'},
+    {feats:[{...feat,selected:'fireball'}]},{feats:[{...feat,ability:'str'}]},{feats:[feat,feat]}])
+   assert.throws(()=>bind(3,{...host,...change}));
+ const h=R.record(R.begin(p),spent,0);
+ const revoked=R.restore(bind(5,{...host,feats:[]}),h);
+ assert.deepEqual(A.funding(revoked,'hex').map(g=>g.provider),['class']);
+ assert.equal(revoked.pools.pact.rank,3);assert.equal(revoked.pools.pact.remaining,1);
+ const later=R.record(cold(h),revoked,1);
+ const returned=R.restore(bind(5),cold(later));
+ assert.equal(A.funding(returned,'hex').length,2);
+ const event=(id,serial,kind,outcome)=>({id,serial,kind,outcome,actor,edition});
+ const stop=event('cut',2,'long','cancel');
+ const wait=R.recover(later,stop);
+ assert.deepEqual(R.restore(bind(5),wait),returned);
+ assert.throws(()=>R.recover(wait,{...stop,outcome:'complete'}));
+ const rest=event('camp',3,'short','complete');
+ const refreshed=R.recover(wait,rest);
+ const revived=R.restore(bind(5),refreshed);
+ assert.equal(revived.pools.pact.remaining,2);assert.equal(A.funding(revived,'hellish-rebuke').length,0);
+ const paid=R.record(refreshed,A.spend(revived,A.funding(revived,'hex')[0]),4);
+ assert.deepEqual(R.recover(cold(paid),rest),paid);
+ assert.equal(R.restore(bind(5),paid).pools.pact.remaining,1);
+ assert.throws(()=>R.recover(paid,{...rest,id:'late'}));
+ assert.throws(()=>R.recover(paid,{...rest,actor:other}));
+ assert.throws(()=>R.record(paid,bind(5),5));
+ const complete=R.recover(paid,event('night',5,'long','complete'));
+ assert.deepEqual(R.restore(bind(5),complete),bind(5));
+ assert.throws(()=>R.restore(bind(3),complete));
+ const wand={instance:'one',holder:actor,held:true,group:'dmg-item-282',remaining:3};
+ const equipped=(x,seat=actor)=>R.bind(lib,A.derive(lib,{actor:seat,cls:'fighter',level:1,mods}),
+   {actor:seat,edition,revision,mods,items:[x]});
+ const ready=equipped(wand);
+ const charges=A.funding(ready,'magic-missile');
+ assert.deepEqual(charges.map(g=>g.rank),[1,2,3]);
+ const choice={...charges[1],actor,charges:1};
+ const after=A.spend(ready,choice);
+ const receipt=R.settleItem([wand],ready,after,choice);
+ assert.equal(receipt.items[0].remaining,1);assert.equal(receipt.finalCharge,null);
+ assert.throws(()=>R.settleItem(receipt.items,ready,after,choice));
+ assert.throws(()=>R.settleItem([{...wand,holder:other}],ready,after,choice));
+ const moved={...receipt.items[0],holder:other},holder=equipped(moved,other);
+ assert.deepEqual(A.funding(equipped(moved),'magic-missile'),[]);
+ assert.deepEqual(A.funding(equipped({...wand,held:false}),'magic-missile'),[]);
+ assert.throws(()=>A.spend(holder,choice));
+ const use={...charges[0],actor:other};
+ const empty=R.settleItem([moved],holder,A.spend(holder,use),use);
+ assert.equal(empty.finalCharge,'one');
+ assert.deepEqual(A.funding(equipped(empty.items[0],other),'magic-missile'),[]);
+ const pug=level=>R.bind(lib,A.derive(lib,{cls:'pugilist',level,actor,mods}),{actor,edition,revision,mods,club:'hand-of-dread'});
+ assert.throws(()=>pug(2));
+ assert.equal(A.funding(pug(3),'eldritch-blast')[0].stat,'con');
+ traces.push({actor,pact:[p,spent,revoked,returned,revived,R.restore(bind(5),paid),R.restore(bind(5),complete)].map(s=>[s.pools.pact.rank,s.pools.pact.remaining]),
+   wand:[3,receipt.items[0].remaining,empty.items[0].remaining],paid:paid.used,restored:complete.used});
+}
+console.log(JSON.stringify(traces));

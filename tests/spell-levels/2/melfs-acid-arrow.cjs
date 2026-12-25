@@ -1,0 +1,28 @@
+'use strict';
+const spell=require('../../../campaign/spell-levels/2/melfs-acid-arrow.cjs');
+const {site,assert,cold,sha}=require('../../dm-spell-ceremony.cjs');
+const {scene,absent}=require('../../dm-spell-agents.cjs');
+const {turn}=require('../3/magic-circle.cjs');
+const {library}=require('../../spell-engine/pilot.cjs');
+const {create}=require('../../../campaign/spell-decision.cjs');
+const {segment}=require('../../../campaign/spell-replay.cjs');
+const {s,q,a,actor,other}=site(spell,'hero',3,'board');
+q.targets=[other];s.turnNo=1;s.units[other].instance=71;
+Object.assign(a,{target:other,nextTargetTurn:2});
+const quote=create(library,scene,[spell]).quote(s,q),reader=segment(library,scene,s,[spell]);
+const record=reader.append(reader.begin(),{kind:'confirm',choice:q,quote,replace:null},n=>n===20?15:3);
+const cast=reader.restore(cold(record));
+assert.deepEqual(cast,record.state);
+assert.equal(cast.casters[actor].pools['slot-3'].remaining,s.casters[actor].pools['slot-3'].remaining-1);
+assert.deepEqual(cast.last.rolls.map(r=>r.sides),[20,4,4,4,4,4]);
+assert.equal(cast.units[other].hp,105);
+const fresh=turn(cast,other);
+const event={actor:other,caster:actor,instance:cast.last.local.instance,kind:'end-turn',resolved:true,
+  turn:fresh.turnNo,reviewed:true,stamp:fresh.sceneStamp,revision:fresh.revision};
+const end=spell.endTurn(fresh,event,()=>2);
+assert.equal(end.units[other].hp,99);
+assert.deepEqual(end.lastAcidArrow.rolls.map(r=>r.sides),[4,4,4]);
+assert(!end.acidArrows);
+assert.deepEqual(end.casters,cast.casters);
+assert.throws(()=>spell.endTurn(end,{...event,revision:end.revision},absent),/Unavailable spell ruling/);
+console.log(JSON.stringify({id:q.id,actor,rank:q.rank,journal:sha(record),end:sha(end)}));

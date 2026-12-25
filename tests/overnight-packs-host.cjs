@@ -1,0 +1,61 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
+const {fixture}=require('./overnight-packs-host-fixture.cjs');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'content-host-'));
+const f=fixture(dir);
+try{
+ const {set,ids,handle}=f,op='content-play',options={op,task:'options',set};
+ const play='1'.repeat(32),resume={op,task:'resume',play},draft={actor:'hero',spell:ids.spell,cls:ids.class,
+    skills:['Insight','Medicine'],background:ids.background};
+ const start={op,task:'new',set,play,draft};
+ assert.equal(handle(options).state,'unavailable');
+ assert.equal(f.acknowledge().state,'installed');
+ const first=handle(options);assert.equal(first.state,'options');
+ assert.equal(first.actors.length,2);assert.deepEqual(first.plays,[]);
+ assert.equal(handle({...start,draft:{...draft,skills:['Arcana','Medicine']}}).state,'denied');
+ assert.equal(handle({...start,host:{}}).state,'denied');
+ assert.equal(handle({...start,draft:{...draft,level:2}}).state,'denied');
+ assert.equal(handle({...start,draft:{...draft,spell:'fire-bolt'}}).state,'denied');
+ assert.deepEqual(handle(options).plays,[]);
+ let out=handle(start),count=0;
+ const check=v=>{assert.equal(v.state,'ok');assert(!/geometry|template|\bguard\b.*position|sceneStamp|record|operations|learnable|pilot|anchor|targets|\bunits\b/.test(JSON.stringify(v)))};
+ check(out);
+ assert.deepEqual(out.view.sheet.feature,{name:'New Dawn',max:1});
+ const other='d'.repeat(64);
+ assert.equal(handle(resume,other).state,'missing');
+ assert.deepEqual(handle(options).plays,[play]);
+ assert.equal(handle(start).state,'stale');
+ function pick(prefix){
+   const {stamp,actions}=out.view;
+   const choice=actions.find(a=>a.label.startsWith(prefix))?.id;
+   assert(choice,prefix);
+   const q={op,task:'choose',play,stamp,choice,operation:(++count).toString(16).padStart(32,'0')};
+   out=handle(q);check(out);assert.equal(out.view.revision,count);
+   return q;
+ }
+ const gate=pick('Harbor gate');
+ const {map}=out.view;
+ assert.deepEqual(map.cells,[[0,0],[1,0]]);
+ assert.deepEqual(map.steps,[{to:[1,0],choice:out.view.actions.find(a=>a.label.startsWith('Step east')).id}]);
+ f.reopen();
+ assert.deepEqual(handle(gate),out);
+ assert.equal(handle({...gate,operation:'9'.repeat(32)}).state,'stale');
+ pick('Step east');
+ assert.equal(handle(gate).state,'stale');
+ pick('Switch character');assert(!out.view.map);
+ pick('Ember Spiral');
+ assert(!out.view.message);
+ const cast=pick('Confirm');
+ assert.equal(out.view.message,'Spell attack hit.');
+ f.reopen();assert.deepEqual(handle(cast),out);assert.deepEqual(handle(resume),out);
+ const prior=f.config.rules;
+ f.config.rules='8'.repeat(64);assert.equal(handle(resume).state,'unavailable');f.config.rules=prior;
+ const {bundle,policy}=require('./overnight-packs-compat-fixture.cjs').build(715,{revision:2});
+ f.desk.approve(bundle,policy);
+ assert.deepEqual(handle(options).actors,[]);
+ assert.equal(handle({...start,play:'2'.repeat(32)}).state,'stale');
+ assert.deepEqual(handle(resume),out);
+ f.desk.withdraw(set);
+ assert.equal(handle(resume).state,'unavailable');
+ console.log('PASS two eligible seats, five commits, two cold retries, receipt and peer isolation, witnessed map and cast, retained replay, withdrawal.');
+}finally{f.close();fs.rmSync(dir,{recursive:true,force:true})}

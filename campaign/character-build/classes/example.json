@@ -1,0 +1,7 @@
+{
+  "kind": "class", "id": "example-calligrapher", "revision": "class-example-1",
+  "parent": null, "route": "template", "handler": null,
+  "requires": [{"class": "fighter"}, {"level": 3}],
+  "choices": [], "grants": [{"type": "proficiency", "id": "calligrapher"}],
+  "holds": [], "data": {"synthetic": true}, "refs": []
+}

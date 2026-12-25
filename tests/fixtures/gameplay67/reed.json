@@ -1,0 +1,289 @@
+{
+  "version": 2,
+  "id": "reed",
+  "title": "Reed Crossing",
+  "start": "room",
+  "areas": [
+    {
+      "id": "room",
+      "name": "Reed Crossing",
+      "text": "The ferry waits below the spillway. A trip wire stretches across the landing.",
+      "spawn": [
+        0,
+        1
+      ],
+      "grid": [
+        ".....",
+        ".....",
+        "....."
+      ],
+      "source": "notes:1"
+    }
+  ],
+  "links": [],
+  "items": [
+    {
+      "id": "loop",
+      "name": "Leather loop",
+      "area": "room",
+      "at": [
+        1,
+        2
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:4"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "ferryman",
+      "name": "Ferryman",
+      "text": "You know the signal. Here, take my whistle.",
+      "area": "room",
+      "at": [
+        2,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:3",
+      "when": {
+        "knows": "player",
+        "fact": "signal",
+        "eq": true
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "ledger",
+      "name": "Watch ledger",
+      "text": "Three short notes mean safe passage.",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:2"
+    },
+    {
+      "id": "bind",
+      "name": "Bind the trip wire",
+      "text": "Bind the trip wire",
+      "area": "room",
+      "at": [
+        3,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:5",
+      "when": {
+        "fact": "loop",
+        "eq": true
+      }
+    },
+    {
+      "id": "call",
+      "name": "Signal the ferry",
+      "text": "The ferry brings the stranded villagers home.",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:6",
+      "when": {
+        "fact": "whistle",
+        "eq": true
+      }
+    },
+    {
+      "id": "cross",
+      "name": "Step over the wire",
+      "text": "The alarm sounds. The ferry turns back. Everyone shelters upstairs.",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:7"
+    }
+  ],
+  "encounters": [],
+  "sources": [
+    {
+      "id": "notes",
+      "sha256": "7949240e52ce35c5c0fbfb1e95b0c5c5bd8fc7c6a36d313d80b2f1cc39a4fe5e"
+    }
+  ],
+  "rules": {
+    "facts": {
+      "signal": false,
+      "whistle": false,
+      "loop": false,
+      "bound": false,
+      "ending": ""
+    },
+    "actors": {
+      "ferryman": {}
+    }
+  },
+  "gameplay": {
+    "version": 1,
+    "actions": [
+      {
+        "id": "ledger",
+        "actor": "active",
+        "repeat": "once",
+        "effects": [
+          {
+            "fact": "signal",
+            "value": true
+          },
+          {
+            "fact": "signal",
+            "witness": [
+              "player"
+            ]
+          }
+        ],
+        "visible": {
+          "fact": "ending",
+          "eq": ""
+        }
+      },
+      {
+        "id": "ferryman",
+        "actor": "active",
+        "repeat": "once",
+        "effects": [
+          {
+            "fact": "whistle",
+            "value": true
+          },
+          {
+            "fact": "signal",
+            "witness": [
+              "ferryman"
+            ]
+          }
+        ],
+        "visible": {
+          "fact": "ending",
+          "eq": ""
+        }
+      },
+      {
+        "id": "loop",
+        "actor": "active",
+        "repeat": "once",
+        "effects": [
+          {
+            "fact": "loop",
+            "value": true
+          }
+        ],
+        "visible": {
+          "fact": "ending",
+          "eq": ""
+        }
+      },
+      {
+        "id": "bind",
+        "actor": "active",
+        "repeat": "once",
+        "effects": [
+          {
+            "fact": "loop",
+            "value": false
+          },
+          {
+            "fact": "bound",
+            "value": true
+          }
+        ],
+        "visible": {
+          "fact": "ending",
+          "eq": ""
+        }
+      },
+      {
+        "id": "call",
+        "actor": "active",
+        "repeat": "once",
+        "effects": [
+          {
+            "fact": "ending",
+            "value": "rescue"
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "ending",
+              "eq": ""
+            },
+            {
+              "fact": "bound",
+              "eq": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "cross",
+        "actor": "active",
+        "repeat": "once",
+        "effects": [
+          {
+            "fact": "ending",
+            "value": "shelter"
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "ending",
+              "eq": ""
+            },
+            {
+              "fact": "bound",
+              "eq": false
+            }
+          ]
+        }
+      }
+    ],
+    "inventory": {
+      "whistle": "Copper whistle",
+      "loop": "Leather loop"
+    }
+  },
+  "objective": {
+    "id": "goal",
+    "name": "Close the floodgate",
+    "area": "room",
+    "at": [
+      4,
+      1
+    ],
+    "cost": 6,
+    "requires": [],
+    "source": "notes:8",
+    "when": {
+      "not": {
+        "fact": "ending",
+        "eq": ""
+      }
+    }
+  },
+  "revision": "2e7f322dd763f8867e9e5721c9a2150b645217c293522dec5362149e30abace1"
+}

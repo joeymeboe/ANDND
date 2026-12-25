@@ -1,0 +1,12 @@
+Room pier: Pier
+Player: A low buoy rocks in the tide.
+Take brass key.
+Search buoy DC 1 WIS reveals cache.
+Hidden cache: Copper tube grants 4 ammo.
+Trap cord: 1d4 fire damage, DC 12 DEX half.
+Door to loft requires brass-key.
+Room loft: Loft
+Player: The planks creak.
+Encounter: one wharf rat.
+Door to pier.
+Goal: Reach the loft.

@@ -1,0 +1,12 @@
+#session-adventure{padding-bottom:1rem}
+.ad-place small,.ad-line{color:var(--mint);font-size:.9em}
+.ad-board{margin:9px 0;overflow:auto;max-height:40vh;border-radius:12px;background:#13212b}
+.ad-board>div{position:relative}
+.ad-board canvas{display:block;width:100%}
+.ad-board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;font:bold 20px system-ui}
+.ad-board text{pointer-events:none}
+.ad-board polygon[data-at],.ad-board circle{cursor:pointer;touch-action:manipulation}
+.ad-board polygon[data-at]:active{fill:#91ffbd55}
+.ad-choices{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.ad-choices button{flex:auto}
+.ad-notes summary{color:var(--ar-gold);cursor:pointer}

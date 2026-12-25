@@ -1,0 +1,164 @@
+/* The host owns its place in the HUD. No world canvas or gameplay grid styles. */
+/* Start with the smallest useful preview. Let it grow into spare header space
+   after the adjacent actions have room for their labels at either text size. */
+.sq-tools > .sq-map:has(> .cm-root) {flex-basis:80px}
+.cm-root {
+  --cm-night:#091a25; --cm-ink:#102935; --cm-tide:#84efd1; --cm-cream:#f7eed9;
+  --cm-rule:#375361; --cm-gold:#ffda98; --cm-soft:#b5cdd2;
+  font:500 14px/1.35 system-ui,sans-serif;
+  min-width:0; width:100%; color:var(--cm-cream); text-align:left;
+}
+.cm-root [hidden], .cm-root[hidden], .cm-root .cm-sheet:not([open]) {display:none!important}
+.cm-root *, .cm-root *::before {box-sizing:border-box}
+.cm-root button:is(.cm-trigger,.cm-close,.cm-tab,.cm-pin,.cm-route,.cm-mode) {
+  position:relative; display:flex; align-items:center; justify-content:center; margin:0;
+  min-height:44px; min-width:44px; border-radius:9px; box-shadow:none;
+  border:1px solid var(--cm-rule); background:var(--cm-ink); color:var(--cm-cream);
+  font:600 14px/1.25 system-ui,sans-serif; text-shadow:none; text-transform:none;
+  letter-spacing:normal; padding:8px 12px; cursor:pointer; touch-action:manipulation;
+}
+.cm-root button.cm-trigger {width:100%; height:44px; gap:5px; padding:0 5px 0 1px; overflow:hidden;
+  background:var(--cm-night); color:var(--cm-cream); justify-content:flex-start}
+.cm-root .cm-trigger .cm-preview {display:block; position:static; width:45%; max-width:86px; height:42px;
+  min-width:34px; pointer-events:none}
+.cm-root .cm-facts {display:grid; text-align:left; min-width:0; flex:1; gap:1px}
+.cm-root .cm-title {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cm-root .cm-hint {font:600 12px/1.2 system-ui,sans-serif; color:var(--cm-tide); white-space:nowrap}
+.cm-root .cm-sheet[open] {
+  position:fixed; inset:0; margin:auto; padding:0; width:min(92vw,420px); height:auto;
+  max-width:none; max-height:calc(100% - 24px); overscroll-behavior:contain;
+  overflow:auto; border:1px solid #897a59; border-radius:18px; background:var(--cm-night);
+  color:var(--cm-cream); box-shadow:0 18px 60px #02091194; isolation:isolate;
+  display:grid; grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto auto auto; align-content:start; text-align:left;
+}
+.cm-root.cm-named .cm-trigger {padding:0 10px}
+.cm-root.cm-named .cm-detail {padding:5px 16px 17px}
+.cm-root.cm-named .cm-tabs button.cm-tab {flex:1 1 0; padding:6px 3px}
+.cm-root.cm-named .cm-room {display:flex; align-items:center; gap:9px; padding:7px 0}
+.cm-root.cm-named .cm-room[aria-current] {color:var(--cm-cream); font-weight:650}
+.cm-root .cm-trail,.cm-root .cm-known {list-style:none; padding:0; margin:0}
+.cm-root .cm-visit {display:flex; align-items:center; gap:9px; position:relative;
+  padding:10px 0 10px 24px; overflow-wrap:anywhere; color:var(--cm-soft)}
+.cm-root .cm-visit:not(:last-child)::after {content:''; position:absolute; bottom:-50%; left:6px;
+  width:2px; height:100%; background:var(--cm-rule)}
+.cm-root .cm-visit::before {content:''; position:absolute; z-index:1; left:2px; width:10px;
+  height:10px; top:calc(50% - 5px); border:2px solid var(--cm-soft); border-radius:50%; background:var(--cm-night)}
+.cm-root .cm-visit[aria-current] {color:var(--cm-cream); font-weight:650}
+.cm-root .cm-visit[aria-current]::before {background:var(--cm-tide); border-color:var(--cm-tide);
+  box-shadow:0 0 0 3px #224a48}
+.cm-root .cm-here {margin-left:auto; color:var(--cm-tide); font-size:13px; flex:none}
+.cm-root .cm-caption {color:var(--cm-gold); border-top:1px solid var(--cm-rule); padding-top:12px; font-weight:650}
+.cm-root .cm-known {color:var(--cm-soft); display:grid; gap:6px; overflow-wrap:anywhere}
+.cm-root .cm-sheet::backdrop {background:#030e18b8}
+.cm-root .cm-head {display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px}
+.cm-root .cm-name {font:650 19px/1.18 var(--face,Georgia,serif); color:var(--cm-cream); flex:1;
+  letter-spacing:.035em; overflow-wrap:anywhere; padding-left:3px}
+.cm-root .cm-head button.cm-close {color:var(--cm-gold); background:transparent; border-color:transparent}
+.cm-root .cm-head button.cm-mode {color:var(--cm-tide)}
+.cm-root .cm-head :is(button.cm-mode,button.cm-close) {padding:8px; flex:none}
+.cm-root .cm-tabs {display:flex; gap:7px; padding:2px 13px 11px; align-items:stretch; overflow-x:auto}
+.cm-root .cm-tabs button.cm-tab {flex:0 0 auto; max-width:85%; overflow-wrap:anywhere; gap:8px}
+.cm-root .cm-tabs .cm-tab[aria-current]::before {content:''; width:8px; height:8px;
+  border-radius:50%; background:var(--cm-tide); flex:none}
+.cm-root .cm-tabs .cm-tab[aria-pressed=true] {border-color:var(--cm-tide); background:#16433f; color:#d8ffef}
+.cm-root .cm-chart {position:relative; min-width:0; overflow:hidden; height:clamp(164px,40vh,342px);
+  border-block:1px solid #35505d; background:radial-gradient(ellipse at center,#16303d,#071620 80%)}
+.cm-root .cm-chart .cm-map {position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none}
+.cm-root .cm-chart.cm-past .cm-map {opacity:.65}
+.cm-root .cm-pins {position:absolute; inset:0; pointer-events:none}
+.cm-root .cm-pins button.cm-pin {position:absolute; transform:translate(-50%,-50%); pointer-events:auto;
+  width:44px; height:44px; min-height:44px; padding:0; border:none; border-radius:50%;
+  background:transparent; box-shadow:none}
+.cm-root .cm-detail {display:grid; min-width:0; align-content:start; padding:14px; gap:11px}
+.cm-root .cm-status {display:flex; gap:9px; align-items:center; color:var(--cm-tide);
+  font:600 14px/1.3 system-ui,sans-serif; overflow-wrap:anywhere}
+.cm-root .cm-status::before {content:''; width:9px; height:9px; flex:none;
+  background:var(--cm-tide); box-shadow:0 0 0 2px var(--cm-night),0 0 0 3px #5b9690;
+  border-radius:50%; margin-left:4px}
+.cm-root .cm-position {margin:-7px 0 0 22px; color:var(--cm-soft); font-variant-numeric:tabular-nums}
+.ar-large .cm-root .cm-sheet {font-size:17px}
+.ar-large .cm-root .cm-sheet :is(button.cm-mode,button.cm-close,button.cm-tab,button.cm-route,.cm-status) {
+  font-size:1em}
+.ar-large .cm-root .cm-sheet .cm-name {font-size:1.23em}
+@media(max-height:640px) and (orientation:portrait){
+  .cm-root .cm-sheet[open] .cm-chart {height:32vh}
+  .cm-root .cm-sheet .cm-head {padding:6px 9px; gap:5px}
+  .cm-root .cm-sheet .cm-detail {padding:12px; gap:9px}
+  .cm-root .cm-sheet .cm-tabs {padding:2px 10px 8px}
+}
+.cm-root .cm-routes {display:grid; grid-template-columns:minmax(0,1fr); gap:8px}
+.cm-root .cm-routes:empty {display:none}
+.cm-root .cm-routes .cm-route {display:flex; align-items:center; gap:12px; padding:9px 12px;
+  min-height:48px; justify-content:flex-start; color:var(--cm-soft); min-width:0;
+  text-align:left; overflow-wrap:anywhere}
+.cm-root .cm-routes button.cm-route {color:var(--cm-cream)}
+.cm-root .cm-icon {font:600 19px/1 system-ui,sans-serif; color:var(--cm-gold); flex:none}
+.cm-root button:focus-visible {outline:3px solid #ffdf94; outline-offset:-3px}
+.cm-root button:active {filter:brightness(1.22)}
+@media(orientation:landscape) and (max-height:500px) {
+  .cm-root.cm-named .cm-sheet[open] {display:block; width:min(92vw,420px); height:auto; max-height:calc(100% - 16px)}
+  .cm-root .cm-sheet[open] {grid-template-columns:minmax(0,1.4fr) minmax(170px,1fr);
+    width:min(96vw,770px); grid-template-rows:auto auto minmax(0,1fr); height:calc(100% - 16px);
+    max-height:none; align-content:stretch}
+  .cm-root .cm-head {grid-column:1/-1; padding:4px 10px}
+  .cm-root .cm-tabs {grid-column:2; grid-row:2; padding:3px 8px 6px}
+  .cm-root .cm-chart {grid-column:1; grid-row:2/4; height:100%; border-bottom:none; border-right:1px solid #35505d}
+  .cm-root .cm-detail {grid-column:2; grid-row:3; padding:9px; overflow:auto}
+}
+
+/* The projected room fits its own host. A separate sibling may hold ContextMap. */
+.rv-room {display:flex; flex-direction:column; height:100%; max-height:100dvh;
+  width:100%; min-width:0; min-height:0; color:#eff8f6; background:#0c1d28;
+  font:550 14px/1.3 system-ui,sans-serif; pointer-events:auto}
+.rv-room[hidden], .rv-room [hidden] {display:none!important}
+.rv-room * {box-sizing:border-box}
+.rv-room .rv-stage {display:grid; place-items:center; grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr); flex:1 1 auto; min-width:0; min-height:0}
+.rv-room .rv-board {display:block; width:auto; height:auto; max-width:100%; max-height:100%;
+  min-width:0; min-height:0; touch-action:none}
+.rv-room .rv-tray {position:relative; flex:none; min-width:0; border-top:1px solid #354d5b}
+.rv-room .rv-actions {display:grid; gap:6px; padding:6px; overflow:auto; overscroll-behavior:contain;
+  grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr)); max-height:min(190px,40dvh)}
+.rv-room button:is(.rv-action,.rv-stop) {display:flex; align-items:center; justify-content:flex-start;
+  min-width:44px; min-height:46px; padding:6px 8px; gap:7px; margin:0; border-radius:8px;
+  font:inherit; text-transform:none; letter-spacing:normal; text-align:left; touch-action:manipulation;
+  background:#183543; color:#eff8f6; border:1px solid #54717f; cursor:pointer}
+.rv-room .rv-action:disabled {opacity:1; cursor:default; color:#b8c5ca; background:#132832}
+.rv-room .rv-label {overflow-wrap:anywhere; min-width:0}
+.rv-room .rv-number {display:grid; place-items:center; flex:none; width:21px; height:21px;
+  border-radius:50%; background:#8fedd3; color:#0c2130; font:700 12px system-ui,sans-serif}
+.rv-room .rv-action:disabled .rv-number {background:#b1babd}
+.rv-room button.rv-stop {position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+  background:#ffda98; color:#292014; border-color:#ffebc6; justify-content:center; width:112px}
+.rv-room button:focus-visible {outline:3px solid #ffdc99; outline-offset:-3px}
+.rv-room .rv-stop:focus-visible {outline-color:#362d21}
+.rv-room .rv-picker {width:min(90vw,340px); max-height:85dvh; padding:14px;
+  color:#eff8f6; background:#0c1d28; border:1px solid #54717f; border-radius:14px;
+  margin:auto; overflow:auto; overscroll-behavior:contain}
+.rv-room .rv-picker::backdrop {background:#06121bd9}
+.rv-room .rv-picker[open] {display:grid; gap:8px}
+.rv-room .rv-prompt {padding:4px; font-size:16px}
+.rv-room .rv-space {min-height:58px}
+.rv-room .rv-tools {display:flex; gap:6px; align-items:center; padding:4px 6px; flex:none}
+.rv-room .rv-tools button {border:1px solid #42616b; background:#122c39; color:#a2ebdc;
+  flex:1; font:inherit; border-radius:9px; min-height:44px; padding:5px 8px; touch-action:manipulation}
+.rv-room .rv-tools button:active {background:#255468}
+.rv-room .rv-tools button.rv-follow {gap:5px;white-space:nowrap}
+.rv-room .rv-follow[aria-pressed=true] {background:#86e4cf;color:#0b2831;border-color:#a6f5e0}
+.rv-room .rv-follow[aria-pressed=true]::before {content:"";width:9px;height:5px;
+  border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.rv-room .rv-follow[aria-pressed=true].rv-paused {background:#283337;color:#ffdd9a;border-color:#ac9365}
+.rv-room .rv-follow[aria-pressed=true].rv-paused::before {width:3px;height:10px;
+  border-width:0 2px;box-sizing:content-box;transform:none}
+.rv-room .rv-tools:has(.rv-paused) .rv-locate {border-color:#86e4cf}
+.rv-room .rv-tools[hidden] {display:none}
+@media (orientation:landscape) and (max-height:500px) {
+  .rv-room .rv-tools {flex-direction:column; align-items:stretch}
+}
+.rv-room .rv-picker button:last-child {justify-content:center; color:#8fedd3}
+@media(orientation:landscape) and (max-height:500px) {
+  .rv-room {flex-direction:row; align-items:stretch}
+  .rv-room .rv-tray {width:42%; border-top:0; border-left:1px solid #354d5b; min-height:0}
+  .rv-room .rv-actions {max-height:100%}
+}

@@ -1,0 +1,190 @@
+{
+  "campaign/combat-space.cjs": {
+    "before": "ac21a19b84832183befadc6128fd34f98ff271e24ef84ab784a41378f7255a15",
+    "sha256": "ca635360f75c01dc84d1463215482cb3967100545fd1fc2d58c4b3f5cbd0110b"
+  },
+  "campaign/connected-floors.cjs": {
+    "before": "9d5f8d1d8b8703d3c1b62b4b8dc9c4456bbe6474b45e1db890b2876db2ee4a71",
+    "sha256": "01c4e9cf061b1fa3de9089b9b5ccf684fc27b22ac4bb388a528843b38b617ce4"
+  },
+  "campaign/consequences/core.cjs": {
+    "before": null,
+    "sha256": "54bcab8034d2b0165a7d349616dc03cc8636e3b34f99bad747246588e891998d"
+  },
+  "campaign/creature-sight.cjs": {
+    "before": "9137f2b8bdf6d3b3d70132bf5df239b6271644707a6c9a50a981f8660853cf33",
+    "sha256": "b9a1cd030a64bc0e55b6a06649662b2a1d571982d2c9a7e4202c0c76c0a95504"
+  },
+  "campaign/dm-house-battle43.cjs": {
+    "before": "414e7679ddb81de70fde3fdfcf7dbd343e8acf3a1d13e28babc562ce518bc50b",
+    "sha256": "c5f3fbc2979e6e6106e429e6a0ad9fe324c9718e443411668e0611e833d9dee2"
+  },
+  "campaign/dm-house-board43.cjs": {
+    "before": "d0776f9031fca8fab234d6947249cfbdc8756f30f5fdcc90e7cdf1116457e62a",
+    "sha256": "0214ef35c52a74dde9c0afe94668e0ee56ec2332b69455633086a787596fa44b"
+  },
+  "campaign/dm-house-crossings43.cjs": {
+    "before": "a46d863700c7cfcd75af53101123f0434fe8a7dad1e86580bca1aad8059d395d",
+    "sha256": "8292b9b9c01694ddeee12ea8697a2bde3a330a6523f800f1b1e6146eccef6a62"
+  },
+  "campaign/dm-house-events43.cjs": {
+    "before": "a18cf1c1ba6c37a2ce171bcbb36c5a601fc9f68176484acddf42985128e06363",
+    "sha256": "4f7f39b95307a1c371f60041a4adc6d150860d38ff14baca1dd75c27aa3e6285"
+  },
+  "campaign/dm-house-incidents43.cjs": {
+    "before": "a523f72c1558d94559c4b2b7c987ec67ec208fa25bd57a847f312acfdfcdc5ac",
+    "sha256": "e5ee2008e90acffaedbdbca2c97775608965709021068dd34ed3fd32647bdb42"
+  },
+  "campaign/dm-house-rooms43.cjs": {
+    "before": "2152a87e78a6381f134f0161642e284ff7e5d05fb273fc47c8efa7611469eae0",
+    "sha256": "b611086760a3696f47e4444b32a0d4a74af427485bf186e096add9a0a063b27f"
+  },
+  "campaign/dm-house43.cjs": {
+    "before": "b579ec565fc1c9136c8fd86598b8b1bfe6bc6d9021fd4958df302add8aab4e64",
+    "sha256": "6ab3d6e9bbaeaf5c76e9df97cd05031628ae07de2aeec3f4aa597f9969b233a5"
+  },
+  "campaign/encounter-placement.cjs": {
+    "before": "8d58e312bd07b1cc16aabc7a900ccf8048af9f97521158b129dc6eb1ca6dc7b5",
+    "sha256": "fd15713433d7a0448554a94a46a336c1687c4584d16b082f7a705dbbf41f8ce8"
+  },
+  "campaign/encounter-projection.cjs": {
+    "before": "7a40f65a112448f36ffcc33274ffbccf1bd53222122f7ecd5bb7e43e431bcf9f",
+    "sha256": "52e9a323143fd600bddade7cc5a23d8b66397989abb63ae8afcb3cf2d157739e"
+  },
+  "campaign/encounter-turns.cjs": {
+    "before": "a3119c9708393da2f36b1dfd3bad18d9b330faa4df524844cbbbacf8d40e3d2e",
+    "sha256": "8264848654dcf61092c925ccfa3435827b0f52a5e2752fd32997bb0a6ae80359"
+  },
+  "campaign/field-casting.cjs": {
+    "before": null,
+    "sha256": "818c00ad33d0b1fd8a985810e3c7f57e326058cd865130730a06b165d3294b16"
+  },
+  "campaign/field-effects.cjs": {
+    "before": null,
+    "sha256": "c04ade3e9f0423ea93b3d710c314e5542ec8dc27f563d1de4812f786b5256b32"
+  },
+  "campaign/game-runtime.cjs": {
+    "before": "bda9f8e150851bbef84284d21551af4af6d63864c74ffeb605b680ff19ddd3bc",
+    "sha256": "9d4296664e2dfa66c6d8d9c51537c187aad08144f9446c1ea1822d900df839ce"
+  },
+  "campaign/mapmaking/open-world/world.json": {
+    "before": null,
+    "sha256": "f5f7d94fe7b13d207404c2a381954ee780321221e8edaf1d1d2d8e9c75a0ddb8"
+  },
+  "campaign/mystic10/powers-room.cjs": {
+    "before": "fbf220005283ee3bf0b09dc3e706fc777ba9e1a55c7e79583ea9615ad326e0be",
+    "sha256": "2fc9b6d832ffbf9c7a095934e79ce60325f72c7ca1109bddb25b2fb763de0c72"
+  },
+  "campaign/room-house43.cjs": {
+    "before": "986104841260854841e381eecfb72453c1400ed5fda8a296f0be006b151fc9ce",
+    "sha256": "1971bf53bc04b212fdb02879560ece4eb9608536766725b943fac4de99eab8e8"
+  },
+  "campaign/room-walk.cjs": {
+    "before": "3b2dd09ac1a4f6993421ae1595be8df8f3a93a15d4b3dedfabfff907b60f90cf",
+    "sha256": "3719990e30b40210001794eb57396247fd2fb4c05602ab5551dd8565f6a41186"
+  },
+  "campaign/session-desktop40.cjs": {
+    "before": "8000944a67ee191cf695bfae77a744234cb3a63fb6d627e1b974113e0f52abb1",
+    "sha256": "0d88a27c9b6794764a20eb33a7f697a04dfbd0c1d4eaa9427cd2339db08e5efc"
+  },
+  "campaign/session-images43.cjs": {
+    "before": "676cdff758122c37142ff8cd010f93019dce91df2bd1b31658976123b8fafbc1",
+    "sha256": "bd634f09c58e5726cd68c0113c15d0f614262398274eb38d5c868224e35de2ad"
+  },
+  "campaign/session-powers43.cjs": {
+    "before": "0a6c876843e407857c06b9d2f784bad65af929cadbb5ed2bb9ab1c2eca51db0e",
+    "sha256": "39585b3d9eba443b1a73fa550291bfc082356c31cb41d0d95ef50555221e81a4"
+  },
+  "campaign/session-rest43.cjs": {
+    "before": "6a9719c83ac92de7ffd2275d800eb05f25f0eb8d412fe2f147fb499fb8788a79",
+    "sha256": "f8059a98f58e411ee6dc2a9313f84761c9c35afb9bca7610ea312465e6e555fe"
+  },
+  "campaign/session-room-attacks.cjs": {
+    "before": "8fdd8479b7a1b59ba0f66841b4e0549b7ffc04681b59c089c675d1e07eb85888",
+    "sha256": "7eaf6adb6e19623d3df00000a6adc512e243ee1b0ab69a27b93128779f24ac78"
+  },
+  "campaign/shared-world/components.cjs": {
+    "before": null,
+    "sha256": "14292f924fdfd551090eb85044125dab8b404917fcce373db2ca7283e3ed2441"
+  },
+  "campaign/shared-world/data.cjs": {
+    "before": null,
+    "sha256": "a740518fc8a4b54c0f765d1871dc59bae8fa183adb13eb2d51b8e02dc08c8ee4"
+  },
+  "campaign/shared-world/declarations.json": {
+    "before": null,
+    "sha256": "eed693aa7629a117b21336f8ed50bd3d34c068d069a33b828c60176ffb72daa1"
+  },
+  "campaign/shared-world/extension.cjs": {
+    "before": null,
+    "sha256": "67287f3bd6f1c0d17f311945287df7bae61627f184fc7144ffbace244f63e341"
+  },
+  "campaign/shared-world/index.cjs": {
+    "before": null,
+    "sha256": "406dbd92fd613b0c03168d8c98ab8557ee4051671acc9642a1a11c532b71d2ca"
+  },
+  "campaign/shared-world/mine-data.json": {
+    "before": null,
+    "sha256": "25d5917ffaa31848d527425f51deb7ea04042c490ad1d0a1322fa8dfc7c426c9"
+  },
+  "campaign/shared-world/mine.cjs": {
+    "before": null,
+    "sha256": "ab2ff3437ca1a978d25184fc3d9ab85fa2502a9ee9e006408029a2a6fc32943b"
+  },
+  "campaign/shared-world/projection.cjs": {
+    "before": null,
+    "sha256": "7cc055dc52940fcc5a67294c118e58590646eb93913e9eadd5cfa91ec9428e11"
+  },
+  "campaign/shared-world/regions.json": {
+    "before": null,
+    "sha256": "27bace18ee46ae7459f2bbe88498031b20a9c872d2389043b6cb7191931ab41f"
+  },
+  "campaign/spell-build/integration/overnight-exchange-more.cjs": {
+    "before": "577022a426426248f1679e3052854defcd1ec55257f3fb614befdb943b3821d2",
+    "sha256": "14e95b9d8d8c1d631a3fe50a8244af1a56b1ee634e354b9c83c4a71292b3dd47"
+  },
+  "campaign/terrain53.cjs": {
+    "before": null,
+    "sha256": "837b01ac4ce0e57c14162c81223868acd4871744d64d128617caeb585d308822"
+  },
+  "campaign/unified-combat.cjs": {
+    "before": "22903bf150361da6b659ef001d0d2e04fc7188e4fd438c637694941f37491ce1",
+    "sha256": "40fa22333d4d82bbac6f25c1753154a0fccdee2c0b5d21013379f03cd2c21c94"
+  },
+  "campaign/unified-route.cjs": {
+    "before": "ee47b6192592bfe519a914e1660f965015470feb998a5f244c7d280b31f519cf",
+    "sha256": "f705598ed59d632457ffa10a3652acd9d39e5d85bf1d3b54b3d5d274baa8a0fc"
+  },
+  "game/creator-casting43.js": {
+    "before": "59046a8ddcf72a99795506f3c1218abf278a118a6576178015603fa845d8971a",
+    "sha256": "6301b85cf4475fff6a5a95621db8f70f7463d30d5d3f1ee090305a8c85d67b74"
+  },
+  "game/creator-combat43.js": {
+    "before": "5596929c026f6fe85fb41fe485b1ff7281f25a87b6fa1a61d489fc9383f45a3b",
+    "sha256": "1e22f86d99c5c32bc0a7d13948c027bc80602748681ae7b1a2dd219a6d047e0f"
+  },
+  "game/expedition65/scene.js": {
+    "before": null,
+    "sha256": "d936aaa24740d1b41ec6e53716ceafb8183214a47be43834bb4e839e38bf7cde"
+  },
+  "game/house-choices43.js": {
+    "before": "d8f098cc08ec7163f50ea4a32ab7cdafc8c33529e1f9ac8e8c12b376c1bbddfc",
+    "sha256": "ff9e6ef70022b34c8c76ffb01d3dfd584d118a7bfa631eef5820fdd25c2e8f13"
+  },
+  "game/spell-data.js": {
+    "before": "6fe11bc8d2f6f2a139c09e6a67a03b76fb707aa5306ff89d50c767998a7cdc75",
+    "sha256": "64fda6c7d5956578e31877db1f8c00163446b40b32dbef225941d2d6cd698a43"
+  },
+  "game/tactics.js": {
+    "before": "7d5ad1fda950b53d5c4e066c55417064cf83a5cc3fbda1d0b31c3432168085f2",
+    "sha256": "e15b6f19787a432e444f6754379888aeb4dd8d9c0b9aa7b517e06a887a8bf62d"
+  },
+  "game/world72-geometry.js": {
+    "before": null,
+    "sha256": "243f5d220cf3c9b9c2bd9a75a9b067a58a829081f9d8cd19aeecc1e07d638230"
+  },
+  "game/world72-scenery.js": {
+    "before": null,
+    "sha256": "db431b1486919627a59d9d22aba64fafa38659499081d559915b141874f7db56"
+  }
+}

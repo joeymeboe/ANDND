@@ -1,0 +1,8 @@
+{
+  "kind": "feat", "id": "quiet-study", "revision": "example",
+  "parent": null, "route": "template", "handler": null,
+  "requires": [{"award": "feat"}, {"score": "wis", "min": 13}],
+  "choices": [{"id": "increase", "count": 1, "options": ["int", "wis"]}],
+  "grants": [{"type": "ability", "pick": "increase", "amount": 1}],
+  "holds": [], "data": {"synthetic": true}, "refs": []
+}

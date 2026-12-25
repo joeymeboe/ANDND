@@ -1,0 +1,25 @@
+'use strict';
+const spell=require('../../../campaign/spell-levels/2/vortex-warp.cjs');
+const {site,assert,cold,sha,point}=require('../../dm-spell-ceremony.cjs');
+const {scene,absent}=require('../../dm-spell-agents.cjs');
+const {library}=require('../../spell-engine/pilot.cjs');
+const {create}=require('../../../campaign/spell-decision.cjs');
+const {segment}=require('../../../campaign/spell-replay.cjs');
+const {s,q,a,actor,other}=site(spell,'hero',3,'board');
+q.targets=[other];
+Object.assign(a,{target:other,position:point(24),support:'liquid',supports:false,squeeze:false,
+  contactFree:true,arrivalReviewed:true,willingFail:true,consentReviewed:true});
+const engine=create(library,scene,[spell]);
+assert.throws(()=>engine.quote(s,q));
+a.supports=true;
+const quote=engine.quote(s,q),reader=segment(library,scene,s,[spell]);
+const record=reader.append(reader.begin(),{kind:'confirm',choice:q,quote,replace:null},absent);
+const cast=reader.restore(cold(record));
+assert.deepEqual(cast,record.state);
+assert.equal(cast.casters[actor].pools['slot-3'].remaining,s.casters[actor].pools['slot-3'].remaining-1);
+assert.deepEqual(cast.last.rolls,[]);
+assert(cast.last.events[0].save.voluntary&&cast.last.events[0].moved);
+assert.deepEqual(cast.units[other].position,point(24));
+assert.deepEqual(cast.units[actor],s.units[actor]);
+assert.deepEqual(s.units[other].position,point(7));
+console.log(JSON.stringify({id:q.id,actor,rank:q.rank,journal:sha(record),out:sha(cast)}));

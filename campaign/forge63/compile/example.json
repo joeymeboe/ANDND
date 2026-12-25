@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "id": "bell",
+  "title": "High water",
+  "start": "pier",
+  "sources": [
+    {
+      "id": "raw",
+      "text": "At the pier, the ferryman can offer a token.\nTake it to enter the tower and return freely.\nDefeat a sentry and ring the bell to earn passage.",
+      "sha256": "33f0088e2dfc0ffbde86ed27104cf5f899b8d2c12233919c6875918796fddd90"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "pier",
+      "name": "Pier",
+      "text": "A ferry pulls alongside.",
+      "grid": [
+        "....",
+        "..##"
+      ],
+      "spawn": [
+        0,
+        0
+      ],
+      "source": "raw:1"
+    },
+    {
+      "id": "tower",
+      "name": "Tower",
+      "text": "A rope hangs from the ceiling.",
+      "grid": [
+        "....",
+        "...."
+      ],
+      "spawn": [
+        0,
+        0
+      ],
+      "source": "raw:2"
+    }
+  ],
+  "links": [
+    {
+      "id": "enter",
+      "name": "Tower entrance",
+      "from": [
+        "pier",
+        3,
+        0
+      ],
+      "to": [
+        "tower",
+        0,
+        0
+      ],
+      "requires": [
+        "token"
+      ],
+      "reverse": {
+        "id": "return",
+        "name": "Back to pier"
+      },
+      "source": "raw:2"
+    }
+  ],
+  "actions": [
+    {
+      "kind": "talk",
+      "id": "ask",
+      "name": "Ferryman",
+      "at": [
+        "pier",
+        1,
+        0
+      ],
+      "text": "You can have this.",
+      "source": "raw:1",
+      "choice": {
+        "effects": [
+          {
+            "fact": "offered",
+            "value": true
+          },
+          {
+            "witness": [
+              "guide"
+            ],
+            "fact": "offered"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "item",
+      "id": "token",
+      "name": "Copper token",
+      "at": [
+        "pier",
+        1,
+        1
+      ],
+      "when": {
+        "fact": "offered",
+        "eq": true
+      },
+      "source": "raw:2"
+    },
+    {
+      "kind": "fight",
+      "id": "guard",
+      "name": "Sentry",
+      "text": "A sentry bars the stairs.",
+      "at": [
+        "tower",
+        1,
+        0
+      ],
+      "foe": {
+        "name": "Watchman",
+        "hp": 1,
+        "ac": 8,
+        "attack": 0,
+        "damage": "1d4"
+      },
+      "source": "raw:3"
+    },
+    {
+      "kind": "inspect",
+      "id": "ring",
+      "name": "Bell rope",
+      "text": "The bell sounds.",
+      "at": [
+        "tower",
+        2,
+        1
+      ],
+      "requires": [
+        "guard"
+      ],
+      "effects": [
+        {
+          "event": "passage"
+        }
+      ],
+      "source": "raw:3"
+    },
+    {
+      "kind": "goal",
+      "id": "goal",
+      "name": "Claim passage",
+      "at": [
+        "tower",
+        3,
+        1
+      ],
+      "requires": [
+        "ring"
+      ],
+      "when": {
+        "fact": "earned",
+        "eq": true
+      },
+      "source": "raw:3"
+    }
+  ],
+  "facts": {
+    "offered": false,
+    "earned": false
+  },
+  "actors": {
+    "guide": {}
+  },
+  "triggers": [
+    {
+      "id": "passage",
+      "source": "raw:3",
+      "once": true,
+      "effects": [
+        {
+          "fact": "earned",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ferry",
+      "source": "raw:1",
+      "records": [
+        "ask"
+      ]
+    },
+    {
+      "id": "crossing",
+      "source": "raw:2",
+      "records": [
+        "token",
+        "enter",
+        "return"
+      ]
+    },
+    {
+      "id": "victory",
+      "source": "raw:3",
+      "records": [
+        "guard",
+        "ring",
+        "passage",
+        "goal"
+      ]
+    }
+  ]
+}

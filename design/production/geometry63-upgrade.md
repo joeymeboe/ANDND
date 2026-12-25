@@ -1,0 +1,42 @@
+# Geometry evidence and crossings
+
+Brain Tree XX · revision 2 · complete · 13/13 scoped checks accepted
+
+Retain useful geometry from disputed source regions. Recognize doors independently of the floor mask, preserve gate restrictions and expose supported changes for #69. No release authority follows from reachability. [Research](campaign-import-research.md) · [Prior controls and usage](../../evidence/production/campaign-pipeline68-71/receipt.md). This is a new extension of #63. Previous evidence remains historical.
+
+## Contract and schedule
+
+Use the existing atlas63 reader, #69 graph, native PDF runtime and OpenCV. Supply a normalized zero-based per-floor grid with transforms, candidate and verified cells, crossing endpoints, reasons, supporting observations and held alternatives. Keep callers of the current reader working. The input adapters share one record format. Core owns intake and the export to #69. Passage work owns crossing discovery. The prior geometry labels are scorer-only.
+
+Planning and execution authorized. Start after authorization. N = 3, M = 2. All nine SMART leaves and four integrations are expanded. Each dotted ID belongs to its integer parent at depth two. Integers 1–3 belong to root at depth one. Root is depth zero. The table specifies completion dependencies. Independent preparation can overlap after interfaces are agreed. Join 1 and join 2 precede the last leaf of branch 3. The implementation handoff for each tree precedes work on the next. Final paired scoring belongs to the last tree. Freeze inputs before scoring and retain failed first attempts.
+
+Astra 6.3 Low workers own code, measurements and scoped verification. Coordinator handles planning and evidence review. No live provider, vision model, player save, APK or unreviewed publication. Keep protected inputs private. No deadline or numeric budget supplied. **Uncorrected** low-confidence active allowances include checks. Serial allowance 128 active minutes including joins, also an elapsed allowance for uninterrupted serial work. Up to three workers can overlap. Track waits separately if measured, and leave unavailable timing unknown. The targets in the research brief are evaluation goals. Record gaps separately from implementation checks.
+
+## Leaves
+
+| ID | Specific | Measurable | Achievable | Relevant | Time-bound | Execution |
+|---|---|---|---|---|---|---|
+| 1.1 | Read authored Universal VTT geometry and scale. | Check wall, portal, grid offset and an unsupported field. Preserve genuine coordinates and flag unknown authority. | source63r with project fixtures after start | Avoid reconstructing available geometry. | After start, 12 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 1.2 | Adapt native vector PDF paths into the same floor evidence. | Use a generated PDF with a known transform. Match lines and a gap and keep decorative marks separate. | source63r with project fixtures after 1.1 | Recover sharper evidence than pixels alone. | After 1.1, 12 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 1.3 | Rank structured, vector and image observations and record conflicts. | Demonstrate the richest verified input wins. A transform conflict must be visible and a plain PNG must remain usable. | source63r with project fixtures after 1.2 | Support mixed and raster-only sources. | After 1.2, 9 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 2.1 | Preserve enclosure and tile alternatives before applying material vetoes. | On a smooth synthetic grid retain the raw candidates, audited cells, provenance and rejection reasons through intake. | floor63r with project fixtures after start | Prevent complete loss of a good draft. | After start, 11 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 2.2 | Rank regional material support against the perimeter and wall structure. | Contrast a smooth digital room with paper, courtyard and void. Require independent support for recovery and prevent spread across known walls. | floor63r with project fixtures after 2.1 | Discriminate blank material from true floor. | After 2.1, 14 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 2.3 | Evaluate seeded refinement on disputed patches using conventional computation. | Compare with an unrefined control and no-seed case. Keep it only if better on evidence, document the decision. | floor63r with project fixtures after 2.2 | Avoid costly or unsafe default recovery. | After 2.2, 10 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 3.1 | Probe excluded cells and edges directly in source art. | Check rotated frame and repeated threshold examples blocked by the old mask. A solid wall must not open. | doors63r with project fixtures after start | Resolve lost doorway cells. | After start, 13 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 3.2 | Bind candidate openings and stair endpoints with separate access state. | Check two-sided approach, locked and one-way transitions, ambiguous stairs and disconnected areas. No grant from proximity alone. | doors63r with project fixtures after 3.1 | Protect topology and game rules. | After 3.1, 12 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 3.3 | Export and verify the combined inspection graph in the real #63/#69 path. | On a synthetic dungeon recover a previously omitted threshold and both directions with observed authority. Retain unresolved edges separately. | doors63r with project fixtures after 3.2 and joins 1 and 2 | Permit useful partial inspection and real comparison. | After 3.2 and joins 1 and 2, 15 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+
+## Integrations
+
+| ID | Deliverable | Required children | Owner | Method and acceptance | After children | Status |
+|---|---|---|---|---|---|---|
+| 1 | Source selection | 1.1–1.3 | source63r | Compare the same small floor in structured, vector and fallback inputs. Confirm correct rescaling and no movement grant from a visual line. | 5 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 2 | Regional floor evidence | 2.1–2.3 | floor63r | Compare competing masks on a digital interior, an empty enclosed pocket and a mixed patch. Record retained and disputed cells. Keep unsupported regions out of play. | 5 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| 3 | Doors and legal travel | 3.1–3.3 | doors63r | Apply independent crossing evidence to the ranked floor record. Reconcile on the core path and test direction, hidden gates and an isolated annex. | 5 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+| root | Geometry evidence and crossings | 1, 2, 3 | Chat 1 | Run the normal reader and adapter on representative controls. Require that independent evidence restores a missed crossing, preserves the separate annex and does not infer unauthorized gates. Freeze this version for the final raw PNG, two drawings and measured reruns. | 5 min | complete · [results](../../evidence/production/geometry63-upgrade/receipt.md) |
+
+## Evidence and continuation
+
+Revision 2 retained every task ID, recorded [first scores and subsequent checks](../../evidence/production/campaign-import-comparison/receipt.md) separately and closed the affected checks. [Map correction](../../evidence/production/campaign-import-comparison/corrections/map/receipt.md) restored five true and five false proposals. Both publisher maps stay under review.
+
+Three Astra Low workers integrated source, floor and passage handling. The synthetic graph retained the annex and both crossings. Harmonic refinement introduced four false cells and was left off. [Source](../../evidence/production/geometry63-upgrade/source/receipt.md) · [Crossings](../../evidence/production/geometry63-upgrade/doors/receipt.md). [Independent score](../../evidence/production/campaign-import-comparison/receipt.md) is a separate benchmark. [Results](../../evidence/production/geometry63-upgrade/receipt.md) · [Automation](../../evidence/production/geometry63-upgrade/automation.md) · [Interventions](../../evidence/production/geometry63-upgrade/interventions.json) · [Usage](../../evidence/production/geometry63-upgrade/usage.json)

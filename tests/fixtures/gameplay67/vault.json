@@ -1,0 +1,496 @@
+{
+  "version": 2,
+  "id": "vault",
+  "title": "Dwarven vault",
+  "start": "room",
+  "areas": [
+    {
+      "id": "room",
+      "name": "Dwarven vault",
+      "text": "If guards remain, force, a spell or a failed check will alert them.",
+      "spawn": [
+        0,
+        1
+      ],
+      "grid": [
+        ".....",
+        ".....",
+        "....."
+      ],
+      "source": "notes:254"
+    }
+  ],
+  "links": [],
+  "items": [],
+  "npcs": [],
+  "events": [
+    {
+      "id": "pick-hero",
+      "name": "Pick the lock",
+      "text": "Pick the lock",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:264"
+    },
+    {
+      "id": "force-hero",
+      "name": "Force the slab",
+      "text": "Force the slab",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:265"
+    },
+    {
+      "id": "pick-ally",
+      "name": "Pick the lock",
+      "text": "Pick the lock",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:264"
+    },
+    {
+      "id": "force-ally",
+      "name": "Force the slab",
+      "text": "Force the slab",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:265"
+    },
+    {
+      "id": "knock-ally",
+      "name": "Cast Knock",
+      "text": "Cast Knock",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:267"
+    },
+    {
+      "id": "approach",
+      "name": "Start after sneaking past the guards",
+      "text": "Start after sneaking past the guards",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 0,
+      "requires": [],
+      "source": "notes:179"
+    },
+    {
+      "id": "recover",
+      "name": "Start after defeating the guards with the key recovered",
+      "text": "Start after defeating the guards with the key recovered",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 0,
+      "requires": [],
+      "source": "notes:167"
+    },
+    {
+      "id": "key",
+      "name": "Use the key",
+      "text": "Use the key",
+      "area": "room",
+      "at": [
+        0,
+        1
+      ],
+      "cost": 6,
+      "requires": [],
+      "source": "notes:262"
+    }
+  ],
+  "encounters": [],
+  "sources": [
+    {
+      "id": "notes",
+      "sha256": "538a2779cecdbc0f62f446ff87018b99b97c96a7e1b0482e351212410824f7e1"
+    }
+  ],
+  "rules": {
+    "facts": {
+      "unlocked": false,
+      "method": "",
+      "alert": false,
+      "key": false,
+      "ready": false,
+      "guards": false,
+      "noise": false
+    },
+    "events": {
+      "alarm": {
+        "auto": true,
+        "once": true,
+        "when": {
+          "all": [
+            {
+              "fact": "guards",
+              "eq": true
+            },
+            {
+              "fact": "noise",
+              "eq": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "fact": "alert",
+            "value": true
+          }
+        ]
+      }
+    }
+  },
+  "gameplay": {
+    "version": 1,
+    "actions": [
+      {
+        "id": "pick-hero",
+        "actor": "hero",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "unlocked",
+            "value": true
+          },
+          {
+            "fact": "method",
+            "value": "lockpicking"
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "ready",
+              "eq": true
+            },
+            {
+              "fact": "unlocked",
+              "eq": false
+            },
+            {
+              "fact": "alert",
+              "eq": false
+            }
+          ]
+        },
+        "check": {
+          "stat": "dex",
+          "dc": 15,
+          "tool": "thieves"
+        },
+        "failure": [
+          {
+            "fact": "noise",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "force-hero",
+        "actor": "hero",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "unlocked",
+            "value": true
+          },
+          {
+            "fact": "method",
+            "value": "strength"
+          },
+          {
+            "fact": "noise",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "ready",
+              "eq": true
+            },
+            {
+              "fact": "unlocked",
+              "eq": false
+            },
+            {
+              "fact": "alert",
+              "eq": false
+            }
+          ]
+        },
+        "check": {
+          "stat": "str",
+          "dc": 15
+        },
+        "failure": [
+          {
+            "fact": "noise",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "pick-ally",
+        "actor": "ally",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "unlocked",
+            "value": true
+          },
+          {
+            "fact": "method",
+            "value": "lockpicking"
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "ready",
+              "eq": true
+            },
+            {
+              "fact": "unlocked",
+              "eq": false
+            },
+            {
+              "fact": "alert",
+              "eq": false
+            }
+          ]
+        },
+        "check": {
+          "stat": "dex",
+          "dc": 15,
+          "tool": "thieves"
+        },
+        "failure": [
+          {
+            "fact": "noise",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "force-ally",
+        "actor": "ally",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "unlocked",
+            "value": true
+          },
+          {
+            "fact": "method",
+            "value": "strength"
+          },
+          {
+            "fact": "noise",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "ready",
+              "eq": true
+            },
+            {
+              "fact": "unlocked",
+              "eq": false
+            },
+            {
+              "fact": "alert",
+              "eq": false
+            }
+          ]
+        },
+        "check": {
+          "stat": "str",
+          "dc": 15
+        },
+        "failure": [
+          {
+            "fact": "noise",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "knock-ally",
+        "actor": "ally",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "unlocked",
+            "value": true
+          },
+          {
+            "fact": "method",
+            "value": "Knock"
+          },
+          {
+            "fact": "noise",
+            "value": true
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "fact": "ready",
+              "eq": true
+            },
+            {
+              "fact": "unlocked",
+              "eq": false
+            },
+            {
+              "fact": "alert",
+              "eq": false
+            }
+          ]
+        },
+        "cost": {
+          "slots": [
+            2,
+            3
+          ],
+          "classes": [
+            "wizard",
+            "bard",
+            "sorcerer"
+          ]
+        }
+      },
+      {
+        "id": "approach",
+        "actor": "active",
+        "repeat": "once",
+        "effects": [
+          {
+            "fact": "ready",
+            "value": true
+          },
+          {
+            "fact": "guards",
+            "value": true
+          }
+        ],
+        "visible": {
+          "fact": "ready",
+          "eq": false
+        }
+      },
+      {
+        "id": "recover",
+        "actor": "active",
+        "repeat": "once",
+        "effects": [
+          {
+            "fact": "key",
+            "value": true
+          },
+          {
+            "fact": "ready",
+            "value": true
+          }
+        ],
+        "visible": {
+          "fact": "ready",
+          "eq": false
+        }
+      },
+      {
+        "id": "key",
+        "actor": "active",
+        "repeat": "repeat",
+        "effects": [
+          {
+            "fact": "unlocked",
+            "value": true
+          },
+          {
+            "fact": "method",
+            "value": "key"
+          }
+        ],
+        "visible": {
+          "all": [
+            {
+              "all": [
+                {
+                  "fact": "ready",
+                  "eq": true
+                },
+                {
+                  "fact": "unlocked",
+                  "eq": false
+                },
+                {
+                  "fact": "alert",
+                  "eq": false
+                }
+              ]
+            },
+            {
+              "fact": "key",
+              "eq": true
+            }
+          ]
+        }
+      }
+    ],
+    "sources": {
+      "alarm": "notes:260"
+    }
+  },
+  "objective": {
+    "id": "goal",
+    "name": "Enter the vault",
+    "area": "room",
+    "at": [
+      4,
+      1
+    ],
+    "cost": 6,
+    "requires": [],
+    "source": "notes:250",
+    "when": {
+      "fact": "unlocked",
+      "eq": true
+    }
+  },
+  "revision": "5e48e08cd3059a363a2f6c553c021ace8dfcdd0064c6d96babef836750af6766"
+}

@@ -1,0 +1,46 @@
+# Ask DM on Android and Bazzite
+
+For **Adventures → Campaign**, use the [offline campaign launcher](session40.md). Only one host may use the shared DM folder at a time.
+
+ANDND 0.34 and 0.35 use the version 2 link introduced in 0.21. **Send** works offline. The optional **Desktop DM** button helps match an unfamiliar action phrase to one of the current character’s visible choices. It works in the built-in adventures, including the tactical panel. The game handles questions, witnessed dialogue, private promises, exact commands, legality, dice, costs and saves locally. The model may decline. Local narration, speaker memory and the game writer remain independent of this optional classifier.
+
+## Set up the link
+
+1. On the phone, select the paired computer in KDE Connect. Under plugin settings, open [Filesystem expose](https://discuss.kde.org/t/kdeconnect-on-fedora-cant-send-file-to-other-devices/23043), choose **Add storage location** and grant access to **Documents/ANDND**. Keep the share name **ANDND**. Ordinary file sharing for an APK is a different setting. The [0.34 phone check](../evidence/production/08/pair34.md) verified two-way access with the desktop host and phone both using **Documents/ANDND/DM-Check**.
+2. In a desktop terminal, enter the project directory. The [launcher](dm-kde.py) uses the same pinned KDE Connect peer as the updater and creates a dedicated **DM** subfolder. Keep this folder separate from downloads, installer files, backups and saved games. No port needs to be opened.
+3. For a connection-only check, start the desktop host in its default offline mode. This opens the paired folder and waits in the foreground. No model, key lookup or external service is needed.
+
+```bash
+cd "$HOME/Documents/ANDND"
+python3 -B campaign/dm-kde.py
+```
+
+4. In a built-in Android adventure, open **Ask DM → Desktop DM**. Enter the temporary pairing code shown in the terminal. Choose the same dedicated subfolder as the desktop host in the Android folder picker. The launcher defaults to **Documents/ANDND/DM**. If the host uses **DM-Check**, select **Documents/ANDND/DM-Check**. The folder must be empty or contain only the two DM files. Pairing lasts until disconnect, app reload or desktop restart. After a restart use the new code.
+5. For a blank draft, the phone checks the link without sending any play identifiers. The offline result confirms a round trip. For actual paid use, start a new session with both `--live --model MODEL` flags and replace MODEL with a compatible name. Review the model, mode, remaining attempts, token reservations, words and visible choices for a single unfamiliar action phrase. Remove personal information. **Ask OpenAI once** authorizes one attempt. **Review action** opens the normal local confirmation. Use Back to keep editing. Cancel stops waiting and requests cancellation. A dispatched request may already count.
+6. Choose **Disconnect desktop** to clear the link. The offline controls return. Opening **Desktop DM** again should ask for a pairing code. You can back out and keep playing with **Send**. Ctrl+C stops the foreground host. A wrong code, missing share, stale answer, interruption or exhausted budget leaves offline controls available. Requests are never resent automatically.
+
+Earlier version 1 phones receive an offline response from this host. A version 2 phone cannot obtain approval from a version 1 host. Update both endpoints together. A dedicated folder already shared by another two-way mechanism can instead be selected with `node campaign/dm-desktop.cjs --folder PATH` and the same optional flags. The desktop needs Linux, Node 22, Secret Service, `secret-tool` and `flock`. The phone has no Internet permission. The APK includes no provider credentials. Never enter the provider key in the phone, command line or chat.
+
+## What crosses each boundary
+
+- [The game](../game/dm-link.js) constructs an eligible request from the current writer, actor, scene and revision. Dialogue and memory queries use local speaker and journal rules. Imported areas, pending decisions, compound commands, questions and recognized actions stay offline. The text filter is conservative but cannot recognize every possible personal detail. Only deliberately approved action phrases belong here.
+- [The phone](../game/dm-link-ui.js) and [desktop](dm-desktop.cjs) exchange authenticated AES-GCM ciphertext with distinct directions, fresh nonces and a temporary random 128-bit pairing secret. The user-selected folder carries only `ANDND-ask.txt` and `ANDND-reply.txt`. When reviewing an eligible phrase, the phone sends the version, fresh request ID, fingerprint, opaque play and operation hashes, and story or tactical mode first. The desktop returns a read-only allowance. No phrase or labels leave the phone before approval. A fresh desktop challenge, the matching request and one-time consent are needed to dispatch. The challenge expires after 30 seconds. The phone stops waiting after 45 seconds. A local folder read cannot itself trigger generation. The foreground desktop monitors the dedicated folder and opens no network listener.
+- The [desktop adapter](dm-host.cjs) reads the paired Secret Service entry only after reserving an authorized attempt. It uses the existing attributes `application ANDND` and `purpose dm-api`. The paid path has no environment fallback. The historical dependency-injected adapter is for offline fixtures.
+- The [transport](dm-openai.cjs) sends a short classifier instruction, random token, player-approved phrase and up to 12 numbered visible labels. No saved state, place description, memory, hidden IDs, receipts, personal conversation history or campaign source is included. The only accepted output echoes the token and supplies a listed index or declines. The request uses the fixed [Responses endpoint](https://developers.openai.com/api/reference/resources/responses/methods/create), [strict structured output](https://developers.openai.com/api/docs/guides/structured-outputs), no tools, no streaming and `store: false`. Choose a model compatible with this restricted schema and reasoning configuration. Compatibility and account access are unmeasured. No model enumeration, authentication probe or SDK retry is performed.
+- [The writer](../game/area-store.js) remains authoritative. The phone regenerates choices on receipt and on review. Story previews record the exact phrase, action and local cost. Tactical previews bind the selected action and text to the board. A stale or unauthorized selection fails. Confirmation rechecks the pending action before any roll or cost. Old saves retain their original input and replay rules. A draft survives interruption. An unreviewed suggestion expires on reload.
+
+## Usage limits
+
+The [local ledger](dm-usage.cjs) precharges up to three attempts per play and 12 total in the dedicated desktop ledger. Those are initial protective limits. They persist through reconnects and restarts. One request at a time can hold the process-owned lock. The local, owner-only ledger under `private/dm-usage` contains hashed identifiers, charged amounts, redacted status and known token counts. It contains no prompt, reply, provider key or pairing code. Preserve it during upgrades. Do not remove it to retry an ambiguous attempt.
+
+Each attempt reserves 8,192 input tokens and 96 output tokens. The request body is capped at 8 KiB, the structured response at 32 KiB and the transport at ten seconds. Returned usage is checked. The input reservation is a conservative local allowance. It cannot cap the provider’s invoice. The provider enforces the output limit. Unknown, failed and cancelled attempts retain the full reservation. Repeated operations at the same decision are refused across restarts. A stale allowance requires a fresh review. Measured usage above the reservation stops later attempts across the ledger. The read-only desktop `audit()` reports charged totals, known usage, missing counts and terminal states separately. A cancelled attempt may still have a measured cost. This is local accounting only.
+
+## When a request fails
+
+Choose **Return to Ask DM** to keep playing locally. The desktop terminal can now show a fixed failure category for the approved request, such as a network timeout, an HTTP rejection or invalid response data. Report just that line. The terminal also contains a private pairing code, so avoid sharing the whole window. The phone and the usage ledger receive no provider error text. If usage is unknown, retain the reservation and do not repeat the request to find out what happened.
+
+After a desktop restart choose **Disconnect desktop**, then open **Desktop DM** with an empty draft, paste the new pairing code and choose the same folder. A successful blank check verifies the phone link only. It spends no API attempt.
+
+## Development boundary
+
+[Transport evidence](../evidence/production/08/report.md) and [cost controls](../evidence/production/13/report.md) cover offline fixtures. Follow [AGENTS.md](../AGENTS.md) before doing any further testing. Do not use paid comparisons, routine live checks or model discovery to complete an older plan. Keep the real campaign paused and its source outside the link. The [Stage 6 record](../design/interactive-dm-brain-tree.md) tracks pending live acceptance separately.

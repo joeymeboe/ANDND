@@ -1,0 +1,64 @@
+/* No control in this layer owns a command beyond its current view. */
+.cs-stage{
+ position:absolute;inset:0;isolation:isolate;overflow:hidden;touch-action:none;
+ user-select:none;background:#091927;
+}
+.cs-stage canvas{display:block;width:100%;height:100%;pointer-events:none}
+.cs-stage:not(.cs-grouped)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(#061521c9,transparent 12%,transparent 85%,#061521c9),
+  radial-gradient(ellipse 75% 62% at 48% 46%,#fabb5910,transparent 50%,#03101a6e 100%);
+}
+.cs-stage button:is(.cs-unit,.cs-move){
+ position:absolute;display:grid;place-items:center;min-width:0;min-height:0;padding:0;margin:0;
+ border:none;border-radius:0;box-shadow:none;background:none;outline:none;cursor:pointer;
+ touch-action:none;-webkit-tap-highlight-color:transparent;overflow:visible;
+}
+.cs-stage .cs-move{z-index:1}
+.cs-stage button.cs-move:is(:active,:focus-visible){background-color:#a0f6da73}
+.cs-move::before{
+ content:"";display:block;width:9px;height:9px;transform:rotate(45deg);
+ background:#132e32ad;border:2px solid #aff9df;border-radius:2px;
+ box-shadow:0 0 7px #2a4035;
+}
+.cs-stage .cs-unit::before,.cs-stage .cs-unit::after{
+ content:"";display:none;position:absolute;pointer-events:none;
+ filter:drop-shadow(0 1px 2px #271608);
+}
+.cs-stage .cs-unit[aria-current]::before{
+ display:block;left:50%;top:-3px;transform:translate(-50%,-100%);
+ width:21px;height:15px;background:linear-gradient(#fff4c7,#ffa944);
+ clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.cs-stage .cs-unit:is([aria-pressed=true],:focus-visible)::after{
+ --line:linear-gradient(#ffd788 0 0);
+ display:block;inset:-4px;border-radius:5px;
+ background:var(--line) top left,var(--line) top right,var(--line) bottom left,var(--line) bottom right,
+  var(--line) top left,var(--line) top right,var(--line) bottom left,var(--line) bottom right;
+ background-size:13px 3px,13px 3px,13px 3px,13px 3px,3px 13px,3px 13px,3px 13px,3px 13px;
+ background-repeat:no-repeat;
+}
+.cs-grouped{
+ container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:7cqh;background:radial-gradient(ellipse at 50% 24%,#612e33a8,transparent 53%),
+  radial-gradient(ellipse at 50% 80%,#1f5a5c94,transparent 60%),#081725;
+}
+.cs-grouped .cs-side{display:flex;justify-content:center;gap:10cqw}
+.cs-grouped .cs-divider{
+ width:76%;height:1px;background:linear-gradient(90deg,transparent,#e4b56f 45%,transparent 45% 55%,#e4b56f 55%,transparent);
+}
+.cs-grouped .cs-divider::after{
+ content:"";display:block;margin:auto;width:9px;height:9px;
+ transform:translateY(-50%) rotate(45deg);background:#f7cd83;
+ box-shadow:0 0 0 3px #112231,0 0 0 4px #cb9b52;
+}
+.cs-grouped button.cs-unit{position:relative;width:min(32cqh,33cqw);aspect-ratio:1}
+.cs-stage button.cs-unit span{
+ display:grid;place-items:center;position:absolute;inset:0;color:#fff3d6;
+ border-radius:50%;overflow:hidden;font:600 1.6em var(--face,serif);
+ background:radial-gradient(ellipse at 50% 40%,#657c80,#122431 80%);border:2px solid #85ecd3;
+ box-shadow:0 0 0 3px #0d1824,0 5px 18px #0008;
+}
+.cs-stage button.cs-foe span{background:radial-gradient(#983d42,#201423);border-color:#ef9384}
+.cs-stage button.cs-unit[aria-current] span{border-color:#ffd178}
+.cs-stage button.cs-unit :is(svg,img){display:block;width:100%;height:100%;object-fit:cover}

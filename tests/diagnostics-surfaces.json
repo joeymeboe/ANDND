@@ -1,0 +1,265 @@
+{
+ "registry": {
+  "area": {},
+  "spell-data": {
+   "routes": ["absorb-elements","green-flame-blade","hellish-rebuke","jims-magic-missile","silvery-barbs"]
+  },
+  "dm-rules": {},
+  "player-content": {},
+  "characters": {
+   "routes": ["hero","string","unarmed"]
+  },
+  "creator-origins": {
+   "routes": ["bg-"]
+  },
+  "tarocchi-deck44": {},
+  "pugilist44": {
+   "routes": ["grapple","haymaker","moxie","one-two-both","one-two-first","one-two-second","persona","pug-","pug-haymaker","pug-hound-attack","pug-hound-help","pug-one-two-both","pug-salute","push","string","topple","unarmed"]
+  },
+  "mastermind44": {
+   "routes": ["master-help","master-help-action","uncanny-dodge"]
+  },
+  "expanded-classes44": {},
+  "advancement44": {
+   "routes": ["one"]
+  },
+  "creator-classes": {
+   "routes": ["ceremony","class-","style-"]
+  },
+  "creator-gear": {
+   "routes": ["ally","hero","improvised","lead-based-ink","silver-25","unarmed","whip"]
+  },
+  "carry-weight": {},
+  "racial-feat10": {},
+  "mystic-orders10": {},
+  "mystic10": {
+   "routes": ["focus","gear-","mantle-of-joy","note-","psionic-restoration","unarmed"]
+  },
+  "creator-rules": {},
+  "creator-martial43": {
+   "routes": ["cook"]
+  },
+  "creator-caster43": {},
+  "creator-spells43": {},
+  "creator-growth43": {
+   "routes": ["one"]
+  },
+  "growth-ui": {
+   "surfaces": ["sessionGrowth","sessionGrowthReview"],
+   "routes": ["chromatic-orb","growth-cancel","growth-confirm","growth-edit","growth-review","growth-spell-book","growth-spell-prepared","growth-spell-replace","growth-spell-rituals","growth-subclass","hero","identify","mastermind","none"],
+   "controls": ["session-growth-"],
+   "callbacks": ["change","change","click","click","click","click","click"]
+  },
+  "house-choices43": {
+   "routes": ["absorb-elements","ceremony","chaos-bolt","chromatic-orb","compelled-duel","comprehend-languages","dancing-lights","disguise-self","entangle","frost-fingers","grease","growth-spell-prepared","growth-spell-rituals","growth-subclass","identify","illusory-script","jims-magic-missile","minor-illusion","mirror-image","none","origin-cantrip","protection-from-evil-and-good","silent-image","silvery-barbs","tashas-caustic-brew","thunderclap","uncanny-dodge","zephyr-strike"]
+  },
+  "party-ledger": {
+   "routes": ["ally","bell","hero"]
+  },
+  "dm-link": {
+   "routes": ["new"]
+  },
+  "perf-delivery": {
+   "events": ["visibilitychange"]
+  },
+  "walk-debug": {
+   "events": ["error","unhandledrejection","visibilitychange"],
+   "hooks": ["current","reset","start"]
+  },
+  "app-trace": {
+   "routes": ["area","session-action-","session-dm-","session-resume-"],
+   "events": ["change","click","error","pagehide","pageshow","pointercancel","pointerup","resize","unhandledrejection","visibilitychange","webglcontextlost","webglcontextrestored"]
+  },
+  "house-reports": {
+   "routes": ["dm-cancel"]
+  },
+  "house-offline": {
+   "routes": ["new","play","receive","request","resume","walk"],
+   "events": ["abort"],
+   "callbacks": ["error","message"],
+   "hooks": ["begin","end"]
+  },
+  "legacy-recovery": {
+   "routes": ["string"]
+  },
+  "party73-sync": {},
+  "zero-link44": {
+   "routes": ["dm-review","hello","performance","resume"],
+   "events": ["abort","offline","online","pagehide","visibilitychange"],
+   "hooks": ["begin","end"]
+  },
+  "content-packs/compat": {},
+  "content-packs/install": {
+   "routes": ["content-status"]
+  },
+  "content-packs/panel": {
+   "routes": ["check","rollback"],
+   "controls": ["Cancel download","Check connection","Use previous set"],
+   "callbacks": ["click"],
+   "hooks": ["begin","end","mark"]
+  },
+  "hero-appearance": {
+   "surfaces": ["sessionAppearance"],
+   "callbacks": ["click"]
+  },
+  "local-portraits": {
+   "surfaces": ["sessionPortrait"],
+   "routes": ["string"],
+   "events": ["pagehide"],
+   "callbacks": ["click","click","click","click","click","error"]
+  },
+  "roll-prompt": {
+   "controls": ["Cancel","Roll","Shake to roll"],
+   "events": ["blur","focus","pagehide","pageshow","visibilitychange"],
+   "callbacks": ["click"],
+   "hooks": ["mark"]
+  },
+  "roll-dice": {
+   "controls": ["Next","Previous","Skip"],
+   "events": ["contextlost","visibilitychange"],
+   "callbacks": ["click","click","click","click","click","click"]
+  },
+  "room-hero": {},
+  "room-mesh": {
+   "callbacks": ["error","error","message","message","message"]
+  },
+  "room-memory": {
+   "callbacks": ["error","error"]
+  },
+  "room-distance": {},
+  "room-orbit": {
+   "routes": ["string"],
+   "hooks": ["current"]
+  },
+  "room-travel": {},
+  "route-tree": {},
+  "waypoint-tree": {},
+  "dm-link-ui": {
+   "routes": ["resume"],
+   "controls": ["Back to campaign","Cancel","Choose shared folder","Try again"],
+   "events": ["pagehide","visibilitychange"],
+   "callbacks": ["click","click","input"]
+  },
+  "world72-geometry": {},
+  "minimap": {
+   "events": ["abort","cancel","click","lostpointercapture","pagehide","pointercancel","pointerdown","pointermove","pointerup","resize","touchstart","visibilitychange"],
+   "callbacks": ["click","click","click","click","click","click","click","click","click"],
+   "hooks": ["defer","mark","settle"]
+  },
+  "magic-materials": {},
+  "magic-directed": {},
+  "magic-area": {},
+  "magic-burst": {},
+  "magic-draw": {
+   "routes": ["string"]
+  },
+  "magic-map-wire": {
+   "routes": ["string"]
+  },
+  "magic-map-render": {},
+  "magic-player": {
+   "events": ["change","pagehide","visibilitychange"]
+  },
+  "party73-effects": {
+   "events": ["change","visibilitychange"]
+  },
+  "optional-rules": {
+   "routes": ["string"]
+  },
+  "optional-rules-ui": {
+   "surfaces": ["sessionRules"],
+   "routes": ["apply","fastRun","reset","rules-","value-"],
+   "controls": ["apply","reset","value-"],
+   "callbacks": ["change"]
+  },
+  "build-imports": {},
+  "build-import-source": {
+   "routes": ["bg-plan","class-skills","note-","string"]
+  },
+  "creator-ui": {
+   "surfaces": ["sessionAbilities","sessionBuildFile","sessionHero","sessionNew","sessionReplace","sessionReview"],
+   "routes": ["abilities","check-","check-build","class-","class-book","class-cantrips","class-casting","class-expertise","class-known","class-nature-cantrip","class-prepared","done","draft","edit-ally","edit-hero","expertise","fix","fix-","gear","gear-","gear-die-","gear-mode","gear-tool","house","jump-","jump-abilities","mine","model-ally","model-hero","mystic-","mystic-bonus","mystic-order","optional-rules","origin-cantrip","pick-class-skills-","prepared","preview","pug-clinch","pug-jab","replace-draft","replacement-","resume-draft","revise-","ritual-","roll","roll-funds","save-draft","switch-ally","switch-hero","sword-burst","tab-"],
+   "controls": ["accept-build-","apply-build","areaBack","cancel-save","check-","check-build","close-build","done","draft","edit-","fix-","model-","optional-rules","pair","pick-build","preview","replace-draft","resume-draft","revise-","roll","roll-funds","save-draft","start"],
+   "callbacks": ["change","change","click","click","click","click","click","click","click","input","input","input","input"],
+   "hooks": ["begin","end"]
+  },
+  "speech-player": {
+   "events": ["blur","pagehide","sceneaudiochange","visibilitychange"]
+  },
+  "scene-score": {},
+  "scene-sound": {
+   "events": ["blur","click","focus","input","pagehide","pageshow","visibilitychange"],
+   "hooks": ["mark"]
+  },
+  "object-hud": {
+   "routes": ["eye","view"],
+   "controls": ["all","ask","bag","book","camera","close","eye","menu","party","powers","rest","stop","view"]
+  },
+  "object-session": {
+   "routes": ["object","powers"],
+   "controls": ["Character sheet","Check inventory for a light","Full journal","Optional rules","Report issue","Save and leave"],
+   "events": ["click","resize","visibilitychange"],
+   "callbacks": ["click"],
+   "hooks": ["mark","report","shown"]
+  },
+  "combat-tracker": {
+   "routes": ["guardian"],
+   "callbacks": ["click","click"]
+  },
+  "combat-markers": {
+   "routes": ["guardian"]
+  },
+  "combat-overlay": {},
+  "game-log": {
+   "events": ["click"],
+   "callbacks": ["click","click","error"],
+   "hooks": ["report","shown"]
+  },
+  "combat-hud": {
+   "events": ["click"],
+   "callbacks": ["click","click","click","click","click","click","click"],
+   "hooks": ["mark","shown"]
+  },
+  "session-ui": {
+   "surfaces": ["sessionArea","sessionCompanionSheet","sessionCompare","sessionContent","sessionCopies","sessionDM","sessionEarlier","sessionHome","sessionPlay","sessionRetry","sessionRoller","sessionSavedData","sessionWait","sessionJournal"],
+   "routes": ["Edit","action-","aim-","appearance","area-cancel","area-undo","area-use","choose","companion-sheet","compare","content","dm-","dm-cancel","dm-review","dm-status","earlier","game-log","home","inventory","journal","journal-compare","journal-other","link","new","open","optional-rules","pair","place-","quick-","quote-next","quote-prev","quote-use","recover","refresh-actions","relink","report","resume","resume-","retry","roller-cancel","roller-current","rules","select-save","session-action-","start","string","unlink"],
+   "controls": ["action","action-","appearance","area-cancel","area-row-","area-undo","area-use","backup-current-","backup-previous-","cancel","check","check-source-","choose","compare","content","copy-desktop","copy-phone","decline","dismiss","dm-","earlier","edit","follow","game-log","home","inspect-save-","journal","journal-compare","journal-other","leave","link","new","open","open-source-","optional-rules","place-","quick-","quote-next","quote-prev","quote-use","recover","relink","reload","report","resume-","retry","roller-cancel","roller-current","roller-other","select-save","send","session-","session-aim-","session-area-point-","session-quote-","unlink"],
+   "events": ["abort","house-bookmarks","visibilitychange"],
+   "callbacks": ["click","click","input","input"],
+   "hooks": ["applied","begin","end","mark","report"]
+  },
+  "campaign-app": {
+   "surfaces": ["lastResume","reportUploads","settings"],
+   "routes": ["Escape","areaBack","areaDebug","areaDistance","areaReportIssue","areaReportUploads","areaResumeReport","areaSettings","areaUpdate","areaUploadNow","large","session-","toggle-"],
+   "controls": ["areaBack","areaDebug","areaDistance","areaReportIssue","areaReportUploads","areaResumeReport","areaSettings","areaUpdate","areaUploadNow","toggle-"],
+   "events": ["click","keydown"],
+   "hooks": ["back","control","screen"]
+  },
+  "../campaign/offline/worker": {
+   "routes": ["append","chart","choose","extend","frame","land","load","new","offset","play","reach","receive","redirect","request","resolve","resume","retrySave","status","string","walk"],
+   "callbacks": ["error","error","error","error","message","message","message","message","message","message"]
+  }
+ },
+ "native": {
+  "manifest": [".MainActivity",".Replaced",".UpdateFile","android.intent.action.MAIN","android.intent.action.MY_PACKAGE_REPLACED"],
+  "AndndPerf.java": ["enabled","sample"],
+  "AreaDisk.java": ["exportPlay","pick","read","take","write"],
+  "AreaDocuments.java": [],
+  "BellDisk.java": ["read","write"],
+  "DMFolder.java": ["choose","forget","read","ready","write"],
+  "Inbox.java": [],
+  "InstallerPolicy.java": [],
+  "MainActivity.java": ["onActivityResult","onBackPressed","onCreate","onDestroy","onPageFinished","onPageStarted","onPause","onResume","onWindowFocusChanged","shouldOverrideUrlLoading"],
+  "PortraitPicker.java": ["accept","begin","cancel","discard","erase","pick","preview","read","remove","save"],
+  "PortraitRaster.java": [],
+  "PortraitStore.java": [],
+  "Replaced.java": ["onReceive"],
+  "SceneFocus.java": ["release","request"],
+  "ShakeRoll.java": ["arm","available","consume","disarm","onAccuracyChanged","onSensorChanged"],
+  "UpdateFile.java": ["onCreate"],
+  "UpdatePanel.java": ["Check now","Disconnect folder","Select one APK","Show banner","Update"],
+  "UpdateStore.java": [],
+  "UpdateStream.java": [],
+  "ZeroLink.java": ["cancel","ready","send"]
+ }
+}

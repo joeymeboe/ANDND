@@ -1,0 +1,44 @@
+/* Keep the board, reachable targets and turn controls in view while previewing. */
+#modal.spell-grid{backdrop-filter:none;background:#06151c66}
+.wizard .plan{background:#102e30;color:#fffaf0;border-color:#63807d}
+.wizard .plan h2{font:600 20px/1.15 Georgia,'Liberation Serif',serif;display:block;letter-spacing:0}
+.wizard .plan #turn{color:#f3eee2;background:#17393b;border-color:#8da19d;box-shadow:none}
+.wizard .plan #turn.ready{color:#fff3d6;border-color:#f4c982}
+.wizard .plan .line:first-child{margin-bottom:4px;gap:5px}
+.wizard #resources{display:flex;justify-content:space-between;gap:4px;font-size:13px;color:#d2e5df}
+.wizard #resources b{font-weight:600;color:#9cf0dd}
+.wizard #resources .used{text-decoration:line-through;color:#b4c3bd}
+.wizard .plan #guide{font-size:14px;color:#fffcf3;min-height:2.7em;line-height:1.35;margin:8px 0 10px}
+.wizard .plan #guide.risky{color:#ffc492;font-weight:600}
+.wizard #wolfControls,.wizard #waiting{min-height:50px}
+.wizard #waiting{display:grid;place-content:center;color:var(--mint);font-weight:600}
+.wolf-buttons{display:grid;grid-template-columns:1.15fr 1.15fr .8fr;gap:8px}
+.wolf-buttons button{min-width:0;min-height:50px;padding:4px 6px;gap:6px;background:#1c3e40;color:#fffaf1;box-shadow:none;font:650 14px/1.2 system-ui,sans-serif;border-color:#73938c}
+.wolf-buttons button svg{width:18px;height:18px;color:inherit}
+.wolf-buttons button.gilt{background:#f6d396;color:#182b2b;border-color:#f6d396}
+.wizard #routing{grid-template-columns:1.25fr .9fr 1fr}
+.wizard #aiming,.wizard #reacting{grid-template-columns:1fr 1.9fr}
+.wizard .order>div{background:#102e30}
+.wizard #enemy{font-size:12px}
+.window.rolls ol,.window.result ol{padding-left:1.2em;list-style:disc}
+.window.rolls li,.window.result li{margin-bottom:6px}
+.window.result details{margin-top:16px}
+@media (max-width:370px){.wolf-buttons button svg{display:none}.wolf-buttons{gap:5px}}
+@media (orientation:landscape){
+ .wizard .plan{width:clamp(186px,31vw,259px);padding:10px 12px;right:8px;max-height:99%;overflow:auto}
+ .wizard .plan h2{font-size:17px}
+ .wizard .plan #turn{font-size:13px;padding:0 7px}
+ .wizard .plan #turn svg{display:none}
+ .wizard .plan #resources{font-size:12px}
+ .wizard .plan #guide{font-size:13px;min-height:3.95em;margin:4px 0 6px}
+ .wizard .wolf-buttons,.wizard #routing,.wizard #aiming,.wizard #reacting{grid-template-columns:1fr;gap:5px}
+ .wizard #wolfControls,.wizard #waiting{min-height:148px}
+ .wolf-buttons button{min-height:46px}
+ .wizard #aiming button,.wizard #reacting button{min-height:54px}
+}
+@media (max-height:350px) and (orientation:landscape){
+ .wizard .plan{padding:5px 9px}
+ .wizard .budget{margin-block:4px}
+ .wizard .plan #guide{font-size:12px}
+ .wizard .plan h2{font-size:15px}
+}

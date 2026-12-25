@@ -1,0 +1,12 @@
+'use strict';
+const {fixture,paid}=require('./arcane-lock.cjs');
+const {assert,add}=require('../../dm-spell-ceremony.cjs');
+const {advance}=require('../../../campaign/spell-engine/links.cjs');
+const h=require('../../../campaign/spell-levels/2/continual-flame.cjs');
+const f=fixture(h);
+add(f,'ruby-dust',5000);
+const out=advance(paid(f,n=>n.units.door.instance='second-door'),86400);
+assert(!out.casters.hero.components.items.some(i=>i.type==='ruby-dust'&&i.quantity));
+assert(!out.units.door.burning);assert.equal(h.light(out,'door',false).bright,20);
+assert.equal(h.light(out,'door',true),null);
+console.log('Continual Flame · consumed dust, light without ignition, covering blocks light.');

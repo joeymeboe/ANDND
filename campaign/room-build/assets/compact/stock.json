@@ -1,0 +1,471 @@
+{
+  "version": 1,
+  "base": "d89e2b9ca9862c3d78a662b12116227d4513709e179e522bf195e542fdd9c7c4",
+  "catalog": "d35fd76654747195d1e5b70812cee1c3892bc3ab8c2d20dcb85495cd59338be6",
+  "library": "33a0bcc878232f452ae760d3d465dff9dd52e0b23d96fcb01c2265c2479148ed",
+  "added": [
+    {
+      "anchors": {
+        "back": [
+          0,
+          -0.36,
+          3.47
+        ],
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2.75,
+          0.36,
+          6.94
+        ],
+        "min": [
+          -2.75,
+          -0.36,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "attachment",
+      "detail": {
+        "far": {
+          "sha256": "955b6919914c2b9dab9991c9c5f8ce75268e6f715d40b495b0d3eee43780366f",
+          "triangles": 64
+        },
+        "near": {
+          "sha256": "f64ea615c5ca4c3b7bc4683d7f81c58f4f0919c9f7494846667b64e793b46457",
+          "triangles": 104
+        }
+      },
+      "footprint": [
+        6,
+        1
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 7,
+      "id": "armorial-windmill",
+      "interactionFaces": [],
+      "kind": "shield",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "752c70deafcffa4d758ec4f01d000813654e991a3362716c2e7134206dc1b96e",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        5.5,
+        0.72,
+        6.94
+      ],
+      "source": {
+        "design": "compact-furnishings-1",
+        "type": "original"
+      },
+      "support": "wall",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          3,
+          1.5,
+          12
+        ],
+        "min": [
+          -3,
+          -1.5,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "c84236dcb1ad9b3561064e42bd99bda045253acba0bf309a33960eb7d8ed2a0d",
+          "triangles": 360
+        },
+        "near": {
+          "sha256": "12e97592343881aa63bc44653f7101f8383518663a128792936b63f3dde940c9",
+          "triangles": 624
+        }
+      },
+      "footprint": [
+        6,
+        3
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 12,
+      "id": "blanket-shelf",
+      "interactionFaces": [
+        "front"
+      ],
+      "kind": "shelf",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "f2f7ec274964736c25e06f84a742a4e682f9648b277fb72774f4636d4898eccf",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        6,
+        3,
+        12
+      ],
+      "source": {
+        "design": "compact-furnishings-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2,
+          2,
+          13.2
+        ],
+        "min": [
+          -2,
+          -2,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "97b296e52d2db3aeb11461ce1ceed2d70676d2324b472a59c115664d92dc1c91",
+          "triangles": 260
+        },
+        "near": {
+          "sha256": "570b654e6131aea9084aac6bc5a30185be9709290deedaa5b13ee41b0d8cdee3",
+          "triangles": 364
+        }
+      },
+      "footprint": [
+        4,
+        4
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 14,
+      "id": "flat-stove",
+      "interactionFaces": [],
+      "kind": "stove",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "adbb6e1a142ff5e19a44aa74fdb9745f1cce201a2a9b16b292101df599f22663",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        4,
+        4,
+        13.2
+      ],
+      "source": {
+        "design": "compact-furnishings-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          2,
+          6,
+          4.7
+        ],
+        "min": [
+          -2,
+          -6,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "af7527a5076560cc831376e4fb7cedf468f85cafaee34f88ecca5b46c7ac2eb9",
+          "triangles": 236
+        },
+        "near": {
+          "sha256": "95af2ac44e718384d6d933449c57fdd1a5cd46b4879aa74c6cc7e018bad3bbe4",
+          "triangles": 420
+        }
+      },
+      "footprint": [
+        4,
+        12
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 5,
+      "id": "narrow-cot",
+      "interactionFaces": [],
+      "kind": "bed",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "e49d88ca02247e2f2b53f522e6a8a87a3fb8044672f2f76436a024aa0fb1bb15",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        4,
+        12,
+        4.7
+      ],
+      "source": {
+        "design": "compact-furnishings-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "bounds": {
+        "max": [
+          4,
+          2,
+          16.465387
+        ],
+        "min": [
+          -4,
+          -2,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "a25c2f60ec5f1a970c0e7bf5b72033c8ae7ea59fc88a517bd784c955558b3691",
+          "triangles": 316
+        },
+        "near": {
+          "sha256": "6039bb7d62279814c31cdd13c9c5ae0fb1478556f69a792756f74f87db0c336f",
+          "triangles": 468
+        }
+      },
+      "footprint": [
+        8,
+        4
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 17,
+      "id": "slim-wardrobe",
+      "interactionFaces": [],
+      "kind": "wardrobe",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "3c20cc52855bed011d9860bc7df9db59d1d5339bc8ee93264b050bcf491f5b7f",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        8,
+        4,
+        16.465387
+      ],
+      "source": {
+        "design": "compact-furnishings-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [],
+      "units": "half-foot"
+    },
+    {
+      "anchors": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0,
+          5
+        ]
+      },
+      "bounds": {
+        "max": [
+          2,
+          2,
+          5
+        ],
+        "min": [
+          -2,
+          -2,
+          0
+        ]
+      },
+      "builtInArt": false,
+      "collisionHint": "solid",
+      "detail": {
+        "far": {
+          "sha256": "567e30366bd176234c13cb0cbb987a1fff598b0eee1cc79c99cce95b601764ba",
+          "triangles": 132
+        },
+        "near": {
+          "sha256": "4ea47d2b1e6d27300b812b4b4e6873d75acfec05ac6050a0cd3fdcdfd44a9d6a",
+          "triangles": 212
+        }
+      },
+      "footprint": [
+        4,
+        4
+      ],
+      "front": [
+        0,
+        1
+      ],
+      "height": 5,
+      "id": "small-stand",
+      "interactionFaces": [],
+      "kind": "nightstand",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "revision": "8e24ba970e94f940b28b3dde12f4f472eab239066428d2d1536d233a789adbad",
+      "rotations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "size": [
+        4,
+        4,
+        5
+      ],
+      "source": {
+        "design": "compact-furnishings-1",
+        "type": "original"
+      },
+      "support": "floor",
+      "surfaces": [
+        {
+          "center": [
+            0,
+            0,
+            5
+          ],
+          "id": "top",
+          "size": [
+            3,
+            3
+          ]
+        }
+      ],
+      "units": "half-foot"
+    }
+  ]
+}

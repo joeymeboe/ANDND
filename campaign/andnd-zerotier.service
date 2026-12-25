@@ -1,0 +1,16 @@
+[Unit]
+Description=ANDND private ZeroTier campaign host
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Documents/ANDND
+# Pin the released readers. Editing the next class catalog must not change live games.
+ExecStart=%h/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node private/zerotier44/release170a/campaign/session-zero44.cjs
+UMask=0077
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=yes
+LimitCORE=0
+
+[Install]
+WantedBy=default.target
