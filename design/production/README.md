@@ -6,7 +6,7 @@
 
 **[ANDND agent Stop hook](stop-hook.md)** · 13/13 verified. Main and child routes enabled. [Operator guide](../../tools/stop_hook/README.md#installation-and-pilot). [Results and limits](../../evidence/production/stop-hook/r1/receipt.md).
 
-**[GitHub maintenance and instruction preservation](github-maintenance.md)** · Planning only. The 5×2 Brain Tree covers all 25 tasks and six integrations. Existing instructions and delivery authority remain in force.
+**[GitHub maintenance and instruction preservation](github-maintenance.md#execution-results)** · Active on Bazzite. [Hand off an accepted change or recover a transfer](../../tools/repository/README.md). [Windows contributions](../../WINDOWS.md#contribute-a-change-from-windows). Android delivery stays separate.
 
 **3D characters in Android 0.171** · [Builder](character-studio.md) · [Models, outfits and items](character-assets.md) · [Add a model](../../tools/character-assets/README.md) · [Checks and limits](../../evidence/production/character-studio/receipt.md)
 

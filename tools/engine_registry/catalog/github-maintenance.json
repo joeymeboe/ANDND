@@ -1,0 +1,13 @@
+[
+  {
+    "id": "github-maintenance",
+    "name": "Reviewed GitHub transfers",
+    "group": "development",
+    "capability": "Isolate accepted source changes, check outgoing history and recover private Git transfers by receipt.",
+    "limit": "Bazzite retains the authoritative ledger. Local safeguards require cooperating writers. Git transfer does not approve Android publication.",
+    "sources": ["tools/repository/maintain.py", "tools/repository/*.py"],
+    "depends": ["handoff", "automation"],
+    "plans": ["design/production/github-maintenance.md"],
+    "coverage": "dedicated"
+  }
+]

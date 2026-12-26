@@ -61,3 +61,41 @@ Edit the original `android/src`, `android/res`, `game/` and `campaign/` files in
 Only the debug variant is enabled. It uses the local Android debug key, package `io.joey.briarwick.debug` and provider `io.joey.briarwick.debug.updates`. The launcher uses the shared MainActivity. Studio substitutes an inert desktop target and update panel, omits the update receiver and requests neither Internet nor package installation permission. The game page carries the shared content version. The Android package version is independently labeled `studio`. Do not put signing files, credentials, player saves or private desktop configuration into this checkout.
 
 The wrapper uses Gradle 8.14.8. The distribution SHA-256 is pinned in `gradle/wrapper/gradle-wrapper.properties`. Verify the JAR with `Get-FileHash .\gradle\wrapper\gradle-wrapper.jar -Algorithm SHA256` against [Gradle’s published wrapper checksum](https://services.gradle.org/distributions/gradle-8.14.8-wrapper.jar.sha256).
+
+## Contribute a change from Windows
+
+Keep the [assignment and review](tools/repository/submissions.md) on Bazzite. Record the approved full `main` commit, owner and exact files before editing. Use one short-lived `windows/<task>` branch per change. Start the task name with an ASCII letter or digit. Subsequent characters can also include underscores and hyphens. Only Bazzite integrates into `main`. Keep the scanner in a separate trusted copy of the accepted source. Use Python 3.10 or later and GitHub CLI signed in as `joeymeboe` for an authorized online check.
+
+For example, from a clean checkout where `origin/main` matches the agreed base, set up a documentation change in PowerShell. Substitute your approved task and paths.
+
+```powershell
+$Base = git rev-parse refs/remotes/origin/main
+$Tool = 'C:\src\ANDND-trusted\tools\repository\windows.py'
+git switch -c windows/docs $Base
+# Edit WINDOWS.md, then inspect the staged change before committing.
+git add -- WINDOWS.md
+git diff --cached
+git commit -m "Clarify the Windows build"
+py -3 -I -B $Tool check --base $Base --path WINDOWS.md
+```
+
+Repeat `--path` for each assigned file, including both paths of a rename. The offline check scans the complete outgoing history, including withdrawn edits. A rejected change stays local. Preserve the draft and correct it in a fresh branch from approved main. Keep secrets, personal records and private assets out of every commit and patch.
+
+**Before the first upload**, obtain transfer authority for the reviewed tip. Run the same check with `--online` immediately before sending. It verifies the private `joeymeboe/ANDND` destination, account, current main and branch. Only `available` returns a sendable refspec. Send exactly that full commit ID to the new branch, for example `<checked-tip>:refs/heads/windows/docs`, using the [approved transport](tools/repository/README.md). Never push a moving branch name, other refs, tags or a forced update. If the reply is lost, reconcile the ref first. `already-present` means the tip is there. A mismatch requires review. A pull request is optional for discussion. It grants no merge or delivery authority.
+
+**Private alternative.** If the Windows checker is unavailable, keep GitHub untouched. Export only the assigned text changes. Git writes the bytes directly, avoiding PowerShell text conversion.
+
+```powershell
+$Patch = Join-Path $env:TEMP 'andnd-docs.patch'
+git diff --no-ext-diff --no-textconv --no-renames --full-index "--output=$Patch" $Base HEAD -- WINDOWS.md
+Get-FileHash $Patch -Algorithm SHA256
+```
+
+Inspect the patch privately. Return it through a trusted private channel with its digest and original base. On Bazzite, the owner compares both to the assignment, chooses an unused private review directory outside the source checkout and runs from the trusted project root with the agreed values.
+
+```sh
+python3 -I -B tools/repository/windows.py review --base "$BASE" --path WINDOWS.md --patch "$PATCH" --sha256 "$DIGEST" --output "$REVIEW_DIR"
+git -C "$REVIEW_DIR" diff --cached --no-ext-diff --no-textconv
+```
+
+Inspect the cached diff only after `awaiting-review`. The command checks the patch against the pinned base and stages it only in the separate review index. Reconcile changed inputs and obtain the normal review before integration. Preserve the source, patch and any refused review folder. A local rehearsal verified CRLF handling and case-insensitive Git settings on Linux. Native Windows confirmation remains open.
