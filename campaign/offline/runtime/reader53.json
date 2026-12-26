@@ -1,11 +1,15 @@
 {
+  "campaign/combat-feedback.cjs": {
+    "before": "027482287e6ec835c732ba4635e4af9183295c226ec3222af0dc60862cdb59d0",
+    "sha256": "e1309ef9fb306cffdcbd2a042a83b8d0c2185bea4142fc37d9af82c0d168c800"
+  },
   "campaign/combat-space.cjs": {
     "before": "ac21a19b84832183befadc6128fd34f98ff271e24ef84ab784a41378f7255a15",
     "sha256": "ca635360f75c01dc84d1463215482cb3967100545fd1fc2d58c4b3f5cbd0110b"
   },
   "campaign/connected-floors.cjs": {
     "before": "9d5f8d1d8b8703d3c1b62b4b8dc9c4456bbe6474b45e1db890b2876db2ee4a71",
-    "sha256": "01c4e9cf061b1fa3de9089b9b5ccf684fc27b22ac4bb388a528843b38b617ce4"
+    "sha256": "73cb36cea9d50f7e63d5cd746fb710cfdb627eafcc6f8d4d8c4c1b2373e1dc4a"
   },
   "campaign/consequences/core.cjs": {
     "before": null,
@@ -17,11 +21,11 @@
   },
   "campaign/dm-house-battle43.cjs": {
     "before": "414e7679ddb81de70fde3fdfcf7dbd343e8acf3a1d13e28babc562ce518bc50b",
-    "sha256": "c5f3fbc2979e6e6106e429e6a0ad9fe324c9718e443411668e0611e833d9dee2"
+    "sha256": "1f57d92b9af99ebc28697970ea565948d1fe97f30a332b3909bf9e140c3c62de"
   },
   "campaign/dm-house-board43.cjs": {
     "before": "d0776f9031fca8fab234d6947249cfbdc8756f30f5fdcc90e7cdf1116457e62a",
-    "sha256": "0214ef35c52a74dde9c0afe94668e0ee56ec2332b69455633086a787596fa44b"
+    "sha256": "6c6cf154314692ca1f267d250467d711c1555d768944e5a7e426a6d3bea5110f"
   },
   "campaign/dm-house-crossings43.cjs": {
     "before": "a46d863700c7cfcd75af53101123f0434fe8a7dad1e86580bca1aad8059d395d",
@@ -29,19 +33,27 @@
   },
   "campaign/dm-house-events43.cjs": {
     "before": "a18cf1c1ba6c37a2ce171bcbb36c5a601fc9f68176484acddf42985128e06363",
-    "sha256": "4f7f39b95307a1c371f60041a4adc6d150860d38ff14baca1dd75c27aa3e6285"
+    "sha256": "edabe84a6c0ca50b6e9ec51f52d343830f8988118f6c9c5db13eb5f1dc77b17c"
   },
   "campaign/dm-house-incidents43.cjs": {
     "before": "a523f72c1558d94559c4b2b7c987ec67ec208fa25bd57a847f312acfdfcdc5ac",
-    "sha256": "e5ee2008e90acffaedbdbca2c97775608965709021068dd34ed3fd32647bdb42"
+    "sha256": "9f059c4b92e8865209244a621b9ac1a85cec55061df386d6260ac678767a0d68"
+  },
+  "campaign/dm-house-lifecycle43.cjs": {
+    "before": "74779a7fc0c21198921f47c654b987b0480c74ff4e614ea65886c6e866d0ecc7",
+    "sha256": "528ed2c9dae68efa631b1ed025dc171f94799e013e0f7b3d8e1542da8bdab5a3"
   },
   "campaign/dm-house-rooms43.cjs": {
     "before": "2152a87e78a6381f134f0161642e284ff7e5d05fb273fc47c8efa7611469eae0",
-    "sha256": "b611086760a3696f47e4444b32a0d4a74af427485bf186e096add9a0a063b27f"
+    "sha256": "f4dda35379db7bb0074ccfbb474f430f3bf75fcfdb083f66d63b1a50a3e54ff7"
+  },
+  "campaign/dm-house-subjects43.cjs": {
+    "before": "b9d0b21204362c12e41ba80503f27c68ac7522521bc4f617bfe6a01f8dc2b44e",
+    "sha256": "8a8a3a4e532dafcbd2a836f5c79c7ca42f1c39be6b3568decc53e8f9ca28383d"
   },
   "campaign/dm-house43.cjs": {
     "before": "b579ec565fc1c9136c8fd86598b8b1bfe6bc6d9021fd4958df302add8aab4e64",
-    "sha256": "6ab3d6e9bbaeaf5c76e9df97cd05031628ae07de2aeec3f4aa597f9969b233a5"
+    "sha256": "861e3cd2c66a916bb6500cd433940aa5aa0815f204f2f8921bdd9a90131398f7"
   },
   "campaign/encounter-placement.cjs": {
     "before": "8d58e312bd07b1cc16aabc7a900ccf8048af9f97521158b129dc6eb1ca6dc7b5",
@@ -49,11 +61,11 @@
   },
   "campaign/encounter-projection.cjs": {
     "before": "7a40f65a112448f36ffcc33274ffbccf1bd53222122f7ecd5bb7e43e431bcf9f",
-    "sha256": "52e9a323143fd600bddade7cc5a23d8b66397989abb63ae8afcb3cf2d157739e"
+    "sha256": "60ee553ac71533cab20588f97b7ef075567b573266f7aefd772bd8cf773b032d"
   },
   "campaign/encounter-turns.cjs": {
     "before": "a3119c9708393da2f36b1dfd3bad18d9b330faa4df524844cbbbacf8d40e3d2e",
-    "sha256": "8264848654dcf61092c925ccfa3435827b0f52a5e2752fd32997bb0a6ae80359"
+    "sha256": "445a17c6218a52642071ad7aac326f8d949e82017dbafbe0b7c5d40245503cbc"
   },
   "campaign/field-casting.cjs": {
     "before": null,
@@ -71,13 +83,41 @@
     "before": null,
     "sha256": "f5f7d94fe7b13d207404c2a381954ee780321221e8edaf1d1d2d8e9c75a0ddb8"
   },
+  "campaign/mapmaking/v2/runtime/index.cjs": {
+    "before": "a841981b9124e2ef702bf7207fc95b712c580c0bd30bc394e01e98926fae1cd4",
+    "sha256": "37a4eeedbffb5ec6625adddae2a2fd72b297061b36c03ec738cb37fd4d872cae"
+  },
+  "campaign/mapmaking/v2/runtime/projection.cjs": {
+    "before": "1991f25aab40acaa5a91df49dc7ca429209913ce9e58e48be1d3d09589cb8ce9",
+    "sha256": "6ae64d1dd7468a95b0d03db7af1cdaf4f3cdc968052ee391116a8cb1d06b311f"
+  },
+  "campaign/mystic10/n89-board.cjs": {
+    "before": "9275e83619df48621cb5e0aab7ba2d6e99bdd401091d185e16da0181168eb069",
+    "sha256": "154d5d2b8d0f39690b35655df85f9d8c73098a37ba3623873f9ccc20331abe5e"
+  },
   "campaign/mystic10/powers-room.cjs": {
     "before": "fbf220005283ee3bf0b09dc3e706fc777ba9e1a55c7e79583ea9615ad326e0be",
-    "sha256": "2fc9b6d832ffbf9c7a095934e79ce60325f72c7ca1109bddb25b2fb763de0c72"
+    "sha256": "96331fc74137951ceda70cc5ccdaee55aedce44415de890da44b470fcb7016e2"
+  },
+  "campaign/mystic10/powers-rules.cjs": {
+    "before": "45ad5bb022b3f51d3142c78d709bd13f8bdb2be84bb6c5d771206a3565437ca9",
+    "sha256": "8fa3123821c6eaf4f025d66ebbcda1ad3a4b575200d2129ff0c6d16ad6bb257a"
+  },
+  "campaign/paired-effects.cjs": {
+    "before": "bc3fe38ce2889400c3bcc62ed8c52c5c424aef8f785f6672d057b6e68b274349",
+    "sha256": "7168241b6a1f585926a0cbbb9c410d6d4acf183d5ac6f18e13534cd62b0f5147"
   },
   "campaign/room-house43.cjs": {
     "before": "986104841260854841e381eecfb72453c1400ed5fda8a296f0be006b151fc9ce",
-    "sha256": "1971bf53bc04b212fdb02879560ece4eb9608536766725b943fac4de99eab8e8"
+    "sha256": "19339aa98c361db12200f7b23130dc63a6777159dd3407fa8b89719f52385a46"
+  },
+  "campaign/room-orbit-furnished.cjs": {
+    "before": "e238c0c6d0c20afa3d3b2b6e63e6cc5c341d68adf294caa1cd4ca4cc84760408",
+    "sha256": "a07e7186fc5fb9ec55ad44b4808aaf8e6c2636126a3a49f90dab27de467ab33b"
+  },
+  "campaign/room-preview31.cjs": {
+    "before": "cd9e6cf8b198aa9e68b32de4c7925e7b33de5162bb4391565e397ac3df1ff539",
+    "sha256": "2ff8e63a72f6d54658d5fdf41f1b84696bd43efed2429852eedfd6a155f4e451"
   },
   "campaign/room-walk.cjs": {
     "before": "3b2dd09ac1a4f6993421ae1595be8df8f3a93a15d4b3dedfabfff907b60f90cf",
@@ -87,13 +127,17 @@
     "before": "8000944a67ee191cf695bfae77a744234cb3a63fb6d627e1b974113e0f52abb1",
     "sha256": "0d88a27c9b6794764a20eb33a7f697a04dfbd0c1d4eaa9427cd2339db08e5efc"
   },
+  "campaign/session-extended-buffs.cjs": {
+    "before": "763dfd12dbfb64423c2b09a03882cfe3b25987e46cc4ac6e750c6b940ccaaf35",
+    "sha256": "399cfedc00d0f16ec4fce9bbe5a210f1838cbf7643dcd267cac580543db47864"
+  },
   "campaign/session-images43.cjs": {
     "before": "676cdff758122c37142ff8cd010f93019dce91df2bd1b31658976123b8fafbc1",
     "sha256": "bd634f09c58e5726cd68c0113c15d0f614262398274eb38d5c868224e35de2ad"
   },
   "campaign/session-powers43.cjs": {
     "before": "0a6c876843e407857c06b9d2f784bad65af929cadbb5ed2bb9ab1c2eca51db0e",
-    "sha256": "39585b3d9eba443b1a73fa550291bfc082356c31cb41d0d95ef50555221e81a4"
+    "sha256": "499576707f01f2fbb8050f4345c891a0d9e4dae56c9e9440aaf337d297f735fe"
   },
   "campaign/session-rest43.cjs": {
     "before": "6a9719c83ac92de7ffd2275d800eb05f25f0eb8d412fe2f147fb499fb8788a79",
@@ -133,7 +177,7 @@
   },
   "campaign/shared-world/projection.cjs": {
     "before": null,
-    "sha256": "7cc055dc52940fcc5a67294c118e58590646eb93913e9eadd5cfa91ec9428e11"
+    "sha256": "5f9421a3eb818dddc2f539d8cf19aa6b07e3bd8ad2c7e51552927e273e0dd43b"
   },
   "campaign/shared-world/regions.json": {
     "before": null,
@@ -149,7 +193,7 @@
   },
   "campaign/unified-combat.cjs": {
     "before": "22903bf150361da6b659ef001d0d2e04fc7188e4fd438c637694941f37491ce1",
-    "sha256": "40fa22333d4d82bbac6f25c1753154a0fccdee2c0b5d21013379f03cd2c21c94"
+    "sha256": "5b411f9f65aad62acf8053d2e06c0b584c0d2704c73e42f55bcbefe8751c525d"
   },
   "campaign/unified-route.cjs": {
     "before": "ee47b6192592bfe519a914e1660f965015470feb998a5f244c7d280b31f519cf",
@@ -163,6 +207,10 @@
     "before": "5596929c026f6fe85fb41fe485b1ff7281f25a87b6fa1a61d489fc9383f45a3b",
     "sha256": "1e22f86d99c5c32bc0a7d13948c027bc80602748681ae7b1a2dd219a6d047e0f"
   },
+  "game/dm-rules.js": {
+    "before": "f2b477b96c726b5a151d73fe1f9ae8733e7af686047a7f4c0565a0c62da1e3b8",
+    "sha256": "c5bbea3451d4f730554d8334859ffa106b70de3d545c1ee1ef3232007bb048f6"
+  },
   "game/expedition65/scene.js": {
     "before": null,
     "sha256": "d936aaa24740d1b41ec6e53716ceafb8183214a47be43834bb4e839e38bf7cde"
@@ -171,20 +219,28 @@
     "before": "d8f098cc08ec7163f50ea4a32ab7cdafc8c33529e1f9ac8e8c12b376c1bbddfc",
     "sha256": "ff9e6ef70022b34c8c76ffb01d3dfd584d118a7bfa631eef5820fdd25c2e8f13"
   },
+  "game/mystic10.js": {
+    "before": "ff96710dd5929a2a9400040c0b928e0a2da53759fc1448da9ada835bddd83a13",
+    "sha256": "6f1b7cf35bb673a4258495c60b6865f7608eb3236889773f4dc6ad0846199703"
+  },
+  "game/optional-rules.js": {
+    "before": "f9cd5aab63ca65adc9d103df5e04917a267373ede3f8135ceefd486a4496e5fc",
+    "sha256": "0fbc3b3da532d884940d4be84f2fa63ceed2c78571d5035b0013ffa4e39892f7"
+  },
   "game/spell-data.js": {
     "before": "6fe11bc8d2f6f2a139c09e6a67a03b76fb707aa5306ff89d50c767998a7cdc75",
     "sha256": "64fda6c7d5956578e31877db1f8c00163446b40b32dbef225941d2d6cd698a43"
   },
   "game/tactics.js": {
     "before": "7d5ad1fda950b53d5c4e066c55417064cf83a5cc3fbda1d0b31c3432168085f2",
-    "sha256": "e15b6f19787a432e444f6754379888aeb4dd8d9c0b9aa7b517e06a887a8bf62d"
+    "sha256": "b54b25b217c9909b84d60fdfc43ba7913b7fa5054c3b3d57d60ee59ae5d3a071"
   },
   "game/world72-geometry.js": {
     "before": null,
-    "sha256": "243f5d220cf3c9b9c2bd9a75a9b067a58a829081f9d8cd19aeecc1e07d638230"
+    "sha256": "10933989ab2135e61891bb33f707823097cea5e7fc7754d4293502fae11d3410"
   },
   "game/world72-scenery.js": {
     "before": null,
-    "sha256": "db431b1486919627a59d9d22aba64fafa38659499081d559915b141874f7db56"
+    "sha256": "079eec8fb557b72348b850577b6ee487ac3079df9fd8c9beba09fdcbdcbe58bb"
   }
 }

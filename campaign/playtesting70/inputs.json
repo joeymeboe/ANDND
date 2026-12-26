@@ -1,0 +1,4 @@
+{
+  "houseSources": ["profiles", "rules", "inventory", "conditions", "perception", "subjects", "wisdom"],
+  "houseMaps": ["full", "proximity", "fittings"]
+}

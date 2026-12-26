@@ -32,7 +32,16 @@ module.exports=function runtime(factories,imports,aliases,shims,hash){
   for(const [id,key] of Object.entries(aliases)){check(bindings[key]);modules[id]=bindings[key]}
   modules['campaign/session-journal40.cjs']={open:d=>d.store};
   modules['campaign/session-rule-preferences.cjs']={open:d=>d.preferences};
-  const records=new WeakMap();
+  // The installed reader publishes a record for each reconstructed revision.
+  // Observe only during synchronous restore. Never send a record or choice.
+  let replayStep;
+  const records=new class extends WeakMap{
+   set(state,record){
+    super.set(state,record);
+    replayStep?.(record.revision);
+    return this;
+   }
+  }();
   const {adoptEffects,...reader}=load('campaign/dm-house43.cjs').open(records);
   const rolls=load('campaign/roll-public.cjs'),feedback=load('campaign/combat-feedback.cjs');
   // Keep the most recent verified checkpoints for journal projection.
@@ -96,6 +105,9 @@ module.exports=function runtime(factories,imports,aliases,shims,hash){
     const logPrev=prev&&(prev.rows.length||feedback.reported(prev.rows))?prev:prev?.logPrev;
     prev={head,revision,survey,rows:Area.freeze(rows),prev,logPrev};
    }
+   // Prime only from an authenticated worker checkpoint. Retain the
+   // irreversible grant boundary without trusting a new cache field.
+   if(state.play.history.some(c=>c.economy58===1))prev.economy58=true;
    if(!legacy){
     rolls.prime(state,dice);
     adoptEffects(state,prev,ledger);
@@ -115,6 +127,27 @@ module.exports=function runtime(factories,imports,aliases,shims,hash){
    // Replay the remaining commands through the unchanged reader, then
    // require both the exact state and its complete hash chain to agree.
    const p=saved?.play;
+   function replay(reason,start,run){
+    if(!progress)return run();
+    const {Area}=load('campaign/game-runtime.cjs');
+    const total=p?.revision;
+    if(!Number.isSafeInteger(total)||total<=start||total!==p.history?.length||total>Area.maxHistory){
+     progress(11,reason);
+     return run();
+    }
+    // Bound bridge traffic on long saves. A historical retry restarts at
+    // zero. A second publication at the same revision isn't another turn.
+    const stride=Math.ceil((total-start)/48);
+    let last=start;
+    progress(11,reason,start,total);
+    replayStep=n=>{
+     if(n===0&&last>0&&reason===1)last=0;
+     else if(n<=last||n>total||(n<total&&n-last<stride))return;
+     last=n;
+     progress(11,reason,n,total);
+    };
+    try{return run()}finally{replayStep=undefined}
+   }
    if(Array.isArray(p?.history)&&p.revision===p.history.length&&p.revision>0){
     let base;
     for(const state of hot.values()){
@@ -125,21 +158,21 @@ module.exports=function runtime(factories,imports,aliases,shims,hash){
     }
     if(base)try{
      let result=base;
-     progress?.(11,2,base.play.revision,p.revision);
-     for(const cmd of p.history.slice(base.play.revision)){
-      check(!Object.hasOwn(cmd,'head'));
-      // The reader derives the transition marker from its verified
-      // predecessor. Never forward a saved marker as player input.
-      const {spatial,survey,worldRevision,stance,...intent}=cmd;
-      check(spatial===undefined||spatial===1||spatial===2);
-      result=reader.choose(result,{...intent,head:reader.head(result)},spatial??false);
-     }
+     replay(2,base.play.revision,()=>{
+      for(const cmd of p.history.slice(base.play.revision)){
+       check(!Object.hasOwn(cmd,'head'));
+       // The reader derives the transition marker from its verified
+       // predecessor. Never forward a saved marker as player input.
+       const {spatial,survey,worldRevision,stance,rosterCon,rosterTargets,economy58,returnTogether,...intent}=cmd;
+       check(spatial===undefined||spatial===1||spatial===2);
+       result=reader.choose(result,{...intent,head:reader.head(result)},spatial??false);
+      }
+     });
      progress?.(10,0,-1,p.revision);
      if(reader.head(result)===head&&equal(saved,result))return remember(result);
     }catch{/* The normal restore still adjudicates every mismatch. */}
    }
-   progress?.(11,1,0,p?.revision);
-   const result=remember(reader.restore(saved,head));
+   const result=remember(replay(1,0,()=>reader.restore(saved,head)));
    progress?.(10,0,-1,p?.revision);
    return result;
   }
@@ -216,7 +249,10 @@ module.exports=function runtime(factories,imports,aliases,shims,hash){
    return {...world,present(state){
      const {play,actor,revision}=state.play,head=dm.head(state);
      return {actor,head,frame:null,chart:chart.present(state,{play,actor,revision,head})};
-    },furnished:(state,room,view,width,orbit,prepare)=>rooms.frame(state,room,view,width,true,true,prepare)};
+    },furnished(state,room,view,width,orbit,prepare){
+     if(orbit===2)world.quoteTurn(state,room,view);
+     return rooms.frame(state,room,view,width,true,true,prepare);
+    }};
   }
   function render(cp,width,o,prior,q,hasReceipt=()=>false,proof){
    if(o.graphics&&o.orbit===2&&(

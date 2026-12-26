@@ -5,6 +5,22 @@
 3. Clone the private repository into a short local folder. Open the checkout root containing `settings.gradle` in Android Studio. Let Studio select the local SDK and sync using the Gradle wrapper. Keep the first sync and build online to download dependencies. No separate Gradle installation or npm install is needed.
 4. Select **app**, choose the emulator and click **Run**. Look for **ANDND Debug**. Check that the local game loads, then close and reopen the app offline. Use disposable saves and files. The Linux publisher, desktop pairing and update installer are outside this workflow.
 
+## Clone from GitHub
+
+Sign in to Git for Windows as `joeymeboe`. In PowerShell, choose an unused destination and run
+
+```powershell
+git clone --branch main https://github.com/joeymeboe/ANDND.git C:\src\ANDND
+cd C:\src\ANDND
+git status
+```
+
+Open `C:\src\ANDND` in Android Studio. The repository includes the shared game source. Private campaign packs and the Bazzite publisher's local configuration stay on the original computer.
+
+## Edit a character model or outfit
+
+Follow the [character asset guide](tools/character-assets/README.md). After editing the library, run `node tools/character-assets/build.cjs` from the project root before pressing **Run**. The debug build reads the generated `game/hero-assets.js`. Use `node tools/character-assets/build.cjs --check` to spot an outdated catalog. Keep the edited source and the generated registry together.
+
 ## First clone from a local bundle
 
 If the private GitHub repository is unavailable, copy `ANDND-Windows.bundle` to your Windows computer through a trusted channel. It contains the reviewed Git history. Keep the bundle private. From the folder containing it, run
@@ -15,7 +31,14 @@ cd C:\src\ANDND
 git status
 ```
 
-Open that folder in Android Studio. When the private repository is ready, replace the bundle remote using `git remote set-url origin <private HTTPS clone URL>` with the actual URL, then run `git fetch origin`. The source snapshot and the hosted repository share history. Keep your changes on a branch.
+The original bundle is the older 0.170 snapshot. In a checkout made from that bundle, preserve any edits on a branch, then update a clean `main` using
+
+```powershell
+git remote set-url origin https://github.com/joeymeboe/ANDND.git
+git fetch origin
+git switch main
+git merge --ff-only origin/main
+```
 
 ## PowerShell build
 

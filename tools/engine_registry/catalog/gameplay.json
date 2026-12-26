@@ -1,0 +1,98 @@
+[
+  {
+    "id": "rules", "name": "2014 5e rules and checks", "group": "gameplay", "version": "5e-2014.1",
+    "capability": "Resolve ability checks, saves, contests and group checks from validated sheets, modifiers and supplied rolls.",
+    "sources": ["game/dm-rules.js", "game/characters.js", "campaign/production-rules.cjs", "campaign/production-rules-joint.cjs", "campaign/rules-expansion/*.cjs"],
+    "depends": [],
+    "plans": ["design/production/02.md", "design/rules-expansion-brain-tree.md", "design/rules-expansion-modifiers-brain-tree.md"],
+    "limit": "The schedule covers a reviewed batch of mechanics. Campaign readers still authorize scenarios and commit costs."
+  },
+  {
+    "id": "combat", "name": "Combat engine", "group": "gameplay",
+    "capability": "Place encounters on the exploration map, resolve turns and present the roster, targets and combat results.",
+    "sources": ["campaign/encounter-placement.cjs", "campaign/encounter-policies.json", "campaign/encounter-turns.cjs", "campaign/encounter-projection.cjs", "campaign/combat-space.cjs", "campaign/unified-combat.cjs", "campaign/dm-house-battle43.cjs", "campaign/dm-house-incidents43.cjs", "campaign/combat-feedback.cjs", "game/combat-hud.js", "game/combat-overlay.js", "game/combat-markers.js", "game/combat-tracker.js"],
+    "depends": ["tactics", "actions", "movement", "visibility"],
+    "plans": ["design/production/combat-engine.md", "design/production/seamless-combat.md", "design/production/combat-hud.md"],
+    "limit": "Separate encounters resolve in sequence. Group combat remains available when a legal map formation cannot fit."
+  },
+  {
+    "id": "tactics", "name": "Tactical turn resolver", "group": "gameplay", "coverage": "shared",
+    "capability": "Compute legal moves, attacks, spells and reactions for the active actor and replay the resulting turn.",
+    "sources": ["game/tactics.js", "game/tactics-map.js", "game/creator-combat43.js", "game/tarocchi-combat44.js", "game/poker44.js", "campaign/dm-house-board43.cjs", "campaign/game-runtime.cjs"],
+    "depends": ["rules", "class-engine", "spells", "navigation"],
+    "plans": ["design/encounters-brain-tree.md", "design/production/03.md", "design/production/combat-engine.md"],
+    "limit": "The Bell Lane tests cover the original board. House tactical boards and connected group encounters have separate adapters."
+  },
+  {
+    "id": "actions", "name": "Combat action economy and selection", "group": "gameplay", "todo": 58,
+    "capability": "Track granted actions, bonus actions and extra attacks and let the player choose eligible targets from the map.",
+    "sources": ["campaign/unified-combat.cjs", "campaign/dm-house-incidents43.cjs", "campaign/encounter-projection.cjs", "campaign/mystic10/powers-room.cjs", "game/combat-hud.js", "game/combat-overlay.js", "game/session-ui.js"],
+    "depends": ["tactics", "mystic"],
+    "plans": ["design/production/action-economy58.md", "design/production/combat-actions55.md"],
+    "limit": "Progress covers the supported grant sources in #58. The picker in #55 can only dispatch offers issued for the current turn."
+  },
+  {
+    "id": "magic-animation", "name": "Magic animation engine", "group": "gameplay",
+    "capability": "Render committed spell and ability events as directed, area and persistent effects at visible map locations.",
+    "sources": ["campaign/magic-session.cjs", "campaign/magic-map*.cjs", "campaign/magic-spells*.cjs", "game/magic-*.js", "game/magic.css", "game/party73-effects.js"],
+    "depends": ["spells", "renderer", "visibility"],
+    "plans": ["design/production/animation-engine.md", "design/production/magic-on-map.md"],
+    "limit": "Gallery examples exceed live casting coverage. Effects without a public impact point use a compact presentation."
+  },
+  {
+    "id": "movement", "name": "Continuous party movement", "group": "gameplay", "todo": 61,
+    "capability": "Follow one tap destination through rooms and stairs, animate both party members and preserve the last reached square on interruption.",
+    "sources": ["campaign/dm-house-crossings43.cjs", "campaign/unified-route.cjs", "campaign/continuous-space.cjs", "campaign/room-walk.cjs", "game/room-travel.js", "game/waypoint-tree.js", "game/minimap.js", "game/session-ui.js"],
+    "depends": ["navigation", "optional-rules"],
+    "plans": ["design/production/single-movement.md", "design/production/movement-architecture.md", "design/production/long-route-movement.md", "design/production/fast-run.md"],
+    "limit": "The cross-floor proof used a remembered, cleared Death House route. New maps still need legal crossings and occupancy checks."
+  },
+  {
+    "id": "inventory", "name": "Inventory, equipment and party transfers", "group": "gameplay", "todo": 57,
+    "capability": "Resolve starting gear, show each adventurer’s items and load, and confirm eligible transfers to the other party member.",
+    "sources": ["game/creator-gear.js", "game/carry-weight.js", "campaign/carry-weight10.cjs", "campaign/session-kit43.cjs", "campaign/dm-house-rooms43.cjs", "campaign/session-desktop40.cjs", "game/session-ui.js"],
+    "depends": ["rules", "optional-rules"],
+    "plans": ["design/production/inventory57.md", "design/production/carry-weight.md", "design/production/04.md", "design/production/quick-attunement.md"],
+    "limit": "The checklist covers the sheet and Give flow. Only offered items can move, and unweighed goods remain separate."
+  },
+  {
+    "id": "progression", "name": "Character advancement and milestones", "group": "gameplay", "todo": 7,
+    "capability": "Record campaign awards, validate class choices and rebuild the eligible adventurer’s sheet on level-up.",
+    "sources": ["campaign/dm-house-awards43.cjs", "campaign/dm-house-events43.cjs", "game/advancement44.js", "game/creator-growth43.js", "game/growth-ui.js", "game/session-ui.js", "campaign/rules-expansion/xp.cjs"],
+    "depends": ["class-engine", "optional-rules"],
+    "plans": ["design/production/death-house/progression.md", "design/production/05.md", "design/production/portrait48.md", "design/production/increased-xp.md"],
+    "limit": "Death House uses milestones. Creator and restart comparisons remain open, and the numeric XP adapter needs an issuing campaign."
+  },
+  {
+    "id": "optional-rules", "name": "Optional rules preferences", "group": "gameplay",
+    "capability": "Collect and restore per-campaign preferences from character creation and the in-game rules menu.",
+    "sources": ["game/optional-rules.js", "game/optional-rules-ui.js", "game/optional-rules.css", "campaign/session-rule-preferences.cjs", "campaign/dm-house43.cjs"],
+    "depends": [],
+    "plans": ["design/production/optional-rules.md", "design/production/carry-weight.md", "design/production/enemy-numbers47.md"],
+    "limit": "The menu and persistence have their own checklist. A saved preference takes effect only when the campaign reader supports it."
+  },
+  {
+    "id": "dice", "name": "Animated dice and shake-to-roll", "group": "gameplay",
+    "capability": "Accept a tap or shake for an eligible roll and animate the committed public dice and total.",
+    "sources": ["campaign/roll-public.cjs", "game/roll-prompt.js", "game/roll-dice.js", "game/roll-prompt.css", "game/roll-dice.css", "android/src/io/joey/briarwick/ShakeRoll.java"],
+    "depends": ["rules"],
+    "plans": ["design/production/animated-dice.md"],
+    "limit": "Playback consumes a result without rolling again. Physical handset shake sensitivity remains unmeasured."
+  },
+  {
+    "id": "sound", "name": "Adaptive scene sound", "group": "gameplay", "todo": 25,
+    "capability": "Mix opt-in music and ambience locally from the public location heading and combat state.",
+    "sources": ["game/scene-score.js", "game/scene-sound.js", "android/src/io/joey/briarwick/SceneFocus.java"],
+    "depends": ["combat"],
+    "plans": ["design/production/adaptive-sound.md"],
+    "limit": "Automated transition checks passed. Listening and device audio focus checks remain open."
+  },
+  {
+    "id": "speech", "name": "NPC and narrator speech", "group": "gameplay", "coverage": "shared",
+    "capability": "Match approved recordings to witnessed lines and play each cue with the caption and shared audio controls.",
+    "sources": ["campaign/session-speech10.cjs", "game/speech-player.js", "tools/voice-inventory.cjs"],
+    "depends": ["sound"],
+    "plans": ["design/production/npc-voices.md", "design/production/narrator-voice.md"],
+    "limit": "The production cast register is empty. NPC performances (#28) and prepared narration (#27) have separate open plans."
+  }
+]

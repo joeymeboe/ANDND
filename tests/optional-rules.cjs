@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const Rules=require('../game/optional-rules.js');
 
 const expected=['carry','fastRun','racialFeat','quickAttune','fiveFootDiagonals',
-  'countercharm','increasedXp','quickRitual','extendedBuffs'];
+  'countercharm','tripleMoxie','triplePsi','houseLevels','increasedXp','quickRitual','extendedBuffs','showEnemyHp'];
 assert.deepEqual(Rules.catalog.map(x=>x.key),expected);
 assert(Rules.catalog.every(x=>x.enabled===false&&x.label&&x.description));
 assert.deepEqual(Rules.catalog[0].choices.map(x=>x.value),['standard','increased','unlimited']);
@@ -15,7 +15,7 @@ assert.notStrictEqual(Rules.defaults().values,Rules.defaults().values);
 
 // Every combination is independent and normalizes to one order.
 for(const carry of ['standard','increased','unlimited']){
-  for(let mask=0;mask<256;mask++){
+  for(let mask=0;mask<2**(expected.length-1);mask++){
     const vals={carry};
     for(let i=1;i<expected.length;i++)vals[expected[i]]=Boolean(mask&(1<<(i-1)));
     const input={v:1,values:vals};
@@ -56,4 +56,4 @@ const context=vm.createContext({});
 vm.runInContext(fs.readFileSync(require.resolve('../game/optional-rules.js'),'utf8')+
   '\nthis.browserResult=OptionalRules.normalize({v:1,values:{quickRitual:true}});',context);
 assert.equal(JSON.stringify(context.browserResult),'{"v":1,"values":{"quickRitual":true}}');
-console.log('PASS 9 inactive preferences, 768 combinations, strict invalid inputs, canonical order, isolated defaults and browser export');
+console.log('PASS',expected.length,'preferences,',3*2**(expected.length-1),'combinations, strict invalid inputs, canonical order, isolated defaults and browser export');

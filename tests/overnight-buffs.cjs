@@ -1,7 +1,7 @@
 'use strict';
 // Synthetic public field, legal class drafts and real spell payments.
 // Only the encounter references and the test rest permission are substitutes.
-const {mock}=require('node:test'),assert=require('node:assert/strict');
+const assert=require('node:assert/strict');
 const {Characters:C}=require('../campaign/game-runtime.cjs'),K=C.house43.creator;
 const E=require('../campaign/dm-house-events43.cjs');
 const X=require('../campaign/session-extended-buffs.cjs');
@@ -10,23 +10,7 @@ const sense=require('../campaign/session-senses43.cjs');
 const aid=require('../campaign/session-aid43.cjs');
 const rest=require('../campaign/session-rest43.cjs');
 const spells=powers.create(E,{adjacent:()=>true,targets:()=>[{key:'coin',label:'Test token'}],apply:()=>true});
-const inc=require('../campaign/dm-house-incidents43.cjs');
-const room=(()=>{
-  mock.method(require('../campaign/dm-house-sources43.cjs'),'wisdom',()=>({test:{save:0},armor:{save:0}}));
-  const traits={size:'medium',strSave:0,vision:'darkvision',visionFeet:60,proneImmune:false,blindImmune:false,canStand:true};
-  mock.method(require('../campaign/dm-house-sources43.cjs'),'perception',()=>({test:traits,armor:traits}));
-  mock.method(require('../campaign/house-board-data.cjs'),'map',()=>require('../campaign/square.json'));
-  const m={trigger:[1,0,0],marks:[]};
-  mock.method(require('../campaign/room-geometry43.cjs'),'proximity',()=>({
-    edition:'yard',inputs:{},full:'test',records:{test:m,armor:m,pit:m}
-  }));
-  const foe={label:'Test',hp:37,count:1,dex:-25,multi:0,immune:[],resist:[]};
-  const key=require.resolve("../campaign/spell-build/integration/overnight-exchange-live.cjs"),prior=require.cache[key];
-  require.cache[key]={exports:{bind:()=>null}};
-  try{
-    return inc.bind({rules:{edition:'yard',locations:{},fights:{}},profiles:{profiles:{test:foe,armor:foe}}},{},{});
-  }finally{mock.restoreAll();if(prior)require.cache[key]=prior;else delete require.cache[key]}
-})();
+const room=require('./yard-encounter.cjs').yardV1('square');
 const clone=o=>JSON.parse(JSON.stringify(o));
 function start(){
  const d=K.defaults('druid');

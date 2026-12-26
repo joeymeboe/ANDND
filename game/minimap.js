@@ -327,7 +327,11 @@ const ContextMap=(()=>{
      if(here)for(const exit of exits){
        if(!links.some(e=>e.id===exit.id))links.push({id:exit.id,label:exit.label});
      }
+     // Put usable routes first. Known, out-of-reach doors stay on the
+     // diagram without crowding the action list with duplicate "Door" rows.
+     if(here)links.sort((a,b)=>Number(!!a.passive)-Number(!!b.passive));
      for(const edge of links){
+       if(here&&edge.passive&&!edge.label&&!edge.dest&&edge.kind==='door')continue;
        const item=node(enabled(edge)?'button':'div','route',routes);
        const glyph=node('span','icon',item,edge.locked?'×':edge.kind==='up'?'↑':edge.kind==='down'?'↓':'◇');
        const stairs=edge.kind==='down'?'Stairs down':edge.kind==='up'?'Stairs up':'';
@@ -570,7 +574,7 @@ globalThis.RoomView=(()=>{
  // Portal indices refer to the original wire array, before hidden choices
  // and single steps are removed. A bad optional association cannot change
  // any label, create an action or prevent the ordinary controls loading.
- function bindPicks(picks,choices,count){
+ function bindPicks(picks,choices,count,sameAnchor){
    if(!Array.isArray(picks)||!picks.length||picks.length>64)return null;
    const byPortal=new Map(choices.map(c=>[c.portal,c])),groups=new Map(),faces=[];
    for(const pick of picks){
@@ -596,7 +600,20 @@ globalThis.RoomView=(()=>{
        }
      }
    }
-   return {faces,groups};
+   // A searched container can have many live rows at one physical point.
+   // Give that point a single ordinal for both paint and hit testing.
+   // Distinct points on a table and every door still own separate pins.
+   const badges=new Map();
+   let number=0;
+   for(const row of choices){
+     const first=!row.door&&groups.get(row)?.rows.find(other=>
+       !other.door&&badges.get(other)&&sameAnchor(row.point,other.point));
+     if(first){
+       badges.get(first).stack=true;
+       badges.set(row,null);
+     }else badges.set(row,{number:++number});
+   }
+   return {faces,groups,badges};
  }
  function mount(host,frame,onChoose,options={}){
    if(options.retained&&mounted.get(host)===options.retained&&options.hud)
@@ -621,13 +638,30 @@ globalThis.RoomView=(()=>{
    const sharing=combat?.scenery&&held?.scenery===combat.scenery;
    const continuity=sharing&&held.actor!==options.view.actor?
      RoomMemory.rebase(held.floor,frame.floor,held.decor):sharing?held.continuity:[];
-   // Prefer the active character's own remembered tiles wherever available.
+   // The companion supplies only approved scenery. Never bind another
+   // person's choices, picks, light sources, or travel to this view.
+   let witness=null,sharedTiles=[];
    function remember(tiles){
      const own=tiles||[];
      decor=own;
+     const key=t=>[t.floor,t.x,t.y].join('/');
      if(continuity?.length){
-       const key=t=>[t.floor,t.x,t.y].join('/'),have=new Set(own.map(key));
+       const have=new Set(own.map(key));
        decor=own.concat(continuity.filter(t=>!have.has(key(t))));
+     }
+     const scene=options.view?.sight?.room;
+     if(witness!==scene){
+       witness=scene;sharedTiles=[];
+       if(scene&&typeof RoomMesh!=='undefined'){
+         const rows=RoomMesh.capture(scene.orbit,scene);
+         sharedTiles=scene.floor?rows.map(t=>({...t,floor:scene.floor})):rows;
+       }
+     }
+     if(sharedTiles.length){
+       // A current view wins over an old observation at the same square.
+       // The renderer also intersects these with the approved floor mask.
+       const fresh=new Set(sharedTiles.map(key));
+       if(orbit?.remember?.(sharedTiles.concat(decor.filter(t=>!fresh.has(key(t))))))return true;
      }
      return orbit?.remember?.(decor);
    }
@@ -673,7 +707,15 @@ globalThis.RoomView=(()=>{
    function deck(p,lens=orbit.camera()){
      return samples?[p[0],p[1],WorldGeometry.elevation(samples,p[0],p[1])]:RoomOrbit.deck(p,lens);
    }
+   // Keep rendered and picked anchors on the measured surface. Only
+   // an admitted local lift belongs to the active floor for navigation.
+   function ground(p){
+     if(!walk?.lifts||!p[2])return p;
+     const base=[p[0],p[1],0];
+     return walk.lifts.get(base.join())===p[2]?base:p;
+   }
    function timeline(start,path){
+     if(walk?.lifts)return RoomTravel.timeline(ground(start),path.map(ground),frame.floor?.joins);
      if(!samples)return RoomTravel.timeline(start,path,frame.floor?.joins);
      // A five-foot grid step keeps the same clock and footfall phase
      // across a grade. Sample the triangle under the feet on every frame.
@@ -682,7 +724,20 @@ globalThis.RoomView=(()=>{
    }
    // In overhead mode the other floors are deliberately hidden. Keep the
    // walking cutout above the active surface on descent.
-   function projectTravel(p){return !samples&&topDown()?[p[0],p[1],0]:deck(p)}
+   function projectTravel(p,path,d){
+     const at=!samples&&topDown()?[p[0],p[1],0]:deck(p);
+     if(!walk?.lifts)return at;
+     // Keep a five-foot step on its normal clock. Interpolate only the
+     // visual height of the feet, independently of deck spacing and zoom.
+     const lift=q=>walk.lifts.get(q.join())??0;
+     if(path){
+       const {points,distances}=path;
+       const i=Math.min(points.length-2,RoomTravel.reached(distances,d));
+       const k=Math.min(1,Math.max(0,(d-distances[i])/(distances[i+1]-distances[i])));
+       at[2]+=lift(points[i])*(1-k)+lift(points[i+1])*k;
+     }else at[2]+=lift(p);
+     return at;
+   }
    function displacement(origin,lens){
      return deck(origin.map((v,i)=>v-frame.floor.world[i]),lens);
    }
@@ -901,6 +956,7 @@ globalThis.RoomView=(()=>{
      const placed=[];
      return choices.map(c=>{
        if(!inRange(c))return null;
+       if(hud&&picks?.badges.get(c)===null)return null;
        const origin=point(c.point), candidates=[];
        for(let ring=0;ring<=8;ring++){
          const count=ring?ring*8:1;
@@ -946,7 +1002,7 @@ globalThis.RoomView=(()=>{
        const pose=path?RoomTravel.along(path,d,!i,yaw,reduced):
          RoomTravel.pose(orbitPoints[id],null,0,!i,yaw);
        if(path){
-         pose.position=projectTravel(pose.position);
+         pose.position=projectTravel(pose.position,path,d);
          pose.phase+=(pending.travel.phaseOffset??0)*2*Math.PI;
          bearings[i]=pose.yaw;
        }
@@ -1165,8 +1221,10 @@ globalThis.RoomView=(()=>{
          pen.beginPath();pen.moveTo(...target);pen.lineTo(x,y);
          pen.lineWidth=1.5;pen.strokeStyle='#102532';pen.stroke();
        }
+       const badge=hud&&picks?.badges.get(c);
+       if(badge?.stack)tokenAt([x+2,y-3],9,'#fbe09d','#102532');
        tokenAt([x,y],10,c.stairs?'#ffdb89':c.enabled?'#8fedd3':'#b1babd','#102532');
-       pen.fillStyle='#0c2130';pen.fillText(c.stairs||i+1,x,y+4);
+       pen.fillStyle='#0c2130';pen.fillText(c.stairs||badge?.number||i+1,x,y+4);
      }
    }
    function hints(value){
@@ -1286,7 +1344,7 @@ globalThis.RoomView=(()=>{
      if(!ready()||!c.enabled||options.allowed&&!options.allowed(c))return false;
      if(!cross){
        const p=orbitPoints?.[c.at];
-       const offer=p&&walk?.targets.get(frame.orbit.points[c.at].join());
+       const offer=p&&walk?.targets.get(walk.points[c.at].join());
        return offer?destination(offer):unavailable();
      }
      const current=options.view?.actions?.find(a=>a.id===c.choice);
@@ -1301,7 +1359,7 @@ globalThis.RoomView=(()=>{
      const action=options.view.actions.find(a=>a.id===id);
      const portal=choices.find(c=>c.choice===id&&c.enabled);
      if(!action?.passageKey||action.atSite!==false||!portal)return false;
-     const target=frame.orbit.points[portal.at];
+     const target=walk.points[portal.at];
      const matches=(frame.approaches||[]).filter(r=>r.choice===id);
      if(matches.length>1)return unavailable();
      const linked=matches[0];
@@ -1350,7 +1408,7 @@ globalThis.RoomView=(()=>{
      const p=orbitPoints[original[0]];
      if(!p)return false;
      orbitPoints.length=frame.orbit.points.length;
-     const end=orbitPoints.push(p.map((x,i)=>x+d[i]))-1;
+     const end=orbitPoints.push(ground(p).map((x,i)=>x+d[i]))-1;
      const passage=frame.floor?.passages?.filter(p=>p.id===id&&p.threshold===true);
      if(passage?.length){
        const path=passage[0].path,at=orbitPoints[end];
@@ -1394,6 +1452,7 @@ globalThis.RoomView=(()=>{
      return point.map((x,i)=>x+(frame.floor?.world?.[i]??0));
    }
    function retarget(marker,room){
+     marker=ground(marker);
      if(pending.arrived&&!pending.resume)return queueArrival({marker,room,world:absolute(marker)});
      if(pending.redirect?.(WaypointTree.cell(marker)))return true;
      return !!pending.arrived&&queueArrival({marker,room,world:absolute(marker)});
@@ -1495,7 +1554,7 @@ globalThis.RoomView=(()=>{
        if(chart&&options.map?.pose){
          const from=orbitPoints[original[0]],to=orbitPoints[actors[0]];
          const prev=n>1?orbitPoints[route.path[n-2]]:orbitPoints[anchors[0]];
-         if(from&&to&&prev&&(samples||from[2]===to[2])){
+         if(from&&to&&prev&&(samples||ground(from)[2]===ground(to)[2])){
            const facing=n?RoomTravel.direction([to[0]-prev[0],to[1]-prev[1]])*180/Math.PI:chart.active.facing;
            options.map.pose(chart.revision,chart.active.q+to[0]-from[0],chart.active.r+to[1]-from[1],facing??0);
          }
@@ -1518,7 +1577,7 @@ globalThis.RoomView=(()=>{
        if(trip?.redirect&&!walk.manual){
          // All cells stay in this observer's original frame even when the
          // worker has predicted a decision in another room or on a landing.
-         cells=route.path.map(i=>WaypointTree.cell(orbitPoints[i]));
+         cells=route.path.map(i=>WaypointTree.cell(ground(orbitPoints[i])));
          motion.redirect=target=>{
            const landed=motion.arrived;
            if(stopped()||failed||document.hidden||landed&&(!motion.accepting||!motion.resume))return false;
@@ -1700,7 +1759,7 @@ globalThis.RoomView=(()=>{
      for(const r of rows()){
        const at=orbitPoints[r.end??r.path.at(-1)],corners=square(at),inside=covers(corners,x,y);
        if(inside)hits.push(r);
-       if(samples||at[2]===walk.here[2])near.offer(corners,r,at,inside);
+       if(samples||ground(at)[2]===walk.here[2])near.offer(corners,r,at,inside);
      }
      if(hits.length!==1)return false;
      const at=orbitPoints[hits[0].end??hits[0].path.at(-1)];
@@ -1767,6 +1826,14 @@ globalThis.RoomView=(()=>{
      const action=options.view.actions.find(a=>a.id===c.choice);
      return JSON.stringify([walk?.key,action?.verb,action?.passageKey,c.label,absolute(orbitPoints[c.point])]);
    }
+   // At a delayed landing the visible threshold may still belong to the
+   // departure room. Carry its two measured cells, never the old command.
+   function opening(c){
+     if(!c.enabled||!c.door||c.at==null||!frame.floor?.world)return;
+     const far=passagePath(c.choice)?.at(-1);
+     if(!far)return;
+     return [absolute(WaypointTree.cell(ground(orbitPoints[c.at]))).join(),absolute(far).join()];
+   }
    // Only semantic inputs cross a decision boundary. The new frame owns
    // every choice, collision test, route, HUD panel and command.
    function resumeInput(input){
@@ -1782,6 +1849,16 @@ globalThis.RoomView=(()=>{
          w.path.at(-1).every((x,i)=>x+(i===2?0:.5)===at[i]));
        if(rows?.length===1)waypoint(rows[0]);
      }else if(input.hits){
+       if(input.opening&&input.room!==walk.key){
+         const [home,landing]=input.opening;
+         if(absolute(WaypointTree.cell(ground(orbitPoints[original[0]]))).join()!==landing)return;
+         const back=choices.filter(c=>{
+           const edge=opening(c);
+           return edge&&edge[0]===landing&&edge[1]===home;
+         });
+         if(back.length===1)resolve([{c:back[0],cross:true}],input,input.direct);
+         return;
+       }
        const hits=[];
        for(const {key,cross} of input.hits){
          const rows=choices.filter(c=>c.enabled&&binding(c)===key);
@@ -1797,6 +1874,7 @@ globalThis.RoomView=(()=>{
        if(!pending.arrived&&hits.every(h=>h.c===hits[0].c)&&hits[0].c.door&&hits[0].cross)
          redirectOpening(hits[0].c.choice);
        if(pending.accepting)queueArrival({hits:hits.map(({c,cross})=>({key:binding(c),cross})),
+         room:walk.key,direct,opening:hits.every(h=>h.cross&&h.c===hits[0].c)&&opening(hits[0].c),
          clientX:e.clientX,clientY:e.clientY});
        return;
      }
@@ -2153,12 +2231,13 @@ globalThis.RoomView=(()=>{
      if(!next)return false;
      if(drag)drag.busy=false;
      frame=v.frame;options.view=v;options.memory=memory;
+     if(v.sight?.room!==witness&&(v.sight?.room||witness))remember(decor);
      pending=null;walk=next;setFacing();
      const [dx,dy]=frame.floor.offset;
      orbitPoints=dx||dy?frame.orbit.points.map(orbit.world):frame.orbit.points.slice();
      choices=[];readMarkers(orbitPoints.length);
      choices=choices.filter(c=>!tapStep(c.choice));
-     picks=bindPicks(frame.picks,choices,frame.orbit.tri.length);
+     picks=bindPicks(frame.picks,choices,frame.orbit.tri.length,sameAnchor);
      // The HUD owns the visible actions. Never regenerate the hidden
      // duplicate tray on every step, or keep its old action listeners.
      if(buttons.firstChild)buttons.replaceChildren();
@@ -2248,7 +2327,7 @@ globalThis.RoomView=(()=>{
          try{walk=readTravel(options.view,options.localRoutes);setFacing()}catch{walk=null}
        }
        if(walk)choices=choices.filter(c=>!tapStep(c.choice));
-       if(hud&&orbit)picks=bindPicks(frame.picks,choices,frame.orbit.tri.length);
+       if(hud&&orbit)picks=bindPicks(frame.picks,choices,frame.orbit.tri.length,sameAnchor);
        // The PNG pair is a fallback. A functioning 3D view never waits
        // for either decoder. Losing the context uses the same pair.
        if(vector&&!orbit){root.hidden=true;needFallback();return false}
@@ -2261,7 +2340,7 @@ globalThis.RoomView=(()=>{
        labelMarkers();
        tray.hidden=!!hud||!choices.length&&!walk?.targets.size;
        if(!choices.length&&!tray.hidden)buttons.classList.add('rv-space');
-       const hot=(options.immediate?.length||continuity?.length)&&remember(options.immediate);
+       const hot=(options.immediate?.length||continuity?.length||options.view?.sight?.room)&&remember(options.immediate);
        loaded=true;updateTools();paint();controls();root.hidden=false;
        if(adaptive&&orbit&&!sizing){sizing=new ResizeObserver(fitStage);sizing.observe(stage)}
        if(orbit&&frame.floor&&options.memory){

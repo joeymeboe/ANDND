@@ -24,7 +24,7 @@ function read(name){
 }
 // Inject the observing reader solely into the private helpers, without
 // patching require.cache, source files, fs or any production method.
-function fixtures(reader){
+function fixtures(reader,adapt=f=>f){
   const helper=name=>path.join(root,name);
   function load(name){
     const file=helper(name),local=createRequire(file),mod={exports:{}};
@@ -33,7 +33,7 @@ function fixtures(reader){
     vm.compileFunction(read(name),['module','require'],{filename:file})(mod,resolve);
     return mod.exports;
   }
-  const f=load('checks43.cjs'),earned=load('earned43.cjs');
+  const f=adapt(load('checks43.cjs')),earned=load('earned43.cjs');
   const script=read('visits43.cjs');
   const blocks=script.slice(script.indexOf(' {const a='),script.indexOf(' const left=expected.'))
     .trim().split(/\n (?=\{const a=)/);
@@ -137,6 +137,7 @@ function run(){
   if(process.argv.includes('--record'))fs.writeFileSync(evidence+'/journeys.json',JSON.stringify(report,null,2)+'\n');
   if(held.length||problems.length)process.exitCode=1;
 }
-try{run()}catch(e){
+module.exports={fixtures};
+if(require.main===module)try{run()}catch(e){
   console.error('F4.2 setup held at',e.stack?.match(/connected-floor-journeys\.cjs:(\d+)/)?.[1]);process.exitCode=1;
 }

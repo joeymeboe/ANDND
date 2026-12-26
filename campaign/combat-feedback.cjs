@@ -115,7 +115,7 @@ function format(x){
   if(x.amount>0){
     result.damage=x.amount+(x.type?' '+x.type:'')+' damage';
     result.breakdown=damageText(x);
-  }else if(x.immune||x.temp||x.raw>0){
+  }else if(x.immune||x.temp||x.raw>0||(x.half&&x.raw===0&&x.dice?.length)){
     result.effect=damageText(x);
   }
   return result;

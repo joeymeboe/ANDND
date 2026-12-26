@@ -40,7 +40,7 @@ async function open({width=390,reset=false}={}){
   shell('wm','size',width===320?'640x1136':'780x1688');
   shell('input','keyevent','KEYCODE_WAKEUP');
   shell('wm','dismiss-keyguard');
-  shell('am','start','-W','-n',pkg+'/.MainActivity');
+  const launch=shell('am','start','-W','-n',pkg+'/.MainActivity');
   const pid=shell('pidof',pkg);
   assert.match(pid,/^\d+$/);
   const port=adb('forward','tcp:0','localabstract:webview_devtools_remote_'+pid).toString().trim();
@@ -93,7 +93,7 @@ async function open({width=390,reset=false}={}){
       await back();
       await page.waitForSelector('#areaSettings');
     }
-    return {page,cdp,touch,tap,back,screenshot,close,env:{...env,large,apk:digest}};
+    return {page,cdp,touch,tap,back,screenshot,close,env:{...env,large,apk:digest},launch};
   }catch(e){await close();throw e}
 }
 module.exports={open};

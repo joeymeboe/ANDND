@@ -36,7 +36,7 @@ function status(s){
 function bind(s,armor){
   const f=s.fight;
   if(f?.id!=='armor'||!f.party.some(k=>s.sheets[k].cls==='mystic'))return;
-  return ({check,M,stable,speed,strike,breakFocus,roll,testRoll,blessing,dice,heal,hurt,casting43,log})=>{
+  return ({check,M,stable,speed,strike,meleePower,powerSave,powerDamage,breakFocus,roll,testRoll,blessing,dice,heal,hurt,casting43,log})=>{
     // Measure the two registered opening cells before the first die.
     function avatar(k){
       return require('./n158-avatar.cjs').bonus(s,f,k,C,E,(ally,source)=>{
@@ -52,7 +52,10 @@ function bind(s,armor){
       if(row&&b.active===a.id&&!off&&!follow)a.psiFists=true;
       return row??w;
     }
-    function end(a){omens.end(a);delete a.psiKnock;delete a.psiFists;delete a.psiBrute;delete a.psiRooted;delete a.psiWalked;delete a.inertChecked}
+    function end(a){
+      omens.end(a);delete a.psiKnock;delete a.psiFists;delete a.psiBrute;delete a.psiRooted;delete a.psiWalked;delete a.inertChecked;
+      delete a.lightStep;delete a.lightStood;delete a.lightDashes;
+    }
     function modify(n,type){
       if(armor.immune.includes(type))return 0;
       if(armor.resist.includes(type))n=Math.floor(n/2);
@@ -176,6 +179,18 @@ function bind(s,armor){
       }
       omens.board({s,b,a,speed,record,sequence,M,eligible,lit,add,roll,heal,log,hurt,modify,armor,testRoll,blessing,casting43});
       if(a.bonus){
+        rules.beacons(sheet,s,k,(choice,timing,label)=>
+          add('beacon',k,0,timing,label,()=>log(b,a.name+' · Beacon · '+(choice.color||'Dismissed')+'.'),choice));
+        if(known.talents.includes('light-step')&&!a.lightStep&&!a.fly&&speed(a)>0){
+          const {bonus,timing,label}=rules.lightStep(sheet,a.name,a.lightStood);
+          add('light-step',k,0,timing,label,()=>{
+            const before=speed(a);
+            a.lightStep=bonus;
+            a.move+=(1+(a.lightDashes||0))*(speed(a)-before);
+            delete a.lightDashes;
+            log(b,'Light Step · '+a.name+' · '+speed(a)+' ft speed this turn.');
+          });
+        }
         if(known.disciplines.includes('nomadic-step')&&(M.perceives||lit())){
           const space=require('./n117-space.cjs'),peer=b.units[k==='hero'?'ally':'hero'];
           if(sheet.level>=3&&eligible(peer)&&!f.effects?.[peer.id]?.frozen)
@@ -266,30 +281,47 @@ function bind(s,armor){
       }
       if(!a.action)return out;
       // Animated armor has CHA 1 (-5), the same save as the room resolver.
-      if(known.disciplines.includes('exp-soul-reaper')&&integer(range,1,60)){
-        const sides=t.hp*2<=armor.hp?12:8;
-        for(let cost=1;cost<=Math.min(3,available);cost++){
+      rules.soulActions({sheet,budget:available,range,hp:t.hp,max:armor.hp,name:t.name,ward:casting43.has(a,'sanctuary'),
+        harvest(cost,sides){
           const label='Soul Harvest · '+t.name+' · '+cost+'d'+sides+' necrotic · CHA save for half · '+cost+' psi · Action'+
             (casting43.has(a,'sanctuary')?' · Ends Sanctuary':'');
           add('exp-soul-harvest',t.id,cost,'action',label,()=>{
             casting43.endSanctuary(b,a,log);
             const save=testRoll(b,t,'cha',-5,false,t.fatigue>=3);
             const total=save.total+blessing(b,t),saved=total>=sheet.dc;
+            powerSave(b,a,t,'Soul Harvest','cha',total,sheet.dc);
             const rolled=dice(b,a,'damage',cost,sides);
-            const amount=modify(saved?Math.floor(rolled/2):rolled,'necrotic');
+            const raw=saved?Math.floor(rolled/2):rolled,amount=modify(raw,'necrotic');
+            powerDamage(b,t,'necrotic',raw,amount,armor.immune.includes('necrotic'));
             log(b,'Soul Harvest · CHA '+total+' vs DC '+sheet.dc+(saved?' saved':' failed')+' · '+rolled+' → '+amount+' necrotic');
             if(amount)hurt(b,t,amount,false,a);
           });
+        },
+        melee(mode,cost,label,{count,sides,type}){
+          add(mode,t.id,cost,'action',label,()=>{
+            const before=t.hp,hit=meleePower(b,a,t,mode.slice(4));
+            if(!hit.success)return;
+            const raw=dice(b,a,'damage',hit.crit?2*count:count,sides),amount=modify(raw,type);
+            powerDamage(b,t,type,raw,amount,armor.immune.includes(type));
+            if(amount)hurt(b,t,amount,hit.crit,a);
+            a.resources.psi+=rules.soulRefund({mode,cost},before,t.hp);
+          });
         }
-      }
+      });
       function attack(id,mode,cost,element){
         const {timing,info}=rules.power(sheet,id,mode,cost);
         const {target,effect,dc,name}=info,{save,damage}=effect;
-        const type=element??damage.type,mod=save==='dex'?t.profile.dexSave:save==='int'?armor.intSave:null;
+        const type=element??damage.type,mod=save==='dex'?t.profile.dexSave:save==='int'?armor.intSave:
+          save==='con'?armor.conSave??casting43.saveModifier(t,'con'):null;
+        // This board's only enemy is the registered animated armor. Its
+        // perception supplement is not copied into historical unit profiles.
+        const knock=effect.prone?rules.knockdown({size:'medium',proneImmune:false,...armor}):false;
+        if(knock===undefined)return;
         if(!integer(range,1,target.range==='reach'?5:target.range)||armor.immune.includes(type)||
            save&&!Number.isSafeInteger(mod))return;
         const bonus=focus.extra(prior,type,mode===null);
         const label=name+' · '+t.name+' · '+damage.count+'d'+damage.sides+(bonus?' + '+bonus:'')+' '+type+
+          (knock&&!t.prone?' · Prone on damage':'')+
           (save?' · '+save.toUpperCase()+' save':'')+' · '+cost+' psi · Action'+
           (casting43.has(a,'sanctuary')?' · Ends Sanctuary':'');
         add(mode??id,t.id,cost,timing,label,()=>{
@@ -300,12 +332,19 @@ function bind(s,armor){
           if(saved&&effect.onSave!=='half')return;
           let n=dice(b,a,mode??id,damage.count,damage.sides)+bonus;
           if(saved)n=Math.floor(n/2);
-          hurt(b,t,modify(n,type),false,a);
+          const amount=modify(n,type);
+          hurt(b,t,amount,false,a);
+          if(knock&&amount>0&&t.hp&&!t.prone){
+            // The existing enemy stand queue charges half movement.
+            t.prone=true;t.slipped=true;
+            log(b,t.name+' falls prone.');
+          }
         },element?{element}:{});
       }
       if(known.talents.includes('energy-beam'))
         for(const type of rules.power(sheet,'energy-beam',null,0).info.effect.damage.type)attack('energy-beam',null,0,type);
       if(known.talents.includes('mind-thrust'))attack('mind-thrust',null,0);
+      if(known.talents.includes('mind-slam'))attack('mind-slam',null,0);
       for(let cost=1;cost<=available;cost++){
         if(known.disciplines.includes('psychic-assault'))attack('psychic-assault','psionic-blast',cost);
         if(known.disciplines.includes('corrosive-metabolism'))attack('corrosive-metabolism','corrosive-touch',cost);

@@ -66,16 +66,28 @@ function environment(pack,data){
         const seat=seats.sort((p,q)=>distance(p)-distance(q))[0];
         if(seat&&distance(seat)<1.55)a.seat=[seat[1],seat[2],seat[5],seat[0]];
       }
-      for(const [i,o] of row.objects.entries())if(o.action){
-        const a=row.anchors[o.action],[x,y]=a?.at||[];
-        if(!a||Math.max(0,o.x-x,x-o.x-o.w+1)+Math.max(0,o.y-y,y-o.y-o.h+1)!==1)
-          throw Error('Unreachable furniture action '+o.action);
+      function bind(i,id){
+        const o=row.objects[i],a=row.anchors[id],[x,y]=a?.at||[];
+        if(!a||!o||Math.max(0,o.x-x,x-o.x-o.w+1)+Math.max(0,o.y-y,y-o.y-o.h+1)!==1)
+          throw Error('Unreachable furniture action '+id);
         (a.fittings??=[]).push(i);
+      }
+      for(const [i,o] of row.objects.entries())if(o.action){
+        bind(i,o.action);
+        const a=row.anchors[o.action];
         // A counter may carry a trade offer and an inspection. A used
         // inspection disappears while the social offer can still be live.
         if(o.keeper)for(const {id,at} of room.interior.actions||[]){
           if(id!==o.action&&String(at)===String(a.at))(row.anchors[id].fittings??=[]).push(i);
         }
+      }
+      // Only the trusted projection holds the binding. Static pieces and
+      // lights must not carry the identities of future interactions.
+      for(const {id,group} of room.interior.targets||[]){
+        if(!Number.isSafeInteger(group)||row.objects[group]?.kind!=='catalog'||
+           row.anchors[id]?.kind!=='event'||row.anchors[id].fittings?.length)
+          throw Error('Invalid inspection binding');
+        bind(group,id);
       }
     }
     const owners=new Map();
@@ -85,6 +97,8 @@ function environment(pack,data){
     }
     for(const a of Object.values(row.anchors))if(a.fittings)
       a.fittings=a.fittings.filter(n=>owners.get(n)!==null);
+    for(const {id,group} of room.interior?.targets||[])
+      if(row.anchors[id].fittings[0]!==group)throw Error('Conflicting inspection approaches');
     row.layer=layer;
     row.rotation=rotation;
     if(map){row.map=map;row.origin=origin}

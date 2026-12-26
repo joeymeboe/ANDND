@@ -1,5 +1,7 @@
 # Eight shared 3D character models
 
+The eight original silhouettes now support the [3D character builder](character-studio.md). For new models, outfits and accessories, see [character assets](character-assets.md).
+
 [Priority 3 · #10](../../TODO.md#priority-3) · [Requirements](../../ROADMAP.md#priority-3) · Brain Tree XX · Revision 1 · Accepted
 
 Assign an adventurer by class and let the player switch among eight silhouettes. The chosen model must survive actor changes, exploration, combat and restart. Keep portraits independent. Leave face, hair, build and outfit editing outside this work.

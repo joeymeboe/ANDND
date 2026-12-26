@@ -157,7 +157,8 @@ function canSee(s,k){
   if(s.senses?.some(r=>r.id==='dancing-lights'&&r.until>s.clock&&r.place===m.place&&
      s.members[r.caster]?.place===m.place&&s.members[r.caster].status==='alive'&&
      s.sheets[r.caster].hp>0&&!s.fight?.effects?.[r.caster]?.frozen))return true;
-  return T.here(s,m.place).some(w=>sourceOfLight(s,w));
+  return T.here(s,m.place).some(w=>sourceOfLight(s,w)||
+    s.members[w].beacon&&require('./dm-house-subjects43.cjs').beacon(s,w,k));
 }
 function trained(s,k){
   return C.profile(s.sheets[k]).tools.includes('thieves')&&
@@ -221,6 +222,8 @@ function tick(s,seconds,rows){
   for(const id of who){
     const light=s.members[id].light;
     if(light&&light.until<=end)delay(s,'light.'+id,light.until,{actor:id});
+    const beacon=s.members[id].beacon;
+    if(beacon&&beacon.until<=end)delay(s,'beacon.'+id,beacon.until,{actor:id});
     for(const [i,at]of s.members[id].immune.entries()){
       if(at>s.clock&&at<=end)delay(s,'immunity.'+id+'.'+i,at,{actor:id,i});
     }
@@ -233,6 +236,12 @@ function tick(s,seconds,rows){
       check(m.light?.until===at);
       m.light=null;
       effect(rows,'light.expired',k,m.status==='alive'?[k]:[],'Your light goes out.',{at});
+      continue;
+    }else if(id==='beacon.'+detail.actor){
+      const k=detail.actor,m=s.members[k];
+      check(m.beacon?.until===at);
+      delete m.beacon;
+      effect(rows,'mystic.beacon-expired',k,m.status==='alive'?[k]:[],'Your Beacon fades.',{at});
       continue;
     }else if(id==='immunity.'+detail.actor+'.'+detail.i){
       s.members[detail.actor].immune[detail.i]=0;

@@ -1,5 +1,7 @@
 # Save Engine V2
 
+**[Scope for #74](universal-effects.md#supported-campaigns).** Bind each new checkpoint to the campaign, rules, definitions and journal generation. Support that baseline through upgrades. Keep restart, timing and interrupted-write checks. Omit the earlier-generation replay and import matrix. Earlier results retain their original scope. This instruction governs conflicting historical steps for #74 only.
+
 Brain Tree XX · revision 3 · Audit, plan and execute. N = 4, M = 2. Four owners of outcomes keep runtime, version policy, local storage and remote receipts separable. All 16 leaves, four branch integrations and one root are present. This is the working record for all 21 nodes. The dotted prefix of each depth-two ID is its depth-one parent. Branches belong to root at depth zero.
 
 ## Player outcome and boundaries

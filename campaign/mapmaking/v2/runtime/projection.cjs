@@ -1,5 +1,5 @@
 'use strict';
-// Desktop-only joins. The lookup supplies pins, the DM supplies sight and
+// Shared desktop/worker joins. The lookup supplies pins, the DM supplies sight and
 // live choices, and a placement supplies only a position for such a choice.
 const {isDeepStrictEqual:equal}=require('node:util');
 const {createHash}=require('node:crypto');
@@ -106,6 +106,14 @@ function authorize({state,scene,registered:r,review},live){
     paused:false,pending:false,combat:false,visible,lit,choices,exits,finish:review.finish};
 }
 
+function objectAnchor(m){
+  const [x,y,z]=m.at,[dx,dy,dz]=m.offset,[,,width,depth]=m.rect;
+  const side=m.wall??({north:'south',south:'north',west:'east',east:'west'})[m.face];
+  const [nx,ny]=m.access?.length?inward[side]:[0,0];
+  check(width>0&&depth>0&&m.height>0);
+  return [x+dx+nx*width/2,y+dy+ny*depth/2,z+dz+m.height*.55];
+}
+
 function whole(request,observation){
   const {review,scene}=request;
   // Preserve v1's original fingerprint and geometry checks. Let it produce
@@ -125,11 +133,7 @@ function whole(request,observation){
   const points=new Map();
   for(const {id,label,placement} of observation.choices){
     const m=scene.placements.find(m=>m.id===placement);
-    const side=m.wall??({north:'south',south:'north',west:'east',east:'west'})[m.face];
-    const [x,y,z]=m.at,[dx,dy,dz]=m.offset,[,,width,depth]=m.rect,[nx,ny]=inward[side];
-    check(width>0&&depth>0&&m.height>0);
-    if(!points.has(placement))points.set(placement,anchors.push([
-      x+dx+nx*width/2,y+dy+ny*depth/2,z+dz+m.height*.55])-1);
+    if(!points.has(placement))points.set(placement,anchors.push(objectAnchor(m))-1);
     portals.push({choice:id,label,point:points.get(placement),at:null,steps:[],available:true});
   }
   Object.defineProperty(projection,'pieceIds',{value:observation.visible});
@@ -200,6 +204,84 @@ function relief({visible,anchors,actors,portals},review,r){
   }
 }
 
+// Supplemental content for the existing immutable room pack. Keys are the
+// reviewed fingerprints of [registration, scene], checked by the projection
+// before this join. Each row is [visible subject, local actions, other faces].
+// These associations do not grant an action, a sight line or a route.
+// In particular an item's prerequisites alone do not prove where it belongs.
+const linkedOffers=new Map([
+  [pilot,[
+    ['north-cabinet',['take-cards','take-glasses']],
+    ['east-cabinet',['cabinet-check','take-heavy','take-light','take-hand','take-bolts']]
+  ]],
+  ['a6342de60e330370bdb6d84b79699ef341c5666f4340a1f7fab3d379247dbfce',[
+    ['footlocker',['take-cloak','take-healing','take-shirt','take-mess','take-flask','take-lantern','take-tools','take-spellbook']],
+    ['crate',['take-torches','take-candles']],['wardrobe',['take-robes']]
+  ]],
+  ['4e8b12b7e8c5feacdef42e7628389db95af69e6bb156c7d85d8461c5da2c00cc',[['box',['take-money']]]],
+  ['5bb62688dc86453904e81f6c05be0561812c9b8a4d794a35d3df38c450d37197',[['chest',['take-agates']]]],
+  ['ebb60e393299d75df89c59d85af6359e09e92fc59cb5db1ed43a28c74162ba0f',[['lockbox',['take-patch']]]],
+  ['75ffa80dcfc9a1f07a2259ba571ba057636bc06877eaf4926c37378a6ea1be59',[['chest',['take-silvered']]]],
+  ['04d26c12fc54289c219d66c82508700436ab0fb9bb21c1e12386e0f4577ac5a0',[
+    ['case',['take-rings','take-necklace']]
+  ]],
+  ['1cffd945943930c597173f8decc50fe7c9957f7c1fdfc47cf76d442ff385bcaf',[['cradle',['bundle']]]],
+  ['420d68848de23a25e5f6dae914ab8329e9d5d812c7faea55e63eed1f6fff1d86',[
+    ['lift',['squeeze']],['board',['take-roller']]
+  ]],
+  ['478103713a19cf6f36d756c96db01e787fdafe77197cb51552ea6a049546552e',[
+    ['desk',['desk','drawer','take-key','take-wax','take-tinder','take-kit'],['papers']],
+    ['oil-lamp',['take-lamp']],['shelf-a',['take-tomes'],['shelf-b']]
+  ]],
+  ['7b3267c055c237304d9409733f964ccdf1767ea7acdd92d7a5400ba1d76b5d98',[
+    ['coffer',['take-letter','papers','take-deeds','take-will','take-ledgers','take-bless','take-poison','take-spirit']],
+    ['volumes',['study']]
+  ]]
+]);
+
+function linkObjects({registered,scene,review},live,result){
+  const links=linkedOffers.get(review===null?pilot:review.digest);
+  if(!links||!result.walk)return;
+  // Use only pieces which made it through the actual sight/condition and
+  // footprint filters. The original pilot has no piece index after its last
+  // inspection. Its fixed shell emits the complete stock in sorted order.
+  const ids=result.pieceIds??result.surfaces?.ids??(review===null&&
+    scene.placements.length===result.visible.pieces.length?scene.placements.map(m=>m.id).sort():null);
+  if(!ids||ids.length!==result.visible.pieces.length)return;
+  const {portals,anchors}=result;
+  const surfaces=result.surfaces??{ids,choices:[]};
+  for(const [placement,keys,parts] of links){
+    if(!ids.includes(placement))continue;
+    const m=one(scene.placements.filter(p=>p.id===placement));
+    if(!m||!Object.hasOwn(labels,m.kind))continue;
+    if(m.action&&review&&!one(review.bindings.filter(b=>b.id===placement&&b.action===m.action)))continue;
+    const existing=surfaces.choices.find(c=>c.placement===placement);
+    let point=existing&&portals.find(p=>p.choice===existing.id)?.point;
+    for(const key of keys){
+      if(review?.bindings.some(b=>b.action===key))continue;
+      const rule=one(registered.actions.filter(a=>a.key===key&&a.visual===true&&verbs.has(a.op)));
+      const choice=rule&&live.offer('interact',key,rule.op);
+      if(!choice||portals.some(p=>p.choice===choice.id))continue;
+      if(point==null){
+        // Keep the original front anchor after searching. A stationary
+        // prop with no approach uses its own center, never a new floor tile.
+        point=anchors.push(objectAnchor(m))-1;
+      }
+      portals.push({choice:choice.id,label:choice.label,available:true,point,at:null,steps:[]});
+      surfaces.choices.push({...choice,placement});
+      if(parts)for(const id of parts)if(ids.includes(id))
+        (surfaces.parts??=new Map()).set(id,placement);
+    }
+  }
+  if(!result.surfaces&&surfaces.choices.length)Object.defineProperty(result,'surfaces',{value:surfaces});
+}
+function connected(request,projection,live){
+  if(request.walk===true){
+    require('../../../room-walk.cjs').attach(request,projection,live);
+    linkObjects(request,live,projection);
+  }
+  return projection;
+}
 function project(request){
   try{
     const {scene,registered:r,review,stamp,dm,state}=request;
@@ -207,8 +289,7 @@ function project(request){
     if(review===null){
       check(v1.fingerprint(r,scene)===pilot);
       const reference=v1.project({...input,review:undefined});
-      if(reference&&request.walk===true)require('../../../room-walk.cjs').attach(request,reference,live);
-      return reference;
+      return reference&&connected(request,reference,live);
     }
     const observation=authorize(request,live);
     // Connected exploration reveals the registered room on entry. Keep
@@ -246,14 +327,14 @@ function project(request){
     Object.defineProperty(projection,'activePieces',{value:new Set(active.map(c=>c.placement))});
     if(active.length)Object.defineProperty(projection,'surfaces',{value:{ids:projection.pieceIds,choices:active}});
     projection.scene=digest(projection.visible);
-    if(request.walk===true)require('../../../room-walk.cjs').attach(request,projection,live);
-    return projection;
+    return connected(request,projection,live);
   }catch{return null}
 }
 
 // Public nouns for visible shapes only. Never serialize a model, placement,
 // authoring key or hidden condition. Unknown shapes keep their text offers.
 const labels=Object.freeze({
+  crate:'Crate',wardrobe:'Wardrobe',crib:'Cradle',desk:'Desk','oil-lamp':'Oil lamp',worktable:'Worktable',
   table:'Dining table',shelf:'Shelf',hat:'Hat',cabinet:'Cabinet',hearth:'Fireplace',
   portrait:'Painting',panel:'Paneling',tapestry:'Tapestry',shield:'Shield',
   'coffin-small':'Small coffin',coffin:'Coffin',chains:'Chains',footlocker:'Footlocker',
@@ -278,6 +359,7 @@ function picks({surfaces,visible},scene,{orbit,portals},starts){
   if(rows.size!==ids.length)return;
   const groups=new Map();
   function owner(id){
+    if(surfaces.parts?.has(id))return rows.get(surfaces.parts.get(id));
     const m=rows.get(id),parent=rows.get(m.parent);
     return m.kind==='service-place'&&parent?.kind==='table'?parent:m;
   }

@@ -3,7 +3,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {compile,survey}=require('../campaign/forge63/compile.cjs');
 const {sha,verify}=require('../campaign/compiler64/verify.cjs');
-const {create}=require('../game/pack-adventure66.js');
+const {model,draftReview}=require('../campaign/playtesting70/model.cjs');
+assert.throws(()=>require('../game/pack-adventure66.js'),/Retired gameplay binding/);
 const example=require('../campaign/forge63/compile/example.json');
 const source=(id,text)=>({id,text,sha256:sha(text)});
 function good(spec){
@@ -23,20 +24,12 @@ function bad(spec,mutate,reason){
 const p=good(example);
 assert.deepEqual(p,compile(example).pack);
 assert(!JSON.stringify(p).includes(example.sources[0].text.split('\n')[0]));
-const reader=create(p);
-let s=reader.start();
-assert.throws(()=>reader.act(s,'enter'),/Unavailable/);
-assert.throws(()=>reader.act(s,'token'),/Unavailable/);
-for(const cmd of ['ask','token','enter','return','enter','guard'])s=reader.act(s,cmd);
-assert.equal(s.mode,'combat');
-assert.deepEqual(reader.view(s).inventory,['Copper token']);
-assert.equal(s.world.knowledge.guide.offered,true);
-const attack=reader.view(s).actions.find(a=>/^(attack|missile):/.test(a.id));
-s=reader.act(s,attack.id);
-s=reader.act(s,'ring');
-s=reader.restore(reader.save(s));
-assert.equal(s.world.facts.earned,true);
-assert(reader.view(reader.act(s,'goal')).complete);
+const {authoring,hold}=draftReview(p);
+assert.equal(hold.code,'unregistered-draft');
+assert.deepEqual(authoring.inventory.gates.enter,['token']);
+assert.deepEqual(authoring.inventory.gates.goal,['ring']);
+assert.deepEqual(authoring.inventory.triggers,['passage']);
+assert.throws(()=>model(p),/Unregistered/);
 
 bad(example,s=>s.actions[0].kind='cast',/unsupported/);
 bad(example,s=>s.actions[3].effects=[{grant:'gold'}],/consequence/);
@@ -70,11 +63,11 @@ const harbor={version:1,id:'harbor',title:'Last crossing',start:map.entry[0],
   actions:[{kind:'inspect',id:'look',name:'Quay',text:'Water laps at the gate.',at:map.actions[0].at,source:'raw:1'},
     {kind:'goal',id:'goal',name:'Make your escape',at:['bank',1,0],source:'raw:1'}],
   requirements:[{id:'escape',source:'raw:1',records:[...map.links.map(l=>l.id),'look','down','goal']}]};
-const r=create(good(harbor));
-let h=r.start();
-for(const id of [map.links.find(l=>l.from[0]===h.areaId).id,'down'])h=r.act(h,id);
-assert(!r.view(h).actions.some(a=>a.kind==='link'));
-assert(r.view(r.act(h,'goal')).complete);
+const oneWay=good(harbor);
+assert.equal(oneWay.links.find(l=>l.id==='down').to,'bank');
+assert(!oneWay.links.some(l=>l.from==='bank'));
+assert.equal(oneWay.objective.area,'bank');
+assert.throws(()=>model(oneWay),/Unregistered/);
 bad(harbor,s=>s.actions[0].at[1]=0,/displaced/);
 bad(harbor,s=>s.surveys[0].bindings={},/displaced/);
 bad(harbor,s=>s.rooms[0].grid=['....'],/modified/);
@@ -96,4 +89,4 @@ if(process.argv.includes('--surveys')){
     console.log(id,count,'cells',m.actions.length,'markers',m.links.length,'directed crossings');
   }
 }
-console.log('build63: two playable journeys, '+refusals+' refusals');
+console.log('PASS two draft inventories, '+refusals+' refusals. HELD unregistered journeys.');

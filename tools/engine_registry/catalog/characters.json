@@ -1,0 +1,131 @@
+[
+  {
+    "id": "character-builder",
+    "name": "3D character builder",
+    "group": "characters",
+    "version": "V2",
+    "capability": "Preview each adventurer’s appearance and worn gear in the editor and keep the same look on the map and in combat.",
+    "sources": ["game/creator-ui.js", "game/creator.css", "game/hero-appearance.js", "game/hero-equipment.js", "game/session-ui.js"],
+    "depends": ["character-assets", "rig", "inventory"],
+    "plans": ["design/production/character-builder-v2.md", "design/production/character-studio.md", "design/production/death-house/creator.md", "design/production/phone-builder.md"],
+    "coverage": "dedicated",
+    "limit": "V2 covers appearance and equipment display. Starting choices and class effects remain separate work under #5."
+  },
+  {
+    "id": "character-assets",
+    "name": "Character asset compiler",
+    "group": "characters",
+    "capability": "Build outfit, accessory, weapon, armor and shield meshes from authored data and the equipment catalog.",
+    "sources": ["tools/character-assets/build.cjs", "tools/character-assets/catalog.cjs", "tools/character-assets/equipment.cjs", "tools/character-assets/gear-art.json", "tools/character-assets/library/*.json", "game/hero-assets.js", "game/creator-gear.js"],
+    "depends": ["inventory"],
+    "plans": ["design/production/character-assets.md", "design/production/character-builder-v2.md"],
+    "coverage": "dedicated",
+    "limit": "The authoring plan covers a humanoid example. V2 adds worn gear and excludes ordinary carried supplies."
+  },
+  {
+    "id": "rig",
+    "name": "3D character rig and gait",
+    "group": "characters",
+    "version": "mini-1",
+    "capability": "Pose the shared miniature and its attachments from heading, stride and walking phase.",
+    "sources": ["game/room-hero.js", "game/hero-pack.cjs", "game/hero-styles.js", "art/actors.py"],
+    "depends": ["character-assets"],
+    "plans": ["design/production/character-builder-v2.md", "design/production/player-on-map.md", "design/production/shared-models.md"],
+    "coverage": "shared",
+    "limit": "Long weapons use one carrying grip. Two-handed attack animation remains outside this rig."
+  },
+  {
+    "id": "class-engine",
+    "name": "Class and subclass engine",
+    "group": "characters",
+    "version": "V2",
+    "capability": "Replay earned class choices and rehearse progression, power costs and targeted turns for either party role on the desktop.",
+    "sources": ["campaign/character-build/class-engine/index.cjs", "campaign/character-build/index.cjs", "campaign/character-build/engine.cjs", "campaign/character-build/class-engine/*.cjs", "campaign/character-build/class-engine/actions.json", "campaign/character-build/class-five/*.cjs", "campaign/character-build/classes/*.cjs", "game/creator-classes.js", "game/creator-rules.js", "game/expanded-classes44.js", "game/advancement44.js", "game/pugilist44.js", "game/mastermind44.js", "game/tarocchi-deck44.js"],
+    "depends": ["rules", "spell-builder"],
+    "plans": ["design/production/character-engines.md", "design/production/classes44.md", "design/production/01.md"],
+    "coverage": "shared",
+    "limit": "A simulated level or power needs its own campaign award, reader support and live effect before a player can use it."
+  },
+  {
+    "id": "race-builder",
+    "name": "Race and subrace builder",
+    "group": "characters",
+    "capability": "Check creator origin choices, lineage, traits and innate spell references against reviewed sources.",
+    "sources": ["campaign/character-build/races/index.cjs", "campaign/character-build/races/sources.cjs", "campaign/character-build/races/traits.cjs", "campaign/character-build/engine.cjs", "campaign/character-build/spells.cjs", "game/creator-origins.js", "game/creator-rules.js"],
+    "depends": ["rules", "spell-builder"],
+    "plans": ["design/production/character-engines.md", "design/production/death-house/creator.md"],
+    "coverage": "shared",
+    "limit": "Desktop previews follow the 2014 creator. Variant Human and unsupported supplement lineages stay unavailable."
+  },
+  {
+    "id": "feats",
+    "name": "Feat builder and racial choices",
+    "group": "characters",
+    "capability": "Check prerequisites and earned grants in desktop previews and offer supported optional elf feats at creation.",
+    "sources": ["campaign/character-build/feats/index.cjs", "campaign/character-build/feats/catalog.cjs", "campaign/character-build/feats/nieb*.cjs", "campaign/character-build/feats/nieb-pages.json", "campaign/character-build/engine.cjs", "campaign/character-build/spells.cjs", "game/racial-feat10.js", "game/creator-rules.js"],
+    "depends": ["race-builder", "spell-builder", "optional-rules"],
+    "plans": ["design/production/character-engines.md", "design/production/nieb-feats.md", "design/production/racial-feat-choice.md"],
+    "coverage": "shared",
+    "limit": "Nieb’s revisions (#20) are isolated comparisons. Racial options (#15) still exclude some effects, including Levitate."
+  },
+  {
+    "id": "mystic",
+    "name": "Mystic and Mystic Expansion",
+    "group": "characters",
+    "capability": "Choose Mystic Orders and powers, track psi costs and use supported abilities in exploration and combat.",
+    "sources": ["game/mystic10.js", "game/mystic-orders10.js", "campaign/character-build/mystic/*.cjs", "campaign/mystic/*.cjs", "campaign/mystic10/*.cjs"],
+    "depends": ["class-engine", "spells"],
+    "plans": ["design/production/mystic.md", "design/production/character-engines.md"],
+    "coverage": "dedicated",
+    "todo": 4,
+    "limit": "All Orders can start. The level-five rehearsal excluded Clairvoyant and the complete two-role gameplay check remains open."
+  },
+  {
+    "id": "spells",
+    "name": "Spell rules and casting",
+    "group": "characters",
+    "capability": "Check spell access, targets, payment and concentration, preview outcomes and resolve approved effects.",
+    "sources": ["campaign/spell-decision.cjs", "campaign/spell-access.cjs", "campaign/spell-focus.cjs", "campaign/spell-engine/*.cjs", "campaign/spell-levels/*/*.cjs", "campaign/spell-rulings/*.cjs", "campaign/spell-world/*.cjs", "campaign/dm-spell-*.cjs", "campaign/session-powers43.cjs", "campaign/session-spell-preview.cjs", "game/creator-casting43.js", "game/creator-spells43.js"],
+    "depends": ["rules"],
+    "plans": ["design/production/spells.md", "design/production/spells-integration.md"],
+    "coverage": "dedicated",
+    "todo": 1,
+    "limit": "Readers expose selected casting routes. Full play and recovery through seventh-level spells remain open."
+  },
+  {
+    "id": "spell-builder",
+    "name": "Desktop spell builder",
+    "group": "characters",
+    "version": "V3",
+    "capability": "Compile the pinned spell catalog, bind templates and custom handlers, and audit registrations against the casting engine.",
+    "sources": ["campaign/spell-build/compile.cjs", "campaign/spell-build/*.cjs", "campaign/spell-library.cjs", "campaign/spell-support.cjs", "campaign/dm-spell-*.json"],
+    "depends": ["spells"],
+    "plans": ["design/production/spells.md", "design/production/spells-handoff.md", "design/production/spells-world.md"],
+    "coverage": "shared",
+    "limit": "Desktop registration grants no casting rights. Each game reader still supplies approved spells, resources and witnessed targets."
+  },
+  {
+    "id": "character-import",
+    "name": "Character build import",
+    "group": "characters",
+    "capability": "Review a local JSON export and apply supported choices to a creator draft after confirmation.",
+    "sources": ["game/build-import-source.js", "game/build-imports.js", "game/creator-ui.js", "android/src/io/joey/briarwick/AreaDocuments.java"],
+    "depends": ["character-builder", "class-engine", "race-builder"],
+    "plans": ["design/production/build-imports.md", "design/production/character-imports41.md"],
+    "coverage": "dedicated",
+    "limit": "The verified adapter accepts Brainstorm Club schema 2 level-one Human Fighter (Soldier) or Wizard (Acolyte) under 2014 rules."
+  },
+  {
+    "id": "content-packs",
+    "name": "Player content packs",
+    "group": "characters",
+    "capability": "Validate data-only player options and let the phone install and browse compatible campaign sets.",
+    "sources": ["campaign/player-pack.cjs", "campaign/player-review.cjs", "game/player-content.js", "campaign/content-packs/compat.cjs", "campaign/content-packs/play.cjs", "game/content-packs/compat.js", "game/content-packs/install.js", "game/content-packs/panel.js"],
+    "depends": ["rules", "spells", "content-delivery"],
+    "plans": ["design/production/downloadable-content.md", "design/production/32.md", "design/production/architecture-audit.md"],
+    "coverage": "dedicated",
+    "todo": 36,
+    "state": "Field trial superseded, shared gameplay open",
+    "limit": "Browsing grants no gameplay rights. The shared spell trial was isolated. Installed spell, map and class use still need verification."
+  }
+]

@@ -60,7 +60,8 @@ async function worker(name){
   return part;
 }
 function reusable(part){
-  return !!part&&part.node===process.version&&fresh(part.inputs,Object.hasOwn(part.inputs,'campaign/engine-batch/encounters.cjs'));
+  const scope=part&&['encounters','quests'].find(id=>Object.hasOwn(part.inputs,'campaign/engine-batch/'+id+'.cjs'));
+  return !!part&&part.node===process.version&&fresh(part.inputs,scope);
 }
 async function run({only=names,saveAs,from,target=5,store=defaultStore,build=worker}={}){
   assert([5,12,20].includes(target),'Invalid diagnostic level target');

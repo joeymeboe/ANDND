@@ -33,7 +33,9 @@ function project(dm,state,session,width,compact=false){
   attach({state,dm,registered:reg.registered,stamp},result,{o,scene,offer,priority,exits:[],stride:compact});
   const points=anchors.map(p=>inSquares(p)),walk=result.walk;
   if(node.env.land?.tiles)for(const p of points)p[2]=node.env.land.tiles[[p[0]-.5,p[1]-.5]]?.z??0;
-  if(compact)return {points,actors,walk};
+  // A stride omits the terrain mesh. Keep its coordinate convention so
+  // the next landing still matches the altitude of the tapped world cell.
+  if(compact)return {points,actors,walk,terrainHeights:true};
   const visible=[];
   for(const a of scene.actions){
     const id=binding(a);

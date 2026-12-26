@@ -1,10 +1,10 @@
 'use strict';
-// Public, bounded, untimed verification. Only the reviewed Lantern subset
-// runs by default. Other approved fixtures supply their own scope.
-const assert=require('node:assert/strict');
+// The historical authoring schema still validates. Its action names confer no
+// authority in the registered reader, even if a campaign happens to share an ID.
+const {isDeepStrictEqual:equal}=require('node:util');
 const {compile}=require('../../game/dm-world.js');
 const {sample}=require('../production-world.cjs');
-const {exploreQuests}=require('../production-world-audit.cjs');
+const {model,begin,checked,checkpoint}=require('../playtesting70/model.cjs');
 
 function lantern(){
   return {scenario:sample(),seeds:[1,2],
@@ -14,64 +14,82 @@ function lantern(){
     results:['aboard','ashore','both','dawn']};
 }
 
-function replay(game,{seed,commands,head}){
-  let state=game.create('proof',seed),before=state,last=null,cancelled=0;
-  const step=(s,id)=>game.step(s,game.request(s,id));
-  for(const id of commands){
-    if(state.pending){
-      assert.equal(id,'confirm');
-      // Cancel on a sibling branch. Only the command trail may change.
-      const aborted=step(state,'cancel');
-      for(const key of Object.keys(before))
-        if(!['revision','head','history'].includes(key))assert.deepEqual(aborted[key],before[key]);
-      cancelled++;
-    }else{before=state;last=id}
-    state=step(state,id);
+function authored({scenario,seeds,ids,changes=[],results},add){
+  const {basis}=compile(scenario),id=scenario.id;
+  const actions=[...scenario.links,...scenario.actions].map(a=>a.id);
+  const endings=scenario.outcomes.filter(o=>o.type==='terminal').map(o=>o.id);
+  const scoped=results??endings;
+  add(id,'scope','untimed',{layer:'authoring',basis,seeds,ids,
+    excludedActions:actions.filter(a=>!ids.includes(a)),excludedEndings:endings.filter(e=>!scoped.includes(e))});
+  for(const [group,keys] of [['action',ids],['transition',changes],['ending',scoped]]){
+    for(const key of new Set(keys)){
+      const defined=group==='action'?actions.includes(key):group==='ending'?endings.includes(key):
+        scenario.quests.some(q=>q.id===key.split('.')[0]);
+      add(id,group,key,{layer:'authoring',basis,defined,witness:null},'held',defined?
+        {code:'unregistered-story',action:'Supply a reviewed binding to the shared reader before checking these goals.'}:
+        {code:'missing-definition',action:'Reconcile this goal with the source inventory.'});
+    }
   }
-  assert.equal(state.pending,null);
-  assert.equal(state.head,head);
-  const changes=Object.keys(state.quests).filter(q=>before.quests[q].state!==state.quests[q].state)
-    .map(q=>[q,before.quests[q].state,state.quests[q].state].join('.'));
-  return {last,changes,ending:state.ending,cancelled};
 }
 
-function build({scenario,seeds,ids,limit,changes=[],results} = lantern()){
-  const graph=exploreQuests(scenario,{seeds,ids,limit,diagnostics:true});
-  const game=compile(scenario),w=graph.witnesses,rows=[],cache=new Map();
-  const endings=scenario.outcomes.filter(o=>o.type==='terminal').map(o=>o.id);
-  const excluded=[...scenario.links,...scenario.actions].map(a=>a.id).filter(id=>!ids.includes(id));
-  const summary={states:graph.states,edges:graph.edges,longest:graph.longest,stranded:graph.stranded,
-    actions:ids.length-graph.unused.length,changes:graph.changes.length,endings:graph.results.length,
-    excluded:excluded.length,replays:0,cancellations:0,missing:0,ready:0,review:0,held:0};
-  function add(group,key,data,issue){
-    const state=issue?'review':'ready';
-    rows.push({id:[scenario.id,group,key].join('/'),group,data,state,issues:issue?[issue]:[]});
+// These expectations are independent of the generated observations. The
+// command IDs are issued by the current session, never copied from a draft.
+const goals=[
+  [13,'standard','sneak','combat',false],
+  [13,'standard','charge','combat',false],
+  [37,'reverse','sneak','exploration',true],
+  [37,'reverse','charge','combat',false]
+];
+function observe(m,s){
+  const v=m.reader.view(s);
+  return {area:v.areaId,mode:v.mode,clock:v.clock,sneak:s.cp.snapshot.state.play.journey.flags.sneak===true};
+}
+function patrol(add){
+  const m=model('mine'),r=m.reader;
+  for(const seed of new Set(goals.map(g=>g[0]))){
+    const paths=goals.filter(g=>g[0]===seed),party=paths[0][1];
+    const s=checked(m,begin(m,seed,party)),start=observe(m,s);
+    const choices=new Map();
+    for(const action of r.view(s).actions.filter(a=>a.kind==='subject')){
+      const pending=checked(m,r.act(s,action.id)),menu=r.view(pending).actions;
+      const confirms=menu.filter(a=>a.kind==='confirm'),cancels=menu.filter(a=>a.kind==='cancel');
+      if(confirms.length!==1||cancels.length!==1)continue;
+      const [confirm]=confirms,[cancel]=cancels;
+      const id=confirm.coverageId;
+      choices.set(id,choices.has(id)?null:{pending,confirm,cancel});
+    }
+    for(const [,,op,mode,sneak] of paths){
+      const id='mine-den-patrol-'+op,key=id+'/'+seed,choice=choices.get(id);
+      const expected={area:'mine-den',mode,clock:6,sneak};
+      const base={layer:'session',revision:m.p.revision,seed,party,expected};
+      if(!choice){
+        add('mine','goal',key,{...base,witness:null},'review',
+          {code:'missing-offer',action:'Check the registered patrol confirmation and cancellation offers.'});
+        continue;
+      }
+      const {pending,confirm,cancel}=choice;
+      const cancelled=checked(m,r.act(pending,cancel.id)),after=checked(m,r.act(pending,confirm.id));
+      const observed=observe(m,after),back=observe(m,cancelled);
+      const stale=[cancelled,after].every(state=>!r.view(state).actions.some(a=>a.id===confirm.id));
+      const restored=equal(back,start)&&equal(observe(m,pending),start)&&start.clock===0&&start.mode==='exploration'&&!start.sneak;
+      const witness={commands:after.commands,cancel:cancelled.commands,last:checkpoint(m,after),restores:4};
+      const good=equal(expected,observed)&&restored&&stale;
+      add('mine','goal',key,{...base,witness,observed,back,stale},good?'ready':'review',
+        good?null:{code:'patrol-outcome',action:'Inspect confirmation, cancellation and restored patrol state.'});
+    }
+  }
+}
+
+function build(options){
+  const rows=[],summary={ready:0,review:0,held:0,authoring:0,observed:0,cancellations:0};
+  function add(id,group,key,data,state='ready',issue){
+    rows.push({id:[id,group,key].join('/'),group,data,state,issues:issue?[issue]:[]});
     summary[state]++;
+    if(data.layer==='authoring')summary.authoring++;
+    else if(data.witness){summary.observed++;summary.cancellations++}
   }
-  function check(group,key,witness){
-    if(!witness){
-      summary.missing++;
-      return add(group,key,{witness:null},{code:'missing-'+group,
-        action:'Check the expected case against the approved action subset and seeds.'});
-    }
-    if(!cache.has(witness.head)){
-      const result=replay(game,witness);
-      cache.set(witness.head,result);
-      summary.replays++;summary.cancellations+=result.cancelled;
-    }
-    const result=cache.get(witness.head);
-    if(group==='action')assert.equal(result.last,key);
-    if(group==='transition')assert(result.changes.includes(key));
-    if(group==='ending')assert.equal(result.ending,key);
-    add(group,key,{witness},group==='stranded'?{code:'stranded',
-      action:'Replay the path and inspect missing exits within the bounded subset.'}:null);
-  }
-  add('scope','untimed',{basis:game.basis,seeds,ids,excludedActions:excluded,
-    excludedEndings:endings.filter(id=>!(results??endings).includes(id)&&!graph.results.includes(id))});
-  for(const id of ids)check('action',id,w.actions[id]);
-  for(const id of new Set([...changes,...graph.changes]))check('transition',id,w.changes[id]);
-  for(const id of new Set([...(results??endings),...graph.results]))check('ending',id,w.results[id]);
-  if(w.stranded)check('stranded','first',w.stranded);
+  authored(options??lantern(),add);
+  if(options===undefined)patrol(add);
   return {rows,summary};
 }
 module.exports={build};

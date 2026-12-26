@@ -1,5 +1,7 @@
 # Save Engine V3 · Continuous play
 
+**[Scope for #74](universal-effects.md#supported-campaigns).** Preserve local commit, crash recovery and background acknowledgement for every supported new session. No legacy reconstruction, merging of previous uploads or old reader on resume. Earlier results retain their original scope. This instruction governs conflicting historical steps for #74 only.
+
 Brain Tree XX, revision 1. Planning followed by implementation, verification and one normal Android update. N = 4 groups live gameplay, movement, durability and background services. M = 2 keeps each handoff testable. All 16 leaves, four branch integrations and one root are expanded. Root has depth 0. Each numbered branch has depth 1 under root and each dotted leaf has depth 2 under its prefix. This is the authoritative record. All implementation nodes start planned.
 
 ## Experience and acceptance

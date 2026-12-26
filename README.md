@@ -1,5 +1,7 @@
 # ANDND
 
+**[Engine registry](design/engines.md)** · Find the implementation, dependencies, plans and limits of each shared system. [Live lookup and automatic refresh](tools/engine_registry/README.md)
+
 **Windows development** · [Open the project in Android Studio](WINDOWS.md) · [Repository scope and migration](design/production/private-github-windows.md)
 
 Clone into a short local path such as `C:\src\ANDND`, open the repository root and run **app**. The Gradle build produces **ANDND Debug** using the same game sources as the phone build. Production campaigns, saves, desktop enrollment and release credentials stay on the enrolled computer. A fresh clone can build the client and open the character creator. Playing the full campaign requires separately provisioned content.

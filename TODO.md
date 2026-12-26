@@ -2,7 +2,7 @@
 
 **Default view for Joey** — Whenever Joey asks to open, show or reproduce this list, show only open items, grouped by priority from 1 to 5 in roadmap order. Include the original item number, name, Brain Tree coverage (dedicated, shared, related only or none) and completion percentage for each row. Keep numbered subtasks under their parent and put pending verification and separately tracked work last. Use the latest signed-off checks. Where there is no reliable percentage, give the recorded status instead of inventing one. Keep this view concise and leave the detailed notes below intact unless Joey requests changes.
 
-**35 open priority items**, **2 completed spell subtasks** and **1 awaiting verification** · [Easiest to hardest](#easiest-to-hardest) · [Full requirements](ROADMAP.md#backlog)
+**26 open priority items**, **2 completed spell subtasks** and **1 awaiting verification** · [Easiest to hardest](#easiest-to-hardest) · [Full requirements](ROADMAP.md#backlog)
 
 [Priority 1](#priority-1) · [Priority 2](#priority-2) · [Priority 3](#priority-3) · [Priority 4](#priority-4) · [Priority 5](#priority-5) · [Awaiting verification](#awaiting-verification) · [Separate work](#open-work-tracked-separately)
 
@@ -11,6 +11,9 @@ Percentages count signed-off checks in the named plan. Where a percentage would 
 **Class progression** · Every included class should be playable through level 5, including Pugilist, Tarocchi and Mystic. Check each supported path and both party roles. Finish #4 at playable level 5. Once the priority list is clear, close any remaining level 5 gaps, then take every class to 12 before any class moves on to 20. Preserve campaign award limits. [Offline class coverage](campaign/engine-batch/README.md#class-progression)
 
 ## Priority 1
+
+- [ ] **Universal Effects Engine** (#74)
+  **80.7% of checks** · [Dedicated Brain Tree XX](design/production/universal-effects.md) · 46/57 accepted. [Android restart checks](evidence/production/universal-effects/dev74/restart.md) · [Exaltation pilot](tools/universal_effects/dev/README.md) · Author spells, feats, abilities, items and world effects as data for one system-agnostic engine. The first approved power runs in a separate development campaign. [New campaign recovery and offline sync](evidence/production/universal-effects/dev74/phone10/acceptance.json) passed in the pilot. Earlier saves and queues stay untouched. No release.
 
 - [x] **Universal campaign loader** (#66)  
   **100%** · [Dedicated Brain Tree XX](design/production/campaign-loader66.md) · 13/13 accepted · [Loader and signed update](evidence/production/campaign-loader66/receipt.md). Load a supported adventure from data files, with its own menu entry and saves, without app edits.
@@ -31,7 +34,9 @@ Percentages count signed-off checks in the named plan. Where a percentage would 
   **100%** · 13/13 accepted · [Results](evidence/production/exception-management71/receipt.md) · [Dedicated Brain Tree XX](design/production/exception-management71.md) · Group failures, attempt safe repairs, verify each change and escalate only unresolved cases.
 
 - [ ] **Make the mapmaking engine completely autonomous** (#63)  
-  **Latest** · [Building and interior generation](design/production/world74.md) in 0.154, 13/13 accepted. Four newly accessible Village buildings add five furnished floors to the three-site Road to the Pool preview. [Results, limits and remaining work](evidence/production/world74/receipt.md).  
+  [Furnished interior compilation](design/production/map63-interiors.md) · [In-game checks](evidence/production/map63-interiors/receipt.md) · [Multiple inspections](design/production/map63-actions.md) and ordered prerequisites verified on a measured room. Arbitrary layouts and new interaction types remain open.
+  **0.172** · [Measured, irregular outlines](design/production/map63-outline.md) and [four outer door directions](design/production/map63-orientation.md). Automatic inference and multi-door layouts remain open.
+  [Building and interior generation](design/production/world74.md) in 0.154, 13/13 accepted. Four newly accessible Village buildings add five furnished floors to the three-site Road to the Pool preview. [Results, limits and remaining work](evidence/production/world74/receipt.md).
   [Barovia upgrades 5–8](design/production/world73.md) shipped in 0.153 with 3D outdoor scenery, interactive surfaces, shared party systems and [automated gameplay acceptance](evidence/production/world73/receipt.md). The church was the first connected Village interior. Further work includes richer survey coverage and [unsupported spell and class actions](evidence/production/world73/party/receipt.md), [Pugilist companions and grappling](evidence/production/world73/land/receipt.md), and [card mechanics](evidence/production/world73/objects/receipt.md).
   [Four 3D upgrades](design/production/world72.md) integrated in 0.152. [Reconstruction and render evidence](evidence/production/world72/receipt.md) covers 65 existing House scenes and two in-game comparisons. Preserve authored fidelity and carry forward the shared renderer, survey compiler, distance settings and model tools. Fresh map interpretation and custom placement decisions remain open.
   [Five-branch Brain Tree](design/production/forge63.md) implemented. [Three exams](evidence/production/forge63/receipt.md) reached 31/53 against the 95% target. Both adventure trials required adaptations. Road to the Pool is a playable standalone preview in 0.151. Remaining work includes source-bound quantity, route and condition resolution, group encounters, environmental effects, site consequences and reducing operator decisions. Earlier measurements below are historical.
@@ -77,34 +82,40 @@ Percentages count signed-off checks in the named plan. Where a percentage would 
 
 - [ ] **Make Mystic and Mystic Expansion playable through level 5** (#4)  
   **48.8%** signed off · 21/43 · Dedicated Brain Tree · [Mystic](design/production/mystic.md#execution-schedule)  
+  [Beacon](evidence/production/mystic/beacon/receipt.md) published in 0.172 for both roles.
+  [Soul Reaper at one through five psi](evidence/production/mystic/soul-reaper/receipt.md) · Both roles and existing save compatibility checked. [Mind Slam](evidence/production/mystic/mind-slam/receipt.md) and [Light Step](evidence/production/mystic/light-step/receipt.md) in integration. Other disciplines remain in progress.
   [All 12 Orders can start](evidence/production/spells/overnight/mystic-orders/receipt.md). [Class engine v2](evidence/production/character-engines/mystic5/receipt.md) passed 110/110 level checks through 5 in both roles excluding Clairvoyant, using test awards. [Power inventory](evidence/production/character-engines/mystic5/powers.json) covers 69/71 focuses and 396/509 psi costs offline. Finish the remaining effects, Order features, gameplay menus and recovery. [Clairvoyant cards](evidence/production/spells/overnight/mystic-omens-more/receipt.md) remain outside the current pass.
 
 - [ ] **Download new spells, maps and classes without an app update** (#36)  
   **85.7%** · [Dedicated Brain Tree XX](design/production/downloadable-content.md) · 18/21 checks · [Player content packs](design/production/32.md)  
-  [0.62](evidence/production/spells/overnight/release62.md) supports a separate playable field campaign. [Recovery passed](evidence/production/spells/overnight/packs-joined/receipt.md). [Android comparison](evidence/production/spells/overnight/packs-native/receipt.md) still needs a disposable emulator and system image.
+  For #74, validate additions against supported new campaigns only. Keep pinned content available and reject incompatible updates without changing a save.
 
-- [ ] **Level up from the character portrait and simplify the character sheet** (#48)  
-  **0%** · No dedicated Brain Tree  
+  [Android recovery](evidence/production/downloadable-content/shared/receipt.md) now covers immediate and background restarts. [Additional spells](evidence/production/downloadable-content/shared/spell.md) have a separate authorization and rollout boundary.
+
+- [x] **Level up from the character portrait and simplify the character sheet** (#48)
+  **100%** · 13/13 · [Brain Tree XX](design/production/portrait48.md) · [Published in 0.171](evidence/production/release171/receipt.md)
   Put Level up in the portrait menu and on the sheet when eligible. Open the full sheet directly without a second Character sheet button.
 
-- [ ] **Rework combat action selection** (#55)  
-  **0%** · No dedicated Brain Tree  
+- [x] **Rework combat action selection** (#55)
+  **100%** · 13/13 · [Brain Tree XX](design/production/combat-actions55.md) · [Published in 0.171](evidence/production/release171/receipt.md)
   List each action once without target names. Choose a mode or cost only when needed, then tap targets on the map once per strike. Allow repeat or split targets for Old One-Two without listing permutations. Avoid redundant confirmations. Check Energy Burst, Solar Flare, basic attacks and optional bonus healing.
 
-- [ ] **Restore missing interaction markers across rooms** (#56)  
-  **0%** · No dedicated Brain Tree  
+- [x] **Restore missing interaction markers across rooms** (#56)
+  **100%** · 13/13 · [Brain Tree XX](design/production/interaction-markers.md) · [Published in 0.171](evidence/production/release171/receipt.md)
   Reproduce the Level E Bedroom chest available in All actions but missing with the eye on. Trace object links, distance, visibility and marker placement. Automatically compare nearby visible interactive objects with tappable markers across rooms. Ensure object, marker and menu invoke the same action without exposing secrets.
 
-- [ ] **Redesign character sheet inventory and party transfers** (#57)  
-  **0%** · No dedicated Brain Tree  
+- [x] **Redesign character sheet inventory and party transfers** (#57)
+  **100%** · 13/13 · [Brain Tree XX](design/production/inventory57.md) · [Published in 0.171](evidence/production/release171/receipt.md)
   Coordinate with #48 on navigation. Use compact item rows, clear ownership and a Give action with recipient selection. Show recipient load once and flag relevant limits without repeating weight notices. Check the cloak of protection in a long inventory.
 
 - [ ] **Play through Death House and fix gameplay issues** (#41)  
-  **42.9%** · 9/21 · Dedicated [Brain Tree XX](design/production/death-house-playthrough.md) · [Evidence and remaining checks](evidence/production/death-house-playthrough/r1/result.md)  
+  **90.5%** · 19/21 · Dedicated [Brain Tree XX](design/production/death-house-playthrough.md) · [Matched journeys and remaining review](evidence/production/death-house-playthrough/r2/result.md)
   Use the Android controls from party creation to both local endings. Capture screenshots and delays, fix blockers and serious friction, and verify saves after closing and reopening the app.
 
 - [ ] **Play the same Death House campaign offline and sync automatically** (#42)  
-  **52.4%** · 11/21 · Dedicated [Brain Tree XX](design/production/death-house-offline.md) · [Evidence and remaining checks](evidence/production/death-house-offline/r2/result.md)  
+  **81.0%** · 17/21 scoped checks · 6 fully cleared · Dedicated [Brain Tree XX](design/production/death-house-offline.md) · [Android recovery and parity](evidence/production/death-house-offline/r4/result.md) · [Installed content review](evidence/production/death-house-offline/r3/content171.md) · [Offline upgrade and retry](evidence/production/death-house-offline/r3/saves171.md)
+  Apply [the #74 baseline](design/production/universal-effects.md#supported-campaigns) to future runs. Prove current campaigns resume offline and reconcile once. Earlier queues stay separate.
+
   [Local play and background backup · 0.107 · 21/21](design/production/local-first.md) covers the older campaign, phone-first resume and batched uploads.
   [1. Recover pending phone saves](design/production/sync-recovery.md) · [2. Background snapshot sync](design/production/snapshot-sync.md) · [0.146 installed, both backups restored](evidence/production/snapshot-sync/r1/receipt.md) · [0.147 local loading checkpoints](design/production/loading-checkpoints.md).
   Keep full online functionality. When the desktop drops out, continue the same game with only Ask the DM unavailable. Save progress and pending reports on the phone. Sync automatically over ZeroTier when the desktop returns, then restore Ask the DM with current context.
@@ -115,8 +126,8 @@ Percentages count signed-off checks in the named plan. Where a percentage would 
 
 ## Priority 3
 
-- [ ] **Add a loading bar to the campaign resume screen** (#62)  
-  **0%** · No dedicated Brain Tree · Related [loading checkpoints](design/production/loading-checkpoints.md) and [#73 resume stages](design/production/app-diagnostics.md#1--resume-campaign-first) · [Requirements](ROADMAP.md#campaign-resume-loading-bar)  
+- [x] **Add a loading bar to the campaign resume screen** (#62)
+  **100%** · 13/13 · [Brain Tree XX](design/production/resume62.md) · [Published in 0.171](evidence/production/release171/receipt.md)
   Show progress on the “Checking the current decision…” screen during checkpoint loading and full save replay.
 
 - [ ] **Finish every spell through 7th level** (#1)  
@@ -130,32 +141,35 @@ Percentages count signed-off checks in the named plan. Where a percentage would 
     Complete for current House routes · Shared Brain Tree · [Spells 7.6](design/production/spells.md#76--confirm-concentration-replacement)  
     [0.74 focus checks](evidence/production/spells/overnight/preview-close/receipt.md) restored True Strike warnings. [0.76](evidence/production/spells/overnight/focus-joined/receipt.md) adds both blade spells. [0.77](evidence/production/spells/overnight/field-quote/receipt.md) checks field glow and stored spell swaps. [0.80](evidence/production/spells/overnight/room-quote/receipt.md) distinguishes full and quick rituals. [0.81](evidence/production/spells/overnight/ward-quote/receipt.md) preserves holy water costs. [0.89](evidence/production/spells/overnight/preview-89/receipt.md) adds focus choices on inscription and card actions. [0.92](evidence/production/spells/overnight/release92.md) lets the caster end carried concentration in room combat. [Joined recovery](evidence/production/spells/overnight/preview-closure/receipt.md) covers retained offers, cancellation, expiry, and stale replacements. Apply the same checks to new routes.
 
-- [ ] **Render floors by depth with a soft cutaway around characters** (#59)  
-  **0%** · No dedicated Brain Tree  
+- [x] **Render floors by depth with a soft cutaway around characters** (#59)
+  **100%** · 13/13 · [Brain Tree XX](design/production/floor-depth59.md) · [Published in 0.171](evidence/production/release171/receipt.md)
   Use per-pixel depth testing across floors so the nearest surface wins regardless of the active floor. Fade intervening geometry on every layer between the camera and party characters with a soft, foggy edge. Keep surrounding floors opaque. Check stacked rooms and stairs while rotating, zooming and moving. Coordinate with #54.
 
-- [ ] **Track granted actions and show remaining actions** (#58)  
-  **0%** · No dedicated Brain Tree  
+- [x] **Track granted actions and show remaining actions** (#58)
+  **100%** · 13/13 · [Brain Tree XX](design/production/action-economy58.md) · [Published in 0.171](evidence/production/release171/receipt.md)
   Use one system for actions granted by abilities, spells and items, including timing, restrictions and expiry. Show remaining actions on the combat HUD and update on grant and spend. Track bonus actions and Extra Attack separately. Reproduce the Shrine Mystic grant to a level 5 Pugilist. Verify a valid extra action survives the normal attack, bonus action and Extra Attack, including across turn changes as allowed.
 
 - [x] **Optional trailing camera** (#44)  
   **100%** · 13/13 · [Dedicated Brain Tree XX · 0.145 controls](design/production/follow-camera.md) · Tap the camera icon to cycle Free, Follow and Sticky Follow. Sticky Follow is the default.
 
 - [ ] **Finish the phone character builder** (#5)  
-  **69.2%** · 9/13 · Dedicated Brain Tree · [Character creation](design/production/death-house/creator.md)  
+  **69.2%** · 9/13 · Dedicated Brain Tree · [Character creation](design/production/death-house/creator.md) · [3D builder](design/production/character-studio.md) and [character assets](design/production/character-assets.md) delivered in 0.171
   [0.74](evidence/production/spells/overnight/release74.md) adds ordinary maneuvers, Warding Flare and eligible secondary attacks. Finish missing effects and the combined restart matrix.
 
 - [ ] **Preserve progression and lasting consequences** (#7)  
-  **76.9%** · 10/13 · Dedicated Brain Tree · [Progression](design/production/death-house/progression.md)  
+  **76.9%** · 10/13 · Dedicated Brain Tree · [Progression](design/production/death-house/progression.md) · [Joined street and cold-save checks](evidence/production/death-house/progression171.md)
   [Both seats reached level 3 in two endings](evidence/production/spells/overnight/progression/receipt.md). Compare resumed and uninterrupted play with the completed creator.
 
-- [ ] **Fix the party death screen** (#45)  
-  **0%** · No dedicated Brain Tree · Related [House outcomes](design/production/death-house/house.md) · [Requirements](ROADMAP.md#priority-3)  
+- [x] **Fix the party death screen** (#45)
+  **100%** · 13/13 · [Brain Tree XX](design/production/defeat45.md) · [Published in 0.171](evidence/production/release171/receipt.md)
   Explain why the run ended, what happened to each adventurer and what Resume will reopen. Put the available next steps ahead of load, settings and other routine controls.
 
-- [ ] **Share party exploration knowledge** (#49)  
-  **0%** · No dedicated Brain Tree  
-  Share visited areas, map memory and unlocked access across the party while keeping individual positions and current sight separate.
+- [x] **Share party exploration knowledge** (#49)
+  **100%** · 13/13 · [Dedicated Brain Tree XX](design/production/knowledge49.md) · [Published in 0.172](evidence/production/release172/receipt.md)
+
+- [ ] **Keep loading and save checks running in the background** (#75)
+  **47.6%** · 10/21 · [Dedicated Brain Tree XX](design/production/background75.md) · [Android and backup results](evidence/production/background75/r2/handoff.md). Components accepted in isolation. Campaign save verification and return still need the current save owner and an approved game build.
+  Switch apps or lock the phone while a campaign loads, a save is verified or another check runs. Return directly to the game when ready, or see the same task’s progress. If Android interrupts it, continue automatically from the last safe point.
 
 ## Priority 4
 
@@ -199,13 +213,11 @@ Percentages count signed-off checks in the named plan. Where a percentage would 
   **76.9%** · 10/13 · [Dedicated Brain Tree XX](design/production/adaptive-sound.md)  
   [Evidence](evidence/production/spells/overnight/sound/receipt.md). Opt-in music and ambience passed automated transitions. Actual listening and device focus remain open.
 
-- [ ] **Color enemy health bars by remaining health** (#46)  
-  **0%** · No dedicated Brain Tree · Related [combat UI](design/production/combat-hud.md#pending-combat-feedback) · [Requirements](ROADMAP.md#priority-4)  
-  Always show the bar shifting from green at full health toward red as health falls. Keep the fill length meaningful with numbers hidden.
+- [x] **Color enemy health bars by remaining health** (#46)
+  **100%** · 13/13 · [Dedicated Brain Tree XX](design/production/enemy-health46.md) · [Published in 0.172](evidence/production/release172/receipt.md)
 
-- [ ] **Optional rule · Show enemy HP numbers** (#47)  
-  **0%** · No dedicated Brain Tree · Related [optional rules menu](design/production/optional-rules.md) · [Requirements](ROADMAP.md#priority-4)  
-  Default off. When enabled, show current and maximum HP alongside enemy health bars. Keep HP totals out of combat messages.
+- [x] **Optional rule · Show enemy HP numbers** (#47)
+  **100%** · 13/13 · [Dedicated Brain Tree XX](design/production/enemy-numbers47.md) · [Published in 0.172](evidence/production/release172/receipt.md)
 
 - [ ] **Reveal new text one character at a time** (#72)  
   **0%** · No dedicated Brain Tree · Related [Optional Rules menu](design/production/optional-rules.md) · [Requirements](ROADMAP.md#priority-4)  
@@ -279,26 +291,28 @@ The ranking includes implementation, integration and verification. Waiting for p
 22. **AI DM reasoning and answers** · P2 · [Offline checks complete](evidence/production/spells/overnight/release61.md). See #30 for the separate live check.
 23. **Magic effects on the 3D map** · P2 · Completed in [0.62](evidence/production/spells/overnight/release62.md).
 24. **Import character builds from other apps** · P5 · [Completed in 0.66](evidence/production/spells/overnight/import-source/receipt.md).
-25. **Eight shared 3D character models** · P3 · Completed in [0.62](evidence/production/spells/overnight/release62.md).
+25. **Eight shared 3D character models** · P3 · Completed in [0.62](evidence/production/spells/overnight/release62.md). [Customize a 3D character](design/production/character-studio.md) · [Add outfits and accessories](tools/character-assets/README.md)
 26. **Downloadable game content without an app update** · P2 — Build on [existing content packs](design/production/32.md). Spells, maps and classes all need compatible loading, recovery from failed downloads and save support.
-27. **Manage local development agents** · P1, paused — Connect the [local supervisor](design/production/local-agents.md) to staged tasks, coordinate shared GPU access and measure the review work left per accepted change.
+27. **Manage local development agents** · P2, paused — Connect the [local supervisor](design/production/local-agents.md) to staged tasks, coordinate shared GPU access and measure the review work left per accepted change.
+28. **[Background loading and save checks #75](design/production/background75.md)** · P3 · Provisional effort rank. Continue work across app switches and recover interrupted checks without repeating gameplay.
 
 ### Large content and campaign projects
 
-28. **[Death House playthrough and fixes #41](design/production/death-house-playthrough.md)** · P1 — Two phone journeys with targeted repairs. Rank depends on what the first run uncovers.
-29. **Voice every narrator line** · P5 — Produce, index and synchronize recordings for every passage. Scope depends on script length.
-30. **Voice NPC dialogue** · P5 — Add distinct, consistent voices across speakers, branches and repeat encounters.
-31. **Nieb’s feat replacements** · P4 — Compare every listed revision, implement its specific effects and retain older character choices.
-32. **3D Room Builder** · Tracked separately — Reconcile remaining original geometry, visibility and interaction checks with the [complete desktop catalog](#open-work-tracked-separately).
-33. **[Offline Death House and automatic sync #42](design/production/death-house-offline.md)** · P1 — Run the rules on Android and reconcile existing and new campaigns across interruptions without lost or duplicate progress.
-34. **Mystic and Mystic Expansion through level 5** · P2 — Complete powers for twelve Orders, verify both party roles and test recovery through level 5.
-35. **Xanathar’s Guide to Everything** · P4 — Extend existing spell and feat work across the remaining book content.
-36. **Tasha’s Cauldron of Everything** · P4 — Full coverage also means integrating optional class features with existing 2014 choices. The order of the two books is provisional.
-37. **All spells through 7th level** · P1 — All 479 entries are registered. Playable targeting, costs, effects and recovery across the full set drive the remaining effort.
-38. **[Travel and progression beyond Death House](design/production/world75.md)** · P5 · Open for lawful exit, return and capability parity. The 0.155 evidence covered one-way travel.
-39. **[Universal campaign loader #66](design/production/campaign-loader66.md)** · P1 · completed in 0.149 — Load a supported adventure from data files, with its own menu entry and saves, without app edits.
-40. **[Automatic exception management #71](design/production/exception-management71.md)** · P1 complete · Group failures, attempt safe repairs, verify each change and escalate only unresolved cases.
-41. **[Automatic playtesting #70](design/production/automatic-playtesting70.md)** · P1 complete · Generate legal journeys, check alternate outcomes and catch softlocks and broken saves.
-42. **[Declarative gameplay engine #67](design/production/declarative-gameplay67.md)** · P1 complete · Describe traps, puzzles, conversations and effects in campaign data using shared rules.
-43. **[Automatic map reconciliation #69](design/production/map-reconciliation69.md)** · P1 complete · Resolve conflicting outlines, travel squares, walls, stairs and blocked approaches from measured evidence.
-44. **[Automatic adventure interpretation #68](design/production/adventure-interpretation68.md)** · P1 complete · Turn source material into cited campaign records and ask an agent only about unresolved passages.
+29. **[Death House playthrough and fixes #41](design/production/death-house-playthrough.md)** · P2 — Two phone journeys with targeted repairs. Rank depends on what the first run uncovers.
+30. **Voice every narrator line** · P5 — Produce, index and synchronize recordings for every passage. Scope depends on script length.
+31. **Voice NPC dialogue** · P5 — Add distinct, consistent voices across speakers, branches and repeat encounters.
+32. **Nieb’s feat replacements** · P4 — Compare every listed revision, implement its specific effects and retain older character choices.
+33. **3D Room Builder** · Tracked separately — Reconcile remaining original geometry, visibility and interaction checks with the [complete desktop catalog](#open-work-tracked-separately).
+34. **[Offline Death House and automatic sync #42](design/production/death-house-offline.md)** · P2 — Run the rules on Android and reconcile supported campaigns across interruptions without lost or duplicate progress.
+35. **Mystic and Mystic Expansion through level 5** · P2 — Complete powers for twelve Orders, verify both party roles and test recovery through level 5.
+36. **Xanathar’s Guide to Everything** · P4 — Extend existing spell and feat work across the remaining book content.
+37. **Tasha’s Cauldron of Everything** · P4 — Full coverage also means integrating optional class features with existing 2014 choices. The order of the two books is provisional.
+38. **All spells through 7th level** · P1 — All 479 entries are registered. Playable targeting, costs, effects and recovery across the full set drive the remaining effort.
+39. **[Travel and progression beyond Death House](design/production/world75.md)** · P5 · Open for lawful exit, return and capability parity. The 0.155 evidence covered one-way travel.
+40. **[Universal campaign loader #66](design/production/campaign-loader66.md)** · P1 · completed in 0.149 — Load a supported adventure from data files, with its own menu entry and saves, without app edits.
+41. **[Automatic exception management #71](design/production/exception-management71.md)** · P1 complete · Group failures, attempt safe repairs, verify each change and escalate only unresolved cases.
+42. **[Automatic playtesting #70](design/production/automatic-playtesting70.md)** · P1 complete · Generate legal journeys, check alternate outcomes and catch softlocks and broken saves.
+43. **[Declarative gameplay engine #67](design/production/declarative-gameplay67.md)** · P1 complete · Describe traps, puzzles, conversations and effects in campaign data using shared rules.
+44. **[Automatic map reconciliation #69](design/production/map-reconciliation69.md)** · P1 complete · Resolve conflicting outlines, travel squares, walls, stairs and blocked approaches from measured evidence.
+45. **[Automatic adventure interpretation #68](design/production/adventure-interpretation68.md)** · P1 complete · Turn source material into cited campaign records and ask an agent only about unresolved passages.
+46. **[Universal Effects Engine #74](design/production/universal-effects.md)** · P1 · Provisional effort rank. Replace overlapping gameplay paths, prove portability in the shared core and protect new campaigns across supported updates.

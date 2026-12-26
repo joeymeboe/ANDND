@@ -14,6 +14,7 @@ BINARY = {WRAPPER, 'game/scene.bin', 'game/Cinzel.ttf', 'android/res/drawable-xx
           'design/camera-icons/follow.png', 'design/camera-icons/sticky-follow.png'}
 TEXT = set('md cjs js mjs py css json xml java sh svg txt html andnd sha256 notes csv tsv service gradle kts properties kt'.split())
 ROOT = {'.gitattributes', '.gitignore', 'gradlew', 'gradlew.bat', 'release'}
+REVIEW_PIN = re.compile(r'tools/universal_effects/(?:altitude|logic|operations|records|reviews/[a-z][a-z0-9-]*)\.pin')
 RESERVED = re.compile(r'(?:con|aux|prn|nul|conin\$|conout\$|(?:com|lpt)[0-9¹²³])$', re.I)
 SENSITIVE = re.compile(rb'''(?ix)
     -----BEGIN\s+(?:[A-Z0-9]+\s+)*PRIVATE\s+KEY-----
@@ -61,7 +62,7 @@ def check_path(name, seen):
         if part.casefold() in {'.git', 'private', '.aws', '.codex-attachments', 'saves', 'node_modules',
                                'local.properties', 'credentials.json', 'secrets.json', 'key.properties'}:
             yield 'local data'
-    if name not in ROOT | BINARY and PurePosixPath(name).suffix[1:] not in TEXT:
+    if name not in ROOT | BINARY and PurePosixPath(name).suffix[1:] not in TEXT and not REVIEW_PIN.fullmatch(name):
         yield 'unreviewed file type'
 
 def audit():
@@ -110,6 +111,8 @@ def audit():
                 raise SystemExit('truncated stream')
             if name == WRAPPER and hashlib.sha256(data).hexdigest() != JAR_SHA:
                 errors.append([name, 'wrapper hash mismatch'])
+            if REVIEW_PIN.fullmatch(name) and not re.fullmatch(rb'[0-9a-f]{64}\n?', data):
+                errors.append([name, 'expected one SHA-256 review digest'])
             if name not in BINARY:
                 if b'\0' in data or b'\r\n' in data:
                     errors.append([name, 'unexpected binary or non-LF index'])

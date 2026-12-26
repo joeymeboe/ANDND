@@ -8,6 +8,10 @@ function HouseOffline(hooks){
  const syncing=new Set(),retrying=new Set();
  globalThis.WalkDebug?.queue(()=>[queue.size,syncing.size,waiting.size]);
  const transfers=new Map(),deferred=new Map(),rescues=new Set();
+ // A local move may win the journal race after the desktop has already
+ // confirmed an immutable snapshot. Keep one such reply per active slot
+ // until the worker advances the upload or the connection changes.
+ let confirmed=new Map();
  let snapshots=false,oldest=0;
  const reasons={
    conflict:'Different desktop history · both copies kept',reader:'Matching desktop reader required',
@@ -127,14 +131,16 @@ function HouseOffline(hooks){
    if(task.localView)retained={id:data.id,play:task.play,view};
    return view;
  }
- function call(op,data={},movement){
+ function call(op,data={},movement,onResumeStage){
    return new Promise((resolve,reject)=>{
      if(broken)return reject(Error('LOCAL_SAVE'));
      const id=++serial;
      const base=movement&&retained?.play===data.play&&retained.view.stamp===data.command.stamp?
        retained.view:null;
      if(base)data.base={id:retained.id,revision:base.revision};
-     const trace=op==='play'&&data.command.op==='resume'?globalThis.WalkDebug?.resuming:null;
+     const resume=op==='play'&&data.command.op==='resume';
+     const trace=resume?globalThis.WalkDebug?.resuming:null;
+     const stage=resume?onResumeStage:null;
      trace?.step(5);
      const app=globalThis.AppTrace;
      if(app&&globalThis.WalkDebug?.active&&!trace){
@@ -154,9 +160,9 @@ function HouseOffline(hooks){
          failed(error);
        };
      }
-     waiting.set(id,{resolve,reject,trace,play:data.play,movement,base,localView:op==='play',mutates:op==='play'&&data.command.op!=='resume',content:['load','offset','append'].includes(op)});
+     waiting.set(id,{resolve,reject,trace,stage,play:data.play,movement,base,localView:op==='play',mutates:op==='play'&&data.command.op!=='resume',content:['load','offset','append'].includes(op)});
      if(movement)movement.id=id;
-     try{worker.postMessage({id,op,...data,...(trace?{resumeTiming:true}:{}),...(movement&&globalThis.WalkDebug?.active?{timing:true}:{})})}catch{waiting.delete(id);reject(Error('LOCAL_SAVE'))}
+     try{worker.postMessage({id,op,...data,...(trace||stage?{resumeTiming:true}:{}),...(movement&&globalThis.WalkDebug?.active?{timing:true}:{})})}catch{waiting.delete(id);reject(Error('LOCAL_SAVE'))}
    });
  }
  function mark(play){
@@ -218,7 +224,8 @@ function HouseOffline(hooks){
        const task=waiting.get(data.id);if(!task)return;
        if(data.resumeStage){
          const [stage,reason,count,total,time]=data.resumeStage;
-         task.trace?.step(stage,reason,count,total,time-performance.timeOrigin);return;
+         task.trace?.step(stage,reason,count,total,time-performance.timeOrigin);
+         task.stage?.(stage,count,total);return;
        }
        task.trace?.step(13);
        if(data.timing)globalThis.WalkDebug?.trace?.worker(data.timing,data.status?.pending,data.value?.revision);
@@ -375,6 +382,7 @@ function HouseOffline(hooks){
    }
  }
  function suspend(){
+   confirmed=new Map();
    manifest=null;batch=false;legacy.clear();
    for(const id of transfers.keys())progress(id,null);
    settle('IMPORT_INTERRUPTED');
@@ -408,6 +416,7 @@ function HouseOffline(hooks){
    manifest=m||null;
    batch=canBatch;
    if(changed){
+     confirmed=new Map();
      legacy.clear();deferred.clear();
      if(snapshots)for(const id of rescues)queue.add(id);
    }
@@ -481,7 +490,12 @@ function HouseOffline(hooks){
                end===request.total?'Verifying backup':'Backing up · '+Math.floor(request.offset*100/request.total)+'%');
              notify();
            }
-           const result=await exchange(request);
+           const session=confirmed;
+           const key=snapshot&&request.kind==='snapshot'?JSON.stringify(request):null;
+           const prior=key&&session.get(play);
+           const reuse=prior?.key===key;
+           if(!reuse)session.delete(play);
+           const result=reuse?{status:'sync',sync:prior.reply}:await exchange(request);
            if(result.status!=='sync')throw Error();
            if(result.sync?.state==='checking'){
              if(!transfers.get(play)?.text?.includes('Verifying backup'))progress(play,'Verifying backup');
@@ -491,7 +505,7 @@ function HouseOffline(hooks){
            if(snapshot&&['held','incompatible'].includes(result.sync?.state)){
              pauseBackup(play,result.sync.state==='held'?result.sync.reason:'reader',result.sync.index);continue;
            }
-           receipt={play,request,reply:result.sync,snapshot};
+           receipt={play,request,reply:result.sync,snapshot,session,key,reuse};
          }
          // A move may have started during the network round trip. Hold
          // the reply until the next break. The persisted operation stays
@@ -508,9 +522,17 @@ function HouseOffline(hooks){
            }
          }
          if(installing)stages.set(play,'receive');
-         const more=await call('receive',{...packet,acquiring:installing});
+         const {session,key,reuse,...wire}=packet;
+         const more=await call('receive',{...wire,acquiring:installing});
          if(packet.reply?.state==='rescued')rescues.delete(play);
          deferred.delete(play);
+         if(more&&session===confirmed&&key&&packet.reply?.state==='backed'&&
+           packet.reply.play===play&&packet.reply.transfer===packet.request.transfer){
+           // Re-run the usual worker verification and compare/exchange on
+           // retry. This cache grants no progress and never clears a queue.
+           session.set(play,{key,reply:packet.reply});
+           if(reuse)deferred.set(play,{until:performance.now()+100});
+         }else session.delete(play);
          if(!more||!packet.request.data||packet.reply?.state==='backed')progress(play,null);
          stages.delete(play);
          if(!more||local(play))copies.delete(play);
@@ -525,6 +547,7 @@ function HouseOffline(hooks){
          retrying.delete(play);
          if(!more||!states.get(play)?.pending||pending!==states.get(play)?.pending)notify();
        }catch(e){
+         confirmed.delete(play);
          syncing.delete(play);retrying.add(play);
          if(snapshot){
            pauseBackup(play,Object.hasOwn(reasons,e.message)?e.message:
@@ -599,7 +622,7 @@ function HouseOffline(hooks){
    }};
    return trip;
  }
- async function route(command,signal,remote){
+ async function route(command,signal,remote,onResumeStage){
    const play=command.play;
    if(!local(play))await boot;
    if(Object.hasOwn(command,'linkedSource')&&(command.op!=='resume'||!local(play)||
@@ -608,7 +631,10 @@ function HouseOffline(hooks){
    if(!local(play)&&!remoteSessions.has(play)){
      if(broken||faults.has(play)||reserved(play))throw Error('LOCAL_SAVE');
      if(manifest&&!legacy.has(play)&&(command.op==='resume'||command.op==='new'&&!ready)){
-       if(command.op==='resume')globalThis.WalkDebug?.resuming?.step(4,11);
+       if(command.op==='resume'){
+         globalThis.WalkDebug?.resuming?.step(4,11);
+         onResumeStage?.(4);
+       }
        await prepare(play,command.op==='new',signal);
        if(signal?.aborted)throw Error('Interrupted');
      }
@@ -619,7 +645,7 @@ function HouseOffline(hooks){
      playing++;activity();
      try{
        mark(play);
-       const view=await call('play',{play,command});
+       const view=await call('play',{play,command},undefined,onResumeStage);
        if(command.op!=='resume'||!dm(play))queue.add(play);
        notify();return view;
      }catch(error){
@@ -632,6 +658,7 @@ function HouseOffline(hooks){
    if(Object.hasOwn(command,'linkedSource')||command.op==='walk'||reserved(play)||faults.has(play))throw Error('LOCAL_SAVE');
    if(command.op!=='resume'||!legacy.has(play))throw Error('IMPORT_INTERRUPTED');
    globalThis.WalkDebug?.resuming?.step(20,11);
+   onResumeStage?.(20);
    remoteSessions.add(play);
    hosted++;
    try{return await remote()}

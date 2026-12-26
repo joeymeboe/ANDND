@@ -32,7 +32,15 @@ function raster(model,view){
    const light=.65+.36*Math.max(0,(-.32*x+.45*y+.83*z)/mag);
    return [0,2,4].map(i=>Math.min(255,Math.round(parseInt(colors[f.material].slice(i,i+2),16)*light)));
  }
+ const same=(p,q)=>p[0]===q[0]&&p[1]===q[1]&&p[2]===q[2];
  for(const face of model.faces){
+   // A reviewed prop can have coincident corners at the end of a fan.
+   // Match the orbit encoder for these zero-area pieces. Keep the source
+   // face indices intact for picking and reject other invalid triangles.
+   if(face.kind==='piece'){
+     const [p,q,r]=face.points;
+     if(same(p,q)||same(p,r)||same(q,r))continue;
+   }
    const rgb=shade(face),[[x,y,z],[j,k,l],[r,t,q]]=face.points.map(project);
    const div=(k-t)*(x-r)+(r-j)*(y-t);
    if(Math.abs(div)<1e-8)continue;

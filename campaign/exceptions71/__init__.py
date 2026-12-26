@@ -57,6 +57,9 @@ def run(rows, directory, decision=None):
         for prior in approvals:
             issues.append(prior.resolve(db, counts))
         for key,(case,issue) in sorted(cases.items()):
+            if issue["role"] == "protected":
+                issues.append(issue)
+                continue
             found = db.execute("SELECT record FROM trials WHERE pin=?",(key,)).fetchone()
             if found:
                 issue = json.loads(found[0])

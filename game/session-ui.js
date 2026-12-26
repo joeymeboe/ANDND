@@ -5,7 +5,7 @@ function CampaignUI(ui){
  const link=DMConnect,storage='andnd.campaign.bookmarks.1';
  const looks=typeof HeroAppearance==='undefined'?null:HeroAppearance;
  const portraits=typeof LocalPortraits==='undefined'?null:LocalPortraits;
- let placement=null,inline=null;
+ let placement=null,inline=null,sheetAppearance=null;
  let panel=null,installer=null,prompt=null,dice=null,picker=null,comparison=null;
  const rollKey=id=>'andnd.roll.pending.1.'+id;
  function latestRoll(id){
@@ -82,7 +82,7 @@ function CampaignUI(ui){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)drain()});
  globalThis.addEventListener?.('pagehide',drain);
  function paintConnection(){
-   saveNotice();
+   saveNotice();endingSave();
    globalThis.SceneSound?.connected?.(playable(play));
    if(!playable(play))globalThis.SceneSpeech?.stop();
    panel?.refresh();prompt?.refresh();
@@ -117,7 +117,7 @@ function CampaignUI(ui){
  function cleanup(keep=false,retainHud=keep){
    waitingResume?.trace?.finish(3);waitingResume=null;
    hud?.dispose(retainHud);hud=null;
-   inline=null;placement=null;
+   inline=null;placement=null;sheetAppearance=null;
    picker=null;
    comparison=null;
    globalThis.SceneSpeech?.stop();
@@ -256,10 +256,49 @@ function CampaignUI(ui){
  function connect(next){
    link.show({review:next});
  }
+ function resumeCover(importing,trace){
+   const sky=document.getElementById('campaignSky')?.innerHTML||'';
+   show('sessionWait',page('Campaign','<section class="cp-resume" id="session-wait">'+
+     (sky?'<div class="ca-sky" aria-hidden="true">'+sky+'</div>':'')+
+     '<div class="cp-return"><div id="session-load-step" role="status">'+
+     (importing?'Setting up offline play…':'Checking the current decision…')+'</div>'+
+     '<div class="cp-track"><progress id="session-load-meter" aria-label="Campaign loading" aria-describedby="session-load-step"></progress></div>'+
+     (trace?'<p id="resume-debug"></p>':'')+
+     '<div id="session-load-count" aria-hidden="true"></div>'+
+     (importing?'<p id="session-connection" role="status">'+esc(link.status())+'</p>':'')+
+     '<p>You can go back and resume later.</p></div></section>'),()=>home());
+ }
+ // Stage numbers come from the existing resume protocol. Only replay has
+ // a measurable denominator. Background checkpoint writes never delay play.
+ const resumeSteps={4:'Setting up offline play…',6:'Checking your save…',7:'Checking your save…',
+   8:'Reading campaign history…',9:'Checking save copies…',10:'Restoring your game…',
+   11:'Replaying decisions…',12:'Opening your game…',20:'Waiting for your desktop…',
+   23:'Opening the campaign…'};
+ function resumeProgress(stage,count,total){
+   const meter=el('load-meter'),step=el('load-step'),label=el('load-count');
+   if(!meter||!step||!label||stage===21)return;
+   // Diagnostics supply their own phase and elapsed time below the bar.
+   const detail=document.getElementById('resume-debug')?.textContent;
+   const text=detail&&stage!==4&&stage!==20?'Checking the current decision…':
+     resumeSteps[stage]||'Checking the current decision…';
+   if(step.textContent!==text)step.textContent=text;
+   if(stage===11&&Number.isSafeInteger(total)&&total>0&&
+      Number.isSafeInteger(count)&&count>=0&&count<=total){
+     meter.max=total;
+     meter.value=count;
+     label.textContent=count+' of '+total+(total===1?' decision':' decisions');
+     meter.setAttribute('aria-valuetext',label.textContent);
+   }else{
+     meter.removeAttribute('value');
+     meter.removeAttribute('aria-valuetext');
+     label.textContent='';
+   }
+ }
  function resume(id,reconnected=false){
    if(waitingResume?.id===id)return;
    const trace=globalThis.WalkDebug?.resume?.(reconnected||!!el('retry'));
    if(link.local?.loading){
+     if(!room?.walking)resumeCover(false,trace);
      const ticket=waitingResume={id,trace};
      link.local.loaded(id).then(()=>{
        if(waitingResume!==ticket)return;
@@ -330,11 +369,30 @@ function CampaignUI(ui){
      play=null;creator.review('Couldn’t save the party portraits. Free space or remove the images and try again.');return;
    }
    const reserved=play;
-   if(!remember(play)){portraits?.removeOwner(reserved);return}
-   if(looks)looks.write(play,creator.appearance());
+   const rollback=looks?.reserve(play,creator.appearance());
+   if(looks&&!rollback){
+     portraits?.removeOwner(reserved);play=null;
+     creator.review('Couldn’t save your 3D figures on this phone. Your choices are still here. Check storage and try again.');return;
+   }
+   if(!remember(play)){rollback?.();portraits?.removeOwner(reserved);return}
    if(optionalRules.values.fastRun)rememberPace(play,newPace);
    const campaign=creator.campaign();
    request({op:'new',draft,...(campaign!=='house'?{campaign}:{}),...(changed?{optionalRules}:{})});
+ }
+ // A companion-only sighting adds a read-only card in the original
+ // initiative order. Keep the reader's actual target and action tables.
+ function partyReply(state){
+   const b=state.combat,c=state.contact;
+   if(!state.encounter||b?.v!==1||c?.id!=='guardian'||c.side!=='enemy'||
+      !Array.isArray(c.after)||b.units.some(u=>u.id===c.id))return state;
+   const {after,point,...unit}=c;
+   if(b.positioned&&Array.isArray(point)&&point.length===3&&point.every(Number.isFinite))unit.point=point;
+   else unit.offMap=true;
+   const units=b.units.slice(),hidden=units.findIndex(u=>u.anonymous&&u.side==='enemy');
+   if(hidden>=0)units[hidden]=unit;
+   else units.splice(units.filter(u=>after.includes(u.id)).length,0,unit);
+   return {...state,combat:{...b,units,order:units.map(u=>u.id),
+     active:hidden>=0&&b.active==='unseen'?unit.id:b.active}};
  }
  function validReply(state){
    Area.valid(DMLink.hex(state.stamp)&&Number.isSafeInteger(state.revision)&&state.revision>=0&&
@@ -365,16 +423,19 @@ function CampaignUI(ui){
    const from=command.op==='choose'&&current?.stamp===command.stamp?current:null;
    const selected=from?.actions.find(a=>a.id===command.choice);
    const inventory=!!(selected&&el('inventory')&&(inline||inInventory(from,selected)));
+   const packOrigin=inventory&&returnHud?.view===from&&['portrait0','book','menu','all'].includes(returnHud.kind)?returnHud.kind:null;
    const automatic=selected&&!confirming&&!from.pending&&!from.encounter&&
      !selected.rollers&&!selected.carry&&(selected.verb==='talk'||selected.verb==='go'&&
        selected.exterior===true)?from:null;
    const keep=command.op==='resume'&&room?.walking||!!(from&&el('room'))||inventory;
    current=null;
+   const resuming=!keep&&command.op==='resume';
    if(keep)holding=true;
    else{
      const importing=link.local&&!link.local.local(id)&&
        (command.op==='resume'||command.op==='new'&&!link.local.ready);
-     show('sessionWait',page('Campaign','<div id="session-wait">'+
+     if(resuming)resumeCover(importing,trace);
+     else show('sessionWait',page('Campaign','<div id="session-wait">'+
        note(importing?'Setting up offline play…':'Checking the current decision…')+'</div>'+
        (trace?'<p id="resume-debug"></p>':'')+
        (importing?'<p id="session-connection" role="status">'+esc(link.status())+'</p>':'')+
@@ -385,12 +446,17 @@ function CampaignUI(ui){
    const actionSpan=trace?0:globalThis.AppTrace?.begin(inventory?51:from?.encounter?62:selected?.verb==='give'?51:64,47);
    if(trace)controller.signal.addEventListener('abort',()=>trace.finish(3),{once:true});
    try{
-     const state=await link.play({...command,play:id,width:innerWidth<370?320:390},controller.signal,()=>{
-       if(controller===call&&el('wait'))el('wait').innerHTML=note('Checking campaign history. You can go back safely.');
-     });
+     const response=await link.play({...command,play:id,width:innerWidth<370?320:390},controller.signal,()=>{
+       if(controller!==call||controller.signal.aborted)return;
+       if(resuming)resumeProgress(20);
+       else if(!keep&&el('wait'))el('wait').innerHTML=note('Checking campaign history. You can go back safely.');
+     },resuming?(stage,count,total)=>{
+       if(controller===call&&!controller.signal.aborted)resumeProgress(stage,count,total);
+     }:undefined);
      if(controller.signal.aborted||controller!==call){globalThis.AppTrace?.end(actionSpan,3,52);return}
      trace?.step(14);
-     validReply(state);
+     validReply(response);
+     const state=partyReply(response);
      globalThis.AppTrace?.applied(actionSpan);
      trace?.step(15);
      if(command.op==='rules'&&restoreRules?.play===id&&restoreRules.rate&&
@@ -405,9 +471,24 @@ function CampaignUI(ui){
      looks?.observe(play,state);
      if(inventory&&state.actor===priorViewer&&id===play&&state.place===from.place&&
         !state.encounter&&!state.paused&&!state.outcome&&!state.aiming&&!state.rollPrompt&&!state.rollResult){
-       if(!from.pending&&confirmation(state)){inlineDecision(state,el('inventory'));return}
+       if(packOrigin)returnHud={view:state,kind:packOrigin};
+       if(!from.pending&&confirmation(state)){
+         inlineDecision(state,el('inventory'));
+         inline.packLabel=selected.label;
+         return;
+       }
        if(!state.pending){
+         const label=cancelled&&inline?.packLabel;
          journal(false,display,true,cancelled?'':state.journal.at(-1));
+         // Restore focus only. A fresh decision always uses the fresh offer.
+         if(label){
+           const rows=state.actions.filter(a=>a.label===label&&inInventory(state,a));
+           if(rows.length===1){
+             const i=state.actions.indexOf(rows[0]);
+             const button=el('give-'+i)||el('action-'+i);
+             button?.focus({preventScroll:true});button?.scrollIntoView({block:'nearest'});
+           }
+         }
          return;
        }
      }
@@ -525,6 +606,9 @@ function CampaignUI(ui){
    if(!view.pending&&!view.encounter&&
       (verb==='step'||verb==='go'&&!matches[0].exterior&&!crossed)){
      if(!link.local?.local(play))return blockedMove('Finish downloading this save before walking.');
+     if(view.dark&&WaypointTree.remembered(view,matches[0])){
+       return request({op:'choose',stamp:view.stamp,choice:id,operation:token()});
+     }
      if(verb==='step'?room?.manual?.(id):room?.travelToChoice?.(id))return;
      return blockedMove('There is no clear route to that destination.');
    }
@@ -556,10 +640,17 @@ function CampaignUI(ui){
      return;
    }
    if(verb==='advance'){
-     if(!view.advance||!growth)return;
+     if(advanceOffer(view)!==matches[0])return;
+     const sheet=el('inventory')&&sheetReturn();
+     const list=hud&&!hud.combat?{view,kind:'all',index:view.actions.indexOf(matches[0])}:null;
      growth.open(view,advance=>{
-       if(view===current)request({op:'choose',stamp:view.stamp,choice:id,operation:token(),advance});
-     },()=>{if(view===current)display()});
+       if(view===current&&advanceOffer(view)===matches[0])
+         request({op:'choose',stamp:view.stamp,choice:id,operation:token(),advance});
+     },()=>{
+       if(view!==current)return;
+       if(sheet){sheet();return}
+       returnHud=list;display();
+     });
      return;
    }
    if(verb==='ability'&&view.role==='tarocchi')handOwner=play+'/'+view.actor;
@@ -576,7 +667,7 @@ function CampaignUI(ui){
  // the pending offer. Older and ambiguous views keep the original controls.
  function focusChoice(v,pair){
    if(!pair||v.sheet.creator!==2||!Array.isArray(v.sheet.effects))return;
-   const action=pair.confirm.label.match(/^Confirm · ((?:Guidance|Resistance|Dancing Lights|Silent Image|Comprehend Languages|Illusory Script|Ceremony|Protection from Evil and Good|Detect Magic|Detect Poison and Disease|Detect Evil and Good|Identify|Store Identify|Prayer of Healing|Comforting Aura) · .+)$/)?.[1];
+   const action=pair.confirm.label.match(/^Confirm · ((?:Guidance|Resistance|Dancing Lights|Silent Image|Comprehend Languages|Illusory Script|Ceremony|Protection from Evil and Good|Detect Magic|Detect Poison and Disease|Detect Evil and Good|Identify|Store Identify|Prayer of Healing|Shield of Faith|Barkskin|Comforting Aura) · .+)$/)?.[1];
    if(!action)return;
    const aura=action.startsWith('Comforting Aura · ');
    // Only the room reader emits this explicit warning on personal
@@ -665,9 +756,10 @@ function CampaignUI(ui){
    const body=cap(v.name+' · '+v.role+' · Level '+v.sheet.level)+
      note('Tap an option to compare it. Nothing is spent while you browse.')+
      choices+'<div id="session-quote-detail" aria-live="polite"></div>';
+   const restoreSheet=fromJournal&&el('inventory')?sheetReturn():journal;
    show('sessionCompare',page('Compare options',body),()=>{
      if(current!==v)return;
-     if(fromJournal){journal();return}
+     if(fromJournal){restoreSheet();return}
      display();
      const group=el('compare')?.closest('details');
      if(group)group.open=true;
@@ -962,9 +1054,93 @@ function CampaignUI(ui){
    return {width,height:Math.round(width*.86),vector:1,actors:[0],portals:[],orbit,
      dark:true,floor:{v:1,key:'000000000000000000000000',offset:[0,0],cells:[],walls:[]}};
  }
+ // A loss line or zero HP alone is never a terminal decision.
+ function partyDefeat(v){
+   return v?.outcome==='Defeat'&&!v.actions.length&&!v.encounter&&!v.paused&&
+     !v.pending&&!v.aiming&&!v.rollPrompt;
+ }
+ function defeatMembers(v){
+   // Use the published outcome and this observer's evidence only. Do not
+   // attribute a blow to a character by proximity to a journal entry.
+   const group=Array.isArray(v.gameLog)&&v.gameLog.find(g=>g?.revision===v.revision);
+   const rows=Array.isArray(group?.rows)?group.rows:[];
+   const distinct=v.name&&v.other&&v.name!==v.other;
+   return [v.name,v.other].map((name,i)=>{
+     const slot=i?(v.actor==='hero'?'ally':'hero'):v.actor;
+     const label=slot==='hero'?'Hero':'Companion';
+     if(!name)return {label,slot,detail:'No individual record'};
+     const stats=i?v.companion:v,role=stats?.role;
+     const hp=stats?.hp??stats?.sheet?.hp,max=stats?.max??stats?.sheet?.max;
+     const health=Number.isInteger(hp)&&hp>=0&&Number.isInteger(max)&&max>0?hp+' / '+max+' HP':'';
+     const fallen=distinct&&(v.journal.includes(name+' has fallen.')||rows.some(r=>r?.line===name+' has fallen.'));
+     const last=fallen&&rows.slice().reverse().find(r=>r?.kind==='Save'&&r.title===name+' · Death save');
+     const detail=last?.outcome==='Failed'?'Last death save failed':null;
+     return {slot,name,label:distinct?name:name+' · '+label,role,health,detail,status:fallen?'Fallen':'Defeated'};
+   });
+ }
+ function endingSave(){
+   const hint=el('ending-save');
+   if(!hint||!play)return;
+   const blocked=link.local?.failed?.(play)||link.local?.writing?.(play);
+   hint.textContent=blocked?'Keep this screen open until the ending is saved.':
+     'Resume reopens this ending and your journal. A new campaign has its own save.';
+   if(el('ending-new'))el('ending-new').disabled=!!blocked;
+ }
+ function endingPortraits(v){
+   const faces=[];
+   try{
+     const models=looks?.models(play,v);
+     for(const [i,p] of defeatMembers(v).entries()){
+       const face=el('ending-face-'+i);
+       if(!p.name||!face||portraits?.showFace?.(face,play,p.slot,p.name))continue;
+       if(p.role&&models?.[i])faces.push({face,model:models[i]});
+     }
+     if(faces.length&&typeof ObjectSession!=='undefined')ObjectSession.illustrate(faces);
+   }catch{/* Text and initials remain available without a portrait. */}
+ }
+ function endingPage(v){
+   const members=defeatMembers(v);
+   const rows=members.map(({name,label,role,health,detail,status},i)=>
+     '<li><span class="cp-effigy" id="session-ending-face-'+i+'" aria-hidden="true">'+
+       esc(name?Array.from(name)[0]:'–')+'</span><div><h2>'+esc(label)+'</h2>'+
+       (role?'<span class="cp-profession">'+esc(role.replaceAll('-',' '))+'</span>':'')+
+       (detail?'<div class="cp-cause">'+esc(detail)+'</div>':'')+'</div>'+
+       '<div class="cp-fate">'+(status?'<strong>'+esc(status)+'</strong>':'')+
+       (health?'<span>'+esc(health)+'</span>':'')+'</div></li>').join('');
+   let create='';
+   try{if(list().includes(play))create=btn('ending-new','New campaign')}catch{/* The menu owns bookmark recovery. */}
+   // Original broken sword, a crescent of leaves and a fading sun.
+   const crest='<svg class="cp-crest" viewBox="0 0 300 114" aria-hidden="true">'+
+     '<defs><linearGradient id="cp-sunset" x2="0" y2="1"><stop stop-color="#eb9b6c"/><stop offset="1" stop-color="#9e4542" stop-opacity=".06"/></linearGradient>'+
+     '<path id="cp-laurel" d="M135 89Q100 81 92 50M108 75Q99 77 88 66Q98 68 108 75M100 65Q89 64 83 52Q96 58 100 65M96 56Q88 53 90 39Q96 47 96 56M101 65Q97 57 104 46Q105 57 101 65M114 79Q106 73 110 60Q115 69 114 79M127 86Q113 89 103 83Q115 82 127 86"/>'+
+     '<path id="cp-star" d="M0-5 1 0 0 5-1 0ZM-4 0 0-1 4 0 0 1Z"/></defs>'+
+     '<circle cx="150" cy="58" r="36" fill="url(#cp-sunset)"/>'+
+     '<g fill="none" stroke="#dd9b76"><path opacity=".6" d="M110 54a40 40 0 0 1 80 0M116 81a42 42 0 0 0 68 0"/>'+
+     '<path opacity=".36" d="M103 34Q131-11 174 15M197 34Q187 17 171 13M11 88H85L94 92M289 88H215L206 92"/></g>'+
+     '<g fill="#d9a578" stroke="#e6b785" stroke-width=".7"><use href="#cp-laurel"/><use href="#cp-laurel" transform="translate(300 0) scale(-1 1)"/></g>'+
+     '<g fill="#ffe2ad"><use href="#cp-star" x="76" y="46"/><use href="#cp-star" x="211" y="26"/><use href="#cp-star" x="65" y="88"/><use href="#cp-star" x="235" y="88"/>'+
+     '<circle cx="118" cy="18" r="1.3"/><circle cx="195" cy="41" r="1"/><circle cx="87" cy="31" r="1"/><circle cx="222" cy="53" r="1.5"/></g>'+
+     '<g stroke="#2a222a" stroke-linejoin="round" stroke-width="1.6">'+
+     '<path fill="#bb754b" d="M146 18H154V37H146Z"/><path fill="#ffd598" d="M150 5 157 12 150 21 143 12ZM146 32 150 27 154 32 173 29 179 39 172 36 154 41 150 47 146 41 128 36 121 39 127 29Z"/>'+
+     '<path fill="#ffe7c1" d="M143 41 150 46 157 41 156 61 149 55 146 62 143 60Z"/>'+
+     '<path fill="#b8b8bb" d="M150 47 157 41 156 61 150 55Z"/>'+
+     '<path fill="#e7d2b0" d="M145 70 149 72 153 64 158 71 152 101 146 91Z"/>'+
+     '<path fill="#989aa4" d="M153 65 158 71 152 101 151 92Z"/></g>'+
+     '<g fill="#ffd184"><path d="m139 63 4 5-8-2ZM160 61l5-5-1 6ZM163 67l7 5-6-1Z"/><circle cx="150" cy="36" r="2.5" fill="#a54435"/></g></svg>';
+   return '<section class="cp-ending" aria-labelledby="areaTitle">'+
+     '<div class="cp-epilogue">'+button('areaBack','Back','ar-line ar-small')+crest+
+     (v.place?cap(v.place):'')+'<h1>Party defeated</h1>'+
+     '<p>No adventurer was left to continue.</p></div>'+
+     '<ul aria-label="Party outcome">'+rows+'</ul>'+
+     '<div class="cp-record"><p id="session-ending-save"></p>'+
+     (link.local?'<p id="session-save-state" role="status">'+esc(link.local.label(play))+'</p>':'')+'</div>'+
+     '<div class="cp-next">'+btn('journal','Review journal',true)+btn('home','Campaign menu')+create+'</div></section>';
+ }
  function display(fresh=false,continuous=false,arrival=false){
    let v=current;
-   let frame=v.dark===true&&!v.encounter?unlitView():v.frame;
+   const ended=partyDefeat(v);
+   if(ended)returnHud=lastScene=null;
+   let frame=v.dark===true&&!v.encounter?(ended?null:unlitView()):v.frame;
    if(!frame&&v.actions.some(a=>a.verb==='go')&&typeof RoomOrbit!=='undefined'){
      const warm=()=>{if(current===v&&!call&&!document.hidden)RoomOrbit.warm?.(innerWidth<370?320:390)};
      if(globalThis.requestIdleCallback)requestIdleCallback(warm,{timeout:300});
@@ -997,7 +1173,16 @@ function CampaignUI(ui){
      markup.replace(/^<(p|div) /,'<$1 id="session-speech" '):markup;
    let visuals='';
    try{if(v.magic&&typeof MagicPlayer!=='undefined')visuals=MagicPlayer.html(v)}catch{}
-   const contents=cap(v.encounter?'Party encounter':v.name+' · '+v.role+' · Level '+v.sheet.level+(v.grouped?' · Together':''))+
+   const contents=ended?endingPage(v)+
+     (result?'<div id="session-dice"></div>':'')+
+     '<div id="session-map"></div><div id="session-room"></div>'+visuals+
+     (v.contentNeeded?note(v.contentNeeded):'')+
+     '<details class="cp-moves cp-archive"><summary>Campaign details</summary>'+
+     (v.sheet.carry?'<div id="session-carry">'+note('Load · '+CarryWeight.format(v.sheet.carry))+'</div>':'')+
+     btn('optional-rules','Optional rules')+
+     (globalThis.WalkDebug?.active&&globalThis.AppTrace?btn('report','Report issue'):'')+
+     (globalThis.SceneSound?'<details class="cp-moves scene-settings"><summary>Sound settings</summary>'+SceneSound.panel()+'</details>':'')+
+     '</details>':cap(v.encounter?'Party encounter':v.name+' · '+v.role+' · Level '+v.sheet.level+(v.grouped?' · Together':''))+
      (result?'<div id="session-dice"></div>':'')+
      '<div id="session-map"></div><div id="session-room"></div>'+visuals+
      (canRoll?'<div id="session-roll">'+copy(pair.confirm.label.replace(/^Confirm · /,''))+'</div>':'')+
@@ -1015,15 +1200,16 @@ function CampaignUI(ui){
      btn('home','Save and leave');
    // Save and leave preserves a pending decision. Back uses the current
    // host's explicit cancellation and cannot accidentally confirm a cast.
-   const stay=ui.keepBoard&&continuous&&handoff;
+   const stay=!ended&&ui.keepBoard&&continuous&&handoff;
    const retainHud=stay&&hud&&!hud.combat&&!v.encounter&&!v.pending&&!v.aiming&&!v.paused&&!v.outcome&&
      !frame.battle&&frame.floor;
    // Keep the mounted input controller through an ordinary accepted landing.
    // Reader actions and HUD decisions below still bind to the new observer.
    const retained=arrival&&retainHud&&room?.canRefresh?.(v)?room:null;
    if(retained)room=null;
-   show('sessionPlay',page(v.place,contents),()=>pair?choose(v,pair.cancel.id):
+   show('sessionPlay',ended?contents:page(v.place,contents),()=>pair?choose(v,pair.cancel.id):
      v.aiming?.cancel?choose(v,v.aiming.undo||v.aiming.cancel):home(),stay?handoff.board:null,!!retainHud);
+   if(ended){endingSave();endingPortraits(v)}
    if(retained)room=retained;
    globalThis.SceneSound?.commit(play,v,fresh);
    if(result){
@@ -1059,7 +1245,7 @@ function CampaignUI(ui){
        prompt?.refresh();
      }catch{/* Retain the complete original encounter screen on failure. */}
    }
-   if(!hud&&v.chart){
+   if(!hud&&v.chart&&!(ended&&v.dark)){
      try{
        const exits=v.pending||v.encounter||v.aiming?[]:v.actions.filter(a=>a.verb==='go');
        const source=ContextMap.mount(el('map'),{exits,onPassage:(id,revision)=>{
@@ -1273,6 +1459,113 @@ function CampaignUI(ui){
          operation:token(),values:selection.values},false,{play,actor:v.actor,scroll,rate});
      }});
  }
+ // Eligibility comes from the reader, never from an inferred level or the
+ // other member's portrait. GrowthEditor validates the actual progression.
+ function advanceOffer(v){
+   const draft=v.advance?.draft;
+   if(!growth||!draft||draft.name!==v.name||draft.cls!==v.role||!Array.isArray(v.advance.advances)||
+      v.pending||v.paused||v.encounter||v.aiming||v.outcome||!(v.sheet.hp>0))return;
+   const offers=v.actions.filter(a=>a.verb==='advance');
+   if(offers.length===1)return offers[0];
+ }
+ function sheetReturn(){
+   const view=current,pack=el('inventory'),top=pack?.closest('.ar-page').scrollTop;
+   return ()=>{
+     if(current!==view)return;
+     journal(false,display,pack?.hasAttribute('data-bag'));
+     if(pack){
+       el('inventory').open=pack.open;
+       el('inventory').closest('.ar-page').scrollTop=top;
+     }
+   };
+ }
+ function sheetHeader(v,other,h,role){
+   const name=other?v.other:v.name;
+   const origin=[role,'Level '+h.level,h.background?.replace(/([a-z])([A-Z])/g,'$1 $2')].filter(Boolean);
+   const hint=other?v.name+' remains in control':v.place;
+   const travel=v.grouped?'Traveling together':v.together?'Traveling separately':'Not with you';
+   const portrait=returnHud?.view===v&&returnHud.kind?.startsWith('portrait');
+   const orders=(portrait||other)&&!v.pending&&!v.aiming&&!v.encounter&&!v.paused&&
+     typeof ObjectSession!=='undefined'?ObjectSession.partyOrders(v):[];
+   const level=!other&&advanceOffer(v);
+   const stat=(label,value)=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>';
+   return '<section class="cp-member" aria-label="'+esc(name)+'">'+
+     '<h2>'+esc(name)+'</h2>'+cap(origin.join(' · '))+
+     '<p>'+esc(hint)+(other?' · '+esc(travel):'')+'</p>'+
+     '<dl>'+stat('HP',h.hp+' / '+h.max)+stat('AC',h.ac)+
+       (Number.isFinite(h.speed)?stat('Speed',h.speed+' ft'):'')+'</dl>'+
+     (level?btn('sheet-level','Level up',true):'')+
+     (orders.length?'<div class="cp-party-orders" role="group" aria-label="Party controls">'+
+       orders.map(a=>btn('action-'+v.actions.indexOf(a),a.label)).join('')+'</div>':'')+'</section>';
+ }
+ // A label can identify a row for presentation only. Never infer a transfer
+ // from an item name, a weight, or the existence of another sheet.
+ function giftName(v,a){
+   if(!v.other||!['give','transfer'].includes(a.verb)||!inInventory(v,a))return '';
+   const suffix=' to '+v.other;
+   return a.label.startsWith('Give ')&&a.label.endsWith(suffix)?a.label.slice(5,-suffix.length):'';
+ }
+ function inventoryMarkup(v,other,h,open,feedback){
+   const owner=other?v.other:v.name,bag=other?[]:v.bag;
+   const offers=[],extras=[],links=new Map();
+   if(!other)v.actions.forEach((a,i)=>{
+     if(!inInventory(v,a))return;
+     const name=giftName(v,a);
+     if(!name){
+       extras.push(btn('action-'+i,a.label)+(a.carry?note(carryNote(a)):''));
+       return;
+     }
+     // The reader may append a stack count or condition. Keep it in the
+     // visible row. Avoid matching a gift to an ambiguous display label.
+     const matches=bag.filter(row=>row===name||row.startsWith(name+' × ')||row.startsWith(name+' · '));
+     const key=matches.length===1?matches[0]:null;
+     const blocked=!!a.carry?.blocked;
+     const control=button('session-give-'+i,blocked?'Too heavy':'Give',blocked?'cp-limit':'ar-line',
+       'aria-haspopup="dialog" aria-label="'+esc((blocked?'Weight limit for ':'Give ')+name)+'"');
+     if(key&&!links.has(key))links.set(key,control);
+     else offers.push([name,control]);
+   });
+   const section=(label,rows)=>rows?.length?'<section class="cp-pocket"><h3>'+esc(label)+'</h3><ul>'+
+     rows.map(([name,control])=>'<li><span>'+esc(name)+'</span>'+(control||'')+'</li>').join('')+'</ul></section>':'';
+   const simple=rows=>rows?.map(name=>[name]);
+   const money=h.creator===2?h.copper/100+' gp':'';
+   const load=h.carry?CarryWeight.format(h.carry):h.creator===2?h.loadHundredths/100+' / '+h.capacity+' lb':'';
+   return '<details class="cp-moves cp-inventory" id="session-inventory"'+(open?' open data-bag':'')+'>'+
+     '<summary>Inventory · '+esc(owner)+'</summary>'+
+     (feedback?note(feedback):'')+
+     (load?'<div class="cp-load"><span>'+esc(load)+'</span><b>'+esc(money)+'</b></div>':'')+
+     section('Collected',bag.map(name=>[name,links.get(name)]))+
+     section('Give an item',offers)+
+     section('Adventure items',h.cargo?.map(x=>[x.name+' × '+x.quantity]))+
+     (extras.length?'<div class="cp-pack-actions">'+extras.join('')+'</div>':'')+
+     section('Equipped',simple(h.equipment))+
+     section('In pack',simple(h.carried))+
+     section('Supplies left',simple(h.supplies))+
+     (other&&v.actions.some(a=>a.verb==='switch')?'<p class="cp-owner-hint">'+esc('Control '+owner+' to see collected items and available actions.')+'</p>':'')+
+     '</details>';
+ }
+ function giveItem(v,i){
+   const a=v.actions[i],opener=el('give-'+i);
+   if(!a||!opener||!el('inventory')?.open||call||document.hidden||!giftName(v,a))return;
+   const box=document.createElement('dialog'),c=a.carry;
+   box.className='cp-recipient';box.setAttribute('aria-labelledby','session-gift-title');
+   const weight=c?.weight==null?'Weight unlisted':c.weight/100+' lb';
+   box.innerHTML=cap('Give item')+'<h2 id="session-gift-title">'+esc(giftName(v,a))+'</h2>'+
+     '<p>'+esc(v.name+' · '+weight)+'</p>'+
+     '<div class="cp-destination">'+cap('Recipient')+
+       '<strong>'+esc(v.other)+'</strong>'+
+       (c?.recipient?'<p>'+esc(CarryWeight.format(c.recipient))+'</p>':'')+'</div>'+
+     (c?.blocked?note('Too heavy for '+v.other+'. Lighten their load or change Carry weight.'):'')+
+     btn('give-select','Give to '+v.other,true)+btn('give-back','Back');
+   const entry=picker={gift:a,view:v,remove(){
+     box.close();box.remove();
+     if(opener.isConnected)opener.focus({preventScroll:true});
+   }};
+   opener.closest('.ar-page').append(box);
+   el('give-select').disabled=!!c?.blocked;
+   box.oncancel=e=>{e.preventDefault();if(picker===entry)back()};
+   box.showModal();
+ }
  function journal(other=false,backTo=display,openInventory=false,feedback=''){
    const v=current;
    const member=other?v.companion:v;
@@ -1300,30 +1593,15 @@ function CampaignUI(ui){
      (h.innate?.length?lines('Innate spells',h.innate.map(name=>
        (typeof RacialFeat10!=='undefined'&&RacialFeat10.innateName?.(h.features,name.replaceAll(' ','-')))||spell(name))):'')+
      (h.rituals?.length?lines('Rituals',h.rituals.map(id=>describe(id,true))):''):'';
-   // Use the original offer index and normal decision handler. Looking at
-   // the other sheet never grants control of that person's items.
-   const items=other?[]:v.actions.flatMap((a,i)=>inInventory(v,a)?[
-     btn('action-'+i,a.label)+(a.carry?note(carryNote(a)):'')
-   ]:[]);
-   const inventory='<details class="cp-moves cp-inventory" id="session-inventory"'+(openInventory?' open':'')+'>'+
-     '<summary>Inventory'+(items.length?' · '+items.length+(items.length===1?' action':' actions'):'')+'</summary>'+
-     (feedback?note(feedback):'')+
-     (h.creator===2?note((h.carry?CarryWeight.format(h.carry):h.loadHundredths/100+' / '+h.capacity+' lb')+' · '+h.copper/100+' gp'):'')+
-     items.join('')+lines('Equipped',h.equipment)+
-     (h.cargo?.length?lines('Adventure items',h.cargo.map(x=>x.name+' × '+x.quantity)):'')+
-     (other?'':lines('Belongings',v.bag))+
-     (h.carried?.length?lines('In your pack',h.carried):'')+
-     (h.supplies?.length?lines('Starting supplies left',h.supplies):'')+'</details>';
-   const sheetTitle=other||openInventory||returnHud?.kind==='party0'?'Character sheet':'Journal';
+   const inventory=inventoryMarkup(v,other,h,openInventory,feedback);
+   const sheetTitle=other||returnHud?.kind==='portrait0'||openInventory&&!returnHud?'Character sheet':'Journal';
    show(other?'sessionCompanionSheet':'sessionJournal',page(sheetTitle,
-     copy(other?v.other+' · '+v.name+' remains in control':v.name+' · '+v.place)+
-     cap(member.role+' · Level '+h.level+(h.background?' · '+h.background.replace(/([a-z])([A-Z])/g,'$1 $2'):''))+
-     note(h.hp+' / '+h.max+' HP · AC '+h.ac+(Number.isFinite(h.speed)?' · Speed '+h.speed+' ft':''))+
+     sheetHeader(v,other,h,member.role)+
      (h.conditions?.length?lines('Conditions',h.conditions):'')+
      inventory+
-     (!other&&v.companion?.sheet?btn('journal-other','View '+v.other+'’s character sheet'):'')+
+     (!other&&v.companion?.sheet?btn('journal-other','View '+v.other+'’s sheet'):'')+
      (!other&&powerRows(v).length?btn('journal-compare','Compare abilities & spells'):'')+
-     (!other&&looks?btn('appearance','Model · '+looks.label(v.role,looks.read(play)[v.actor]?.pick)):'')+
+     (looks&&member.role?btn('appearance','3D appearance · '+looks.label(member.role,looks.read(play)[slot]?.pick)):'')+
      (scores?copy(scores):'')+details+
      (h.languages?.length?lines('Languages',[h.languages.join(' · ')]):'')+
      (h.tools?.length?lines('Tool proficiencies',h.tools):'')+
@@ -1332,20 +1610,44 @@ function CampaignUI(ui){
        (h.maxSlots&&!h.maxSlots.some(Boolean)?'':note('Slots remaining · '+(h.maxSlots?h.maxSlots.map((n,i)=>n?'Level '+(i+1)+' · '+h.slots[i]+' / '+n:'').filter(Boolean).join(' · '):
          h.slots.slice(0,Math.ceil(h.level/2)).join(' / ')))):'')+
      (!other&&v.adventure?lines('Adventure credits',['title','author','source','adaptation','license','rules'].map(k=>v.adventure[k]).filter(Boolean)):'')+
-     (other?'':lines('Discoveries',v.facts)+(typeof GameLog!=='undefined'?btn('game-log','Game Log'):lines('Recent events',v.journal.slice().reverse())))),backTo);
+     (v.sight?lines((v.sight.name||'Companion')+' · '+v.sight.place,
+       [v.sight.text,...v.sight.people,...v.sight.items].filter(Boolean)):'')+
+     (v.people?.length||v.items?.length?lines(v.place,[...v.people??[],...v.items??[]]):'')+
+     lines('Discoveries',v.facts)+
+     (other?'':(typeof GameLog!=='undefined'?btn('game-log','Game Log'):lines('Recent events',v.journal.slice().reverse())))),backTo);
+   // The viewed member can differ from the active actor. Only the sheet
+   // that opened the editor knows how to restore its own Back destination.
+   if(looks&&el('appearance'))sheetAppearance=()=>{
+     const bookmark=play,opener=el('appearance'),top=opener.closest('.ar-page').scrollTop;
+     const expanded=el('inventory')?.open,rows=looks.read(bookmark),pick=rows[slot].pick;
+     const gear=typeof HeroEquipment==='undefined'?[]:HeroEquipment.party(v)[other?1:0];
+     looks.picker(ui,{cls:member.role,name:other?v.other:v.name,pick,gear,
+       apply:value=>{
+         if(current!==v||play!==bookmark)return false;
+         rows[slot].pick=value;
+         return looks.write(bookmark,rows);
+       },back:()=>{
+         if(current!==v||play!==bookmark)return;
+         journal(other,backTo,openInventory,feedback);
+         if(el('inventory'))el('inventory').open=expanded;
+         const target=el('appearance');
+         target.closest('.ar-page').scrollTop=top;
+         target.focus({preventScroll:true});
+       }});
+   };
    if(other)return;
    v.actions.forEach((a,i)=>{
-     if(a.carry?.blocked&&inInventory(v,a))el('action-'+i).disabled=true;
+     if(a.carry?.blocked&&inInventory(v,a)&&!giftName(v,a))el('action-'+i).disabled=true;
    });
    if(openInventory){
      const heading=el('inventory').querySelector('summary');
      heading.focus({preventScroll:true});
      heading.scrollIntoView({block:'start'});
    }
-   const owner=play;
+   const owner=play,restore=sheetReturn();
    portraits?.bind(ui,el('appearance'),portraits.saved(owner),v.actor,v.name,()=>{
      portraits.clearFaces?.();
-     if(current===v&&play===owner)journal();
+     if(current===v&&play===owner)restore();
    });
  }
  function act(id){
@@ -1365,6 +1667,15 @@ function CampaignUI(ui){
    if(comparison){compareAction(id);return}
    if(id==='compare'||id==='journal-compare'){comparePowers(current,id==='journal-compare');return}
    if(picker){
+     if(picker.gift){
+       if(id==='give-back'){back();return}
+       const {view,gift}=picker;
+       if(id==='give-select'&&view===current&&!call&&!document.hidden&&
+          !gift.carry?.blocked&&view.actions.includes(gift)&&giftName(view,gift)){
+         picker.remove();picker=null;choose(view,gift.id);
+       }
+       return;
+     }
      if(id==='roller-cancel'&&picker.remove){picker.remove();picker=null;return}
      if(!call&&!document.hidden&&picker.view===current&&['roller-current','roller-other'].includes(id)){
        const choice=id==='roller-current'?picker.id:picker.other;
@@ -1410,6 +1721,17 @@ function CampaignUI(ui){
    if(linkedSave){verifySource(Number(linkedSave[2]),linkedSave[1]==='open');return}
    if(/^inspect-save-\d+$/.test(id)){inspectSave(Number(id.slice(13)));return}
    if(id==='select-save'&&el('raw')){el('raw').focus();el('raw').select();return}
+   if(id==='ending-new'){
+     const prior=play;
+     if(!prior||!el(id)||!partyDefeat(current)||call||link.local?.writing?.(prior)||link.local?.failed?.(prior))return;
+     // Flush and clear exactly as for the campaign menu. On cancellation
+     // re-open the same bookmark through the regular verified resume.
+     home();
+     if(!play&&!current&&el('new')){
+       newPace=1;creator.open(()=>resume(prior));
+     }
+     return;
+   }
    if(id==='new'){newPace=1;creator.open(home);return}
    if(growth?.act(id)||creator.act(id))return;
    if(id==='start'){start();return}
@@ -1427,18 +1749,18 @@ function CampaignUI(ui){
      choose(current,action.id);return
    }
    if(id==='optional-rules'&&current){optionalRules();return}
-   if(id==='appearance'&&current&&looks&&play){
-     const rows=looks.read(play),actor=rows[current.actor],bookmark=play;
-     if(actor)looks.picker(ui,{cls:current.role,pick:actor.pick,apply:value=>{
-       actor.pick=value;return looks.write(bookmark,rows);
-     },back:journal});
+   if(current&&/^give-\d+$/.test(id)){giveItem(current,+id.slice(5));return}
+   if(id==='sheet-level'&&current&&el('sheet-level')){
+     const offer=advanceOffer(current);
+     if(offer)choose(current,offer.id);
      return;
    }
+   if(id==='appearance'&&current&&play){sheetAppearance?.();return}
    if(id==='game-log'&&current&&typeof GameLog!=='undefined'){GameLog.show(play);return}
    if(id==='journal'&&current)journal();
    if(id==='inventory'&&current)journal(false,display,true);
    if(id==='companion-sheet'&&current)journal(true);
-   if(id==='journal-other'&&current)journal(true,journal);
+   if(id==='journal-other'&&current)journal(true,sheetReturn());
  }
  return {home,act,back,cleanup};
 }

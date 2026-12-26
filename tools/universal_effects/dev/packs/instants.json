@@ -1,0 +1,12 @@
+[
+  {
+    "id": "mind-thrust", "label": "Mind Thrust", "row": 8, "page": 28,
+    "save": "int", "die": 10, "types": ["psychic"],
+    "dice": [[1, 1], [5, 2], [11, 3], [17, 4]]
+  },
+  {
+    "id": "energy-beam", "label": "Energy Beam", "row": 4, "page": 27,
+    "save": "dex", "die": 8, "types": ["acid", "cold", "fire", "lightning", "thunder"],
+    "dice": [[1, 1], [5, 2], [11, 3], [17, 4]]
+  }
+]

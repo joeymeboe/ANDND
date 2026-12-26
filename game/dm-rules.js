@@ -52,7 +52,7 @@ const DMRules = (() => {
   const proficiency=level=>2+Math.floor((bounded(level,1,20)-1)/4);
   function sheet(a){
     record(a,['id','level','scores','skills','saves'],
-      ['hp','saveBonus','stealthDisadvantage','tools','expertise','rogueTraining','skillTraining','cardTraining','jack','jackTraining','lucky','pack']);
+      ['hp','saveBonus','stealthDisadvantage','tools','expertise','rogueTraining','skillTraining','cardTraining','jack','jackTraining','facelessTraining','lucky','pack']);
     valid(identifier(a.id),'actor');
     proficiency(a.level);
     if(own(a,'hp'))bounded(a.hp,1,1000000);
@@ -68,6 +68,9 @@ const DMRules = (() => {
     if(own(a,'cardTraining'))valid(a.cardTraining===true&&a.level>=2&&tools.includes('cards')&&
       !a.rogueTraining&&!a.skillTraining&&expertise.length===1,'training');
     if(own(a,'jackTraining'))valid(a.jackTraining===true&&a.jack===true&&a.level>=2,'training');
+    if(own(a,'facelessTraining'))valid(a.facelessTraining===true&&
+      trained.includes('Deception')&&trained.includes('Performance')&&
+      saves.includes('int')&&saves.includes('wis')&&!a.rogueTraining&&!a.cardTraining&&!a.jackTraining,'training');
     for(const flag of ['stealthDisadvantage','jack','lucky'])if(own(a,flag))valid(typeof a[flag]==='boolean');
     if(own(a,'saveBonus'))bounded(a.saveBonus,0,1);
     if(own(a,'pack')){
@@ -95,6 +98,11 @@ const DMRules = (() => {
       a.stealthDisadvantage=p.stealthDisadvantage;
       a.saveBonus=0;
       if(character.origin==='Halfling')a.lucky=true;
+      if(p.cls==='mystic'&&p.subclass==='faceless'){
+        valid(character.cls==='mystic'&&character.subclass==='faceless'&&
+          p.mystic?.order==='faceless'&&p.mystic.features.includes('exp-psionic-allure'),'training');
+        a.facelessTraining=true;
+      }
       // Legacy jack attests eligibility for an explicit effect. Earned Bard
       // training applies automatically even to a check with no effects.
       if(p.jack){
@@ -125,9 +133,11 @@ const DMRules = (() => {
     valid(p.proficiency===pb,'profile');
     for(const k of abilities)valid(p.saves[k]===mod(a.scores[k])+
       (a.saves.includes(k)?pb:0)+a.saveBonus,'profile');
-    for(const [skill,k] of Object.entries(skills))valid(p.skills[skill]===mod(a.scores[k])+
-      (a.skills.includes(skill)?pb:p.jack?Math.floor(pb/2):0)+
-      ((a.rogueTraining||a.skillTraining||a.cardTraining)&&a.expertise.includes(skill)?pb:0),'profile');
+    for(const [skill,k] of Object.entries(skills)){
+      const stat=a.facelessTraining&&k==='cha'?'int':k;
+      valid(p.skills[skill]===mod(a.scores[stat])+(a.skills.includes(skill)?pb:p.jack?Math.floor(pb/2):0)+
+        ((a.rogueTraining||a.skillTraining||a.cardTraining)&&a.expertise.includes(skill)?pb:0),'profile');
+    }
     if(own(traits,'tools'))a.tools=verified.tools;
     if(own(traits,'expertise'))a.expertise=verified.expertise;
     return a;
@@ -179,7 +189,10 @@ const DMRules = (() => {
     const pb=proficiency(actor.level);
     const half=!save&&(a.jackTraining||e.jack);
     const training=trained?pb*(e.expertise||specialized?2:1):half?Math.floor(pb/2):0;
-    const modifier=mod(actor.scores[ability])+training+(save?(actor.saveBonus??0):0);
+    // Psionic Allure changes the modifier for ordinary Charisma checks.
+    // Keep the requested ability for matching checks, saves and receipts.
+    const stat=actor.facelessTraining&&!save&&ability==='cha'&&!tool&&!e.alternate?'int':ability;
+    const modifier=mod(actor.scores[stat])+training+(save?(actor.saveBonus??0):0);
     const dex=ability==='dex';
     const good=!!(q.advantage||e.help||(save&&dex&&e.dodge));
     const bad=!!(q.disadvantage||(save?(e.exhaustion>=3||dex&&e.restrained):

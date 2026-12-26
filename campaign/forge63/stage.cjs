@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {isDeepStrictEqual:equal}=require('node:util');
 const {catalog,root}=require('../catalog66/index.cjs');
-const {reader}=require('./stage/reader.cjs');
+const {reader,registration}=require('./stage/reader.cjs');
 const {sha,pin:digest}=require('../compiler64/verify.cjs');
 const {randomUUID}=require('node:crypto');
 const queue=require('./queue.cjs'),resolve=require('./resolve.cjs');
@@ -54,6 +54,8 @@ function undo(directory,{id,digest,created}){
   return archive;
 }
 async function stage({dir,entry,approval,pin,install,journey}){
+  const hold=registration();
+  if(hold)throw Error(hold.reason);
   if(!pin||approval?.pin!==pin||Object.keys(approval).some(k=>!['pin','reviewed','permission','holds'].includes(k))||approval.reviewed!==true||!equal(approval.holds,[])||
     !['stage','install'].includes(approval.permission)||(install&&approval.permission!=='install'))
     throw Error('missing or stale independent approval or insufficient permission');
@@ -143,6 +145,7 @@ async function run(plan,{dir,kind,worker,approval,install,review,intervention}={
         });
         write(file,candidate);
         report.attempts=candidate.attempts;
+        if(candidate.authoring)report.authoring=candidate.authoring;
         holds.push(...candidate.holds);
         if(!holds.length){
           const {pack,trace}=candidate;

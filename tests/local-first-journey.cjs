@@ -97,16 +97,42 @@ function bridge(play){
  };
  // Observe only status and the same presentation supplied to the game.
  const Native=window.Worker;
+ // Playwright serializes each bridge alone. tests/automation-journey.cjs
+ // exercises the same worker protocol against both installed listeners.
+ function classify(d){
+   if(!d||typeof d!=='object'||Array.isArray(d))return 'fault';
+   const {status:s}=d;
+   if(s!==undefined&&(!s||typeof s!=='object'||Array.isArray(s)||s.saveError!=null))return 'fault';
+   if('saveState' in d){
+     return Object.keys(d).length===3&&d.saveState===true&&typeof d.play==='string'&&
+       d.play.trim()&&typeof s?.saving==='boolean'?'save':'fault';
+   }
+   if(!Number.isSafeInteger(d.id)||d.id<1)return 'fault';
+   if('resumeStage' in d){
+     const a=d.resumeStage;
+     return Object.keys(d).length===2&&Array.isArray(a)&&a.length===5&&
+       Array.from(a).every(Number.isFinite)?'progress':'fault';
+   }
+   if('retry' in d){
+     return d.retry===true&&(d.reason===undefined||typeof d.reason==='string')&&
+       Object.keys(d).every(k=>['id','retry','reason'].includes(k))?'retry':'fault';
+   }
+   if(d.ok!==true||'error' in d||'reason' in d||'saveError' in d)return 'fault';
+   if(d.proof&&(!s||!d.value||typeof d.value!=='object'||Array.isArray(d.value)))return 'fault';
+   return 'reply';
+ }
  window.Worker=class extends Native{
    constructor(...args){
      super(...args);
      if(args[0]!=='/house-worker.js'||args[1]?.name)return;
      this.addEventListener('error',()=>{f.fault=true});
+     this.addEventListener('messageerror',()=>{f.fault=true});
      this.addEventListener('message',({data})=>{
-       window.journeyTrace?.received(data);
-       if(!data.ok&&!data.retry)f.fault=true;
+       const kind=classify(data);
+       if(kind==='fault'){f.fault=true;return}
+       window.journeyTrace?.received?.(data);
        if(data.status)f.status=data.status;
-       if(!data.value?.stamp)return;
+       if(kind!=='reply'||!data.value?.stamp)return;
        if(window.stepClock)stepClock.messages.push(['reply',performance.now()]);
        f.view=data.value;
        roomJourney.received({value:data.value,proof:data.value.stamp});

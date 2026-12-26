@@ -1,5 +1,7 @@
 # Enrolled Android releases
 
+**#74 is development only.** Keep its package, signing, storage and replica separate. Do not invoke this pipeline for a development build. The [fresh save baseline](../../design/production/universal-effects.md#supported-campaigns) applies only to isolated work. Keep all serving recovery and release safeguards in force.
+
 Use the repository root and an authorized release window. The enrolled channel, signing identity, source baseline, old APKs, desktop trees, installed receipts and previous independent approvals must be intact. The runner detects the existing desktop SDK, JDK and Node modules, respecting environment overrides. Keep diagnostic mode unset. Chat 1 starts authorized deliveries and owns any independent manual decisions. Use the actual candidate author. The CLI relies on that role agreement on the shared account. Keep the evidence private.
 
 ## Normal run · Publishing Engine V2

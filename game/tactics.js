@@ -39,7 +39,10 @@ function createTactics(M,observeMagic,makePsi,field){
  }
  const shieldOn=u=>u.shieldWorn??u.profile.shield;
  const fate=(u,id,n)=>u.profile?.mystic?.order==='clairvoyant'&&u.fate?.until?.[id]>u.fateClock?n:0;
- const ac=u=>Math.max(u.barkskin?16:0,(F?.ac(u)||0)+fate(u,'warden',5)+(u.guard?5:0)+(u.faith?2:0)+Math.max(
+ // A ward from a waiting caster and a local one never stack. A separate
+ // source lets either expire without stripping the other's protection.
+ const ac=u=>Math.max(u.barkskin||u.fieldWard==='barkskin'?16:0,
+   (F?.ac(u)||0)+fate(u,'warden',5)+(u.guard?5:0)+(u.faith||u.fieldWard==='shield-of-faith'?2:0)+Math.max(
    u.profile.ac+(u.shieldWorn===undefined?0:u.shieldWorn?2:-2),
    casting43?.has(u,'mage-armor')?13+u.profile.mods.dex+(shieldOn(u)?2:0):0));
  const initiativeBonus=p=>p.creator===2?p.initiative:p.mods.dex;
@@ -62,7 +65,8 @@ function createTactics(M,observeMagic,makePsi,field){
    'true-strike':1};
  // Only a new concentration cast replaces focus. Sustaining a spell,
  // transferring a mark and ending concentration are separate actions.
- const fieldNames={'protection-from-evil-and-good':'Protection from Evil and Good','silent-image':'Silent Image','dancing-lights':'Dancing Lights','comforting-aura':'Comforting Aura',guidance:'Guidance',resistance:'Resistance','detect-magic':'Detect Magic',
+ const fieldNames={'shield-of-faith':'Shield of Faith',barkskin:'Barkskin',
+   'protection-from-evil-and-good':'Protection from Evil and Good','silent-image':'Silent Image','dancing-lights':'Dancing Lights','comforting-aura':'Comforting Aura',guidance:'Guidance',resistance:'Resistance','detect-magic':'Detect Magic',
    'detect-poison-and-disease':'Detect Poison and Disease','detect-evil-and-good':'Detect Evil and Good'};
  const replacedFocus=(u,id)=>u.profile.creator!==2||!Object.hasOwn(duration,id)?null:
    u.focus?SpellPractice.get(u.focus,u.profile).name:u.fieldFocus?fieldNames[u.fieldFocus.id]:null;
@@ -227,11 +231,13 @@ function createTactics(M,observeMagic,makePsi,field){
  }
  const carry=u=>pug(u)&&Characters.study.classItem(u.profile.kit);
  const carriedAttack=id=>id==='kit-strike'||id==='kit-haymaker';
- const baseSpeed=u=>u.fatigue>=5||u.grabbedBy?0:Math.max(0,Math.floor(((u.fly?60:5*u.profile.speed)+
+ const knowsStep=u=>u.cls==='mystic'&&u.profile.mystic?.learning.talents.includes('light-step');
+ const baseSpeed=u=>u.fatigue>=5||u.grabbedBy?0:Math.max(0,Math.floor(((u.fly?60:5*u.profile.speed+(u.lightStep||0))+
    (u.zephyrBoost?30:0)+(casting43?.has(u,'longstrider')?10:0)+fate(u,'wave',15)-(u.fateReaper?15:0)-(u.slow?10:0))/(u.fatigue>=2?2:1)));
  const speed=u=>u.vines||u.ensnared||u.psiRooted?0:F?F.speed(u,baseSpeed(u)):baseSpeed(u);
  // The 2014 round-down rule applies to the cost. A 35 ft speed pays 17 ft.
- const standCost=u=>Math.floor(speed(u)/2);
+ const freeStand=u=>u.lightStep&&!u.lightStood&&speed(u)>0;
+ const standCost=u=>freeStand(u)?0:Math.floor(speed(u)/2);
  const services={contest,displacement,disadvantage,attack,
    M,check,log,roll,heal,breakFocus,strike,speed,attackRow,primary,party,enemy,testRoll,ac,finishAttack,finishStrike,
    hurt:(b,t,n,crit,source=active(b))=>hurt(b,t,n,crit,source),
@@ -242,7 +248,11 @@ function createTactics(M,observeMagic,makePsi,field){
  if(H){M=H.map;Object.assign(services,{M,hound:H.hound,commandHound:H.commandHound})}
  // Only the House writer supplies this adapter. Decisions execute on
  // the same copied state and replay tape as other tactical operations.
- const psi=makePsi?.({...services,stable});
+ const psi=makePsi?.({...services,stable,
+   meleePower:(b,a,t,id)=>attack(b,a,t,id,null,false,false,false,true),
+   powerSave:(b,a,t,name,stat,total,dc)=>report?.(b,{kind:'save',source:a.id,target:t.id,name,stat,total,dc}),
+   powerDamage:(b,t,type,raw,net,immune)=>report?.(b,{kind:'amount',target:t.id,type,raw,net,immune})
+ });
  if(psi?.oracle)testRoll.oracle=psi.oracle;
  const classCombat=typeof CreatorCombat43==='undefined'?null:CreatorCombat43.create(services);
  const F=typeof Poker44==='undefined'?null:Poker44.create({...services,preview,spellEffect,enemyDamage,resume});
@@ -299,8 +309,11 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
  }
  // Keep the initially issued kit as the board's immutable baseline so a
  // player can switch back to it with the usual action and interaction.
- const initialProfile=a=>a.creator===2&&Object.hasOwn(a,'loadout')?
-   Characters.creator2.tacticalProfile(a):Characters.profile(a);
+ function initialProfile(a){
+   const p=a.creator===2&&Object.hasOwn(a,'loadout')?
+     Characters.creator2.tacticalProfile(a):Characters.profile(a);
+   return p.mystic&&typeof MysticBuilder!=='undefined'?MysticBuilder.boardProfile(p):p;
+ }
  // A carried Aid increases actual current and maximum HP. The permanent
  // profile remains unchanged for equipment checks and sheet validation.
  const aidBonus=row=>row?Math.max(0,...row.sources.map(r=>5*(r.rank-1))):0;
@@ -342,10 +355,31 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
  // Only the trusted House reader supplies these paid effects. Unlike board
  // spells their recipient or owner may be absent. Never create a unit for
  // someone waiting outside. House retains the exact deadline in seconds.
+ const armorWard=id=>id==='shield-of-faith'||id==='barkskin';
+ function paidWard(s,caster,target,id,slot){
+   const a=s.actors[caster];
+   check(armorWard(id)&&['hero','ally'].includes(caster)&&a?.creator===2&&a.id===caster&&a.hp>0&&!a.cards&&
+     target===(caster==='hero'?'ally':'hero')&&s.actors[target]?.creator===2&&s.actors[target].id===target&&
+     Number.isSafeInteger(slot)&&slot>=(id==='barkskin'?2:1)&&slot<=a.slots.length);
+   const p=Characters.profile(a);
+   const balance=a.slots[slot-1];
+   check(p.prepared.includes(id)&&Number.isSafeInteger(balance)&&balance>=0&&balance<p.maxSlots[slot-1]);
+ }
+ function expireWaiting(b){
+   const row=b.waitingAid;
+   if(row.wardSlot)delete b.units[row.target].fieldWard;
+   delete b.waitingAid;
+ }
  function fieldSources(s){
    const source=s.fieldFocus??[];
    check(Array.isArray(source)&&source.length<=2&&new Set(source.map(r=>r.caster)).size===source.length);
-   return source.map(({caster,id,target,targets,seconds})=>{
+   return source.map(({caster,id,target,targets,seconds,wardSlot})=>{
+     if(armorWard(id)||wardSlot!==undefined){
+       paidWard(s,caster,target,id,wardSlot);
+       check(targets===undefined&&s.members.includes(caster)!==s.members.includes(target)&&
+         Number.isSafeInteger(seconds)&&seconds>0&&seconds<=duration[id]*6);
+       return {caster,id,target,wardSlot,expires:1+Math.ceil(seconds/6)};
+     }
      if(id==='comforting-aura'){
        check(['hero','ally'].includes(caster)&&s.actors[caster]?.cls==='mystic'&&
          Characters.profile(s.actors[caster]).mystic.learning.disciplines.includes('mantle-of-joy')&&
@@ -443,7 +477,10 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
      for(const row of fieldSources(s)){
        check(s.actors[row.caster].hp>0&&!s.actors[row.caster].dead);
        if(b.units[row.caster])b.units[row.caster].fieldFocus=row;
-       else b.waitingAid=row;
+       else{
+         b.waitingAid=row;
+         if(row.wardSlot)b.units[row.target].fieldWard=row.id;
+       }
      }
      for(const u of party(b))u.initiative+=fieldDie(b,u,'guidance');
    }
@@ -451,13 +488,18 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
    casting43?.resume(b,s);
    // Square maps supply only effects earned on the replayed board. Restore
    // them before the first turn calculates movement and initiative options.
-   for(const {caster,spell,targets,left,seconds,focusCard,pokerFocus} of s.concentrations??(s.concentration?[s.concentration]:[])){
+   for(const {caster,spell,targets,left,seconds,focusCard,pokerFocus,wardSlot} of s.concentrations??(s.concentration?[s.concentration]:[])){
      const u=b.units[caster];
      if(focusCard){u.focusCard=copy(focusCard);check(cards.focusValid(u,s,spell))}
      if(pokerFocus){check(u.profile.subclass==='poker'&&pokerFocus===spell);u.pokerFocus=pokerFocus}
      check(!footwork(spell)&&spell!==brew&&spell!=='entangle'&&eligibleFocus(u,spell)&&!casting43?.offensive(spell)&&!u.focus&&!u.fieldFocus&&s.members.includes(caster));
      check(Number.isInteger(left)&&left>0&&left<=duration[spell]);
      check(targets.length>=1&&targets.length<=(secondTarget(spell)?2:1)&&new Set(targets).size===targets.length);
+     if(wardSlot!==undefined){
+       paidWard(s,caster,targets[0],spell,wardSlot);
+       check(!focusCard&&!pokerFocus);
+       u.wardSlot=wardSlot;
+     }
      if(selfFocus(spell))check(targets[0]===caster);
      if(seconds&&u.profile.creator===2){
        check(Number.isInteger(seconds)&&seconds>0&&seconds<6);
@@ -508,7 +550,7 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
      return;
    }
    if(!u.focus)return;
-   delete u.pokerFocus;delete u.focusCard;
+   delete u.pokerFocus;delete u.focusCard;delete u.wardSlot;
    const t=b.units[u.focusTarget],before=speed(t),spell=u.focus,other=u.focusSecond;
    u.focus='';u.focusTarget=null;u.expires=0;
    delete u.focusSecond;
@@ -783,7 +825,7 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
          delete armor.fateReaper;
          log(b,'The Reaper ends.');
        }
-       if(b.waitingAid?.expires<=b.round)delete b.waitingAid;
+       if(b.waitingAid?.expires<=b.round)expireWaiting(b);
        for(const t of party(b)){
          if(t.fate)t.fateClock+=6;
          if(t.fieldFocus?.expires<=b.round)breakFocus(b,t);
@@ -900,7 +942,8 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
      if(foe.seared)add('douse-foe','Douse '+foe.name+' · End fire','instant',spent);
      if(foe.ensnared)add('free-foe','Free '+foe.name+' · STR check DC '+riderOwner(b,foe,'ensnaring-strike').profile.dc,'instant',spent);
    }
-   if(a.prone)add('stand','Stand','instant',!speed(a)?'Cannot stand at zero speed.':a.move<standCost(a)&&'Need half your speed.');
+   if(a.prone)add('stand','Stand','instant',!speed(a)?'Cannot stand at zero speed.':a.move<standCost(a)&&'Need half your speed.',
+     freeStand(a)?{price:'Light Step · 0 ft'}:{});
    if(pug(a)){
      const noPoint=!a.moxie&&'No Moxie left.',needAttack=!a.attacked&&'Use Attack first.';
      add('strike',a.extra?'Extra Attack':'Unarmed strike','enemy',!a.extra&&spent);
@@ -1274,14 +1317,14 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
    report?.(b,{kind:'test',user:u.id,tag,nat,start,category,mode:pair?(adv?'Advantage':'Disadvantage'):''});
    return {nat,total:nat+mod+bonus()};
  }
- function disadvantage(b,a,t,spell,w=primary(a)){
+ function disadvantage(b,a,t,spell,w=primary(a),meleePower=false){
    if(a===b.units.guardian&&challenge(b)&&challenge(b)!==t)return true;
    if(a.solarBlind>b.round||a.vines||a.ensnared||P?.disadvantage(b,a,t,w)||classCombat?.afraid(b,a))return true;
    if(a.goaded&&a.goaded.caster!==t.id)return true;
    if(t.blurred&&a.cls!=='armor')return true;
    if(classCombat?.eagle(t)&&b.active===t.id&&enemy(a))return true;
    if(spell)w=null;
-   const threatened=(spell&&!casting43?.melee(spell)||ranged(w))&&hostiles(b).some(u=>M.distance(u,a)<=5&&M.sight(b,u,a).visible);
+   const threatened=(spell&&!meleePower&&!casting43?.melee(spell)||ranged(w))&&hostiles(b).some(u=>M.distance(u,a)<=5&&M.sight(b,u,a).visible);
    const gear=w&&(w.heavy&&a.profile.size==='Small'||ranged(w)&&M.distance(a,t)>ranges[w.id][0]||
      w.id==='lance'&&M.distance(a,t)<=5);
    return !!(a.mocked||a.poisoned||!spell&&a.frostbitten)||a.haymaker||a.fatigue>=3||a.prone||t.prone&&M.distance(a,t)>5||t.dodge&&(!a.invisible||a.outlined)||threatened||gear||t.invisible&&!t.outlined&&a.cls!=='armor';
@@ -1300,13 +1343,14 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
    return CreatorCombat43.stance.sneak(a,t,w,adv,dis,
      ()=>H?.near(b,t)||party(b).some(u=>u.id!==a.id&&u.hp&&M.distance(u,t)<=5));
  }
- function attack(b,a,t,spell=null,w=primary(a),guarded=false,hold=false,wind=false){
+ function attack(b,a,t,spell=null,w=primary(a),guarded=false,hold=false,wind=false,meleePower=false){
    casting43?.endSanctuary(b,a,log);
    if(enemy(t))classCombat?.attempt(a);
    if(spell)w=null;
    const line=M.sight(b,a,t),adv=wind||advantage(b,a,t,w);
-   const dis=guarded||disadvantage(b,a,t,spell,w);
-   const hit=testRoll(b,a,spell||'attack',spell?casting43?.attackMod(a,spell)??a.profile.spellAttack:w?.bonus??a.profile.attack,adv,dis,'attack');
+   const dis=guarded||disadvantage(b,a,t,spell,w,meleePower);
+   const mod=meleePower?a.profile.mystic.attack:spell?casting43?.attackMod(a,spell)??a.profile.spellAttack:w?.bonus??a.profile.attack;
+   const hit=testRoll(b,a,spell||'attack',mod,adv,dis,'attack');
    H?.consume(b,a,t);R?.consume(b,a,t);delete a.mocked;delete t.guided;
    if(!spell)delete a.frostbitten;
    if(casting43?.studied(b,a,t))breakFocus(b,a);
@@ -2363,6 +2407,8 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
    const a=active(b),p=preview(b,x);
    check(!p.reason,p.reason);
    b.aim=null;
+   if(psi&&a.bonus&&!a.lightStep&&['dash','poker-dash'].includes(x.action)&&knowsStep(a))
+     a.lightDashes=(a.lightDashes||0)+1;
    const loseArc=a.focus==='witch-bolt'&&a.action&&x.action!=='sustain-witch-bolt'&&x.action!=='witch-bolt';
    if(F?.perform(b,a,x,p)||H?.perform(b,a,x,p)||P?.perform(b,a,x,p)||R?.perform(b,a,x,p)||cards?.act(b,a,x,log,M)||classCombat?.perform(b,a,x,p)){
      if(loseArc&&!a.action&&a.focus==='witch-bolt')breakFocus(b,a);
@@ -2417,7 +2463,9 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
      case 'transfer-mark':casting43.transfer(b,a,t,log);break;
      case 'quick-dash':a.move+=speed(a);a.bonus=false;break;
      case 'dash':a.move+=speed(a);a.action=false;break;
-     case 'stand':a.move-=p.cost;a.prone=false;break;
+     case 'stand':
+       if(psi&&knowsStep(a))a.lightStood=true;
+       a.move-=p.cost;a.prone=false;break;
      case 'dodge':a.dodge=true;a.action=false;break;
      case 'disengage':a.disengaged=true;a.action=false;break;
      case 'surge':a.surge=0;a.action=true;break;
@@ -2518,7 +2566,7 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
    for(const source of party(b))if(source.moonlight>b.round){
      for(const u of values(b))if(u.invisible&&M.distance(source,u)<=30)reveal(b,u);
    }
-   if(b.waitingAid&&b.units[b.waitingAid.target]?.dead)delete b.waitingAid;
+   if(b.waitingAid&&b.units[b.waitingAid.target]?.dead)expireWaiting(b);
    for(const u of party(b))if(b.units[u.fieldFocus?.target]?.dead)breakFocus(b,u);
    return done(b);
  }
@@ -2595,6 +2643,15 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
    const held=[...values(b).map(u=>u.fieldFocus),b.waitingAid].filter(Boolean);
    if(b.waitingAid)check(!s.members.includes(b.waitingAid.caster)&&s.members.includes(b.waitingAid.target));
    for(const row of held)check(row.expires>b.round&&field.some(r=>same(r,row)));
+   for(const u of values(b)){
+     const remote=b.waitingAid?.wardSlot&&b.waitingAid.target===u.id?b.waitingAid.id:undefined;
+     check(u.fieldWard===remote);
+     if(u.wardSlot!==undefined){
+       paidWard(s,u.id,u.focusTarget,u.focus,u.wardSlot);
+       check(s.concentrations?.some(r=>r.caster===u.id&&r.spell===u.focus&&r.wardSlot===u.wardSlot&&
+         r.targets.length===1&&r.targets[0]===u.focusTarget));
+     }
+   }
    const aids=b.rolls.filter(r=>r.kind==='guidance'||r.kind==='resistance');
    for(const r of aids){
      const row=field.find(x=>x.id===r.kind&&x.target===r.actorId);
@@ -2621,6 +2678,12 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
          b.units[k].profile.prepared.includes('booming-blade')));
      if(Object.hasOwn(u,'held'))check(!!carry(u)&&u.held===carry(u));
      if(Object.hasOwn(u,'sneakUsed'))check(u.cls==='rogue'&&u.sneakUsed===true);
+     if(u.lightStep!==undefined||u.lightStood!==undefined||u.lightDashes!==undefined){
+       check(knowsStep(u)&&(u.id===b.active||b.result));
+       if(u.lightStep!==undefined)check(u.lightStep===10&&!u.bonus&&u.lightDashes===undefined);
+       if(u.lightStood!==undefined)check(u.lightStood===true);
+       if(u.lightDashes!==undefined)check(nat(u.lightDashes)&&u.lightDashes>0&&u.lightDashes<=(F?.hasted(u)?2:1));
+     }
      classCombat?.checkMarks(b,u);R?.validate(b,u);P?.validate(b,u);H?.validate(b,u);
      if(u.disruptedBy!==undefined||u.disruptionRound!==undefined)check(enemy(u)&&
        b.units[u.disruptedBy]?.profile.features?.includes('open-hand-technique')&&
@@ -2754,11 +2817,17 @@ u.seared?'Burning':'',u.vines||u.ensnared?'Restrained':'',u.prone&&!u.dead?'Pron
    const order=b.order.map(id=>b.units[id]);
    check(order.every((u,i)=>(!enemy(u)||u.initiative===opening.at(-1).value+u.profile.dexSave)&&
      (!i||order[i-1].initiative>=u.initiative)));
-   let seed=b.initialSeed,last=0,prev,before;
+   let seed=b.initialSeed,last=0,prev,before,harvest;
    for(const r of b.rolls){
      seed=nextSeed(seed);
+     // Soul Harvest's wound bonus uses d12s after the guardian's CHA save.
+     // Preserve the original damage tag and constrain the count to the tier.
+     if(psi&&r.actorId==='guardian'&&r.kind==='cha'&&r.sides===20)harvest={command:r.command,dice:0};
+     const soul=r.sides===12&&r.kind==='damage'&&harvest?.command===r.command&&
+       b.units[r.actorId]?.profile.mystic;
      check(nat(r.command)&&r.command>=last&&r.command<=b.sequence&&typeof r.kind==='string'&&
        ids.includes(r.actorId)&&([4,6,8,10,20].includes(r.sides)||
+         soul&&soul.learning.disciplines.includes('exp-soul-reaper')&&++harvest.dice<=soul.limit||
          r.sides===12&&['poison-spray','witch-bolt'].includes(r.kind)&&b.units[r.actorId].profile.creator===2&&
            (b.units[r.actorId].profile.prepared.includes(r.kind)||b.units[r.actorId].cardReceipts?.[r.kind]||casting43?.innate(b.units[r.actorId],r.kind))||
          r.sides===12&&['damage','great-weapon-fighting'].includes(r.kind)&&

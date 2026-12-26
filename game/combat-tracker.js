@@ -39,8 +39,17 @@ const CombatTracker=(()=>{
  function illustrate(faces){
    if(faces.length&&typeof ObjectSession!=='undefined')ObjectSession.illustrate?.(faces);
  }
+ // Read only a committed campaign selection. Never reuse a previous
+ // party's choice when a legacy or incomplete view lacks preferences.
+ function showEnemyHp(p){
+   if(p?.v!==1||!Number.isSafeInteger(p.revision)||p.revision<0||
+     !p.values||!Object.hasOwn(p.values,'showEnemyHp'))return false;
+   try{return OptionalRules.normalize({v:p.v,values:p.values}).values.showEnemyHp===true}
+   catch{return false}
+ }
  function mount(host,{v,select,play,photos,models}){
    const {active,order,units,round,reaction}=v.combat;
+   const numbers=showEnemyHp(v.rulePreferences);
    const byId=new Map(units.map(u=>[u.id,u]));
    const cards=new Map(),faces=[];
    const root=document.createElement('div');
@@ -87,21 +96,34 @@ const CombatTracker=(()=>{
      }
      const text=node(card,'span','ct-text');
      node(text,'span','ct-name',id==='guardian'&&u.name==='Animated armor'?'Armor':u.name);
-     const known=Number.isFinite(u.hp)&&u.hp>=0;
+     const known=!u.anonymous&&Number.isFinite(u.hp)&&u.hp>=0;
+     const eligible=!enemy||(!v.combat.positioned||u.point)&&
+       Number.isSafeInteger(u.hp)&&Number.isSafeInteger(u.max);
      let health;
      if(u.offMap){
-       health='Off map'+(known?' · '+u.hp+' HP':'');
+       health='Off map'+(known&&!enemy?' · '+u.hp+' HP':'');
        node(text,'span','ct-status',health);
-     }else if(known&&Number.isFinite(u.max)&&u.max>0){
+     }else if(known&&eligible&&Number.isFinite(u.max)&&u.max>0){
        const meter=node(text,'span','ct-hp');
        meter.setAttribute('aria-hidden','true');
-       node(meter,'span','ct-fill').style.width=Math.min(100,u.hp*100/u.max)+'%';
-       health=u.hp+' of '+u.max+' HP';
+       const ratio=Math.min(1,u.hp/u.max),fill=node(meter,'span','ct-fill');
+       fill.style.width=ratio*100+'%';
+       if(enemy){
+         // A single fraction drives length and hue. Half-full is amber.
+         fill.style.setProperty('--ct-hue',String(ratio*(56+76*ratio)));
+         if(ratio>0)fill.style.minWidth='1px';
+         if(numbers){
+           card.classList.add('ct-numeric');
+           node(text,'span','ct-amount',u.hp+'/'+u.max).setAttribute('aria-hidden','true');
+           health=u.hp+' of '+u.max+' HP';
+         }else health=ratio===1?'Full health':ratio===0?'No health':
+           ratio>.5?'Above half health':'Half health or less';
+       }else health=u.hp+' of '+u.max+' HP';
      }else{
        health=known&&!enemy?u.hp+' HP':'';
        if(health)node(text,'span','ct-status',health);
      }
-     const label=[u.name,enemy?'Enemy':'Party',enemy&&!u.offMap?'':health,turn?'Current turn':'',
+     const label=[u.name,enemy?'Enemy':'Party',health,turn?'Current turn':'',
        decision&&id===v.actor?decision:''].filter(Boolean).join(' · ');
      card.setAttribute('aria-label',label);card.title=label;
      card.onclick=()=>{if(!closed&&root.isConnected)select(id)};

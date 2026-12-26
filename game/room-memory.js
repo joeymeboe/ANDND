@@ -80,7 +80,18 @@ const RoomMemory=(()=>{
    const split=match&&geometry.every((x,i)=>x===lastCapture.geometry[i])?
      lastCapture.split:RoomMesh.snapshot(o,f,true);
    lastCapture=o.terrain?{cells:f.cells,offset:f.offset,keys,geometry,split}:null;
-   return {floor:f.key,allowed,others,split};
+   const scene={floor:f.key,allowed,others,split};
+   // A chart explicitly binds the two registered origins. No matching
+   // by room name, proximity, most recent save or revision number.
+   const registrations=v.chart?.memory;
+   if(v.chart?.revision===v.revision&&Array.isArray(registrations)&&registrations.length<=6){
+     for(const r of registrations){
+       const level=r?.floor===scene.floor?scene:others.get(r?.floor);
+       if(level&&hex(r.other,24)&&r.other!==level.floor&&pair(r.shift))
+         level.peer={floor:r.other,shift:r.shift.slice()};
+     }
+   }
+   return scene;
  }
  // The mesh producer returns the same read-only tile list for unchanged
  // views. Keep defensive copies and their hashes only while it is resident.
@@ -154,6 +165,9 @@ const RoomMemory=(()=>{
    const [owner,id,parent,slot,otherSlots]=await Promise.all([hash(play),head(stamp),prior&&head(prior),
      scene&&slotFor(scene),scene&&Promise.all([...scene.others.values()].map(slotFor))]);
    const {live,image}=scene?await fragments(await scene.split()):{live:[],image:null};
+   if(scene)await Promise.all([scene,...scene.others.values()].map(async l=>{
+     if(l.peer)l.peer.slot=await hash(play+'/'+(1-actor)+'/'+l.peer.floor);
+   }));
    for(const [k] of live)scene.allowed.delete(k);
    // Only IndexedDB requests are awaited under this lock. A head, its
    // changed floor index and new fragments commit together or not at all.
@@ -182,7 +196,7 @@ const RoomMemory=(()=>{
          for(const [k,t,pin] of live){
            if(index.get(k)?.pin===pin)continue;
            // A witnessed empty square supersedes its prior contents too.
-           index.set(k,{pin,size:bytes(t)});
+           index.set(k,{pin,size:bytes(t),revision});
            s.put(t,[owner,slot,'tile',pin]);changed=true;
          }
          if(changed){
@@ -192,28 +206,41 @@ const RoomMemory=(()=>{
          }
        }
        let size=0;
-       function collect(level,slot,index){
-         for(const k of level.allowed){
-           if(!index.has(k))continue;
-           const {pin,size:n}=index.get(k);
+       async function collect(level,slot,index){
+         // Both indices must come from this exact journal branch. Leave
+         // legacy records untouched. With no clear recency prefer our own.
+         const peer=level.peer,version=peer&&book.get(peer.slot);
+         const prior=version&&await get([owner,peer.slot,'index',version]);
+         const share=prior instanceof Map&&prior.size<=4096;
+         for(const display of level.allowed){
+           let k=display,source=slot,row=index.get(k),shift=null;
+           if(share){
+             const [x,y]=display.split(',').map(Number),[dx,dy]=peer.shift;
+             const other=cell(x-dx,y-dy),candidate=prior.get(other);
+             if(candidate&&(!row||Number.isSafeInteger(candidate.revision)&&candidate.revision<=revision&&
+                 candidate.revision>(row.revision??-1))){
+               k=other;source=peer.slot;row=candidate;
+               if(dx||dy)shift=peer.shift;
+             }
+           }
+           if(!row)continue;
+           const {pin,size:n}=row;
            check(hex(pin)&&Number.isInteger(n)&&n>=0&&n<=limit);
            // Prefer the current floor, then the closest levels. If a
            // distant tile would overflow, its surveyed outline remains.
            if(size+n>total||result.length>=4096)continue;
            size+=n;
-           const key=owner+slot+pin,cached=hot.get(key);
-           result.push({level,key,k,pin,n,cached,read:cached||get([owner,slot,'tile',pin])});
+           const key=owner+source+pin,cached=hot.get(key);
+           result.push({level,key,k,display,shift,pin,n,cached,read:cached||get([owner,source,'tile',pin])});
          }
        }
-       collect(scene,slot,index);
-       // Read only the ancestor selected by THIS stamp. Never sample
-       // another observer or borrow a later view of the same building.
+       await collect(scene,slot,index);
        let i=0;
        for(const level of scene.others.values()){
          const other=otherSlots[i++],version=book.get(other);
-         if(!version)continue;
-         const previous=await get([owner,other,'index',version]);
-         if(previous instanceof Map&&previous.size<=4096)collect(level,other,previous);
+         if(!version&&!level.peer)continue;
+         const previous=version?await get([owner,other,'index',version]):new Map();
+         if(previous instanceof Map&&previous.size<=4096)await collect(level,other,previous);
        }
      }
      if(write)s.put({revision,actor,rules,parent:old?.parent??parent,book,slot,image},key);
@@ -225,14 +252,24 @@ const RoomMemory=(()=>{
    }));
    // Retain the active view and the near end of the read list last so a
    // rapid reversal cannot evict them in favor of an outlying room.
-   for(let i=wanted.length-1;i>=0;i--)keep(wanted[i].key,wanted[i].t);
+   for(let i=wanted.length-1;i>=0;i--){
+     const r=wanted[i];
+     // Validate the source first. Move a copy and its cut planes, never
+     // the persistent tile or the peer's original hot cache entry.
+     if(r.shift){
+       r.key+='/'+r.display;
+       r.t=translate(r.t,...r.shift);
+       check(cell(r.t.x,r.t.y)===r.display);
+     }
+     keep(r.key,r.t);
+   }
    for(const [k,t,pin] of live)keep(owner+slot+pin,t);
    if(scene){
      // Keep only bounded keys to the proven hot copies. A visible room
      // can become dim on the first frame, before another storage round trip.
      const keys=new Map(live.map(([k,,pin])=>[k,owner+slot+pin]));
      for(const level of [scene,...scene.others.values()])level.known=new Map();
-     for(const r of wanted)r.level.known.set(r.k,r.key);
+     for(const r of wanted)r.level.known.set(r.display,r.key);
      for(const [k,key] of keys)scene.known.set(k,key);
      if(scene.split.identity)witnessed.set(scene.split.identity,{play,actor,floor:scene.floor,keys});
    }
@@ -280,6 +317,14 @@ const RoomMemory=(()=>{
  // across a change of viewpoint. Rebase each floor independently and clip
  // to the receiving observer's approved cells. Do not write another
  // observer's tiles to the personal memory store.
+ function translate(tile,dx,dy){
+   const t=copy(tile);
+   t.x+=dx;t.y+=dy;
+   for(let i=0;i<t.data.length;i+=6){t.data[i]+=dx;t.data[i+1]+=dy}
+   if(t.cuts)for(let i=0;i<t.cuts.length;i+=5)
+     t.cuts[i+4]+=dx*t.cuts[i+2]+dy*t.cuts[i+3];
+   return t;
+ }
  function rebase(from,to,rows){
    if(!rows?.length||!from||!to)return [];
    const layers=f=>[{...f,offset:[0,0,0]},...f.levels||[]];
@@ -298,11 +343,7 @@ const RoomMemory=(()=>{
    for(const tile of rows){
      const m=mapping.get(tile.floor);
      if(!m||!m.allowed.has(cell(tile.x+m.dx,tile.y+m.dy)))continue;
-     const t=copy(tile);
-     t.x+=m.dx;t.y+=m.dy;t.floor=m.floor;
-     for(let i=0;i<t.data.length;i+=6){t.data[i]+=m.dx;t.data[i+1]+=m.dy}
-     if(t.cuts)for(let i=0;i<t.cuts.length;i+=5)
-       t.cuts[i+4]+=m.dx*t.cuts[i+2]+m.dy*t.cuts[i+3];
+     const t=translate(tile,m.dx,m.dy);t.floor=m.floor;
      output.push(t);
    }
    return output;

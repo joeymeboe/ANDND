@@ -23,6 +23,8 @@ function trace(){
 }
 try{
  trace();
+ assert(inputs.has('game/hero-assets.js'),'Missing hero asset registry in portable inputs');
+ assert(inputs.has('game/hero-equipment.js'),'Missing live equipment projection in portable inputs');
  assert.deepEqual(fs.readdirSync(out).sort(),[html,worker]);
  const reference=read(html),original=read(worker);
  if(process.argv[2])for(const name of [html,worker]){
@@ -37,6 +39,12 @@ try{
  fs.rmSync(out,{recursive:true});
  build();
  assert(read(html)===reference&&read(worker)===original,'Isolated build differs');
+ fs.appendFileSync(path.join(source,'game/hero-assets.js'),'\n/* studio-registry-check */');
+ build();
+ const appearance=fs.readFileSync(path.join(source,'game/hero-appearance.js'),'utf8');
+ const gear=fs.readFileSync(path.join(source,'game/hero-equipment.js'),'utf8');
+ assert(read(html).includes(['/* studio-registry-check */',gear,appearance].join('\n;\n'))&&read(worker)===original,
+   'Hero registry edit missing or loaded out of order');
  fs.appendFileSync(path.join(source,'game/campaign.css'),'\n/* studio-edit-check */');
  build();
  assert(read(html).includes('/* studio-edit-check */')&&read(worker)===original,'Stale client or changed reader');
@@ -45,5 +53,5 @@ try{
  assert(read(worker).includes('// studio-worker-check'),'Stale reader');
  fs.unlinkSync(path.join(source,'game/Cinzel.ttf'));
  assert.throws(build,/Cinzel\.ttf/);
- console.log('Verified',inputs.size,'portable files, isolated rebuild, client and worker edits, missing font refusal'+(process.argv[2]?', APK parity':''));
+ console.log('Verified',inputs.size,'portable files, isolated rebuild, registry, client and worker edits, missing font refusal'+(process.argv[2]?', APK parity':''));
 }finally{fs.rmSync(temp,{recursive:true,force:true})}

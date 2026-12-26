@@ -25,11 +25,16 @@ const CombatHUD=(()=>{
    const offers=new Map(v.actions.map((a,i)=>[a.id,{...a,button:el('action-'+i)}]));
    const usable=id=>offers.get(id)?.button&&!offers.get(id).button.hidden;
    const valid=id=>units.has(id)&&!units.get(id).anonymous&&(units.get(id).offMap||!c.positioned||units.get(id).side==='party'||!!units.get(id).point);
-   const choices=id=>c.targets.filter(t=>t.unit===id&&usable(t.id)).map(t=>offers.get(t.id));
-   let aiming=null;
+   let aiming=null,variants=null,actionMode='actions',actionScroll=0;
    const groups=new Map(),generated=[];
    const forced=!!(v.pending||v.aiming||c.reaction||v.actor!==c.active||el('roll')?.firstChild||
      !c.end&&!c.moves.length&&!c.targets.length);
+   // Field projections carry their own counts. The retained board path
+   // must also match this revision, active seat and exact end-turn offer.
+   const turn=v.turn;
+   const budget=forced||v.rollPrompt||!c.end||!usable(c.end)?null:
+     Object.hasOwn(c,'economy')?c.economy:
+     turn&&turn.revision===v.revision&&turn.actor===v.actor&&turn.end===c.end?turn.economy:null;
    let picked=restore&&valid(restore.id)?restore.id:undefined,tracker,room,history,dead=false,opener,magicTimer;
    const hud=node(box,'section','ch-hud'),head=node(hud,'div','ch-head');
    const field=node(hud,'div','ch-field');
@@ -54,7 +59,7 @@ const CombatHUD=(()=>{
      if(caption)node(b,'span','',caption);
      if(label)b.setAttribute('aria-label',label);
      b.onclick=()=>{
-       if(!alive()){globalThis.AppTrace?.mark(62,5,52);return}
+       if(!alive()||!b.isConnected){globalThis.AppTrace?.mark(62,5,52);return}
        globalThis.AppTrace?.mark(62);run(b);
      };
      return b;
@@ -62,8 +67,15 @@ const CombatHUD=(()=>{
    function select(id){
      if(!alive()||!drawer.hidden||!valid(id)){globalThis.AppTrace?.mark(81,5,34);return}
      if(aiming){
-       const offer=aiming.targets.get(id);
-       if(!offer){globalThis.AppTrace?.mark(81,5,34);return}
+       const matches=aiming.targets.get(id);
+       if(!matches){globalThis.AppTrace?.mark(81,5,34);return}
+       if(aiming.option.pair&&!aiming.first){
+         aiming.first=id;updateAim();return;
+       }
+       // A final selection has to name exactly one live, original offer.
+       if(matches.length!==1)return;
+       const {offer}=matches[0];
+       if(!usable(offer.id)||offer.button.disabled)return;
        globalThis.AppTrace?.mark(81,1,60);
        aiming=null;
        press(offer.id);
@@ -71,57 +83,141 @@ const CombatHUD=(()=>{
      }
      picked=id;paint();globalThis.AppTrace?.shown(81);
    }
-   function aim(option){
-     if(!alive())return;
-     dismiss();aiming=option;paint();globalThis.AppTrace?.shown(62);
+   function updateAim(){
+     const {option,first,healing}=aiming,targets=new Map();
+     for(const row of option.rows){
+       if(!!row.heal!==healing||first&&row.unit!==first)continue;
+       const id=first?row.second:row.unit;
+       if(!targets.has(id))targets.set(id,[]);
+       targets.get(id).push(row);
+     }
+     aiming.targets=targets;paint();globalThis.AppTrace?.shown(62);
    }
-   function markOptions(button,options){
-     const ids=options.flatMap(o=>Array.from(o.targets.values(),r=>r.command)).filter(Boolean);
-     if(ids.length)button.dataset.worldOffers=JSON.stringify(ids);
+   function aim(group,option){
+     if(!alive())return;
+     if(option.instant){
+       const {offer}=option.rows[0];
+       if(usable(offer.id)&&!offer.button.disabled)press(offer.id);
+       return;
+     }
+     closePanel();
+     aiming={group,option,first:null,healing:option.rows.every(r=>r.heal)};
+     updateAim();
+   }
+   function markOffers(b,rows){
+     const ids=rows.map(r=>r.offer.command).filter(Boolean);
+     if(ids.length)b.dataset.worldOffers=JSON.stringify(ids);
    }
    function chooseGroup(group,from){
-     if(!alive())return;
-     if(group.options.length===1)return aim(group.options[0]);
+     if(!alive()||!from.isConnected)return;
+     if(drawer.dataset.mode!=='variants'&&!drawer.hidden){
+       actionMode=drawer.dataset.mode;actionScroll=list.scrollTop;
+     }
+     if(group.options.length===1)return aim(group,group.options[0]);
      open(from,'variants');
+     variants=group;
      title.textContent=group.name;
-     specific.replaceChildren();
      for(const option of group.options){
-       const b=node(specific,'button','ar-wide ar-line',option.label);
-       markOptions(b,[option]);
-       b.type='button';b.onclick=()=>aim(option);
+       const label=option.label.startsWith(group.name+' · ')?option.label.slice(group.name.length+3):option.label;
+       const b=node(specific,'button','ar-wide ar-line',label);
+       markOffers(b,option.rows);
+       b.type='button';b.onclick=()=>{if(b.isConnected&&variants===group)aim(group,option)};
      }
      const back=node(specific,'button','ar-wide ar-line','Back to actions');
-     back.type='button';back.onclick=()=>open(from);
+     back.type='button';back.onclick=dismiss;
+   }
+   function describe(offer,unit,second){
+     const parts=offer.label.split(' · '),u=units.get(unit);
+     const matches=(t,name)=>t.name===name||t.id==='guardian'&&name==='Armor';
+     const pair=/^(?:The )?Old One-Two$|^Flurry of Blows$/.test(parts[0]);
+     let index=parts.findIndex((x,i)=>i>0&&matches(u,x));
+     if(pair){
+       // Current ordered attacks carry two witnessed IDs. Older clients
+       // have the same opaque offer but quote a repeat or an exact name.
+       // Never combine two independent single attacks into a legal pair.
+       const repeated=parts.findIndex((x,i)=>i>0&&/ × *2$/.test(x)&&matches(u,x.replace(/ × *2$/,'')));
+       const split=parts.findIndex((x,i)=>i>0&&x.startsWith(u.name+' then '));
+       if(repeated>=0){
+         if(second!==undefined&&second!==unit)return;
+         second=unit;index=repeated;
+       }else if(split>=0){
+         const label=parts[split].slice(u.name.length+6);
+         if(second===undefined){
+           const found=c.units.filter(t=>valid(t.id)&&t.side===u.side&&matches(t,label));
+           if(found.length!==1)return;
+           second=found[0].id;
+         }
+         if(!valid(second)||!matches(units.get(second),label))return;
+         index=split;
+       }
+       if(!valid(second)||units.get(second).side!==u.side)return;
+     }else if(second!==undefined)return;
+     if(index>=0)parts.splice(index,1);
+     else if(parts[0]==='Wake '+u.name)parts[0]='Wake';
+     else if(parts[0].startsWith('Help ')&&parts[0].endsWith(' attack '+u.name))
+       parts[0]=parts[0].slice(0,-u.name.length-1);
+     // Retain all unrecognized qualifications, especially risk and cost.
+     const full=parts.join(' · ');
+     let heal=0;
+     const room=/^Recover up to (\d+) HP$/.exec(parts.at(-2));
+     const board=/^Bonus action to recover up to (\d+) HP$/.exec(parts.at(-1));
+     if(room&&parts.at(-1)==='Bonus action'){heal=Number(room[1]);parts.splice(-2)}
+     else if(board){heal=Number(board[1]);parts.pop()}
+     const count=parts[0]==='Inert'||parts[0]==='Attack'&&index>1?2:1;
+     return {name:parts.slice(0,count).join(' · '),label:parts.join(' · '),full,pair,offer,unit,second,heal};
    }
    function prepare(){
      if(forced)return;
-     // Labels are display text only. Unit association and spending always
-     // come from this revision's projection and its original button.
-     for(const {id,unit} of c.targets){
+     // Labels organize navigation. A decision, target, resource cost and
+     // spending authority always stay with the original revision's button.
+     for(const {id,unit,second} of c.targets){
        const offer=offers.get(id);
        if(!valid(unit)||!usable(id)||offer.button.disabled||offer.button.closest('.cp-walk'))continue;
-       const parts=offer.label.split(' · '),u=units.get(unit);
-       const index=parts.findIndex((x,i)=>i>0&&(x===u.name||unit==='guardian'&&x==='Armor'));
-       // Some spells embed the target in a longer warning. Preserve that
-       // wording rather than removing a name from an ambiguous sentence.
-       if(index>=0)parts.splice(index,1);
-       const label=parts.join(' · '),name=parts.slice(0,parts[0]==='Attack'&&index!==1?2:1).join(' · ');
+       const row=describe(offer,unit,second);
+       if(!row)continue;
+       const {name,label,pair,heal}=row;
        if(!groups.has(name))groups.set(name,{name,options:[],first:offer.button});
        const group=groups.get(name);
-       let option=group.options.find(o=>o.label===label&&!o.targets.has(unit));
+       const key=JSON.stringify([unit,row.second,!!heal]);
+       let option=group.options.find(o=>o.label===label&&o.pair===pair&&!o.keys.has(key)&&
+         (!heal||!o.heal||o.heal===heal));
        if(!option){
-         option={name,label,targets:new Map()};
+         option={label,pair,keys:new Set(),rows:[]};
          group.options.push(option);
        }
-       option.targets.set(unit,offer);
+       option.keys.add(key);option.rows.push(row);
+       if(heal)option.heal=heal;
        offer.button.classList.add('ch-original');
      }
+     // A self-only action may also have two prices. Keep one heading
+     // while preserving the reader's distinct, opaque choices.
+     if(budget?.v===1&&budget.granted>0){
+       for(const name of ['Dash','Disengage']){
+         if(groups.has(name))continue;
+         const eligible=[...offers.values()].filter(o=>o.verb==='tactic'&&usable(o.id)&&
+           !o.button.disabled&&!o.button.closest('.cp-walk')&&o.label.startsWith(name+' · '));
+         const prices=['Action','Haste action'].map(cost=>eligible.filter(o=>o.label.split(' · ')[1]===cost));
+         if(!prices.every(rows=>rows.length===1))continue;
+         const options=prices.map(([offer])=>{
+           offer.button.classList.add('ch-original');
+           return {instant:true,label:offer.label,rows:[{offer}]};
+         });
+         groups.set(name,{name,options,first:prices[0][0].button});
+       }
+     }
      for(const group of groups.values()){
+       for(const option of group.options){
+         // Never default to a paid option disguised as the ordinary action.
+         if(!option.rows.some(r=>!r.heal)){
+           option.label=option.rows[0].full;option.heal=0;
+         }
+       }
        const b=document.createElement('button');
        b.type='button';b.className='ar-wide ar-line ch-pick';
-       markOptions(b,group.options);
+       markOffers(b,group.options.flatMap(o=>o.rows));
        b.textContent=group.options.length===1?group.options[0].label:group.name+' · Choose option ›';
        b.onclick=()=>chooseGroup(group,b);
+       group.button=b;
        group.first.before(b);generated.push(b);
      }
      if(c.unavailable?.length){
@@ -133,30 +229,39 @@ const CombatHUD=(()=>{
    }
    function open(from,mode='all'){
      if(!alive())return;
+     variants=null;
      opener=from;drawer.dataset.mode=mode;
-     specific.hidden=mode!=='target'&&mode!=='variants';content.hidden=!specific.hidden;
-     if(!specific.hidden){
-       specific.replaceChildren();
-       for(const a of choices(picked)){
-         const b=node(specific,'button','ar-wide ar-line',a.label);
-         b.type='button';b.onclick=()=>press(a.id);
-       }
-     }
-     title.textContent=mode==='target'?units.get(picked).name:mode==='result'?'Roll result':mode==='decision'?
+     specific.hidden=mode!=='variants';content.hidden=!specific.hidden;
+     specific.replaceChildren();
+     title.textContent=mode==='result'?'Roll result':mode==='decision'?
        (c.reaction?'Reaction':v.aiming?'Choose targets':'Your decision'):mode==='actions'?'Choose action':'All actions';
      hud.inert=true;drawer.hidden=shade.hidden=false;
      list.scrollTop=0;
      closeButton.focus({preventScroll:true});
    }
-   function dismiss(){
+   function closePanel(){
+     variants=null;
      if(drawer.hidden){if(!aiming)return false;aiming=null;paint();return true}
      drawer.hidden=shade.hidden=true;hud.inert=false;
      if(opener?.isConnected)opener.focus({preventScroll:true});
      else sheet.querySelector('button')?.focus({preventScroll:true});
      return true;
    }
-   const closeButton=button(top,'close','close','',dismiss,'Close panel');
-   shade.onclick=dismiss;
+   function dismiss(){
+     if(!alive())return false;
+     if(aiming?.first){aiming.first=null;updateAim();return true}
+     const group=aiming?.group;
+     if(!variants&&!group)return closePanel();
+     aiming=null;paint();
+     if(group?.options.length>1)chooseGroup(group,group.button);
+     else{
+       open(sheet.querySelector(actionMode==='actions'?'.ch-main':'.ch-more'),actionMode);
+       list.scrollTop=actionScroll;
+     }
+     return true;
+   }
+   const closeButton=button(top,'close','close','',closePanel,'Close panel');
+   shade.onclick=closePanel;
    drawer.hidden=shade.hidden=true;
    // Refreshes use the same view identity. A new decision never inherits
    // a target, scroll position or command from an older revision.
@@ -187,18 +292,50 @@ const CombatHUD=(()=>{
        const stat=node(line,'span','ch-stat');
        stat.innerHTML=icon(k);stat.append(num+suffix);
      }
+     // Only the current reader can quote remaining turn resources.
+     // The player can never grant or locally spend one of these indicators.
+     if(!forced&&budget?.v===1&&[budget.action,budget.bonus].every(n=>n===0||n===1)&&
+       [budget.attacks,budget.granted].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=99)){
+       const tally=node(sheet,'div','ch-economy');
+       tally.setAttribute('role','status');
+       tally.setAttribute('aria-label','Remaining this turn');
+       for(const [key,title,long] of [['action','Action'],['bonus','Bonus','Bonus action'],
+         ['attacks','Extra attack'],['granted','Granted','Granted action']]){
+         const n=budget[key];
+         const item=node(tally,'span','ch-resource'+(n?'':' ch-spent'),title);
+         node(item,'b','',String(n));
+         item.setAttribute('aria-label',(long||title)+' remaining · '+n);
+       }
+     }
      const unit=units.get(picked),row=node(sheet,'div','ch-target'+(unit?.side==='enemy'?' ch-enemy':''));
      row.setAttribute('aria-live','polite');
      row.innerHTML=icon('target');
      if(aiming){
-       node(row,'span','ch-name',aiming.name+' · Choose target');
-       const targets=node(sheet,'div','ch-aim');
-       for(const [id,offer] of aiming.targets){
-         const b=node(targets,'button','ch-recipient',units.get(id).name);
-         if(offer.command)b.dataset.command=offer.command;
-         b.type='button';b.title=offer.label;b.onclick=()=>select(id);
+       const {option,first,targets,healing}=aiming;
+       const prompt=option.pair?'Strike '+(first?'2':'1')+' of 2':
+         /^(Energy Burst|Solar Flare)\b/.test(option.label)?'Tap center':'Tap target';
+       const name=node(row,'div','ch-prompt');
+       node(name,'strong','',prompt);
+       if(first)node(name,'span','ch-first','First · '+units.get(first).name);
+       node(sheet,'div','ch-quote',option.label);
+       if(option.heal){
+         const toggle=button(sheet,'heal','heart','Recover up to '+option.heal+' HP · Bonus action',()=>{
+           aiming.healing=!healing;aiming.first=null;updateAim();
+         });
+         toggle.setAttribute('aria-pressed',String(healing));
        }
-       button(targets,'cancel','close','Cancel',dismiss);
+       const bar=node(sheet,'div','ch-aim'),choices=node(bar,'div','ch-recipients');
+       for(const [id,rows] of targets){
+         const u=units.get(id),short=u.number&&targets.size>1;
+         const b=node(choices,'button','ch-recipient',short?'#'+u.number:u.name);
+         if(short)b.setAttribute('aria-label',u.name);
+         if(option.pair&&!first)markOffers(b,rows);
+         else if(rows[0].offer.command)b.dataset.command=rows[0].offer.command;
+         b.type='button';b.title=option.pair&&!first?u.name:rows[0].offer.label;
+         b.onclick=()=>{if(b.isConnected)select(id)};
+       }
+       if(first)button(bar,'undo','step','Undo',dismiss,'Undo first strike');
+       button(bar,'cancel','close','',closePanel,'Cancel targeting');
        return;
      }
      const label=unit?.name||'Choose an action, then a target';
@@ -250,7 +387,7 @@ const CombatHUD=(()=>{
      // handle all commands, including compare, ability pages and area aiming.
      content.addEventListener('click',e=>{if(e.target.closest('button[data-area]'))remember()},true);
      paint();
-     const mode=restore?.mode==='target'&&(forced||!choices(picked).length)?(forced?'decision':null):
+     const mode=['target','variants'].includes(restore?.mode)?(forced?'decision':'actions'):
        restore?restore.mode:forced?'decision':el('dice')?.firstChild?'result':null;
      const magic=content.querySelector('.magic-strip');
      if(magic&&!mode){
@@ -267,7 +404,7 @@ const CombatHUD=(()=>{
        }else globalThis.AppTrace?.mark(62,5,22);
      }
      return {combat:true,dispose,dismiss,connect,select,move,cameraChanged,get selected(){return aiming?new Set(aiming.targets.keys()):picked},
-       blocked:()=>!drawer.hidden||!alive(),refresh(){},suspend:dismiss,
+       blocked:()=>!drawer.hidden||!alive(),refresh(){},suspend:closePanel,
        restorePowers(i){open(null);focusOffer(el('action-'+i))}};
    }catch(error){dispose();throw error}
  }

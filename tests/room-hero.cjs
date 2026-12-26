@@ -1,6 +1,7 @@
 // Disposable synthetic terrain. Observe the integrated orbit pass without changing the camera.
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {watchGait}=require('../tools/automation_checks/journey-gait.cjs');
 const {chromium}=require('playwright'),sha=b=>require('crypto').createHash('sha256').update(b).digest('hex');
 const read=f=>fs.readFileSync(path.join(__dirname,'../game',f));
 const pack=require('../game/hero-pack.cjs').script(),m=JSON.parse(read('scene.json')).meshes.find(x=>x.name==='hero');
@@ -11,14 +12,23 @@ async function render(){
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  const sheet=document.createElement('canvas');sheet.width=390*4;sheet.height=320*4;
  const out=sheet.getContext('2d'),rows=[];
- for(const w of [320,390]){
+ // RoomOrbit pools the GL program across both widths. Keep watching its
+ // original uniform locations while resetting the measurements per view.
+ const proto=WebGLRenderingContext.prototype,draw=proto.drawArrays;
+ let gaitSamples,offsetError;
+ const restore=watchGait(proto,(stride,phase,yaw,step)=>{
+   gaitSamples++;
+   const expected=Math.asin(Math.sin(phase))*stride*1.18/(2*Math.PI*.83);
+   offsetError=Math.max(offsetError,Math.abs(step-expected));
+ });
+ try{for(const w of [320,390]){
    const h=320,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
    const pen=canvas.getContext('2d',{willReadFrequently:true});
    const room={v:1,xyz:[[-2,-2,0],[2,-2,0],[2,2,0],[-2,2,0],
      [-1,.6,0],[1,.6,0],[1,.6,2.6],[-1,.6,2.6]],rgb:[[100,123,140],[163,108,72]],
      tri:[[0,1,2,0,-1],[0,2,3,0,-1],[4,5,6,1,0],[4,6,7,1,0]],cuts:[[0,1]],lights:[],points:[[0,0,0]]};
-   let poses=[],orbit,drift=0,offsetError=0,draws=0;
-   const proto=WebGLRenderingContext.prototype,draw=proto.drawArrays;
+   let poses=[],orbit,drift=0,draws=0;
+   gaitSamples=offsetError=0;
    proto.drawArrays=function(mode,start,count){
      draw.call(this,mode,start,count);
      if(count!==28896)return;
@@ -34,12 +44,6 @@ async function render(){
      }
 
      check(gl.getError()===0,'actor GL error');draws++;
-   };
-   const uni=proto.uniform4f;
-   proto.uniform4f=function(loc,stride,phase,yaw,step){
-     const expected=Math.asin(Math.sin(phase))*stride*1.18/(2*Math.PI*.83);
-     offsetError=Math.max(offsetError,Math.abs(step-expected));
-     return uni.call(this,loc,stride,phase,yaw,step);
    };
    try{
      orbit=RoomOrbit.create(room,w,h);
@@ -66,12 +70,12 @@ async function render(){
        check(diff(img,idle)>300,'no gait');
      }
      show([pose(Math.PI/2,0,0,-.5),{...pose(-Math.PI/2,0,0,.5),selected:false}]);
-     check(drift<1&&offsetError<1e-6,'projection or motion drift');
+     check(gaitSamples>0&&drift<1&&offsetError<1e-6,JSON.stringify({w,gaitSamples,drift,offsetError}));
      orbit.dispose();orbit.dispose();
      let refused=false;try{orbit.draw(pen,[])}catch{refused=true}check(refused,'disposed');
-     rows.push({w,draws,drift,offsetError,covered});
-   }finally{proto.drawArrays=draw;proto.uniform4f=uni;orbit?.dispose();}
- }
+     rows.push({w,draws,gaitSamples,drift,offsetError,covered});
+   }finally{proto.drawArrays=draw;orbit?.dispose();}
+ }}finally{restore()}
  return {rows,png:sheet.toDataURL().split(',')[1]};
 }
 (async()=>{
@@ -79,7 +83,7 @@ async function render(){
    args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
    const page=await browser.newPage({offline:true});
-   await page.addScriptTag({content:[pack,read('room-hero.js'),read('room-orbit.js')].join('\n;\n')});
+   await page.addScriptTag({content:[pack,read('room-hero.js'),read('room-orbit.js'),watchGait.toString()].join('\n;\n')});
    const {rows,png}=await page.evaluate(render);
    const result=JSON.stringify({...proof,rows},null,2);
    console.log(result);

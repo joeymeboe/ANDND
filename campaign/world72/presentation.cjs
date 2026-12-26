@@ -169,8 +169,8 @@ function project(pack,world,{surveys,fittings}){
   if(assigned!==fittings.length)throw Error('Unbound environment fittings');
   for(const room of pack.areas)if(!Object.hasOwn(areas,room.id)){
     if(!room.interior){make(room.id,room.grid);continue}
-    const {objects,interior}=require('../interiors-art74/index.cjs').furnish(room,id=>assets[id]??=asset(id));
-    make(room.id,room.grid,[],interior.door?[[...interior.door,0,1]]:[],objects,false,interior.stair?[interior.stair]:[]);
+    const {objects,interior,normal=[0,1]}=require('../interiors-art74/index.cjs').furnish(room,id=>assets[id]??=asset(id));
+    make(room.id,room.grid,[],interior.door?[[...interior.door,...normal]]:[],objects,false,interior.stair?[interior.stair]:[]);
     areas[room.id].interior=interior;
   }
   return {version:1,campaign:pack.id,revision:pack.revision,digest:world.digest,areas,assets};

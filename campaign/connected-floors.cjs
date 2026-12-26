@@ -267,6 +267,14 @@ function waypoints(s,o,g,rooms,targets,floor,live,observeMap){
 // the hatch and lower stairwell. A 50-foot descent spans four stories.
 // These heights are display spacing only, never movement or spell range.
 const floorKey=(o,id,base)=>createHash('sha256').update(JSON.stringify([o.play,o.actor,id,base])).digest('hex').slice(0,24);
+// Pair two witnessed registrations. Only the opaque floor keys and the
+// translation between these two viewers are useful to the memory display.
+function companionFloor(o,member,id,base){
+  const at=member?.cells.find(p=>p[0]===base[0]);
+  if(!at)return [];
+  const peer={play:o.play,actor:crossings.other(o.actor)};
+  return [{floor:floorKey(o,id,base),other:floorKey(peer,id,at),shift:[base[2]-at[2],at[1]-base[1]]}];
+}
 function rememberedLevels(o,g,lookup){
   // Each observer's first witnessed square is the stable origin of that
   // floor's saved tiles. Never join different sheets by their local XY.
@@ -367,13 +375,15 @@ function project({dm,state,stamp,registered:r,visible,lookup=C.lookup()}){
     const {actor,play,revision,head}=stamp,s=state.play,m=s.members[actor];
     check(['hero','ally'].includes(actor)&&actor===s.actor&&play===s.play&&revision===s.revision&&
       Number.isSafeInteger(revision)&&revision>=0&&head===dm.head(state)&&canSee(s,actor));
-    const o=dm.observe(state),g=survey();
+    // Preserve the actor's own origin, history and visibility. The reader
+    // appends only admitted party outlines, never another live scene.
+    const o=dm.observe(state,'party'),personal=o.walked??o,g=survey();
     check(o.play===play&&o.head===head&&o.actor===actor&&o.edition===g.edition&&
       ['paused','pending','combat','concluded'].every(k=>o[k]===false)&&
       r.id===o.place&&m.place===r.id&&o.floor===r.registration.floor&&
       grid(o.position)&&eq(o.position,m.position)&&o.cells.some(at=>eq(at,o.position))&&
       o.visited.includes(r.id)&&Object.hasOwn(o.trail.visits,r.id)&&
-      eq(o.cells,m.cells)&&eq(o.visited,m.visited));
+      eq(personal.cells,m.cells)&&eq(personal.visited,m.visited)&&eq(personal.known,m.known));
     const {layer}=r.registration,base=o.cells.find(at=>at[0]===layer);
     const T=transform(r,base),index=C.current(),toFloor=p=>T.toFloor(units(p));
     const current=remembered(r.id,index.rooms[r.id],lookup);
@@ -417,8 +427,7 @@ function project({dm,state,stamp,registered:r,visible,lookup=C.lookup()}){
     const floor={v:1,key:opaque,offset:T.offset,cells:[...cells.values()].sort(byXY),
       walls:[...walls.values()].sort(([a,b],[c,d])=>byXY(a,c)||byXY(b,d))};
     // A missing supplementary plan must never disable current-floor play.
-    let map;
-    const observeMap=()=>map??=dm.observe(state,'map');
+    const observeMap=()=>o;
     try{Object.assign(floor,levels(o,g,lookup,s,live,observeMap))}catch{}
     const routes=waypoints(s,o,g,rooms,targets,floor,live,observeMap);
     if(routes.length)floor.waypoints=routes;
@@ -464,4 +473,4 @@ function companionPoint(play,floor){
      !require('./creature-sight.cjs').partyVisible(play,play.actor,other))return;
   return combatPoints(play,floor)(member.position);
 }
-module.exports=Object.freeze({companionPoint,transform,project,geometry,remembers,levels,combatPoints});
+module.exports=Object.freeze({companionPoint,companionFloor,transform,project,geometry,remembers,levels,combatPoints});

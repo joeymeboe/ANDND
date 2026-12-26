@@ -1,0 +1,13 @@
+[
+  {
+    "id": "stop-hook",
+    "name": "ANDND agent Stop hook",
+    "group": "development",
+    "capability": "Check scoped work and evidence when an agent tries to stop, and request a bounded continuation on an enabled route.",
+    "limit": "Project installation needs Codex trust and a verified pilot per route. Unbound or interrupted work never starts automatically. The local controller reconciles outcomes only.",
+    "sources": ["tools/stop_hook/main.py", "tools/stop_hook/*.py", "tests/stop-hook.py"],
+    "depends": ["handoff", "automation", "local-agents"],
+    "plans": ["design/production/stop-hook.md"],
+    "coverage": "dedicated"
+  }
+]

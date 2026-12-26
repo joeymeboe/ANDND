@@ -1,0 +1,14 @@
+[
+  {
+    "id": "background-verification",
+    "name": "Background loading and save checks",
+    "group": "infrastructure",
+    "capability": "Continue bounded receipt and local file checks across Android screen changes, resume authenticated file prefixes and deliver results to one current screen.",
+    "limit": "Android components verified in isolation. Owner and transfer changes staged for review. Actual campaign replay, adoption and joined visual return remain open.",
+    "sources": ["android/background75/src/CheckQueue.java", "android/background75/src/*.java", "android/background75/AndroidManifest.xml", "android/background75/assets/receipt-slice.js", "tools/background75/*.py"],
+    "depends": [],
+    "plans": ["design/production/background75.md"],
+    "todo": 75,
+    "coverage": "dedicated"
+  }
+]

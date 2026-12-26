@@ -7,7 +7,7 @@ const {rows,summary} = JSON.parse(JSON.stringify(result));
 assert.deepEqual(build(),{rows,summary});
 assert.equal(new Set(rows.map(r => r.id)).size,rows.length);
 assert.equal(summary.disabledEffects,rules.catalog.length);
-assert.equal(rows.length,13);
+assert.equal(rows.length,1+summary.singles+summary.pairwise);
 assert.deepEqual(rows[0].data.selection,rules.defaults());
 for (const {data,issues,state} of rows) {
   assert.equal(state,'ready');
@@ -28,7 +28,7 @@ for (const [i,left] of rules.catalog.entries()) {
     }
   }
 }
-assert.equal(covered,160);
+assert.equal(covered,336);
 assert.equal(summary.coveredPairs,covered);
 assert.equal(summary.totalPairs,covered);
 console.log('Preference previews passed',summary);

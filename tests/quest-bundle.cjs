@@ -1,7 +1,12 @@
 // Test the shipped document, including code that may not have a visible launcher.
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const html=fs.readFileSync('ANDND-Play.html','utf8');
+// Run every assertion twice in a release. Catch retired entry points before
+// approving a candidate and still inspect the actual document during packaging.
+const preview=process.argv[2]==='--candidate';
+if(preview)assert.equal(process.env.ANDND_AUDIT_53,'1','Diagnostic assembly only');
+const html=preview ? require('../campaign/offline/release/candidate.cjs').assemble().html
+  : fs.readFileSync('ANDND-Play.html','utf8');
 // Only the read-only build checker may reference the Android document
 // picker. Keep the storage, restore and export surfaces out of the app.
 const review=fs.readFileSync('game/build-imports.js','utf8').trim();

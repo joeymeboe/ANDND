@@ -1,5 +1,7 @@
 # Local play and automatic desktop backup · Brain Tree XX
 
+**[Scope for #74](universal-effects.md#supported-campaigns).** Use one new local session, with durable off-thread saves and separate asynchronous acknowledgements. No initial download, bookmark import or rehydration of earlier campaigns for a fresh start. Earlier results retain their original scope. This instruction governs conflicting historical steps for #74 only.
+
 **Complete · 21/21** · [Integrated evidence](../../evidence/production/local-first/r1/result.md) · [Automation](../../evidence/production/local-first/r1/automation.md)
 
 Revision 1 · December 16, 2026 · Plan and execute. Follow-up to [offline](death-house-offline.md) and [movement](movement-architecture.md). Keep the current campaign, offline behavior and online services together. Phone owns gameplay across network changes. Back up to the enrolled desktop without a foreground round trip for each command. No new game, enrollment, live provider test or manual mode control. Preserve both copies on conflicts. Require a verified private rollback copy before committing a conversion. Never log identities, player actions, private state or credentials.

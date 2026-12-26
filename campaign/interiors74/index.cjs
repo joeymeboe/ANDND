@@ -1,7 +1,7 @@
 'use strict';
 // Pure build-time annex. Preserve every verified row and the original replay
 // namespace. Hash the separate additions, never represent them as signed survey.
-const {estimate,intent,place}=require('./fit.cjs');
+const {estimate,intent,place,measure,directions,landing}=require('./fit.cjs');
 const {sha}=require('../compiler64/verify.cjs');
 const check=(pass,why)=>{if(!pass)throw Error('Interior · '+why)};
 const valid=s=>typeof s==='string'&&s.trim()===s&&s.length&&!/[\x00-\x1f]/.test(s);
@@ -10,7 +10,6 @@ function fields(row,allowed){
 }
 const pair=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isSafeInteger);
 const size=a=>pair(a)&&a.every(v=>v>0);
-const directions={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]};
 const shift=([x,y],[i,j])=>[x+i,y+j];
 function paths(grid,start){
   const open=([x,y])=>grid[y]?.[x]==='.';
@@ -35,18 +34,35 @@ function validate(room,offers){
 // Furniture is authored relative to a room edge or corner. Reserve a clear
 // approach on the designated face, keeping it separate from the solid mask.
 function plan(description,footprint,level=0){
-  const site=intent(description,footprint);
+  const survey=description.outline===undefined?null:measure(description.outline,description.size);
+  if(survey){
+    check(!level&&description.upper===undefined,'measured stairs require paired landings');
+    check(paths(survey.rows,survey.door).size===survey.area,'disconnected outline');
+    footprint=survey.size;
+  }
+  let generated;
+  if(description.inventory!==undefined){
+    // Resolve the same surveyed dimensions as a stock recipe. The note
+    // supplies only the contents. Caller-provided poses are never merged.
+    const base=intent({...description,furnish:[],actions:undefined},footprint);
+    check(size(base.size),'invalid plan');
+    generated=require('../mapmaking/autonomous63/interiors/index.cjs')
+      .generate({...description,size:base.size},level,paths,survey);
+  }
+  const site=intent(generated?{...description,furnish:generated.furnish}:description,footprint);
   check(size(site.size)&&Array.isArray(site.furnish),'invalid plan');
-  const [width,height]=site.size,door=[Math.floor(width/2),height-1];
-  const grid=Array.from({length:height},()=>Array(width).fill('.'));
+  const [width,height]=site.size,door=survey?.door??[Math.floor(width/2),height-1];
+  const grid=survey?survey.rows.map(row=>[...row]):Array.from({length:height},()=>Array(width).fill('.'));
   const stair=[Math.floor(width/2),0],spawn=level?stair:door;
   const objects=[],actions=[],refitted=[],reserved=new Set([String(spawn)]);
+  if(survey)reserved.add(String(landing(door,survey.face)));
   if(site.upper||level)reserved.add(String(stair));
   const connected=()=>{
     const walkable=grid.reduce((n,row)=>n+row.filter(g=>g==='.').length,0);
     return walkable>=2&&paths(grid,spawn).size===walkable;
   };
   let inspect;
+  const approaches=new Map();
   for(const f of site.furnish){
     fields(f,['kind','zone','size','face','inset','actions','inspect','host']);
     check((f.host===undefined||typeof f.host==='boolean')&&(f.actions===undefined||Array.isArray(f.actions))&&(f.inspect===undefined||typeof f.inspect==='boolean'),'invalid intent');
@@ -56,23 +72,42 @@ function plan(description,footprint,level=0){
     const [w,h]=f.size;
     const along=(span,n,a,b)=>zone.includes(a)?n:zone.includes(b)?span-n:Math.floor(span/2)+n;
     const target=[along(width-w,inset[0],'W','E'),along(height-h,inset[1],'N','S')];
-    const {x,y,at,moved}=place(grid,reserved,f,target,site.fit,directions[face],connected);
+    const {x,y,at,moved}=place(grid,reserved,f,target,site.fit,directions[face],connected,generated?survey?.face:undefined);
     if(moved)refitted.push(objects.length);
     const object={kind,x,y,w,h,face};
+    if(generated){
+      object.bundle=generated.bundles[objects.length];
+      if(f.host)object.action=f.actions[0];
+    }
     if(f.inspect){
-      check(!inspect,'duplicate inspection');
-      object.action=(level?'inspect-upper-':'inspect-')+site.anchor;
-      inspect={at,id:object.action};
+      if(generated?.inspections)approaches.set(objects.length,at);
+      else{
+        check(!inspect,'duplicate inspection');
+        object.action=(level?'inspect-upper-':'inspect-')+site.anchor;
+        inspect={at,id:object.action};
+      }
     }
     for(const id of f.actions||[])actions.push({id,at});
     objects.push(object);
   }
-  check(inspect&&valid(site.inspect?.name)&&valid(site.inspect.text),'missing inspection');
+  const inspections=generated?.inspections?.map(({group,...event})=>{
+    const at=approaches.get(group);
+    check(at,'missing inspection approach');
+    return {...event,at};
+  });
+  if(inspections)inspect={at:inspections[0].at,id:inspections[0].id};
+  else check(inspect&&valid(site.inspect?.name)&&valid(site.inspect.text),'missing inspection');
   const access=level?{stair,upper:true}:site.upper?{door,stair}:{door};
   const room={id:(level?'upper-':'interior-')+site.anchor,name:site.name,text:site.text,grid:grid.map(r=>r.join('')),spawn,
     interior:{role:site.role,facade:site.facade||site.role,dimensions:site.dimensions,refitted,...access,objects,actions,reconstructed:true}};
-  validate(room,[...actions,inspect]);
-  return {room,inspect};
+  if(survey){
+    room.interior.dimensions='measured';
+    room.interior.outline=survey.rows;
+    if(survey.face)room.interior.doorFace=survey.face;
+  }
+  if(inspections)room.interior.targets=generated.inspections.map(({id,group})=>({id,group}));
+  validate(room,actions.concat(inspections||[inspect]));
+  return {room,inspect,...(inspections&&{inspections}),...(generated&&{report:generated.report})};
 }
 function compile(base,data,world){
   fields(data,['version','sites']);
@@ -83,8 +118,8 @@ function compile(base,data,world){
   const areas=[],events=[],npcs=[],links=[],checks=[],fronts=new Set();
   const sizes=estimate(base,world,data.sites);
   for(const [index,site] of data.sites.entries()){
-    fields(site,['anchor','name','role','text','size','inspect','furnish','when','actions','facade','recipe','upper','barrier']);
-    fields(site.inspect,['name','text']);
+    fields(site,['anchor','name','role','text','size','outline','inspect','furnish','inventory','when','actions','facade','recipe','upper','barrier']);
+    if(!site.inventory||!Array.isArray(site.inspect))fields(site.inspect,['name','text']);
     const door=source.find(r=>r.id===site.anchor);
     check(door&&valid(site.name)&&valid(site.text)&&valid(site.role)&&
       (site.recipe===undefined||valid(site.recipe))&&(site.facade===undefined||valid(site.facade)),'invalid site');
@@ -93,7 +128,7 @@ function compile(base,data,world){
     fronts.add(address);
     const street=base.areas.find(a=>a.id===door.area);
     check(paths(street.grid,street.spawn).has(String(door.at)),'unreachable facade');
-    const {room,inspect}=plan(site,sizes.get(site.anchor));
+    const ground=plan(site,sizes.get(site.anchor)),{room}=ground;
     const used=new Set();
     for(const {id} of room.interior.actions){
       const r=source.find(r=>r.id===id);
@@ -102,8 +137,13 @@ function compile(base,data,world){
     }
     room.source=provenance.id+':'+(index+1);
     const row={cost:1,requires:[],source:room.source};
+    function appendInspections(result,description){
+      const area=result.room.id;
+      if(result.inspections)for(const event of result.inspections)events.push({...row,...event,area});
+      else events.push({...row,...result.inspect,area,name:description.name,text:description.text});
+    }
     areas.push(room);
-    events.push({...row,...inspect,area:room.id,name:site.inspect.name,text:site.inspect.text});
+    appendInspections(ground,site.inspect);
     const enter={...row,id:'enter-'+site.anchor,name:room.name,from:street.id,at:door.at,to:room.id,arrival:room.spawn};
     if(site.when!==undefined){
       require('../consequences/core.cjs').compile(base.rules).checkCondition(site.when);
@@ -120,8 +160,8 @@ function compile(base,data,world){
     }
     if(site.upper!==undefined){
       const upper=site.upper;
-      fields(upper,['name','text','recipe','inspect','furnish','conversation']);
-      fields(upper.inspect,['name','text']);
+      fields(upper,['name','text','recipe','inspect','furnish','inventory','conversation']);
+      if(!upper.inventory||!Array.isArray(upper.inspect))fields(upper.inspect,['name','text']);
       check(valid(upper.name)&&valid(upper.text),'invalid upper floor');
       const top=plan({...upper,actions:upper.conversation?[upper.conversation.id]:undefined,
         anchor:site.anchor,role:site.role,facade:site.facade},[room.grid[0].length,room.grid.length],1);
@@ -134,7 +174,7 @@ function compile(base,data,world){
       }
       check(!top.room.interior.actions.length,'foreign upstairs alias');
       areas.push(top.room);
-      events.push({...row,...top.inspect,area:top.room.id,name:upper.inspect.name,text:upper.inspect.text});
+      appendInspections(top,upper.inspect);
       links.push({...row,id:'ascend-'+site.anchor,name:upper.name,from:room.id,at:room.interior.stair,to:top.room.id,arrival:top.room.spawn},
         {...row,id:'descend-'+site.anchor,name:room.name,from:top.room.id,at:top.room.spawn,to:room.id,arrival:room.interior.stair});
     }

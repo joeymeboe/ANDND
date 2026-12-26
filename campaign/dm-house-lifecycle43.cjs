@@ -39,7 +39,8 @@ function elapsed(s,seconds){
     if(!effects)continue;
     const next=[];
     for(const effect of effects){
-      if(name==='buffs'&&(effect.waiting===1||effect.spell==='dark-ones-blessing'||Object.hasOwn(psiWards(),effect.spell))){
+      if(name==='concentrations'&&effect.waiting===1||
+         name==='buffs'&&(effect.waiting===1||effect.spell==='dark-ones-blessing'||Object.hasOwn(psiWards(),effect.spell))){
         next.push(effect);
         continue;
       }
@@ -100,7 +101,9 @@ function enter(s,f){
         (present(e.target)?here:away).push(e);
         if(name==='inspirations'&&present(e.target))delete s.members[e.target].bardUse;
       }else if([e.caster,...e.targets].every(present))here.push(e);
-      else if(![e.caster,...e.targets].some(present))away.push(e);
+      // A paid field ward keeps its exact clock here when one party
+      // member waits outside. Preserve the old unmarked tactical replay.
+      else if(e.wardSlot!==undefined||![e.caster,...e.targets].some(present))away.push(e);
     }
     if(here.length)input[name]=here;
     save(s,name,away);
@@ -138,6 +141,7 @@ function exit(s,f){
       if(!u.focus||!u.hp||left<=0||['bane','faerie-fire','witch-bolt','hex','hunters-mark'].includes(u.focus))continue;
       const targets=[u.focusTarget,u.focusSecond].filter(v=>f.party.includes(v)&&b.units[v]?.hp);
       if(targets.length)(s.concentrations??=[]).push({caster:k,spell:u.focus,targets,left,
+        ...(u.wardSlot!==undefined?{wardSlot:u.wardSlot}:{}),
         ...(u.focusCard?{focusCard:{...u.focusCard}}:{}),...(u.pokerFocus?{pokerFocus:u.pokerFocus}:{}),
         ...(u.focusSeconds?{seconds:u.focusSeconds}:{})});
     }

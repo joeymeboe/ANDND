@@ -62,6 +62,30 @@ function writeWorker(){
 function bridge(prepare){
   window.fixture={failed:false,hosted:0,feedback:[],clips:0};
   const Native=window.Worker;
+  // Playwright serializes each bridge alone. tests/automation-journey.cjs
+  // exercises the same worker protocol against both installed listeners.
+  function classify(d){
+    if(!d||typeof d!=='object'||Array.isArray(d))return 'fault';
+    const {status:s}=d;
+    if(s!==undefined&&(!s||typeof s!=='object'||Array.isArray(s)||s.saveError!=null))return 'fault';
+    if('saveState' in d){
+      return Object.keys(d).length===3&&d.saveState===true&&typeof d.play==='string'&&
+        d.play.trim()&&typeof s?.saving==='boolean'?'save':'fault';
+    }
+    if(!Number.isSafeInteger(d.id)||d.id<1)return 'fault';
+    if('resumeStage' in d){
+      const a=d.resumeStage;
+      return Object.keys(d).length===2&&Array.isArray(a)&&a.length===5&&
+        Array.from(a).every(Number.isFinite)?'progress':'fault';
+    }
+    if('retry' in d){
+      return d.retry===true&&(d.reason===undefined||typeof d.reason==='string')&&
+        Object.keys(d).every(k=>['id','retry','reason'].includes(k))?'retry':'fault';
+    }
+    if(d.ok!==true||'error' in d||'reason' in d||'saveError' in d)return 'fault';
+    if(d.proof&&(!s||!d.value||typeof d.value!=='object'||Array.isArray(d.value)))return 'fault';
+    return 'reply';
+  }
   window.Worker=class extends Native{
     postMessage(m,...args){
       if(m.op==='play'&&window.doorTrace)doorTrace.push({kind:'send',op:m.command.op,t:performance.now()});
@@ -71,12 +95,15 @@ function bridge(prepare){
     constructor(...args){
       super(...args);
       this.addEventListener('error',()=>{fixture.failed=true});
+      this.addEventListener('messageerror',()=>{fixture.failed=true});
       if(args[1]?.name==='andnd-room-clips-1'){
         this.addEventListener('message',({data})=>{if(Array.isArray(data)&&data.length)fixture.clips++});
         return;
       }
       this.addEventListener('message',({data:d})=>{
-        if(!d.ok){fixture.failed=true;return}
+        const kind=classify(d);
+        if(kind==='fault')fixture.failed=true;
+        if(kind!=='reply')return;
         window.roomJourney?.received(d);
         if(!d.proof)return;
         const v=d.value;
@@ -515,7 +542,7 @@ async function run(name,android,key){
     throw e;
   }finally{await device?.close();peer?.close()}
 }
-module.exports={fixtureWorker,run,setup};
+module.exports={fixtureWorker,run,setup,bridge};
 if(require.main===module){
  const [name,mode,key]=process.argv.slice(2);
  if(name==='--worker')writeWorker();

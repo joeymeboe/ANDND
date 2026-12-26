@@ -5,7 +5,11 @@ const BoardSample=require('./class-board54.cjs');
 const assert=require('node:assert/strict');
 const {Area:A,Characters:C,Square:S,createTactics,DMTactics:DM}=require('../campaign/game-runtime.cjs');
 const rules=require('../campaign/production-rules.cjs').createRules(C);
-const K=C.creator2,classes=Object.keys(K.classes),origins=Object.keys(K.origins),backgrounds=Object.keys(K.backgrounds);
+// C.3.3 uses the release-filtered starter and exactly the original 12
+// classes. Keep the expanded rules comparison independently runnable.
+const core=process.argv.includes('--core'),K=core?C.house43.creator:C.creator2;
+const classes=core?Object.keys(require('../evidence/production/death-house/classes43-options.json').groups):Object.keys(K.classes);
+const origins=Object.keys(K.origins),backgrounds=Object.keys(K.backgrounds);
 const doc={...require('../campaign/square.json'),startLevel:1,start:{hero:[2,1],ally:[2,2]}};
 const cold=x=>JSON.parse(A.canonical(x));
 const check={kind:'skill',ability:'wis',skill:'Perception',dc:11};
@@ -47,7 +51,7 @@ function exercise(draft,id){
   saved.actors[other].slots[0]++;
   assert.throws(()=>BoardSample.verify(cold(doc),saved));
 }
-assert.equal(classes.length,15);
+assert.equal(classes.length,core?12:15);
 for(const [i,a] of classes.entries()){
   counts[a]=0;
   for(const [j,b] of classes.entries()){
@@ -62,4 +66,5 @@ for(const [i,a] of classes.entries()){
 for(const role of ['hero','ally'])
   for(const key of [...origins,...backgrounds])assert(rosters[role][key]);
 console.log('PASS',JSON.stringify(counts));
-console.log('225 pairs, 450 active checks, 450 encounter decisions and cold replays, both roles, 9 origins, 13 backgrounds. Bad skills, wrong targets, wrong actors, stale commands and altered resources rejected.');
+const pairs=classes.length**2;
+console.log(pairs+' pairs, '+2*pairs+' active checks, '+2*pairs+' encounter decisions and cold replays, both roles, 9 origins, 13 backgrounds. Bad skills, wrong targets, wrong actors, stale commands and altered resources rejected.');

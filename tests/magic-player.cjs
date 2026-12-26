@@ -61,5 +61,6 @@ assert.equal(tools.bytes,0);
 assert(!tools.particle(0,0,1,1));
 evidence.pool={peak:tools.peak,attempts:80,retainedBytes:tools.bytes};
 assert.equal(P.seed('abcdef0176543210'),0xdd99dd11);
-fs.writeFileSync(path.join(out,'chat2-clock.json'),JSON.stringify(evidence,null,2)+'\n');
+if(!process.argv.includes('--check-only'))
+  fs.writeFileSync(path.join(out,'chat2-clock.json'),JSON.stringify(evidence,null,2)+'\n');
 console.log('PASS paired timeline, interruption, parallel marker, projection and allocation cap');

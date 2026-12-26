@@ -37,23 +37,25 @@ function route(to){
 function inspect(a){
   const dm=a.d,state=a.s(),{play,revision,actor}=state.play;
   const stamp={play,revision,actor,head:dm.head(state)},o=dm.observe(state);
-  const row=lookup(o.place),view=project({dm,state,stamp,...row,canSee});
+  const row=lookup(o.place),view=project({dm,state,stamp,...row,canSee,walk:true});
   assert(view,'pilot projection');
   const {visible}=view;
   const request={dm,state,stamp,registered:row.registered,visible,lookup};
   const floor=F.project(request);
   assert(floor,'floor projection');
-  assert.deepEqual(Object.keys(floor).filter(k=>k!=='waypoints').sort(),['cells','key','offset','v','walls']);
+  const optional=new Set(['waypoints','nav','levels','joins','crossings','passages','effects']);
+  assert.deepEqual(Object.keys(floor).filter(k=>!optional.has(k)).sort(),['cells','key','offset','v','walls','world']);
   for(const t of floor.waypoints??[]){
-    assert(floor.cells.some(c=>String(c)===String(t.cell)));
+    const deck=t.deck?floor.levels.find(l=>!l.preview&&l.key===t.deck):floor;
+    assert(deck.cells.some(c=>String(c)===String(t.cell)));
     assert(o.exits.some(e=>e.id===t.via));
     assert.match(t.room,/^[0-9a-f]{16}$/);
-    assert.match(t.next,/^[0-9a-f]{16}$/);
+    assert(t.path.length&&floor.passages.some(p=>p.id===t.via));
   }
   assert.match(floor.key,/^[0-9a-f]{24}$/);
   assert.equal(new Set(floor.cells.map(String)).size,floor.cells.length);
   assert.equal(new Set(floor.walls.map(String)).size,floor.walls.length);
-  return {request,floor,o,visible};
+  return {request,floor,o,visible,walk:view.walk};
 }
 function witness(){
   const K=require('../campaign/game-runtime.cjs').Characters.house43.creator;
@@ -86,7 +88,7 @@ function witness(){
   assert.equal(entered.floor.key,back.floor.key);
   assert.equal(recalled(back,den),cells(back,den).length);
   const denCells=new Set(cells(back,den));
-  assert(back.floor.waypoints?.some(t=>t.room===t.next&&denCells.has(String(t.cell))));
+  assert(back.floor.waypoints?.some(t=>t.room===entered.walk.key&&denCells.has(String(t.cell))));
   assert.deepEqual(checkSide(back,den),center);
   const stale={...back.request,stamp:before.request.stamp};
   assert.equal(F.project(stale),null);
@@ -94,10 +96,25 @@ function witness(){
   assert.deepEqual(older.floor,before.floor);
   a.choose('switch');a.choose('illuminate');a.visit(...route(hall));
   const ally=inspect(a);
-  assert.notEqual(ally.floor.key,back.floor.key);assert.equal(recalled(ally,den),0);
+  assert.notEqual(ally.floor.key,back.floor.key);
+  assert(!ally.o.visited.includes(den));
+  assert.equal(recalled(ally,den),cells(ally,den).length);
+  assert.deepEqual(ally.floor.cells,back.floor.cells);
+  assert.deepEqual(ally.floor.walls,back.floor.walls);
+  const shared=a.d.observe(a.s(),'party');
+  assert.equal(shared.visited.filter(id=>id===den).length,1);
+  assert.deepEqual(shared.walked.cells,ally.o.cells);
+  // The scout still occupies the only approach. Sharing the room must
+  // not grant a crossing through that miniature. Clear it with a real step.
+  assert(!a.offers().some(c=>c.op==='go'&&c.destination===den));
   assert(!ally.floor.waypoints?.some(t=>denCells.has(String(t.cell))));
-  assert.deepEqual(ally.floor.cells,before.floor.cells);
-  assert.deepEqual(ally.floor.walls,before.floor.walls);
+  a.choose('switch');a.choose('step');a.choose('switch');
+  const open=inspect(a);
+  assert.equal(open.floor.key,ally.floor.key);
+  assert.deepEqual(open.o.position,ally.o.position);
+  const via=a.offers().find(c=>c.op==='go'&&c.destination===den);
+  assert(via&&via.label.includes(x.rules.rooms[den].name));
+  assert(open.floor.waypoints?.some(t=>t.via===via.id&&denCells.has(String(t.cell))));
   result.observers=2;result.staleRejected=true;result.restored=true;
   return result;
 }

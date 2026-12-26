@@ -30,20 +30,23 @@ function covers(g,point,squares){
 // Field effects stay at their original point. Neither spell is a source
 // of room names, terrain, discovery or new movement permissions.
 function sensory(geo,s,k,at,light=false){
+  return measuredLight(geo,s,k,at,light?2:0,false);
+}
+function measuredLight(geo,s,k,at,radius,carried){
   const m=s.members[k],g=geo?.places?.[m.place],pos=m.position;
   const point=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isSafeInteger);
-  if(!point(at)||!point(pos)||!m.visited?.includes(m.place)||g?.status!=='measured'||g.hold||
+  if(!point(at)||!point(pos)||(!carried&&!m.visited?.includes(m.place))||g?.status!=='measured'||g.hold||
      g.barriers?.length!==0||geo.floors?.[g.floor]?.fit?.feet!==5||!Array.isArray(g.cells))return false;
   const cells=new Map(g.cells.filter(c=>!c.solid).map(c=>[c.at.join(),c]));
   const edge=(a,b)=>cells.get(a.join())?.neighbors?.some(p=>eq(p,b));
   const both=(a,b)=>edge(a,b)&&edge(b,a);
   if(!cells.has(at.join())||!cells.has(pos.join())||pos[0]!==at[0])return false;
-  if(!light)return eq(at,pos)||Math.abs(at[1]-pos[1])+Math.abs(at[2]-pos[2])===1&&both(at,pos);
-  // canSee is room-wide. A 10 ft glow is sufficient only when the entire
-  // measured floor is within two squares with no gaps or blocked corners.
-  if(!eq(at,pos)||cells.size>25||g.cells.length!==cells.size)return false;
+  if(!radius)return eq(at,pos)||Math.abs(at[1]-pos[1])+Math.abs(at[2]-pos[2])===1&&both(at,pos);
+  // Room sight is all-or-nothing. A carried light can enter a new room,
+  // but still has to cover every square without gaps or blocked corners.
+  if(!eq(at,pos)||cells.size>(2*radius+1)**2||g.cells.length!==cells.size)return false;
   for(const {at:p} of cells.values()){
-    if(p[0]!==at[0]||Math.max(Math.abs(p[1]-at[1]),Math.abs(p[2]-at[2]))>2)return false;
+    if(p[0]!==at[0]||Math.max(Math.abs(p[1]-at[1]),Math.abs(p[2]-at[2]))>radius)return false;
     for(const axis of [1,2])if(p[axis]!==at[axis]){
       const prev=p.slice();prev[axis]+=Math.sign(at[axis]-p[axis]);
       if(!both(p,prev))return false;
@@ -51,12 +54,62 @@ function sensory(geo,s,k,at,light=false){
   }
   return true;
 }
+function beacon(geo,s,k,t){
+  const m=s.members[k],viewer=s.members[t],light=m?.beacon,p=m?.position,q=viewer?.position;
+  if(!Number.isSafeInteger(light?.until)||light.until<=s.clock||light.until>s.clock+3600||
+     light.bright!==20||light.dimBeyond!==20||
+     m.status!=='alive'||m.emerged||m.fallen||viewer?.status!=='alive'||viewer.emerged||viewer.fallen||
+     m.place!==viewer.place||!q||!measuredLight(geo,s,k,p,(light.bright+light.dimBeyond)/5,true)||
+     !geo.places[m.place].cells.some(c=>eq(c.at,q)))return;
+  const feet=5*Math.max(Math.abs(p[1]-q[1]),Math.abs(p[2]-q[2]));
+  return {level:feet<=light.bright?'bright':'dim',color:light.color};
+}
 // Only the signed detection supplement can establish a creature category.
 function wardSources(policy){
   const kind=typeof policy?.category==='string'?policy.category.trim().toLowerCase():'';
   if(!['aberration','celestial','elemental','fey','fiend','undead'].includes(kind)||
      !Array.isArray(policy.manifestations))return [];
   return [0,1].filter(i=>policy.manifestations.includes(i));
+}
+// PHB 2014 pp. 211, 250, 267, 272 and 275. The host names one of the
+// already present party members. Never offer a contact, a new target
+// type, a route or a point supplied by the caller.
+const ranges={aid:30,'healing-word':60,'prayer-of-healing':30,sanctuary:30,'shield-of-faith':60};
+function measuredSupport(geo,nodes,s,k,t,id){
+  if(s.fight||k!==s.actor||!['hero','ally'].includes(k)||t!==(k==='hero'?'ally':'hero')||
+     !Object.hasOwn(ranges,id))return false;
+  const a=s.members[k],b=s.members[t],place=a?.place,g=geo.places[place];
+  if(!place||place!==b?.place||g?.status!=='measured'||g.hold||!Array.isArray(g.barriers)||
+     !Array.isArray(g.cells)||!a.seen?.includes(place)||!a.cells?.some(p=>eq(p,a.position))||
+     ![k,t].every(key=>{
+       const m=s.members[key];
+       return m.status==='alive'&&!m.emerged&&!m.fallen&&m.active!==false&&
+         s.sheets[key]?.id===key&&s.sheets[key].hp>0;
+     }))return false;
+  const node=nodes?.[place];
+  const cell=at=>node?.byAt?node.byAt.get(String(at)):g.cells.find(c=>eq(c.at,at));
+  // A divider elsewhere in the room does not block this pair. A divider
+  // crossing the line must win even over a contradictory neighbor record.
+  const cuts=new Set();
+  for(const wall of g.barriers){
+    if(!Array.isArray(wall)||wall.length!==2||
+       !wall.every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isSafeInteger)))return false;
+    const [u,v]=wall;
+    if(Math.abs(u[0]-v[0])+Math.abs(u[1]-v[1])!==1)return false;
+    cuts.add(u+'/'+v);cuts.add(v+'/'+u);
+  }
+  const linked=(p,q)=>{
+    const c=cell(p);
+    return c?.solid===false&&!cuts.has(p.slice(1)+'/'+q.slice(1))&&c.neighbors?.some(v=>eq(v,q))===true;
+  };
+  if(!require('./paired-effects.cjs').clearLine(a.position,b.position,geo.floors?.[g.floor]?.fit?.feet,ranges[id],linked)||
+     node?.sight?.(a.position,b.position)===false)return false;
+  if(id==='sanctuary'||id==='aid')return true;
+  const sight=require('./creature-sight.cjs');
+  if(!E.canSee(s,k)||!sight.partyVisible(s,k,t))return false;
+  // The existing prayer writer checks caster light and scheduled changes
+  // throughout the interval. A momentary outline must also last to the end.
+  return id!=='prayer-of-healing'||sight.partyVisible({...s,clock:s.clock+600},k,t);
 }
 function bind(x,geo){
   const policy=source.subjects(),r=x.rules;
@@ -166,8 +219,10 @@ function bind(x,geo){
     return true;
   }
   return Object.freeze({targets,apply,wardSources:()=>wardSources(policy),sensory:(s,k,at,light)=>sensory(geo,s,k,at,light),
+    beacon:(s,k,t)=>beacon(geo,s,k,t),
     telepathy:(s,k,t)=>require('./mystic10/n117-contact.cjs').contact(geo,s,k,t),
     adjacent:(s,k,t)=>reach(s,k,t,false),
+    support:(s,k,t,id)=>measuredSupport(geo,x.content?.nodes,s,k,t,id),
     mind:(s,k,t)=>reach(s,k,t,true),message:(s,k,t)=>reach(s,k,t,'message')});
 }
 // Explicit binding keeps public test fixtures independent of private input.
@@ -179,4 +234,4 @@ function targets(s,k,id){
 }
 function apply(...args){return reader().apply(...args)}
 function adjacent(...args){return reader().adjacent(...args)}
-module.exports={bind,targets,apply,adjacent,sensory,wardSources};
+module.exports={bind,targets,apply,adjacent,sensory,wardSources,measuredSupport,beacon:(s,k,t)=>reader().beacon(s,k,t)};

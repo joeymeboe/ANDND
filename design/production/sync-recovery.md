@@ -1,5 +1,7 @@
 # 42 · Stage 1 · Recover the pending phone saves
 
+**[Scope for #74](universal-effects.md#supported-campaigns).** Leave pre-baseline messages and receipts untouched. Exercise recovery only on disposable current histories with lost acknowledgements, partial transfers and duplicate or conflicting commands. Earlier results retain their original scope. This instruction governs conflicting historical steps for #74 only.
+
 [Open item #42](../../TODO.md) · [Original offline plan](death-house-offline.md) · [Stage 2 · Snapshot sync](snapshot-sync.md) · [0.144 evidence](../../evidence/production/recovery144/receipt.md)
 
 **0.146 installed · both campaigns recovered · Revision 1 · A · sync-recovery**  

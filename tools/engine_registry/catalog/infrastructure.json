@@ -1,0 +1,42 @@
+[
+  {
+    "id": "saves", "name": "Save Engine", "group": "infrastructure", "version": "V3",
+    "capability": "Persist play locally, recover checkpoints and resume without replaying every decision.",
+    "sources": ["campaign/offline/worker.js", "campaign/offline/loading.js", "campaign/offline/runtime/*", "game/house-offline.js", "game/legacy-recovery.js"],
+    "depends": [],
+    "plans": ["design/production/save-engine-v3.md", "design/production/save-engine-v2.md", "design/production/loading-checkpoints.md"],
+    "limit": "A missing or incompatible checkpoint can still require history replay."
+  },
+  {
+    "id": "sync", "name": "Background sync", "group": "infrastructure",
+    "capability": "Queue phone progress and resume verified desktop backups over ZeroTier.",
+    "sources": ["campaign/offline/sync/phone.cjs", "campaign/offline/sync/*", "campaign/offline/transport.cjs", "android/src/io/joey/briarwick/ZeroLink.java", "game/zero-link44.js"],
+    "depends": ["saves"],
+    "plans": ["design/production/snapshot-sync.md", "design/production/sync-recovery.md", "design/production/death-house-offline.md"],
+    "limit": "Backups need the enrolled desktop. Whole-campaign offline parity is tracked separately in #42."
+  },
+  {
+    "id": "diagnostics", "name": "App diagnostics", "group": "infrastructure", "todo": 73,
+    "capability": "Record stalls, load stages and report transfer progress for diagnosis.",
+    "sources": ["game/app-trace.js", "game/walk-debug.js", "game/perf-delivery.js", "android/src/io/joey/briarwick/AndndPerf.java", "tools/performance-report.cjs", "tools/diagnostics-coverage.cjs"],
+    "depends": [],
+    "plans": ["design/production/app-diagnostics.md", "design/production/debug-mode.md"],
+    "limit": "Device observations depend on enabled recording and delivery."
+  },
+  {
+    "id": "content-delivery", "name": "Offline content delivery", "group": "infrastructure", "coverage": "shared",
+    "capability": "Compile, transfer and validate the installed offline game data in chunks.",
+    "sources": ["campaign/offline/pack/index.cjs", "campaign/offline/pack/*", "campaign/offline/transport.cjs", "campaign/content-packs/transfer.cjs"],
+    "depends": ["mapmaking"],
+    "plans": ["design/production/death-house-offline.md", "design/production/downloadable-content.md"],
+    "limit": "Transferring a pack does not grant a new playable class, spell or adventure."
+  },
+  {
+    "id": "publishing", "name": "Android publishing", "group": "infrastructure", "version": "V2",
+    "capability": "Coordinate release checks, signing, publication and phone delivery receipts.",
+    "sources": ["release", "tools/release/*.py", "tools/release/*.cjs", "android/publish.py", "android/release.sh", "android/src/io/joey/briarwick/Update*.java"],
+    "depends": ["saves"],
+    "plans": ["design/production/automated-release.md"], "section": "Publishing Engine V2",
+    "limit": "The enrolled release host and required approval decisions remain mandatory."
+  }
+]

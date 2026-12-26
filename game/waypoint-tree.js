@@ -2,6 +2,15 @@
 // extensions separate from the geometry source bound into saved map IDs.
 const WaypointTree=(()=>{
  'use strict';
+ // An obscured room has no board coordinates. The reader still issues
+ // remembered crossings and (on some turns) single known steps. The menu
+ // and worker must agree on the exact live offer, never infer a path.
+ function remembered(v,a){
+   return v?.dark===true&&!v.pending&&!v.encounter&&!v.aiming&&!v.paused&&!v.outcome&&
+     !!a?.id&&(a.verb==='go'||a.verb==='step')&&!a.threshold&&!a.passageKey&&!a.exterior&&
+     !a.rollers&&!a.carry&&Array.isArray(v.actions)&&v.actions.includes(a)&&
+     !v.actions.some(other=>other!==a&&other.id===a.id);
+ }
  const travel=typeof RoomTravel!=='undefined'?RoomTravel:require('./room-travel.js');
  const search=(typeof RouteTree!=='undefined'?RouteTree:require('../campaign/game-runtime.cjs').RouteTree).search;
  const index=(i,points)=>Number.isInteger(i)&&i>=0&&i<points.length&&
@@ -52,7 +61,41 @@ const WaypointTree=(()=>{
        route.prices.set(...row);
      }
    }
-   return route;
+   return onFloor(v,route);
+ }
+ // walk is a single room's authorized step graph. Its rendered anchors
+ // include the survey's local surface heights. In the worker and in
+ // floor.nav the same addresses have z=0. A flight is always a separate
+ // floor passage, never an implicit step between two decks.
+ function onFloor(v,route){
+   const {walk,orbit,floor}=v.frame,{points}=route;
+   if(orbit.terrain||v.stepReceipt?.terrainHeights===true||(!floor?.world&&!v.stepReceipt))return route;
+   const high=i=>points[i][2]!==0;
+   if(!route.party.some(p=>high(p.point))&&!walk.routes.some(r=>r.path.some(high))&&
+      !walk.tree?.some(([i])=>high(i)))return route;
+   const ids=new Set(route.party.map(p=>p.point));
+   for(const r of walk.routes)for(const i of r.path)ids.add(i);
+   for(const [i] of walk.tree??[])ids.add(i);
+   const [dx,dy]=floor?.offset??[0,0],lifts=new Map(),flat=points.slice(),used=new Map();
+   const decks=new Set(floor?.levels?.map(l=>l.offset[2]));
+   for(const i of ids){
+     const [x,y,z]=points[i],key=[x,y,0].join();
+     // Match the reviewed 0..18 half-foot lift range. Refuse ambiguous
+     // columns, declared decks and out-of-contract heights.
+     if(z<0||z>1.8||decks.has(z)||used.has(key)&&used.get(key)!==z)return null;
+     used.set(key,z);
+     if(z){
+       lifts.set([x+dx,y+dy,0].join(),z);
+       flat[i]=[x,y,0];
+     }
+   }
+   const targets=new Map();
+   for(const offer of route.targets.values()){
+     const key=flat[offer.end??offer.path.at(-1)].join();
+     if(targets.has(key))return null;
+     targets.set(key,offer);
+   }
+   return {...route,points:flat,here:flat[route.party[0].point],targets,lifts};
  }
  // Only the local worker produces this index, after the same full read
  // used for network views. Transfer indices, never a path per target.
@@ -245,6 +288,6 @@ const WaypointTree=(()=>{
    if(ids.get(String(cell(walk.points[target])))!==target)return null;
    return route.path.map(p=>ids.get(String(p)));
  }
- return Object.freeze({read,cell,plan,redirect,pack,attach,indexed,localIndex,nearest:v=>prepared.get(v)?.nearest});
+ return Object.freeze({remembered,read,cell,plan,redirect,pack,attach,indexed,localIndex,nearest:v=>prepared.get(v)?.nearest});
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=WaypointTree;

@@ -1,26 +1,13 @@
 'use strict';
 // N8R. Bind the real House entry, turn and effect readers to a public yard.
 // Replace only the loaders that require private campaign material.
-const {test,mock}=require('node:test'),assert=require('node:assert/strict');
+const {test}=require('node:test'),assert=require('node:assert/strict');
 const powers=require('../campaign/session-powers43.cjs'),focus=require('../campaign/session-senses43.cjs');
 const K=require('../campaign/game-runtime.cjs').Characters.creator2;
 const ledger=require('../campaign/session-effects43.cjs');
 const E=require('../campaign/dm-house-events43.cjs');
 const B=require('../campaign/dm-house-battle43.cjs');
-const incidents=require('../campaign/dm-house-incidents43.cjs');
-const mark={trigger:[1,0,0],marks:[]};
-const room=(()=>{
-  mock.method(require('../campaign/dm-house-sources43.cjs'),'wisdom',()=>({test:{save:0}}));
-  mock.method(require('../campaign/dm-house-board43.cjs'),'bind',()=>({revision:'unused'}));
-  mock.method(require('../campaign/room-geometry43.cjs'),'proximity',()=>({
-    edition:'yard',inputs:{},full:'test',records:{test:mark,pit:mark}
-  }));
-  try{
-    return incidents.bind({rules:{edition:'yard',locations:{},fights:{}},profiles:{profiles:{test:{
-      label:'Test',hp:10,count:1,dex:-25,multi:0,immune:[],resist:[]
-    }}}}, {}, {});
-  }finally{mock.restoreAll()}
-})();
+const room=require('./yard-encounter.cjs').yardV1('field');
 const spells=powers.create(E,{
   adjacent:()=>true,targets:(_s,_k,id)=>id==='detect-magic'?[{key:'token',label:'Public token'}]:[],
   apply:()=>true

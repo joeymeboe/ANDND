@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {stage}=require('../campaign/import63r/index.cjs');
 const {run}=require('../campaign/import63r/cli.cjs');
 const {reconcile,reachable}=require('../campaign/reconciliation69/index.cjs');
-const {model,replay}=require('../campaign/playtesting70/index.cjs');
+
 const sample=require('./join63r-input.json');
 const edit=fn=>{const input=structuredClone(sample);fn(input);return input};
 const answer=r=>[{key:r.decisions.packets.find(p=>p.ids.includes('batch')).key,choice:'approve',reviewer:'disposable-control'}];
@@ -16,22 +16,21 @@ assert(!first.pack);
 assert.equal(first.decisions.packets[0].ids[0],'batch');
 assert(!sample.plan.stairs[1].id);
 const positive=stage(sample,{answers:answer(first)});
-assert.equal(positive.status,'staged',JSON.stringify(positive.holds));
+assert.equal(positive.status,'held',JSON.stringify(positive.holds));
+assert.deepEqual(positive.holds.map(h=>[h.stage,h.code]),[['70','unregistered-draft']]);
+assert(!positive.pack&&!positive.coverage&&!positive.publication);
+assert.equal(positive.authoring.layer,'authoring');
 assert(!reachable(positive.geometry).some(a=>a[0]==='tower'));
 assert.equal(reachable(positive.geometry,['zinc-key']).length,4);
-const game=model(positive.pack),initial=game.reader.start({seed:11});
-const [out,back]=positive.pack.links,[search]=positive.pack.gameplay.actions;
-assert(!game.reader.view(initial).actions.some(a=>a.id===out.id));
-assert.throws(()=>game.reader.act(initial,out.id));
-assert.doesNotMatch(JSON.stringify(game.reader.view(initial)),/locker|yields|3 ammo|lamp flickers/i);
-const journey=replay(game,{seed:11,ids:[search.id,'zinc-key',out.id,back.id,out.id,'goal']});
-assert.deepEqual(journey.checkpoints.map(c=>c.area),['dock','dock','dock','tower','dock','tower','tower']);
-assert.equal(journey.s.mode,'complete');
-assert.equal(journey.s.actors[0].ammo,initial.actors[0].ammo+3);
-assert.equal(positive.coverage.runs[0].unknown,0);
-assert.deepEqual(positive.coverage.missing.actions,[]);
+const inventory=positive.authoring.inventory;
+assert.deepEqual(inventory.areas,['dock','tower']);
+assert.deepEqual(inventory.gates['door-5'],['zinc-key']);
+assert.deepEqual(inventory.gates['door-8'],[]);
+assert(inventory.actions.some(id=>id.startsWith('search-')));
+assert.deepEqual(inventory.endings,['goal']);
 assert.equal(stage(sample,{ledger:positive.decisions.ledger}).decisions.counts.reused,1);
-console.log('Verified crossing, save/replay, visibility, key and search',positive.coverage.actions);
+console.log('PASS authored gate, return and key. HELD unregistered journey, player visibility and restore.');
+if(process.argv[2]==='--contract')process.exit(0);
 function held(fn,reason){
   const input=edit(fn);
   const r=stage(input,{ledger:positive.decisions.ledger});
@@ -111,26 +110,21 @@ try{
     assert.equal(proposal.history.open.counts.held,1);
     write(name+'-answer.json',answer(proposal));
     const fresh=call('approved',file(name+'-answer.json'));
-    assert.equal(fresh.history.checks.counts.verified,1,JSON.stringify(fresh.history));
+    assert.equal(fresh.history.open.counts.held,1);
+    assert.equal(fresh.history.checks,undefined);
     const repeat=call('repeat');
-    assert.equal(repeat.history.checks.counts.verified,2);
-    assert.equal(repeat.history.checks.counts.reused,1);
+    assert.equal(repeat.history.checks.counts.verified,1);
     assert.equal(repeat.decisions.counts.reused,1);
     assert.equal(repeat.decisions.counts.fresh,0);
-    assert.deepEqual(fresh.coverage,repeat.coverage);
-    assert.equal(!!repeat.pack,name==='good');
-    if(name==='good'){
-      const again=call('carry');
-      assert.equal(again.history.checks.counts.carried,1);
-      assert.equal(again.history.checks.counts.decisions,0);
-    }
-    if(name==='lock'){
-      assert(!fs.existsSync(file('lockrepeat/pack.json')));
-      assert.equal(repeat.history.open.counts.held,1);
-      assert.equal(repeat.coverage.regressions[0].code,'stranded');
-      assert.equal(fresh.history.checks.issues[0].replayed,1);
-    }
-    console.log(name,repeat.status,repeat.coverage.actions,repeat.coverage.regressions.map(r=>r.code),
-      repeat.history.checks.counts);
+    assert.deepEqual(fresh.authoring,repeat.authoring);
+    assert(!repeat.pack&&!repeat.coverage);
+    assert.equal(repeat.status,'held');
+    assert.equal(repeat.history.open.counts.held,1);
+    assert.deepEqual(repeat.holds.map(h=>h.code),['unregistered-draft']);
+    for(const leaf of ['pack','coverage'])assert(!fs.existsSync(file(name+'repeat/'+leaf+'.json')));
+    const again=call('carry');
+    assert.equal(again.history.checks.counts.carried,1);
+    assert.equal(again.history.checks.counts.decisions,0);
+    console.log(name,'HELD registration. Source decision revalidated and carried, no pack or playtest.');
   }
 }finally{fs.rmSync(dir,{recursive:true,force:true})}

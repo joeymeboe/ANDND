@@ -33,7 +33,7 @@
   "racial-feat10": {},
   "mystic-orders10": {},
   "mystic10": {
-   "routes": ["focus","gear-","mantle-of-joy","note-","psionic-restoration","unarmed"]
+   "routes": ["exp-soul-reaper","exp-souleater","focus","gear-","mantle-of-joy","note-","psionic-restoration","unarmed"]
   },
   "creator-rules": {},
   "creator-martial43": {
@@ -46,7 +46,7 @@
   },
   "growth-ui": {
    "surfaces": ["sessionGrowth","sessionGrowthReview"],
-   "routes": ["chromatic-orb","growth-cancel","growth-confirm","growth-edit","growth-review","growth-spell-book","growth-spell-prepared","growth-spell-replace","growth-spell-rituals","growth-subclass","hero","identify","mastermind","none"],
+   "routes": ["chromatic-orb","growth-cancel","growth-confirm","growth-edit","growth-review","growth-spell-book","growth-spell-prepared","growth-spell-replace","growth-spell-rituals","growth-subclass","hero","identify","mastermind","mystic-talents","none"],
    "controls": ["session-growth-"],
    "callbacks": ["change","change","click","click","click","click","click"]
   },
@@ -90,7 +90,8 @@
   },
   "content-packs/compat": {},
   "content-packs/install": {
-   "routes": ["content-status"]
+   "routes": ["content-status"],
+   "callbacks": ["error"]
   },
   "content-packs/panel": {
    "routes": ["check","rollback"],
@@ -100,7 +101,9 @@
   },
   "hero-appearance": {
    "surfaces": ["sessionAppearance"],
-   "callbacks": ["click"]
+   "routes": ["face","hair","hairColor","skin","string","style","sun-satchel"],
+   "events": ["visibilitychange","webglcontextlost","webglcontextrestored"],
+   "callbacks": ["change","change","click","click","click","click","click","click","click","click","click","click","click","click","click","click","pointercancel","pointerdown","pointermove","pointerup"]
   },
   "local-portraits": {
    "surfaces": ["sessionPortrait"],
@@ -119,7 +122,9 @@
    "events": ["contextlost","visibilitychange"],
    "callbacks": ["click","click","click","click","click","click"]
   },
-  "room-hero": {},
+  "room-hero": {
+   "routes": ["monk","rogue","string"]
+  },
   "room-mesh": {
    "callbacks": ["error","error","message","message","message"]
   },
@@ -178,9 +183,9 @@
   },
   "creator-ui": {
    "surfaces": ["sessionAbilities","sessionBuildFile","sessionHero","sessionNew","sessionReplace","sessionReview"],
-   "routes": ["abilities","check-","check-build","class-","class-book","class-cantrips","class-casting","class-expertise","class-known","class-nature-cantrip","class-prepared","done","draft","edit-ally","edit-hero","expertise","fix","fix-","gear","gear-","gear-die-","gear-mode","gear-tool","house","jump-","jump-abilities","mine","model-ally","model-hero","mystic-","mystic-bonus","mystic-order","optional-rules","origin-cantrip","pick-class-skills-","prepared","preview","pug-clinch","pug-jab","replace-draft","replacement-","resume-draft","revise-","ritual-","roll","roll-funds","save-draft","switch-ally","switch-hero","sword-burst","tab-"],
-   "controls": ["accept-build-","apply-build","areaBack","cancel-save","check-","check-build","close-build","done","draft","edit-","fix-","model-","optional-rules","pair","pick-build","preview","replace-draft","resume-draft","revise-","roll","roll-funds","save-draft","start"],
-   "callbacks": ["change","change","click","click","click","click","click","click","click","input","input","input","input"],
+   "routes": ["abilities","check-","check-build","class-","class-book","class-cantrips","class-casting","class-expertise","class-known","class-nature-cantrip","class-prepared","done","draft","edit-ally","edit-hero","expertise","fix","fix-","gear","gear-","gear-buy-","gear-die-","gear-mode","gear-tool","house","jump-","jump-abilities","mine","model-ally","model-build","model-hero","mystic-","mystic-bonus","mystic-order","optional-rules","origin-cantrip","pick-class-skills-","prepared","preview","pug-clinch","pug-jab","replace-draft","replacement-","resume-draft","revise-","ritual-","roll","roll-funds","save-draft","switch-ally","switch-hero","sword-burst","tab-"],
+   "controls": ["accept-build-","apply-build","areaBack","cancel-save","check-","check-build","close-build","done","draft","edit-","fix-","optional-rules","pair","pick-build","preview","replace-draft","resume-draft","revise-","roll","roll-funds","save-draft","start","supply-buy-","supply-return"],
+   "callbacks": ["change","change","click","click","click","click","click","click","click","click","click","click","input","input","input","input"],
    "hooks": ["begin","end"]
   },
   "speech-player": {
@@ -197,7 +202,7 @@
   },
   "object-session": {
    "routes": ["object","powers"],
-   "controls": ["Character sheet","Check inventory for a light","Full journal","Optional rules","Report issue","Save and leave"],
+   "controls": ["Check inventory for a light","Full journal","Optional rules","Report issue","Save and leave"],
    "events": ["click","resize","visibilitychange"],
    "callbacks": ["click"],
    "hooks": ["mark","report","shown"]
@@ -216,14 +221,15 @@
    "hooks": ["report","shown"]
   },
   "combat-hud": {
+   "routes": ["guardian"],
    "events": ["click"],
-   "callbacks": ["click","click","click","click","click","click","click"],
+   "callbacks": ["click","click","click","click","click","click"],
    "hooks": ["mark","shown"]
   },
   "session-ui": {
    "surfaces": ["sessionArea","sessionCompanionSheet","sessionCompare","sessionContent","sessionCopies","sessionDM","sessionEarlier","sessionHome","sessionPlay","sessionRetry","sessionRoller","sessionSavedData","sessionWait","sessionJournal"],
-   "routes": ["Edit","action-","aim-","appearance","area-cancel","area-undo","area-use","choose","companion-sheet","compare","content","dm-","dm-cancel","dm-review","dm-status","earlier","game-log","home","inventory","journal","journal-compare","journal-other","link","new","open","optional-rules","pair","place-","quick-","quote-next","quote-prev","quote-use","recover","refresh-actions","relink","report","resume","resume-","retry","roller-cancel","roller-current","rules","select-save","session-action-","start","string","unlink"],
-   "controls": ["action","action-","appearance","area-cancel","area-row-","area-undo","area-use","backup-current-","backup-previous-","cancel","check","check-source-","choose","compare","content","copy-desktop","copy-phone","decline","dismiss","dm-","earlier","edit","follow","game-log","home","inspect-save-","journal","journal-compare","journal-other","leave","link","new","open","open-source-","optional-rules","place-","quick-","quote-next","quote-prev","quote-use","recover","relink","reload","report","resume-","retry","roller-cancel","roller-current","roller-other","select-save","send","session-","session-aim-","session-area-point-","session-quote-","unlink"],
+   "routes": ["Edit","action-","aim-","appearance","area-cancel","area-undo","area-use","choose","companion-sheet","compare","content","dm-","dm-cancel","dm-review","dm-status","earlier","ending-new","game-log","give-back","give-select","guardian","home","inventory","journal","journal-compare","journal-other","link","new","open","optional-rules","pair","place-","quick-","quote-next","quote-prev","quote-use","recover","refresh-actions","relink","report","resume","resume-","retry","roller-cancel","roller-current","rules","select-save","session-action-","sheet-level","start","string","unlink"],
+   "controls": ["action","action-","appearance","area-cancel","area-row-","area-undo","area-use","areaBack","backup-current-","backup-previous-","cancel","check","check-source-","choose","compare","content","copy-desktop","copy-phone","decline","dismiss","dm-","earlier","edit","ending-new","follow","game-log","give-back","give-select","home","inspect-save-","journal","journal-compare","journal-other","leave","link","new","open","open-source-","optional-rules","place-","quick-","quote-next","quote-prev","quote-use","recover","relink","reload","report","resume-","retry","roller-cancel","roller-current","roller-other","select-save","send","session-","session-aim-","session-area-point-","session-give-","session-quote-","sheet-level","unlink"],
    "events": ["abort","house-bookmarks","visibilitychange"],
    "callbacks": ["click","click","input","input"],
    "hooks": ["applied","begin","end","mark","report"]

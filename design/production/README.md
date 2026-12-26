@@ -1,5 +1,13 @@
 # ANDND · Production plan
 
+**First in Priority 1 · [#74 Universal Effects Engine](universal-effects.md)** · Implementation started. One system-agnostic engine for all gameplay effects, with mandatory checks for retired code and a Death House–Barovia round trip. Use [the new campaign baseline](universal-effects.md#supported-campaigns) for #74. The architecture review and release hold remain in force.
+
+**[Engine registry](../engines.md)** · [Automation and Playtesting V2](engine-parity-v2.md) · [Original assessment](automation-parity.md) · [Registry Brain Tree](engine-registry.md) · [Source and dependency lookup](../../tools/engine_registry/README.md)
+
+**[ANDND agent Stop hook](stop-hook.md)** · 13/13 verified. Main and child routes enabled. [Operator guide](../../tools/stop_hook/README.md#installation-and-pilot). [Results and limits](../../evidence/production/stop-hook/r1/receipt.md).
+
+**3D characters in Android 0.171** · [Builder](character-studio.md) · [Models, outfits and items](character-assets.md) · [Add a model](../../tools/character-assets/README.md) · [Checks and limits](../../evidence/production/character-studio/receipt.md)
+
 **Architecture review pending** · [Project-wide audit, removal and rebuild Brain Tree](architecture-audit.md). Recheck earlier design decisions against [AGENTS.md](../../AGENTS.md) before reuse. Treat the completion claims for upgrades 7 and 11 as historical test results only. Shared gameplay across campaigns and access from the unresolved threshold still require independent verification.
 
 **Travel review open** · [Upgrade 11](world75.md) · [Historical evidence](../../evidence/production/world75/receipt.md). The earlier test required a resolved ending, projected a subset of powers and omitted return travel. Verify lawful crossings in both directions independently of story completion.
@@ -80,7 +88,7 @@
 
 1. **Priority 1** · [Death House playthrough and fixes #41](death-house-playthrough.md) · [Offline play and automatic sync #42](death-house-offline.md) · [Local play and batched uploads](local-first.md) · [Local development agents #39](local-agents-v2.md) remain paused. [Spells #1](spells.md#schedule) includes [previews #2](spells.md#75--preview-likely-outcomes-safely) and [concentration #3](spells.md#76--confirm-concentration-replacement). [Spell assignments](spells.md#four-chat-execution) · [Handoff](spells-integration.md) · `python3 -B tests/spells-tree.py` · [Instant room transitions and dimmed room memory #43](room-memory.md) · [0.105 · 21/21](../../evidence/production/room-memory/r1/result.md) · [0.106 movement redesign · 21/21](movement-architecture.md)
 2. **Priority 2** · [3D magic #35](magic-on-map.md) · [Mystic #4](mystic.md) · [DM reasoning #32](dm-reasoning.md) · [Downloadable content #36](downloadable-content.md) · `python3 -B tests/mystic-tree.py`
-3. **Priority 3** · [Routine actions #37](routine-actions.md) · [Phone creator #5](death-house/creator.md) · [Progression #7](death-house/progression.md) · [Shared models #10](shared-models.md) · [Animated dice #26](animated-dice.md)
+3. **Priority 3** · [Routine actions #37](routine-actions.md) · [Phone creator #5](death-house/creator.md) · [Progression #7](death-house/progression.md) · [Shared models #10](shared-models.md) · [Animated dice #26](animated-dice.md) · [Background loading and save checks #75](background75.md)
 4. **Priority 4** · [Nieb revisions #20](nieb-feats.md) · [Portraits #9](local-portraits.md) · [Carry weight #13](carry-weight.md) · [Fast run #14](fast-run.md) · [Racial feats #15](racial-feat-choice.md) · [Quick attunement #16](quick-attunement.md) · [Diagonals #17](five-foot-diagonals.md) · [Countercharm #18](expanded-countercharm.md) · [XP #19](increased-xp.md) · [Rituals #33](quick-rituals.md) · [Extended buffs #34](extended-buffs.md) · [Xanathar #21](xanathars-guide.md) · [Tasha #22](tashas-cauldron.md) · [Other books #23](expansion-gaps.md) · [Adaptive sound #25](adaptive-sound.md)
 5. **Priority 5** · [NPC voices #28](npc-voices.md) · [Onward travel #11](post-house-travel.md) · [Skill suggestions #24](skill-check-suggestions.md) · [Narration #27](narrator-voice.md) · [Build imports #29](build-imports.md)
 

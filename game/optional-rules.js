@@ -40,7 +40,9 @@ const OptionalRules=(()=>{
       description:'Planned one-action casting for eligible rituals outside combat.'},
     {key:'extendedBuffs',label:'Extended buffs outside combat',default:false,
       activeDescription:'New timed spell buffs and detection rituals last until a rest or the first fight. Their normal timers start in that fight and keep running afterward. Concentration still matters.',
-      description:'Planned buff duration continues until a rest or combat. The normal countdown starts with combat and continues afterward.'}
+      description:'Planned buff duration continues until a rest or combat. The normal countdown starts with combat and continues afterward.'},
+    {key:'showEnemyHp',label:'Show enemy HP numbers',default:false,
+      description:'Show current and maximum HP beside visible enemy health bars in this campaign. The bars still change color when numbers are off.'}
   ].map(item=>Object.freeze({...item,enabled:false})));
 
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);

@@ -220,6 +220,7 @@ def archive_client(plan, folder):
 
 
 def diagnostics(folder, n):
+    run('node', 'tests/quest-bundle.cjs', '--candidate', audit=True)
     for name in ('delta', 'desktop', 'save'):
         run('node', f'tools/release/{name}.cjs', str(n), audit=True)
     raw = run('node', 'tests/movement-ownership.cjs', '--package', audit=True)

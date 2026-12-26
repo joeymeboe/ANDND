@@ -713,8 +713,8 @@
      check(shown?.play===play&&v.stamp===input.stamp);
      if(!v.pending&&!v.encounter){
        const selected=v.actions.find(a=>a.id===input.choice);
-       check(selected&&selected.verb!=='step'&&
-         (selected.verb!=='go'||selected.exterior===true));
+       check(selected&&(selected.verb!=='step'&&
+         (selected.verb!=='go'||selected.exterior===true)||v.dark&&WaypointTree.remembered(v,selected)));
      }
    }
    const action=op==='play'?await command(play,input):null;

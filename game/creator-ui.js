@@ -337,8 +337,16 @@ function CampaignCreator(ui){
      if(expanded()){
        const s=party[who];
        for(const [id,v] of Object.entries(revised.picks))if(id.startsWith('gear-die-'))s.funds[id]=v;
-       noteChanges(s,input);
+       const lostPick=noteChanges(s,input);
        preserve(edit,key);
+       if(supplyTrip&&key===pickKey('gear-mode'))focus('supply-plan','start');
+       else if(s.tab==='gear'&&lostPick){
+         // Repacking a bag can move several purchase rows. Keep the spell
+         // change visible even when the other adjustments are collapsed.
+         const details=el('notice')?.querySelector('details');
+         if(details)details.open=true;
+         focus('check-'+lostPick,'center');
+       }
        if(revised.cls==='mystic'&&key.startsWith('pick-class-skills-')){
          const repaired=Object.keys(s.corrections).find(k=>k.startsWith('pick-mystic-skills-'));
          if(repaired)focus('check-'+repaired,'center');
@@ -359,6 +367,12 @@ function CampaignCreator(ui){
  function scores(values){
    return '<div class="cr-stats">'+keys.map(k=>'<div><span>'+k.toUpperCase()+'</span><strong>'+esc(values[k])+
      '</strong><small>'+signed(Math.floor((values[k]-10)/2))+'</small></div>').join('')+'</div>';
+ }
+ function appearanceButton(key,k){
+   if(!looks)return '';
+   const d=party[k].value;
+   return '<button type="button" '+action(key)+' class="cr-button cr-look ar-line">'+
+     '<span>3D appearance</span><b>'+esc(looks.label(d.cls,party.models?.[k]))+'</b><span aria-hidden="true">›</span></button>';
  }
  function members(){
    return '<div class="cr-members" role="group" aria-label="Edit party member">'+Object.keys(roles).map(role=>{
@@ -457,15 +471,24 @@ function CampaignCreator(ui){
  };
  function noteChanges(s,input){
    const warnings=s.corrections={};
+   let lostPick='';
    for(const f of K.options(s.value).fields){
      if(f.type==='text')continue;
      const from=input.picks[f.id]||[],to=s.value.picks[f.id]||[];
      if(!from.length||from.every((v,j)=>v===to[j])&&to.length===from.length)continue;
      const diff=to.findIndex((v,i)=>from[i]!==v);
+     const lost=spellField(f)&&from.find(id=>f.disabled?.[id]&&!to.includes(id));
+     if(lost){
+       const key=pickKey(f.id,Math.max(0,diff));
+       lostPick=lostPick||key;
+       warnings[key]=f.options[lost]+' removed. '+f.disabled[lost]+'.';
+       continue;
+     }
      const why=from.some(v=>!Object.hasOwn(f.options,v))?'a choice no longer applies':
        from.length!==to.length?'the required count changed':'the selections overlap';
      warnings[pickKey(f.id,Math.max(0,diff))]=f.label+' changed because '+why+'.';
    }
+   return lostPick;
  }
  function jumpTo(key){
    const s=party[who];
@@ -626,7 +649,8 @@ function CampaignCreator(ui){
      const editor='<div class="cr-shell cr-editor"><header><h1>Edit party</h1>'+members()+
        ui.button('areaBack','Back','ar-line ar-small')+'</header>'+nav+
        '<section class="cr-panel" id="session-panel"></section></div>';
-     show('sessionHero',editor,()=>screen==='sessionAbilities'?savePlan(true):origin==='review'?review():list());
+     show('sessionHero',editor,()=>screen==='sessionAbilities'?savePlan(true):
+       supplyTrip?returnToSpells():origin==='review'?review():list());
      panel=el('panel');
    }
    for(const role of Object.keys(roles)){
@@ -650,9 +674,9 @@ function CampaignCreator(ui){
    const fixedIds=[...MysticOrders10.fixed(d.picks['mystic-order'][0]),
      ...(o.fields.some(f=>f.id==='mystic-bonus')?[]:d.picks['mystic-bonus']||[])];
    const grants=fixedIds.map(k=>hint('Order grant · '+MysticBuilder.description(k))).join('');
-   const technique=hint(talent+(talent==='Mind Thrust'?' uses an Intelligence save.':' uses a Dexterity save.')+
-     ' You learn the other talent at level 3.');
    const order=d.picks['mystic-order'][0];
+   const technique=hint(MysticBuilder.talentHint(d.picks)+
+     (order==='clairvoyant'?' You learn the other talent at level 3.':' Choose another talent at level 3.'));
    const help=order==='ascetic'?'Unarmored Defence. Psionic Fists and Brute Strike in room fights. From level 3 each psi spent adds one Resonance, up to 7. Your next unarmed hit spends all stacks for extra damage and healing.':MysticOrders10.help(order)?.replace("bonus ward discipline","bonus discipline").replace("one bonus ward","one bonus discipline")??{avatar:'At level 3 an ally who can see you within 30 feet gains +2 initiative while you can act.',
      faceless:'Choose a bonus discipline. Glamour forms are unavailable.',
      blade:'Includes martial training. Arsenal styles and techniques are unavailable.'}[order];
@@ -671,6 +695,8 @@ function CampaignCreator(ui){
    const menus=spellMenus.get(s);
    if(!menus.has(f.id))menus.set(f.id,{index:0,filter:'',open:false});
    const state=menus.get(f.id);
+   const wanted=state.wanted;
+   delete state.wanted;
    if(state.index>=f.count)state.index=0;
    const entries=Object.entries(f.options).filter(([id])=>!Object.hasOwn(f.disabled||{},id)).map(([spell,name])=>{
      const picked=picks.indexOf(spell);
@@ -705,7 +731,13 @@ function CampaignCreator(ui){
        list.innerHTML=entries.filter(e=>!state.filter||e.tags.includes(state.filter)).map(e=>
          '<button type="button" class="ar-wide ar-line" data-spell="'+esc(e.spell)+'"'+
          ' aria-pressed="'+(picks[state.index]===e.spell)+'"><span>'+
-         esc(e.name)+'<small>'+esc(e.text)+'</small></span></button>').join('');
+         esc(e.name)+'<small>'+esc(e.text)+'</small>'+
+         (e.spell===wanted&&!picks.includes(wanted)?'<small>Replaces '+esc(f.options[picks[state.index]])+'</small>':'')+
+         '</span></button>').join('');
+       if(wanted){
+         const target=Array.from(list.children).find(row=>row.dataset.spell===wanted);
+         if(target)list.prepend(target);
+       }
      }
      panel.ontoggle=()=>{if(panel.isConnected)state.open=panel.open};
      bindSpellPicker(el(key+'-slot'));
@@ -738,11 +770,122 @@ function CampaignCreator(ui){
      rows.map(([id,level,source,kind])=>hint([title(id),level,source,kind,
        PlayableSpells43.includes(id)?'':'Unavailable in this playtest'].filter(Boolean).join(' · '))).join(''),'grants'):'';
  }
+ // A disabled option is never added to the spell picker. Only equipment
+ // restrictions can open this route to the existing, actor-owned Gear form.
+ let supplyTrip=null;
+ function supplyRows(o){
+   return o.fields.flatMap(f=>{
+     if(f.group!=='Spells'||!f.count||f.locked)return [];
+     return Object.entries(f.disabled||{}).filter(([spell,reason])=>
+       reason!=='Unavailable'&&PlayableSpells43.includes(spell)&&Object.hasOwn(f.options,spell))
+       .map(([spell,reason])=>({field:f.id,spell,reason,name:f.options[spell]}));
+   });
+ }
+ function supplyList(rows){
+   if(!rows.length)return '';
+   return '<details class="cr-supplies" id="session-supplies"><summary>Spells that need gear · '+rows.length+'</summary>'+
+     rows.map((row,i)=>'<button type="button" '+id('supply-'+i)+'><span><b>'+esc(row.name)+'</b>'+
+       '<small>'+esc(row.reason)+'</small></span><span>Gear ›</span></button>').join('')+'</details>';
+ }
+ // These are suggestions, not an item catalog. The actual purchase row
+ // alone supplies options and prices. A player may also shop manually.
+ function supplySuggestions(a,spell){
+   const owns=type=>a.inventory.some(i=>i.type===type&&i.quantity>0||
+     i.contents?.some(j=>j.type===type&&j.quantity>0));
+   const focus=[a.cls==='bard'?'flute':'wand','components'];
+   switch(spell){
+     case 'ceremony':return ['silver-25','vial','water'].filter(type=>!owns(type));
+     case 'illusory-script':return ['lead-based-ink','pen',
+       ...(!owns('paper')&&!owns('parchment')?['paper','parchment']:[])].filter(type=>!owns(type));
+     case 'protection-from-evil-and-good':return ['holy-water'];
+     case 'identify':return ['pearl-100'];
+     case 'chromatic-orb':return ['diamond-50'];
+     case 'jims-magic-missile':return owns('book')?[]:['book'];
+     case 'grease':case 'tashas-caustic-brew':case 'silent-image':
+     case 'comprehend-languages':case 'minor-illusion':case 'dancing-lights':return focus;
+     default:return [];
+   }
+ }
+ function supplyPanel(s,o,sheet){
+   const {actor:a,gear:g}=sheet,{field,spell}=supplyTrip;
+   const f=o.fields.find(r=>r.id===field);
+   if(!f||!Object.hasOwn(f.options,spell)||f.disabled?.[spell]==='Unavailable'){
+     supplyTrip=null;return '';
+   }
+   const reason=f.disabled?.[spell];
+   const buy=o.fields.find(row=>row.id.startsWith('gear-buy-')&&s.value.picks[row.id]?.[0]==='none');
+   const items=reason&&buy?supplySuggestions(a,spell).filter(id=>Object.hasOwn(buy.options,id)&&!buy.disabled?.[id]):[];
+   const next=!reason?'Available to choose. Return to Spells to select it.':
+     g.mode==='kit'?'Starting gold replaces your class and background gear. Change Starting gear below to shop.':
+     items.length?'':'Check your balance and purchases below.';
+   const price=type=>buy.options[type].replace(' for '+f.options[spell]+' ·',' ·').replace(/(\d+) (gp|sp|cp)\b/g,'$1\u00a0$2');
+   return '<section id="session-supply-plan" tabindex="-1" class="cr-supplies" aria-label="Spell supplies">'+
+     '<h2>'+esc(f.options[spell])+'</h2>'+
+     (reason?hint(reason.replace(/^Buy /,'Requires ')+'.'):'')+
+     (g.mode==='funds'?'<strong>'+esc(money(g.copper))+' left</strong>':'')+(next?hint(next):'')+
+     items.map(type=>button('supply-buy-'+type,'Buy '+price(type),'ar-line')).join('')+
+     button('supply-return','Back to spells',reason?'ar-line':'ar-main')+'</section>';
+ }
+ function returnToSpells(){
+   const trip=supplyTrip;supplyTrip=null;
+   const s=party[who];
+   if(!trip||trip.owner!==s||s.tab!=='gear')return;
+   s.tab='spells';
+   const menu=spellMenus.get(s)?.get(trip.field);
+   const rows=supplyRows(K.options(s.value)),at=rows.findIndex(r=>r.spell===trip.spell&&r.field===trip.field);
+   if(at<0&&menu){menu.open=true;menu.filter='';menu.wanted=trip.spell}
+   edit();
+   if(at>=0&&el('supplies')){
+     el('supplies').open=true;
+     focus('supply-'+at,'center');return;
+   }
+   const browser=el('browse-'+trip.field);
+   const row=Array.from(browser?.querySelectorAll('button[data-spell]')||[]).find(b=>b.dataset.spell===trip.spell);
+   if(!row){focus('tab-spells');return}
+   browser.open=true;
+   row.focus({preventScroll:true});row.scrollIntoView({block:'center'});
+ }
+ function bindSupplies(s,d,o,rows){
+   const currentForm=node=>node.isConnected&&screen==='sessionHero'&&party[who]===s&&current()===d;
+   for(const [i,row] of rows.entries()){
+     const node=el('supply-'+i);
+     node.onclick=()=>{
+       if(!currentForm(node))return;
+       supplyTrip={owner:s,field:row.field,spell:row.spell};
+       s.tab='gear';edit();focus('supply-plan','start');
+     };
+   }
+   const panel=el('supply-plan');
+   if(!panel)return;
+   el('supply-return').onclick=event=>{event.stopPropagation();if(currentForm(panel))returnToSpells()};
+   const buy=o.fields.find(row=>row.id.startsWith('gear-buy-')&&d.picks[row.id]?.[0]==='none');
+   if(!buy)return;
+   for(const node of panel.querySelectorAll('button[id^="session-supply-buy-"]')){
+     const type=node.id.slice('session-supply-buy-'.length);
+     node.onclick=event=>{
+       event.stopPropagation();
+       if(!currentForm(node)||!Object.hasOwn(buy.options,type)||buy.disabled?.[type])return;
+       // A spell can require reserve coins. Never silently sacrifice another
+       // selection to make a suggested purchase.
+       try{
+         const next=K.adjust({...d,picks:{...d.picks,[buy.id]:[type]}});
+         if(next.picks[buy.id]?.[0]!==type||o.fields.some(f=>spellField(f)&&
+            !K.sameRecord(d.picks[f.id],next.picks[f.id]))){
+           error('This purchase would change another spell. Review your gear first.');return;
+         }
+       }catch{error('Review your gear before adding this item.');return}
+       setChoice(buy,0,type);
+       focus('supply-plan','start');
+     };
+   }
+ }
  function houseEditor(){
    const s=party[who],d=s.value,o=K.options(d);
    const sheet=K.review({...d,name:'Traveler'},who);
    s.scoresOpen=false;
    const psi=d.cls==='mystic';
+   if(s.tab!=='gear'||supplyTrip?.owner!==s)supplyTrip=null;
+   const supplies=s.tab==='spells'&&!psi&&C.house43?supplyRows(o):[];
    if(!Object.hasOwn(tabs,s.tab)||s.tab==='scores')s.tab='build';
    const fields=o.fields.filter(f=>{
      if(psi&&f.group==='Class'){
@@ -767,7 +910,7 @@ function CampaignCreator(ui){
    const racialTraits=keyValue('Race traits',names(sheet.origin.traits.filter(v=>v!==sheet.origin.backgroundFeature)));
    let body='';
    if(s.tab==='build'){
-     body='<div class="cr-build">'+
+     body=appearanceButton('model-build',who)+'<div class="cr-build">'+
        '<label class="cr-field cr-name"><span>Name</span><input type="text" id="session-name" maxlength="30" autocomplete="off" value="'+esc(d.name)+'"></label>'+
        race+cls+
        field('background','Background',o.backgrounds,d.background)+'</div>'+
@@ -783,9 +926,9 @@ function CampaignCreator(ui){
      const spells=(C.house43?spellGrants(sheet):'')+spellsOf(sheet);
      body=!picks&&!spells?hint('This character has no spells at level 1.'):
        (C.house43?hint('Some spells need special gear or a valid target.'):
-       limited?hint('You can learn “book only” spells, but can’t cast them in this preview.'):'')+picks+spells;
+       limited?hint('You can learn “book only” spells, but can’t cast them in this preview.'):'')+supplyList(supplies)+picks+spells;
    }
-   else if(s.tab==='gear')body='<div id="session-gear" tabindex="-1">'+equipment(sheet,true)+
+   else if(s.tab==='gear')body='<div id="session-gear" tabindex="-1">'+(supplyTrip?supplyPanel(s,o,sheet):'')+equipment(sheet,true)+
      (C.house43&&d.cls==='paladin'?hint('For Bless Water at level 2, use starting gold to buy powdered silver (25 gp), a vial and a full waterskin. Keep a hand free. This rite costs a spell slot.'):'')+
      (sheet.gear.mode==='funds'?button('roll-funds','Roll starting gold','ar-line'):'')+picks+'</div>';
    else if(s.tab==='story')body=hint('Optional. Add only what you want in this character’s story.')+picks;
@@ -803,6 +946,7 @@ function CampaignCreator(ui){
    for(const k of ['origin','background'])assign(k,v=>changed(k,{[k]:v}));
    addControls(fields);
    for(const browser of browsers)browser.bind();
+   if(supplies.length||supplyTrip)bindSupplies(s,d,o,supplies);
  }
  function edit(){
    if(expanded()){houseEditor();return}
@@ -833,7 +977,7 @@ function CampaignCreator(ui){
    const links=[['name','Build'],['abilities','Scores'],['skill0','Skills']];
    if(o.prepareCount)links.push(['spell0','Spells']);
    links.push(['gear','Gear']);
-   const content=members()+sections(links)+
+   const content=members()+sections(links)+appearanceButton('model-build',who)+
      '<div class="cr-build">'+
      '<label class="cr-field cr-name"><span>Name</span><input type="text" id="session-name" maxlength="30" autocomplete="off" spellcheck="false" value="'+esc(d.name)+'"></label>'+
      originField+field('class','Class',K.classes,d.cls,blocked)+
@@ -1069,7 +1213,7 @@ function CampaignCreator(ui){
    return '<section class="cr-review" '+id('sheet-'+k)+'><div class="cr-person">'+crest(d.cls)+
      '<div class="cr-role">'+label(roles[k])+'<h2>'+esc(d.name.trim()||'Unnamed')+'</h2>'+
      small([d.origin,K.classes[d.cls]].join(' · '))+'</div>'+editButton+'</div>'+correction+details+
-     (looks?button('model-'+k,'Model · '+looks.label(d.cls,party.models?.[k]),'ar-line'):'')+'</section>';
+     appearanceButton('model-'+k,k)+'</section>';
  }
  function review(notice=''){
    let invalid='';
@@ -1189,11 +1333,26 @@ function CampaignCreator(ui){
      editOptionalRules(optionalRules,value=>{optionalRules=value;removeDisabledFeats();back()},back);
      return true;
    }
-   if(looks&&screen==='sessionReview'&&(key==='model-hero'||key==='model-ally')){
-     const k=key.slice(6),owner=party;
-     looks.picker(ui,{cls:party[k].value.cls,pick:party.models?.[k],
-       apply:value=>{owner.models={...owner.models,[k]:value}},
-       back:()=>{if(owner===party){review();focus(key)}}});
+   const modelBuild=screen==='sessionHero'&&key==='model-build';
+   if(looks&&(modelBuild||screen==='sessionReview'&&(key==='model-hero'||key==='model-ally'))&&el(key)){
+     const k=modelBuild?who:key.slice(6),owner=party,d=owner[k].value;
+     const top=el(key).closest('.cr-panel,.ar-page').scrollTop;
+     rememberPanel();
+     const gear=typeof HeroEquipment==='undefined'?[]:HeroEquipment.inventory(
+       expanded()?K.review({...d,name:'Traveler'},k).gear.inventory:K.actor({...d,name:'Traveler'},k).inventory);
+     looks.picker(ui,{cls:d.cls,name:d.name.trim()||roles[k],pick:owner.models?.[k],gear,
+       apply:value=>{
+         if(owner!==party||d!==party[k].value)return false;
+         owner.models={...owner.models,[k]:value};
+       },back:()=>{
+         if(owner!==party)return;
+         if(modelBuild)edit();else review();
+         const opener=el(key);
+         if(opener){
+           opener.closest('.cr-panel,.ar-page').scrollTop=top;
+           opener.focus({preventScroll:true});
+         }
+       }});
      return true;
    }
    if(key==='resume-draft'&&screen==='sessionNew'){restoreParty();return true}

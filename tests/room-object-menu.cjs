@@ -85,6 +85,20 @@ module.exports=async function({page,loaded,ready,errors}){
    const live=()=>page.evaluate(()=>({n:fixture.view.revision,place:fixture.view.place,actor:fixture.view.actor,
      pending:!!fixture.view.pending,actions:fixture.view.actions.map(a=>a.label),signal:fixture.local,forbidden:fixture.forbidden}));
    const all=async label=>{await tap('all');await pick(label)};
+   const openSheet=async index=>{
+     const before=await live();
+     const name=await page.evaluate(i=>i?fixture.view.other:fixture.view.name,index);
+     await page.locator('.oh-portrait').nth(index).tap();
+     await page.waitForFunction(i=>CampaignApp.screen===(i?'sessionCompanionSheet':'sessionJournal'),index);
+     assert.equal(await page.locator('.cp-member h2').textContent(),name);
+     assert.equal(await page.getByRole('button',{name:'Character sheet',exact:true}).count(),0);
+     assert.equal(await page.locator('#session-inventory').count(),1);
+     assert.deepEqual(await live(),before);
+   };
+   const order=async label=>{
+     await openSheet(1);
+     await page.locator('.cp-party-orders button').filter({hasText:label}).tap();
+   };
    const travel=async label=>{
      await page.tap('.cm-trigger');
      await page.locator('button.cm-route[title*="'+label+'"]').tap();
@@ -127,14 +141,27 @@ module.exports=async function({page,loaded,ready,errors}){
      assert.equal(landed.local.at(-1),'walk');
      await tap('camera');
      await page.locator('[data-oh="camera"][data-mode="follow"]').waitFor();
-     await travel('Return · Main hall');await settle(landed.revision+2);
-     await travel('Dining room');await settle(landed.revision+4);
+     // From a distant square, the approach can cost more than one step.
+     // Measure the authorized route *before* tapping and require one crossing.
+     const through=async(label,destination,from)=>{
+       const steps=await page.evaluate(label=>{
+         const v=fixture.view,entry=v.actions.filter(a=>a.verb==='go'&&a.label.endsWith(label));
+         return entry.length===1&&v.frame.floor.passages.find(p=>p.id===entry[0].id)?.path.length;
+       },label);
+       assert(Number.isInteger(steps)&&steps>0,'Missing unique authorized passage');
+       await travel(label);
+       const next=await settle(from.revision+steps+1);
+       assert.equal((await live()).place,destination);
+       return next;
+     };
+     const hall=await through('Return · Main hall','Main hall',landed);
+     const returned=await through('Dining room','Dining room',hall);
      assert.equal(await page.locator('[data-oh=camera]').getAttribute('data-mode'),'follow');
      console.log('walk and Follow round trip OK');
-     await page.locator('.oh-portrait').last().tap();await pick('Keep with me');
-     await settle(landed.revision+5);
-     await page.locator('.oh-portrait').last().tap();await pick('Control');
-     await settle(landed.revision+6);
+     await order('Keep with me');
+     await settle(returned.revision+1);
+     await order('Control');
+     await settle(returned.revision+2);
      assert.notEqual((await live()).actor,start.actor);
      await shot('party');
      assert(!errors.length);
@@ -147,25 +174,29 @@ module.exports=async function({page,loaded,ready,errors}){
      assert(!await overlay.isVisible());
    }
    for(const key of ['book','powers','menu']){
-     await tap(key);await overlay.waitFor();
-     assert(!/undefined|\[object Object\]/.test(await overlay.innerText()));
+     const panel=key==='book'?page.getByRole('dialog',{name:'Game Log',exact:true}):overlay;
+     await tap(key);await panel.waitFor();
+     if(key==='book')await panel.locator('[aria-label="Campaign events"]').waitFor();
+     assert(!/undefined|\[object Object\]/.test(await panel.innerText()));
      if(key==='menu')assert(await overlay.locator('.scene-settings').isVisible());
      await back();
+     await panel.waitFor({state:'hidden'});
      assert.equal(await page.evaluate(()=>document.activeElement.dataset.oh),key);
    }
    const sheet=async()=>{
      const before=await live();
      const member=await page.evaluate(()=>({name:fixture.view.other,role:fixture.view.companion?.role,active:fixture.view.name}));
-     await page.locator('.oh-portrait').last().tap();
-     await pick('Character sheet');
-     await page.waitForFunction(()=>CampaignApp.screen==='sessionCompanionSheet');
+     await openSheet(1);
      const details=await page.locator('.ar-inner').innerText();
      assert(details.includes(member.name)&&details.toLowerCase().includes(member.role.toLowerCase()+' · level'));
      assert(details.includes(member.active+' remains in control'));
      assert(!details.includes('undefined')&&!details.includes('[object Object]'));
-     await shot('sheet-'+before.actor);await back();await overlay.waitFor();
-     assert.equal(await overlay.getAttribute('aria-label'),member.name);
-     await back();assert.deepEqual(await live(),before);
+     assert.equal(await page.locator('#session-sheet-level,#session-inventory button').count(),0);
+     await shot('sheet-'+before.actor);await back();
+     await page.locator('.oh-portrait').last().waitFor();
+     assert.equal(await overlay.count(),0);
+     assert.equal(await page.evaluate(()=>document.activeElement.dataset.index),'1');
+     assert.deepEqual(await live(),before);
    };
    const visible=async (enabled,overhead)=>{
      assert.equal(await page.locator('[data-oh=eye]').getAttribute('aria-pressed'),String(enabled));
@@ -231,40 +262,48 @@ module.exports=async function({page,loaded,ready,errors}){
    assert.equal((await live()).place,'Dining room');
    await visible(true,true);
    await tap('view');await tap('eye');await visible(false,false);
-   await page.locator('.oh-portrait').last().tap();await pick('Control');
-   // The other character is outside, on a text-only screen. Verify the
-   // reverse route through Journal without issuing a second Control action.
-   await page.waitForFunction(n=>fixture.view.revision===n&&document.querySelector('#session-journal')?.offsetWidth,saved.revision+5);
+   await order('Control');
+   // The exterior now has the same portrait controls. Take the reverse route
+   // through Journal without issuing a second Control action.
+   await page.waitForFunction(n=>fixture.view.revision===n&&document.querySelector('.oh-portrait')?.offsetWidth,saved.revision+5);
    assert.notEqual((await live()).actor,start.actor);
    const outside=await live();
-   await page.tap('#session-journal');
+   assert.equal(outside.place,'Outside the house');
+   await tap('menu');await pick('Journal & belongings');
    await page.tap('#session-journal-other');
    assert.equal(await page.evaluate(()=>CampaignApp.screen),'sessionCompanionSheet');
+   assert.equal(await page.locator('.cp-member h2').textContent(),await page.evaluate(()=>fixture.view.other));
    assert((await page.locator('.ar-inner').innerText()).toLowerCase().includes('paladin · level'));
    await back();assert.equal(await page.evaluate(()=>CampaignApp.screen),'sessionJournal');
    await back();assert.deepEqual(await live(),outside);
-   const swap=await page.evaluate(()=>fixture.view.actions.findIndex(a=>a.verb==='switch'));
-   await page.tap('#session-action-'+swap);await settle(outside.n+1);
-   await page.locator('.oh-portrait').last().tap();await pick('Keep with me');
+   await overlay.waitFor();await back();assert.deepEqual(await live(),outside);
+   await order('Control');await settle(outside.n+1);
+   assert.equal((await live()).actor,start.actor);
+   await order('Keep with me');
    await settle(outside.n+2);
    const giving=await live();
    assert(giving.actions.some(a=>a.startsWith('Give crystalware')));
    await tap('all');
    assert(!/Give |Go · |Return · |Light a candle/.test(await overlay.innerText()));
    await back();
-   await page.locator('.oh-portrait').first().tap();await pick('Character sheet');
+   await openSheet(0);
    await inventory.locator('summary').tap();
-   const give=inventory.locator('button').filter({hasText:'Give crystalware'});
+   const give=inventory.getByRole('button',{name:'Give crystalware',exact:true});
+   const recipient=await page.evaluate(()=>fixture.view.other);
+   const select=page.getByRole('button',{name:'Give to '+recipient,exact:true});
    await give.scrollIntoViewIfNeeded();await shot('inventory');
-   await give.tap();await page.locator('#session-inline').waitFor();
+   await give.tap();await select.waitFor();await shot('recipient');
+   assert.deepEqual(await live(),giving);
+   await back();assert.deepEqual(await live(),giving);
+   await give.tap();await select.tap();await page.locator('#session-inline').waitFor();
    await back();await page.locator('#session-inline').waitFor({state:'detached'});
    await give.waitFor();
    assert.equal((await live()).n,giving.n+2);
-   await give.tap();
+   await give.tap();await select.tap();
    await page.locator('#session-inline button').filter({hasText:'Confirm'}).tap();
    await page.waitForFunction(n=>fixture.view.revision===n&&!document.querySelector('#session-inline'),giving.n+4);
    assert.equal(await give.count(),0);
-   assert(await inventory.locator('button').filter({hasText:'Give silverware'}).isVisible());
+   assert(await inventory.getByRole('button',{name:'Give silverware',exact:true}).isVisible());
    assert.equal((await live()).actor,giving.actor);
    console.log('Inventory, cancellation, transfer and room-only actions OK');
    assert.equal((await live()).forbidden,0);

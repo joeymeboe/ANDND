@@ -1,0 +1,24 @@
+[
+  {
+    "id": "power.psionic-blast",
+    "label": "Psionic Blast",
+    "parent": "psychic-assault",
+    "mode": "psionic-blast",
+    "page": 24,
+    "rows": [95, 96, 97, 98, 99],
+    "operation": "health.harm",
+    "kind": "psychic",
+    "die": 8
+  },
+  {
+    "id": "power.mend-wounds",
+    "label": "Mend Wounds",
+    "parent": "psionic-restoration",
+    "mode": "mend-wounds",
+    "page": 23,
+    "rows": [218, 219, 220, 221, 222],
+    "operation": "health.restore",
+    "kind": "healing",
+    "die": 8
+  }
+]

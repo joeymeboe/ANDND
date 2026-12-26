@@ -15,7 +15,9 @@ Joey should be able to trust the development team to maintain that vision withou
 5. **The world should feel continuous.** Rooms, buildings, floors and outdoor environments should connect naturally. Crossing a doorway should take exactly as long as walking an equivalent distance elsewhere.
 6. **Combat and exploration share the same world.** Entering combat changes the interface and activates turn-based mechanics. Preserve the map, camera, character positions and environment.
 7. **The game must remain playable offline.** Local gameplay should never wait for communication with the desktop. Synchronization happens automatically in the background.
-8. **Preserve existing campaigns and characters.** Updates must maintain save compatibility and provide recovery whenever necessary.
+8. **Protect progress from the supported save baseline forward.** During development choose a maintainable engine and working gameplay over compatibility with discarded development formats. Joey approved a fresh start for #74. Never open, import, rewrite, delete, upload or replay pre-baseline saves, characters, backups or queued messages for this work. Keep them untouched in their own storage. A fresh start requires its own namespace, visible campaign identity and separate sync history. A corrupt or unknown record in a supported campaign must never silently start a new game.
+   - Name the baseline and support window in the owning plan. Within it, protect choices, earned abilities, resources, effects, timing and outstanding uploads through crashes, offline play and supported upgrades. Use synthetic parties and isolated devices. For a genuine format change use reviewed data-only conversion or hold the update. No retired readers, reducers or fallback runtimes.
+   - Breaking a development format does not authorize reducing playable features, discarding supported progress or changing the serving build. Keep shipped saves and release safeguards in place until an explicitly authorized transition. Older receipts document their own scope.
 
 ## Engine development philosophy
 
@@ -41,6 +43,32 @@ Joey should be able to trust the development team to maintain that vision withou
 24. **Research unresolved design decisions.** Consult existing project material, original source material, established implementations and relevant community discussions before relying on an agent's personal judgment.
 25. **Every Brain Tree should produce a combined automation report.** Collect observations from every participating agent and identify opportunities to reduce future workload.
 
+## Continuing a Brain Tree across batches
+
+When Joey authorizes an entire project, keep that objective active across batches, handoffs and context changes. A narrower assignment still ends at its stated boundary. Finishing a batch, filing a report or finding an empty handoff queue does not finish the project.
+
+1. At startup, after each batch and before ending a turn, reconcile the owning schedule with accepted evidence, active work, holds and Joey’s latest instructions. Use the project tools to check prerequisites. Include integration tasks and work outside the imported queue. A written dependency takes precedence over an informal suggestion about what to do next.
+2. While eligible work remains, start the next authorized task in the same turn. Follow Joey’s staffing limits. In solo mode do it yourself. If another reviewer is required, leave that decision pending, preserve the evidence and continue independent work. Never grant yourself an independent approval.
+3. When a question cannot be resolved from the available evidence, record the smallest decision that needs Joey or a reviewer. Defer only work that depends on it. Check every other branch for useful work before declaring a stop. Keep existing safety, ownership, save and release holds in force.
+4. Checkpoint at meaningful milestones. Record the objective, accepted task IDs and evidence, work in progress, decisions and reasons, unresolved questions, usage, and the exact next action. Reuse accepted work on resume. An authorized run may end when the objective is complete, Joey pauses or changes it, a specified limit is reached, a mandatory stop applies, or all remaining work is genuinely blocked. Record the reason and any requirements for restarting.
+5. When Joey requests a scheduled check, use the same chat and verify its schedule. Before resuming, check the latest instructions, usage, checkpoint and active work. Respect intentional stops and avoid duplicate work. If a batch ended the run prematurely, identify the cause, correct the workflow where possible and resume eligible work immediately.
+
+### ANDND Stop hook
+
+For an authorized execution turn with an **ANDND turn reference** from Codex, automatically [bind the assignment](tools/stop_hook/README.md#pickup) at normal pickup after checking holds. Use only the current reference and your own approved scope. A child gets a separate reference. Questions, planning, pauses and unassigned turns stay unbound. Never use a reference or a continuation as permission to start new work.
+
+Keep evidence and blockers current in the original records. Before ending, check outstanding operations using the [return procedure](tools/stop_hook/README.md#return) and do any remaining authorized work. On a pause or scope change close the binding, preserve the required hold and checkpoint first. If the hook is unavailable, continue using the same manual stopping checks. Do not bypass hook trust, start a test chat, resend an external action or revive a paused assignment.
+
+During initial rollout, the installation owner should [check route status](tools/stop_hook/README.md#installation-and-pilot) on the next authorized pickup after trust and use the first appropriate disposable assignment for the pending pilot. Keep this separate from gameplay and release. Record the result before enabling a route. An unverified route must stay in observation mode outside its pilot.
+
+### Overnight instructions for Joey’s #74 run
+
+Joey has resumed the [Universal Effects Engine](design/production/universal-effects.md) under batch `universal-effects-night`. This supersedes the solo staffing limit. Chat 1 owns all implementation, coordination and the shared schedule. Only the existing Chat 4 may take independent reviews and verification, including a blind authoring exercise on disposable data. For revision 1.2 use the active batch in the checkpoint. Bundle related decisions with per-task verdicts. Keep prior independent authorization for each executable proposal and a separate review of the results. Neither may approve its own work. No other chats, local workers or subagents. Preserve the retired-code exclusions, independent source decisions before execution, save, service, activation and release holds. Queue unresolved questions for Joey’s return without waiting for answers.
+
+Both chats check account-wide weekly remaining usage with the read-only Codex usage tool at the start, between tasks, periodically during long tasks and before costly work. Near **30% remaining**, choose short units, serialize expensive checks and read more often. At or below that reserve, start no new work. Either chat records a shared `private/universal-effects-night/RESERVE` marker, checkpoints and pauses. If usage cannot be verified, retry briefly and pause both if still unavailable. Check the shared stop before each dispatch, execution or restart. A scheduled check respects a reserve stop even after a reset. Chat 1 maintains `private/universal-effects-night/checkpoint.md` alongside the normal project evidence.
+
+After every handoff scan all branches. Dispatch the smallest dependency-complete review to Chat 4, recover interrupted work in the same thread and continue unrelated eligible work. A review can require corrections. Never infer approval from silence or from passing tests. Preserve each decision and its exact inputs. Keep the review queue, contingency steps and restart conditions in [the overnight procedure](tools/universal_effects/overnight.md). Before a blocked stop verify that no authorized work, recoverable review or independent branch remains. Respect later instructions immediately.
+
 ## Verification and quality control
 
 26. **Define the expected player experience before development begins.** Every Brain Tree should describe what the player will actually see and be able to do when the project is finished.
@@ -48,12 +76,14 @@ Joey should be able to trust the development team to maintain that vision withou
 28. **Build one complete example before scaling production.** Demonstrate a finished, representative result through the actual game before generating large quantities of content.
 29. **Require visual verification for visual features.** Inspect actual gameplay screenshots at phone dimensions. Concept renders, technical diagrams and successful automated checks cannot establish visual completion.
 30. **Compare new content against existing content.** Investigate any loss of functionality, visual quality or interaction consistency.
-31. **Keep testing proportional to risk.** Reuse previous verification results and automate regression checks. Prioritize tests that reveal meaningful player-facing problems.
+31. **Keep testing proportional to risk.** Reuse previous verification results and automate regression checks. Prioritize tests that reveal meaningful player-facing problems. Group independent checks by playable milestone and exact input set. Reuse matching evidence. Automate repeatable comparisons and reopen only changed dependencies. Where no equivalent baseline exists, record fresh timings and conditions on the first representative build. Keep hard budgets and mark any unmeasured comparisons open.
 32. **Distinguish prototypes from finished features.** Keep development experiments and simplified demonstration environments outside playable releases unless Joey explicitly requests them.
 33. **Report meaningful deviations immediately.** If an implementation would substantially change the intended experience, explain the deviation before spending significant resources pursuing it.
 34. **Never declare an engine complete solely because its internal tests pass.** Completion requires demonstrating that its output fulfills its intended purpose inside the actual game.
 
 # ANDND testing
+
+Use only `joeymeboe` for ANDND GitHub work. The approved destination is private `joeymeboe/ANDND`. Check the active account before remote operations. If it differs or is unknown, stop only the transfer and follow the [migration plan](design/production/private-github-windows.md).
 
 [Project log and handoff](PROJECT_LOG.md) records the latest checkpoint, chat roles, pause state and next work. [Production schedules](design/production/README.md) track the 32 project items.
 
@@ -65,9 +95,19 @@ For local worker batches, [track coordinator usage](tools/local_agents/V2.md#coo
 
 ## Automation reports for all roles
 
+Apply this workflow without waiting for a reminder from Joey. A solo developer also acts as coordinator. Include the batch name and task IDs in every assignment and carry them through handoffs and restarts. Before writing a one-off script or repeating a manual check, look up the relevant [existing tools](tools/automation_checks/README.md) and [automatic checks](tools/automation_checks/selection.py). Reuse matching evidence and let the integration run handle shared checks once.
+
+Use the [engine registry](design/engines.md) to find existing systems. For live impact use `python3 -B tools/engines.py --path FILE`. When adding or changing an engine, update its [catalog record](tools/engine_registry/README.md) if its purpose, edition, file patterns, dependencies, plan links or limitations change. Review flagged paths and new candidates at handoff. The normal report refreshes the page automatically. Keep completion evidence in the owning plan or to-do list.
+
+Use the [automatic development checks](tools/automation_checks/README.md) for each new development batch. The coordinator chooses a fresh TREE name and runs `python3 -B tools/automation.py TREE begin --agent NAME` before edits. Each contributor uses the same command with their own stable name to start their usage interval. The first baseline is shared. Contributors run `python3 -B tools/automation.py TREE finish --agent NAME` at handoff. Missing counters stay unavailable and do not prevent work.
+
 Every agent, from a worker doing one small action to a coordinator managing multiple teams, should flag repeated work that code could handle. Include administrative work and repeated review or testing. Record the observation when it arises. Reuse or build a small tool where useful and within scope. Preserve decisions that need human review. At the end of a standalone task, briefly report what was automated and what could be automated next, or say there were no new opportunities.
 
 For a Brain Tree, the coordinator supplies one tree name. Use `python3 -B tools/automation.py TREE note --task ID --agent NAME --repeat "Repeated action" --solution "Proposed code"` as work proceeds. Add `--status implemented` when done. Use a shared `--key` for equivalent observations. Keep evidence free of secrets, private content and player data. Include the findings at handoff or pause. A scoped agent may instead include an automation.json array of task, repeat, solution and status fields with its approved evidence. Integrators run `python3 -B tools/automation.py TREE report` with optional `--include DIRECTORY` to collect every branch automation.json in the tree. Individual files also work. Merge related findings, include the coordinator's own observations and give Joey the combined report at full integration. Preserve the user's requested response format. Avoid inventing savings or creating work for an empty report.
+
+At integration the normal report now selects and runs matching offline checks. Use `python3 -B tools/automation.py TREE report --agent NAME --brief` for a compact final report and to close the coordinator's interval. Include authorized handoff directories with `--include`. Inspect exceptions, uncovered changes and actual evidence, and address failures. Skip duplicate manual checks with matching evidence. Use `report --notes-only` for historical reading or when execution is on hold. Never treat this report as permission to publish, modify saves or skip visual review.
+
+At handoff, identify the tool or evidence used, the check left for integration, or the specific reason no tool applies. Before reporting completion, the coordinator compares the original assignments, including scoped workers, with the handoffs and final report. A missing contributor can be absent from the report entirely. Resolve missing checks within the authorized scope, record any remaining gaps and keep the report path with the handoff. Usage counters and observation counts alone do not prove a check ran.
 
 ## Picking up development work
 
@@ -79,13 +119,13 @@ For adopted work, edit only the returned private stage. Save checkpoints at mean
 
 Keep the app focused on the current playtest. Ship only the scenario and controls it needs, along with save recovery and Android updates. Keep older experiments outside the APK and leave existing player saves intact.
 
-Deliver each finished, playable Android test update automatically as part of the same task. Joey does not need to ask again. An emulator-only build with a disposable key is a test fixture. After testing, use the normal release process below for the phone and report whether the transfer was verified, submitted or blocked.
+For authorized phone playtests, deliver each finished, playable Android test update automatically as part of the same task. A separate development build, an active hold or a no-publish instruction excludes every delivery and activation step. Joey does not need to ask again. An emulator-only build with a disposable key is a test fixture. After testing, use the normal release process below for the phone and report whether the transfer was verified, submitted or blocked.
 
 Use [Publishing Engine V2](tools/release/README.md) for the enrolled phone over ZeroTier. 0.45 was the final KDE Connect delivery. Never publish a tooling rehearsal. For an authorized playable update, run `./release ship --after P --author AUTHOR` once with the known published version code P and the real independent author. The command checks the receipt itself. If P is unknown, read `./release status` once. Reuse that **same command and predecessor** to resume. Never guess a new version, manually bump the manifest, repeat a submission or ask Joey to reconfirm a receipt.
 
 Let the program select and reuse tests, collect candidate evidence, check saves, record separate build and signed-package decisions, sign, activate and publish. Routine changes need no separate agent review when covered by a passing automated policy. Automated decisions use the release-v2 identity. Only Chat 1 may supply an independent manual decision. Inspect the actual feature, candidate proofs and phone screenshots for new visual work or anything outside automated coverage. Follow the runner’s exact draft instructions. Never approve based solely on a generated summary, weaken checks to proceed, or attribute an automatic decision to a person. Preserve the manual recovery procedure for exceptions.
 
-Report the actual receipt. PUBLISHED awaits pickup, VERIFIED means the phone staged the matching APK and INSTALLED confirms matching installed bytes. For bounded monitoring, pass `--wait SECONDS` or use the read-only `./release watch N --wait SECONDS`. Avoid agent polling. If submission is uncertain, reconcile against the feed before taking further action. Keep the package ID, local storage keys and signing identity stable. Use `bash private/android/build.sh` for local test builds without delivery. Keep release evidence private. Never include `private/` in an archive.
+Report the actual receipt. PUBLISHED awaits pickup, VERIFIED means the phone staged the matching APK and INSTALLED confirms matching installed bytes. For bounded monitoring, pass `--wait SECONDS` or use the read-only `./release watch N --wait SECONDS`. Avoid agent polling. If submission is uncertain, reconcile against the feed before taking further action. Keep the serving package ID, local storage keys and signing identity stable. A development package must isolate identity, keys, stores and outbox from the serving app. Do not bypass recovery checks for a phone release. Use `bash private/android/build.sh` for local test builds without delivery. Keep release evidence private. Never include `private/` in an archive.
 
 Minimize release-only agent calls. Use the built-in [usage summary](tools/release/USAGE.md) and register any additional release-only workers. Reserve detailed `./release report N` comparisons for explicit requests or investigations. Publish counts overlap the release total. Report missing readings as unavailable. Do not split routine releases into extra calls for accounting.
 

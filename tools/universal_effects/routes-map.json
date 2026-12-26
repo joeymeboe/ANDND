@@ -1,0 +1,102 @@
+{
+ "build-release":{
+  "authority":"Release runner, candidate assembler and Android package gate",
+  "review":"Selection, signing, deployed files and release-stage replay are separate controls. Neither source nor existing signed receipts authorize reconstruction.",
+  "steps":[["release","tools/release/runner.py"],["tools/release/runner.py","tools/release/collect.cjs"],["tools/release/runner.py","android/release.sh"],["android/release.sh","android/build.sh"],["android/build.sh","campaign/offline/release/candidate.cjs"],["c:offline/release/candidate","function assemble()"],["game/build.cjs","function documentFor()"],["android/build.sh","ANDND-Play.html"],["j:MainActivity","game.loadUrl(PAGE)"],["g:campaign-app","CampaignUI({"]]
+ },
+ "release-diagnostics-hold":{
+  "authority":"Deployment diagnostics use retained trees and select earlier executable readers",
+  "review":"Do not run this route. It selects retained readers for queue construction, prefix verification, prior pack compilation and prior engine inspection. These are blockers even if reached only in tests.",
+  "steps":[["tools/release/runner.py","tools/release/desktop.cjs"],["u:desktop","async function diagnostic("],["u:desktop","function pendingQueue("],["u:desktop","const tree=release(retained.name)"],["u:desktop","load('dm-house43').open()"],["u:desktop","const previous=require("],["u:desktop","previous.open(prefix,old)"],["u:desktop","const last=require("],["u:desktop","const priorDM=require("],["u:desktop","const priorEngine=require("]]
+ },
+ "build-studio":{
+  "authority":"Android Studio generation task and parallel assembly recipe",
+  "review":"Separate script and style lists can drift. Static order is checked. Neither generated asset identity nor native bridge parity follows from script order.",
+  "steps":[["app/build.gradle","generateStudioAssets"],["app/build.gradle","tools/studio/assets.cjs"],["tools/studio/assets.cjs","function client()"],["tools/studio/assets.cjs","function worker()"],["tools/studio/assets.cjs","const assets="],["j:MainActivity","getAssets().open(\"house-worker.js\")"]]
+ },
+ "build-rules":{
+  "authority":"Shared rules script list, loader, worker rewriter and shim table",
+  "review":"Compare source, generated factories, native adapters, desktop and actual load separately. Unapproved reader edits, injected functions and policy-dependent omissions block promotion.",
+  "steps":[["c:offline/release/candidate","bundle.graph()"],["c:offline/runtime/bundle","function read(id)"],["c:offline/runtime/bundle","function desktop()"],["c:offline/runtime/bundle","function rules(input)"],["c:game-runtime","const files="],["c:game-runtime","vm.runInThisContext"],["c:offline/runtime/bundle","function graph()"],["c:offline/runtime/bundle","function assemble("],["c:offline/build-worker","function policy(graph)"],["c:offline/build-worker","const source="],["c:offline/runtime/entry","function loader(seed)"],["c:offline/runtime/entry","factories[id]("]]
+ },
+ "world-data":{
+  "authority":"Catalog, campaign compiler, shared world and pack compiler",
+  "review":"Authored inputs include a fixed campaign catalog and reader checks. A manifest does not prove an ability reaches the session. Private production surveys and asset pools remain opaque.",
+  "steps":[["c:catalog66/index","const builtins="],["c:catalog66/index","files.has('pack.json')?verify"],["c:catalog66/index","interiors74/index.cjs"],["c:shared-world/data","catalog(directory).filter"],["c:offline/pack/compile","shared-world/data.cjs"],["c:offline/release/candidate","pack.compile()"],["c:offline/release/candidate","pack/bindings.cjs"],["c:offline/pack/worker","function bind(read)"],["c:offline/runtime/entry","pack.bind(read)"],["c:dm-house43","shared-world/index.cjs"],["c:shared-world/index","function extend(base,atlas"]]
+ },
+ "authoring":{
+  "authority":"Character and spell catalogs, separate from installed runtime",
+  "review":"This is a required handoff, not a proven executable connection. Reconcile authoring records, preview, equipped grants, supported powers and generated selectors. Static catalog presence alone cannot establish retained mechanics.",
+  "steps":[["c:character-build/index","function authored("],["c:character-build/index","function classEngine()"],["c:spell-build/compile","function compile()"],["c:spell-build/compile","function register("],["c:spell-decision","function plan("],["c:spell-decision","function commit("]]
+ },
+ "creator":{
+  "authority":"Creator UI hands the party draft to the session. Session validates both actors.",
+  "review":"Preview, derived roster, campaign-specific start and initial version need agreement. The UI and the shared runtime each embed creator sources.",
+  "steps":[["g:creator-ui","function saveParty("],["g:creator-ui","function review("],["g:session-ui","const draft=creator.submission()"],["g:session-ui","request({op:'new'"],["g:session-ui","await link.play("],["g:zero-link44","return local.route("],["g:house-offline","await call('play'"],["o:worker","phone.play(action.q"],["c:offline/runtime/entry","function play(q,o="],["c:offline/runtime/entry","phone.commit(cmd"],["s:phone","engine.entry(current,q)"],["s:engine","state=dm.start("],["c:dm-house43","function start(input)"]]
+ },
+ "local-input":{
+  "authority":"Session, ZeroLink local router, signed worker and sync engine",
+  "review":"An op name selects a path. Local play, walks, confirmation and hosted resume must converge at the same command authority. Observe actual load and execution later.",
+  "steps":[["g:session-ui","function choose(view,id"],["g:session-ui","await link.play("],["g:zero-link44","return local.route("],["g:house-offline","async function route("],["g:house-offline","worker.postMessage("],["j:MainActivity","getAssets().open(\"house-worker.js\")"],["o:worker","globalThis.onmessage=({data})"],["o:worker","phone.play(action.q"],["c:offline/runtime/entry","function play(q,o="],["c:offline/runtime/entry","phone.commit(cmd"],["s:phone","function commit(input"],["s:phone","engine.entry(current,q)"],["s:engine","function entry(cp,q"],["s:engine","function apply(cp,q"],["s:engine","state=dm.choose("],["c:dm-house43","function choose(saved,input"]]
+ },
+ "offers":{
+  "authority":"House options, room subjects, campaign components, spells and presentation",
+  "review":"Offers, previews and confirmation resolve at distinct points. Class-specific handlers, campaign guards, target modes and stale references require independent scope checks.",
+  "steps":[["c:dm-house43","function presented("],["c:dm-house43","function offers("],["c:dm-house43","function computeOffers("],["c:dm-house43","function options(s,"],["c:dm-house-rooms43","function localOptions("],["c:dm-house43","components.cjs').personal"],["c:session-powers43","function actions("],["c:dm-house43","function perform(s,c,"],["c:dm-house43","powers.perform(s,c,rows)"],["c:dm-house43","components.cjs').use"],["c:dm-house43","rooms.interact("]]
+ },
+ "movement":{
+  "authority":"Waypoint planner proposes destinations. Session crossing rules and incidents resolve accepted steps.",
+  "review":"Local rendering, planned edges, redirection, versions of surveyed geometry and crossing triggers must match the committed location. Hold compatibility selectors separately.",
+  "steps":[["g:object-session","function activate("],["g:waypoint-tree","function plan("],["g:house-offline","function travel("],["o:worker","data?.op==='redirect'"],["o:worker","await walk("],["c:offline/runtime/entry","function arrival("],["c:dm-house43","function walkGraph("],["c:dm-house43","world.advance("],["c:dm-house-crossings43","function advance(s,intent"],["c:dm-house-crossings43","function commitPath("],["c:dm-house43","risk.arrive("],["c:dm-house-incidents43","function arrive("]]
+ },
+ "combat-board":{
+  "authority":"Incident start, board offers and board advancement",
+  "review":"Armor plus hero selects a distinct board. Check parity of legal actions, effects, reactions, costs, AI and party roles against the alternate group path.",
+  "steps":[["c:dm-house-incidents43","prior.create(s,f,rows)"],["c:dm-house-board43","function create(s,f,"],["c:dm-house-incidents43","prior.options(s,push)"],["c:dm-house-board43","function options(s,push)"],["g:session-ui","CombatHUD.mount("],["g:combat-hud","function select("],["g:session-ui","function choose(view,id"],["c:dm-house-incidents43","prior.advance(s,cmd,rows)"],["c:dm-house-board43","function advance(s,intent"],["c:dm-house-board43","function step(cmd)"]]
+ },
+ "combat-group":{
+  "authority":"Incidents, action economy, battle rules and opponent turns",
+  "review":"A second branch consumes a different command and turn surface. Shared visuals do not establish a single mutation owner.",
+  "steps":[["c:dm-house-incidents43","Battle.withExchange("],["c:dm-house-incidents43","economy.options("],["c:unified-combat","function options(s,p,B"],["c:dm-house-battle43","function options(s,p,push)"],["c:dm-house43","risk.perform("],["c:dm-house-incidents43","function run(s,cmd"],["c:dm-house-incidents43","economy.advance("],["c:unified-combat","function advance(s,p,B"],["c:dm-house-battle43","function strike("],["c:encounter-turns","function enemy("]]
+ },
+ "projection":{
+  "authority":"Session projection, effect ledger and worker renderer",
+  "review":"The worker inserts custom post-choice projection and ledger methods. Separate derived display, rehydration and mutation, including scene-specific visibility filters.",
+  "steps":[["c:dm-house43","function verifiedEffects("],["c:session-effects43","function record("],["c:session-effects43","function project("],["c:dm-house43","function view(state,"],["c:offline/runtime/entry","function projectView("],["c:session-desktop40","function preview("],["c:session-desktop40","function combatProjection("],["c:offline/runtime/entry","function render("],["o:worker","postMessage({id,ok:true"],["g:session-ui","const response=await link.play("]]
+ },
+ "resume":{
+  "authority":"Local journal, checkpoint proof and session restore",
+  "review":"Data version must not select old behavior. Review checkpoint fast path, fallback replay, past survey and stance selectors and dynamic compatibility before promotion.",
+  "steps":[["g:session-ui","request({op:'resume'"],["g:house-offline","async function route("],["o:worker","const loading=runtime.extended"],["o:loading","async function load("],["c:offline/runtime/entry","function restore("],["c:offline/runtime/entry","function replay("],["s:engine","function inspect(cp)"],["s:engine","state=dm.restore("],["c:dm-house43","function restore(saved"],["c:dm-house43","function replay(version)"],["c:dm-house43","withVersion(version,old=>old.choose"],["c:dm-house-crossings43","function withSurvey("]]
+ },
+ "hosted-resume":{
+  "authority":"Eligible older unimported bookmarks, host session reader and journal",
+  "review":"Local route reserves a narrow hosted resume. Desktop also accepts creation and choice commands. Review host-only reach and remove any alternative executable selector before reuse.",
+  "steps":[["g:house-offline","!legacy.has(play))throw Error('IMPORT_INTERRUPTED')"],["g:house-offline","return await remote()"],["g:zero-link44","host(request,signal,longWait)"],["j:ZeroLink","boolean send("],["c:session-zero44","session.handle(command"],["c:session-desktop40","editions.get(record.snapshot.adapter)"],["c:session-desktop40","const view=r.handle(q,record"],["c:session-desktop40","const next=dm.choose("],["c:session-desktop40","store.commit(play,current.revision"],["c:session-journal40","function publish("]]
+ },
+ "write":{
+  "authority":"Worker journal, ordered publication, acknowledgement and loading checkpoint",
+  "review":"Distinguish speculative steps, committed state, durable disk writes and confirmed remote backup. Prove interruption semantics using the separate 1.3 inventory.",
+  "steps":[["s:phone","function begin(play)"],["s:phone","function save(play,s)"],["o:worker","function publish(h,value,"],["o:worker","function drain("],["o:worker","function journal("],["o:worker","function transaction("],["o:worker","indexedDB.open("],["o:worker","function acknowledge("],["o:loading","function save("]]
+ },
+ "sync":{
+  "authority":"Local upload queue, ZeroTier transport, desktop journals and retry receipts",
+  "review":"Preserve isolated snapshots and operation uploads. Both must reconcile to one authoritative session without replaying already accepted costs.",
+  "steps":[["g:house-offline","function pump("],["o:worker","data?.op==='request'"],["o:sync/snapshot-worker","async function request("],["j:ZeroLink","boolean send("],["c:session-zero44","await offline.handle(q)"],["c:offline/transport","sync.handle(q)"],["s:desktop","function handle("],["s:desktop","function publish("],["s:snapshots","function publish("],["s:snapshots","function confirmed("],["o:sync/snapshot-worker","async function receive("],["s:phone","function acknowledge("]]
+ },
+ "dm":{
+  "authority":"Desktop advice via reviewed decision, status and optional subsequent player choice",
+  "review":"No generated reply may mutate state independently. Keep suggestion handling separate from execution. Only a deliberate input can send.",
+  "steps":[["g:session-ui","function AskDM47("],["g:session-ui","exchange('dm-review')"],["g:zero-link44","async function ask("],["c:session-zero44","dm.handle(peer(),q)"],["c:ask-dm47","function review("],["c:ask-dm47","function accept("],["g:session-ui","choose(view,option.id)"]]
+ },
+ "debug":{
+  "authority":"App trace, native counters and desktop performance receiver",
+  "review":"Debug spans are observational. Check that reporting, diagnostics-only assembly and metrics hooks cannot choose a different gameplay implementation.",
+  "steps":[["g:app-trace","globalThis.WalkDebug"],["g:walk-debug","AndndPerf"],["j:MainActivity","new AndndPerf("],["g:perf-delivery","await send(report)"],["c:session-zero44","receivePerformance(c.performanceDir"],["c:session-zero44","function receivePerformance("]]
+ },
+ "updates":{
+  "authority":"Content transfer, pack installation and separate Android binary update",
+  "review":"Distinguish pack receipt from activation, signed app replacement from saved data migration and current selectors from historical fallback. Confirm exact effective payload independently.",
+  "steps":[["c:session-zero44","q.op==='house-read'"],["o:worker","HouseInstall.append("],["c:offline/runtime/entry","async function installAsync("],["c:session-zero44","(packs).handle("],["c:session-zero44","q.op==='update'"],["c:zero-updates45","function update("],["j:UpdatePanel","private void scan("],["j:UpdatePanel","private void install("],["j:UpdateFile","ParcelFileDescriptor.open("],["j:Replaced","extends BroadcastReceiver"]]
+ }
+}

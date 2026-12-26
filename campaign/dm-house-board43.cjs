@@ -10,6 +10,7 @@ const space=require('./combat-space.cjs');
 const T=require('./dm-house-crossings43.cjs');
 const L=require('./dm-house-lifecycle43.cjs');
 const focus=require('./session-focus-bridge.cjs');
+const aid=require('./session-aid43.cjs');
 // The rows array identifies the committed receipt without changing its
 // contents or digest. Do not retain boards or serialize presentation data.
 const visuals=new WeakMap();
@@ -21,8 +22,27 @@ function witnessed(rows,actor){
 const involved=(f,row)=>f.party.includes(row.caster)||f.party.includes(row.target)||row.targets?.some(t=>f.party.includes(t));
 function carried(s,f){
   focus.expire(s);
-  return [...(s.checkAids||[]),...(s.senses||[]),...(s.psiAuras||[])].filter(row=>involved(f,row))
+  const field=[...(s.checkAids||[]),...(s.senses||[]),...(s.psiAuras||[])].filter(row=>involved(f,row))
     .map(({until,...row})=>({...row,seconds:until-s.clock}));
+  for(const row of s.concentrations||[]){
+    if(row.wardSlot===undefined||!involved(f,row))continue;
+    check(row.targets.length===1&&!row.waiting);
+    const {caster,wardSlot}=row;
+    let seconds=row.left*6-(row.seconds||0);
+    // Several opponents can act before the field clock is settled.
+    // Project the earliest certain collapse of an absent caster, so
+    // even their first attack after that boundary uses the correct AC.
+    if(!f.party.includes(caster)&&s.aid){
+      const {bonus,hp}=aid.read(s,caster);
+      if(hp<=bonus)for(const {target,until} of s.aid.sources){
+        if(target!==caster||until-s.clock>=seconds)continue;
+        const after={...s,aid:{...s.aid,sources:s.aid.sources.filter(r=>r.until>until)}};
+        if(hp<=bonus-aid.read(after,caster).bonus)seconds=until-s.clock;
+      }
+    }
+    field.push({id:row.spell,caster,target:row.targets[0],wardSlot,seconds});
+  }
+  return field;
 }
 function committed(b){
   const p=b.pending;
@@ -33,14 +53,24 @@ function committed(b){
 }
 function reconcile(s,f,from,rows){
   const b=f.board;
-  for(const key of ['checkAids','senses','psiAuras']){
+  for(const key of ['checkAids','senses','psiAuras','concentrations']){
     if(!s[key])continue;
     const left=s[key].filter(row=>{
-      if(!involved(f,row))return true;
+      const ward=key==='concentrations';
+      if(!involved(f,row)||ward&&row.wardSlot===undefined)return true;
       const live=b.units[row.caster]?.fieldFocus??b.waitingAid;
-      return live?.caster===row.caster&&live.id===row.id&&live.target===row.target;
+      return live?.caster===row.caster&&(ward?
+        live.id===row.spell&&live.target===row.targets[0]&&live.wardSlot===row.wardSlot:
+        live.id===row.id&&live.target===row.target);
     });
     if(left.length)s[key]=left;else delete s[key];
+  }
+  // A waiting caster can fall when a timed Aid expires off the board.
+  // Its expired field link cannot continue supplying armor to a unit.
+  const waiting=b.waitingAid;
+  if(waiting?.wardSlot&&!s.concentrations?.some(r=>r.caster===waiting.caster&&r.wardSlot)){
+    delete b.units[waiting.target].fieldWard;
+    delete b.waitingAid;
   }
   focus.expire(s);
   // No receipt for dice still held behind an Endurance response. Only
@@ -153,8 +183,12 @@ function bind(armor){
       if(cmd.kind==='psi'){
         const pools=require('./mystic10/n109-pools.cjs');
         const debit=pools.price(s.sheets[acting].level,before,cmd.cost,s.sheets[acting]);
-        check(f.board.units[acting].resources.psi===debit.after);
+        const powers=require('./mystic10/powers-rules.cjs');
+        const refund=cmd.target==='guardian'?powers.soulRefund(cmd,previous.units.guardian.hp,f.board.units.guardian.hp):0;
+        check(f.board.units[acting].resources.psi===debit.after+refund);
         pools.report(E,rows,acting,debit);
+        powers.reportRefund(E,rows,acting,refund,debit.after+refund);
+        if(cmd.mode==='beacon')powers.applyBeacon(E,s,acting,cmd,rows);
         const aura=require('./mystic10/n109-aura.cjs');
         if(cmd.mode===aura.id)aura.start(s,acting,f.board.units[acting].fieldFocus.targets,rows,E);
       }

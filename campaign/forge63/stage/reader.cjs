@@ -1,12 +1,20 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {assembleCatalog}=require('../../../game/build.cjs');
 const {choose}=require('./offer.cjs');
 
+// An authoring object is never a registered session. A name match or a
+// historical approval cannot supply the missing reader and restore binding.
+function registration(){
+  return {path:'packaging',code:'catalog-held',
+    reason:'Catalog packaging is held pending shared gameplay and recovery review.'};
+}
+
 async function reader(directory,id,{ids,seed=1,party='standard'}){
+  const hold=registration();
+  if(hold)throw Error(hold.reason);
   assert.equal(party,'standard','app path requires the standard party');
   assert(seed>=1&&seed<=2147483646,'app path requires an available seed');
-  const html=assembleCatalog(directory);
+  const html=require('../../../game/build.cjs').assembleCatalog(directory);
   const browser=await require('playwright').chromium.launch({
     executablePath:process.env.CHROME||'/tmp/chromium',
     args:['--no-sandbox','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']
@@ -59,4 +67,4 @@ async function reader(directory,id,{ids,seed=1,party='standard'}){
     return {id,seed,commands:ids.length,reloadedAfter:1,complete:true,otherSavesUnchanged:true};
   }finally{await browser.close()}
 }
-module.exports={reader};
+module.exports={reader,registration};

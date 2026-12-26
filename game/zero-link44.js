@@ -169,9 +169,9 @@ function ZeroConnect44(bridge){
  function disconnect(){
    close();clearTimeout(timer);update('paused');flight?.cancel();
  }
- async function play(request,signal,longWait){
+ async function play(request,signal,longWait,onResumeStage){
    if(!local)throw Error('LOCAL_SAVE');
-   return local.route(request,signal,()=>host(request,signal,longWait));
+   return local.route(request,signal,()=>host(request,signal,longWait),onResumeStage);
  }
  async function host(request,signal,longWait){
    foreground();

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ANDND · Effects Development</title>
+<link href="app.css" rel="stylesheet">
+<script defer src="creator.js"></script>
+<script defer src="effects.js"></script>
+<script defer src="draw.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main id="areaRoot"><section id="editor" class="ar-page"><div class="ar-inner">Opening local development campaign…</div></section>
+<article id="table" hidden>
+<canvas id="board" aria-label="Campaign map"></canvas>
+<div id="markers"></div>
+<header id="roster"></header>
+<nav id="camera" aria-label="Map controls">
+<button id="follow" aria-label="Follow active character">◎</button>
+<button id="mode" aria-label="Toggle top down">▦</button>
+<button id="plus" aria-label="Zoom in">+</button>
+<button id="minus" aria-label="Zoom out">−</button>
+</nav>
+<footer><div id="result"></div><div id="bar"></div></footer>
+<div id="shade" hidden><section id="panel" role="dialog" aria-modal="true"></section></div>
+</article>
+<aside role="alert" id="notice" hidden></aside></main>
+</body>
+</html>

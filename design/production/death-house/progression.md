@@ -2,9 +2,11 @@
 
 [Coordination](README.md) · Revision 1 · Brain Tree 3×2 · 9 tasks and 4 joins · Active
 
-**Goal.** A choice has the same effect on both characters and the house whether play continues, the phone loses its reply or the desktop restarts. Earned advancement is offered at the right point, changes the right sheet once and works in the next decision. The local conclusion remains readable with all its consequences. Neither an exit nor a later region is part of this test.
+**Goal.** A choice has the same effect on both characters and the house whether play continues, the phone loses its reply or the desktop restarts. Earned advancement is offered at the right point, changes the right sheet once and works in the next decision. The local conclusion remains readable with all its consequences. The party can complete the approved street crossing together and continue the same campaign.
 
-**Existing work.** Reuse [#05](../05.md) for resource changes, [#12](../12.md) for consequences, [#23](../23.md) for timing and witnesses, [#24](../24.md) for local outcomes and [#28](../28.md) for recovery. Those checks do not establish this combination. The [current reader](../../../campaign/dm-session40.cjs) requires unbound milestones. [Creator validation](../../../game/characters.js) assumes level 1. The [early advancement exercises](../../../evidence/production/32/opening40.md) and separate level 5–6 path cannot qualify these parties. The [current journal](../../../campaign/session-journal40.cjs) already commits a revision with an operation receipt. Extend that mechanism. Keep prior editions readable.
+**Shared world checkpoint for 0.171.** The original plan predates the connected street. A verified local return now carries the party and its recorded conclusion onto the surveyed street in one authorized crossing. Preserve the last in-house save, the pending confirmation, the exact personal awards and the same play after crossing. A previously completed split return can finish only for the eligible waiting traveler at the matching exit. Keep old terminal histories readable. Cancel, restart, receipt retry and advancement must never trigger another transfer. Further travel needs another player decision.
+
+**Original baseline.** Reuse [#05](../05.md) for resource changes, [#12](../12.md) for consequences, [#23](../23.md) for timing and witnesses, [#24](../24.md) for local outcomes and [#28](../28.md) for recovery. Those checks do not establish this combination. The [current reader](../../../campaign/dm-session40.cjs) requires unbound milestones. [Creator validation](../../../game/characters.js) assumes level 1. The [early advancement exercises](../../../evidence/production/32/opening40.md) and separate level 5–6 path cannot qualify these parties. The [current journal](../../../campaign/session-journal40.cjs) already commits a revision with an operation receipt. Extend that mechanism. Keep prior editions readable.
 
 **Boundary.** H owns which facts can happen and what earns a level. P owns the resulting state, legal changes to an existing build and recovery. Treat both [existing milestone references](../../../evidence/production/15/session40.md) as unresolved for this purpose until H checks the entire source. Never use entering a room, an action count or a local conclusion as a substitute. If a trigger requires leaving, document the boundary and retain the prior state. Implement and exercise the level path with a labeled public example in that case. Report actual in-house awards and simulations separately. A missing ruling cannot pass as a negative finding.
 
@@ -28,7 +30,7 @@ Planned active effort is **46–112 hours**, including **8–20 hours** for inte
 | 2 | root | 1 | Durable house effects | 2.1 2.2 2.3 | W8 | 2–6 | complete | [Joined reader 5 histories](../../../evidence/production/house/reader5.md) |
 | 3.1 | 3 | 2 | Atomic journal and old editions | 1.1 | W9 | 4–10 | complete | [Journal and recovery](../../../evidence/production/death-house/integration43.md) |
 | 3.2 | 3 | 2 | Phone review and level decisions | 1 3.1 | W10 | 4–10 | complete | [Phone decisions](../../../evidence/production/death-house/integration43.md) |
-| 3.3 | 3 | 2 | Compare continuous and resumed play | 2 3.1 3.2 | W11 | 4–10 | planned | [Two joined paths pending C.root](../../../evidence/production/death-house/paired5.md) |
+| 3.3 | 3 | 2 | Compare continuous and resumed play | 2 3.1 3.2 | W11 | 4–10 | planned | [Earlier paired checks](../../../evidence/production/death-house/paired5.md) · [Published-reader expanded replay and storage evidence](../../../evidence/production/death-house/progression171.md) |
 | 3 | root | 1 | Resume the same decision | 3.1 3.2 3.3 | W12 | 2–4 | planned | — |
 | root | — | 0 | Persist the party and dungeon together | 1 2 3 | W13 | 2–5 | planned | — |
 
@@ -88,7 +90,7 @@ Planned active effort is **46–112 hours**, including **8–20 hours** for inte
 ### 2.3 · Recoverable and final house results
 
 - **Specific** — Convert the local resolutions into distinct resumable, withdrawn, defeated, surviving and completed states where supported. Retain the last safe decision and distinguish a storage pause from a conclusion.
-- **Measurable** — Try simultaneous outcomes and reload on either side of each local result. Record each allowed follow-up and the witness comparison. No result may repeat, disclose an unseen fact, authorize a regional step or silently award a level.
+- **Measurable** — Try simultaneous outcomes and reload on either side of each local result. Record each allowed follow-up and the witness comparison. No result may repeat, disclose an unseen fact, grant unrequested onward travel or silently award a level.
 - **Achievable** — Chat 3 using the local outcome and capacity tests, with H.2's verified return and transition permissions. Requires 2.1.
 - **Relevant** — The party must be able to recognize and revisit the outcome without becoming stranded on a false ending.
 - **Time-bound** — Start after prerequisites clear. Finish in W7, provisionally 4–9 active hours including checks.
@@ -127,6 +129,8 @@ Planned active effort is **46–112 hours**, including **8–20 hours** for inte
 - **Time-bound** — Start after prerequisites clear. Finish in W11, provisionally 4–10 active hours including checks.
 - **Execution** — Run both orders, drop an acknowledgement, use read-only resume and recover a backup. Include a duplicate claim and a full-journal pause. Distinguish synthetic growth controls from actual local awards.
 
+**0.171 checkpoint.** Both high-score expanded paths now match through cold saves and independently restored backups. The shared runtime derives its command guard from the backup byte ceiling. The [capacity record](../../../evidence/production/death-house/progression171.md#capacity-and-recovery) distinguishes the real transfer and rejection checks, the isolated pause predicate and the earlier standalone Area limit. Full roster acceptance remains with the owner.
+
 ## 3 · Resume the same decision
 
 **Integration** — Chat 1 in W12, 2–4 active hours. Requires 3.1, 3.2, 3.3. Compare the journal receipt, actor sheets, pending effects and next phone controls on normal, interrupted and restored runs. Include a previously supported edition.
@@ -135,9 +139,9 @@ Planned active effort is **46–112 hours**, including **8–20 hours** for inte
 
 ## root · Persist the party and dungeon together
 
-**Integration** — Chat 1 in W13, 2–5 active hours. Requires 1, 2, 3. Assemble rules, DM reducer and journal on one candidate. Reconcile the full local milestone register against each actor and recover the last permitted in-house decision or conclusion without loading another area.
+**Integration** — Chat 1 in W13, 2–5 active hours. Requires 1, 2, 3. Assemble rules, DM reducer and journal on one candidate. Reconcile the full local milestone register against each actor. Recover the last permitted in-house decision, then compare the single authorized crossing and saved conclusion with uninterrupted play.
 
-**Acceptance** — Pass when every in-house grant and consequence has the expected source, audience, count and persistent effect, with no unsupported advance or external transition. Record an explicit disposition for each milestone and the aggregate paired run. Pass the accepted revision to the joint playtest.
+**Acceptance** — Pass when every in-house grant and consequence has the expected source, audience, count and persistent effect, with no unsupported advance, automatic second crossing or reset. Record an explicit disposition for each milestone and the aggregate paired run. Pass the accepted revision to the joint playtest.
 
 ## Reference checks
 

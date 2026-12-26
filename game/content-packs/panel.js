@@ -153,6 +153,14 @@ function ContentPackPanel(options){
    if(!disposed){root.dispose();back()}
    return true;
  };
- read();render();return root;
+ async function show(){
+   busy='opening';
+   status.textContent='Opening saved content…';
+   try{await installer.ready?.()}
+   catch{message='Saved content is unavailable. Reopen this panel to retry.'}
+   if(disposed)return;
+   busy='';read();render();
+ }
+ show();return root;
 }
 if(typeof module!=='undefined')module.exports=ContentPackPanel;

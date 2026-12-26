@@ -1,0 +1,242 @@
+[
+  {
+    "id": "compiler",
+    "name": "Campaign compiler",
+    "group": "campaign",
+    "capability": "Compiles supported notes, surveys and structured records into versioned data packs with source references and revision checks.",
+    "sources": [
+      "campaign/compiler64/index.cjs",
+      "campaign/compiler64/intake.cjs",
+      "campaign/compiler64/validate.cjs",
+      "campaign/compiler64/verify.cjs",
+      "campaign/compiler64/expedition/*.cjs"
+    ],
+    "depends": ["gameplay-engine", "consequences"],
+    "plans": [
+      "design/production/campaign-runtime64.md",
+      "design/production/expedition65.md"
+    ],
+    "coverage": "shared",
+    "limit": "This offline authoring step checks pack structure. Registration and shared gameplay require separate checks."
+  },
+  {
+    "id": "campaign-loader",
+    "name": "Campaign loader",
+    "group": "campaign",
+    "capability": "Validates campaign manifests, pack revisions and environments and binds a selected world snapshot to the shared reader.",
+    "sources": [
+      "campaign/catalog66/index.cjs",
+      "campaign/shared-world/data.cjs",
+      "game/build.cjs",
+      "game/campaign-app.js",
+      "game/campaign-catalog.js"
+    ],
+    "depends": ["compiler", "world-generation"],
+    "plans": [
+      "design/production/campaign-loader66.md",
+      "design/production/architecture-audit.md"
+    ],
+    "todo": 66,
+    "coverage": "dedicated",
+    "state": "Generic packaging held",
+    "limit": "The app builds a House and Mine menu. The old selector is retired and assembleCatalog refuses arbitrary catalog packaging."
+  },
+  {
+    "id": "shared-runtime",
+    "name": "Shared campaign runtime",
+    "group": "campaign",
+    "capability": "Runs registered adventures through the same session reader, legal choices, movement, combat and offline command handling.",
+    "sources": [
+      "campaign/dm-house43.cjs",
+      "campaign/dm-house-rooms43.cjs",
+      "campaign/game-runtime.cjs",
+      "campaign/shared-world/index.cjs",
+      "campaign/shared-world/mine.cjs",
+      "campaign/shared-world/components.cjs",
+      "campaign/shared-world/declarations.json",
+      "campaign/session-desktop40.cjs",
+      "campaign/offline/runtime/*.cjs",
+      "campaign/runtime64/index.cjs"
+    ],
+    "depends": ["campaign-loader", "consequences", "movement", "combat", "visibility", "rules"],
+    "plans": [
+      "design/production/architecture-audit.md",
+      "design/production/campaign-runtime64.md",
+      "design/production/local-first.md"
+    ],
+    "coverage": "shared",
+    "limit": "The live reader is dm-house43. The earlier runtime64 entry points reject play and restore. New campaigns need explicit registration."
+  },
+  {
+    "id": "adventure-interpretation",
+    "name": "Adventure interpretation",
+    "group": "campaign",
+    "capability": "Extracts cited rooms, tables, conditional events and encounters from adventure text and prepares candidate packs for review.",
+    "sources": [
+      "campaign/interpretation68/index.cjs",
+      "campaign/interpretation68/*.cjs"
+    ],
+    "depends": ["compiler", "map-interpretation", "room-builder"],
+    "plans": [
+      "design/production/adventure-interpretation68.md",
+      "design/production/prose68-upgrade.md",
+      "design/production/interpretation68x.md"
+    ],
+    "todo": 68,
+    "coverage": "dedicated",
+    "limit": "Acceptance covers supported patterns. Independent publisher prose and unresolved mappings still need source review."
+  },
+  {
+    "id": "gameplay-engine",
+    "name": "Declarative gameplay engine",
+    "group": "campaign",
+    "capability": "Checks authored action conditions, costs, inventory, triggers and effects against the campaign pack schema.",
+    "sources": [
+      "campaign/compiler64/gameplay67.cjs",
+      "game/gameplay67-engine.js",
+      "game/pack-adventure66.js"
+    ],
+    "depends": ["consequences"],
+    "plans": [
+      "design/production/declarative-gameplay67.md",
+      "design/production/architecture-audit.md"
+    ],
+    "todo": 67,
+    "coverage": "dedicated",
+    "state": "Validation active, former binding retired",
+    "limit": "The old client binding refuses execution. Playable actions require a supported handler in the shared runtime."
+  },
+  {
+    "id": "consequences",
+    "name": "Encounter and consequence engine",
+    "group": "campaign",
+    "capability": "Applies authored facts, timed events, goals and witness knowledge to a validated state and checks repeated commands.",
+    "sources": [
+      "campaign/consequences/core.cjs",
+      "campaign/consequences/actors.cjs",
+      "campaign/consequences/index.cjs",
+      "campaign/consequences/bridge.cjs",
+      "campaign/consequences/simulate.cjs",
+      "campaign/shared-world/index.cjs",
+      "campaign/dm-house-rooms43.cjs"
+    ],
+    "depends": ["rules"],
+    "plans": [
+      "design/production/encounter-consequences.md",
+      "design/production/23.md"
+    ],
+    "coverage": "dedicated",
+    "state": "Core active, earlier replay unavailable",
+    "limit": "The shared reader uses the core directly. The original standalone encounter bridge rejects campaign replay."
+  },
+  {
+    "id": "quest",
+    "name": "Quest engine",
+    "group": "campaign",
+    "capability": "Validates authored goals, alternate routes, deadlines and outcomes and projects objective progress from recorded facts.",
+    "sources": [
+      "game/dm-world.js",
+      "campaign/production-world.cjs",
+      "campaign/production-world-audit.cjs",
+      "campaign/dm-objectives.js",
+      "campaign/consequences/core.cjs",
+      "campaign/engine-batch/quests.cjs"
+    ],
+    "depends": ["consequences", "playtesting"],
+    "plans": [
+      "design/production/12.md",
+      "design/production/encounter-consequences.md",
+      "design/production/engine-batch.md"
+    ],
+    "coverage": "dedicated",
+    "state": "Registered Mine goals and historical authoring inventory",
+    "limit": "The Lantern fixture retains quest definitions. Its browser story is retired and the original history reader is unavailable."
+  },
+  {
+    "id": "dm-decision",
+    "name": "DM decision validation",
+    "group": "campaign",
+    "capability": "Checks proposed choices against the selected actor, decision revision and available commands before confirmation.",
+    "sources": [
+      "campaign/dm-decisions.cjs",
+      "campaign/decision-stamp.cjs",
+      "campaign/ask-dm47.cjs",
+      "campaign/session-desktop40.cjs",
+      "campaign/routine-actions.cjs",
+      "game/dm-link.js"
+    ],
+    "depends": ["shared-runtime", "rules"],
+    "plans": [
+      "design/production/10.md",
+      "design/production/routine-actions.md",
+      "design/production/13.md"
+    ],
+    "coverage": "dedicated",
+    "state": "Historical controller scope",
+    "limit": "The old proposal registry targets earlier controllers. Current suggestions must resolve to a fresh session offer before the game can act."
+  },
+  {
+    "id": "dm-reasoning",
+    "name": "Ask the DM reasoning",
+    "group": "campaign",
+    "capability": "Builds a character-scoped evidence snapshot for explanations, follow-up questions and suggestions drawn from legal choices.",
+    "sources": [
+      "campaign/dm-reasoning/answer.cjs",
+      "campaign/dm-reasoning/*.cjs",
+      "campaign/ask-dm47.cjs",
+      "campaign/session-desktop40.cjs",
+      "game/session-ui.js"
+    ],
+    "depends": ["dm-decision", "visibility"],
+    "plans": [
+      "design/production/dm-reasoning.md",
+      "design/production/death-house-offline.md"
+    ],
+    "coverage": "dedicated",
+    "limit": "Answers cannot change state. Live questions require a deliberate online send. Offline checks cover evidence and response handling."
+  },
+  {
+    "id": "npc-memory",
+    "name": "NPC memory and witness knowledge",
+    "group": "campaign",
+    "capability": "Filters claims, promises and remembered events by speaker, witnesses and audience for dialogue or chat recall.",
+    "sources": [
+      "campaign/dm-witness.js",
+      "campaign/dm-witness.cjs",
+      "campaign/npc-agency.cjs",
+      "game/dm-world.js",
+      "campaign/memory/__main__.py",
+      "campaign/memory/recall.py",
+      "campaign/memory/state.py",
+      "campaign/memory/store.py",
+      "campaign/memory/session.py",
+      "campaign/memory/render.py"
+    ],
+    "depends": [],
+    "plans": [
+      "design/production/11.md",
+      "design/npc-agency-brain-tree.md",
+      "design/npc-story-brain-tree.md"
+    ],
+    "coverage": "related",
+    "limit": "The Python journal serves chat play only. Phone-wide memory and compatibility with the earlier NPC pilots remain unverified."
+  },
+  {
+    "id": "forge",
+    "name": "Campaign Forge",
+    "group": "campaign",
+    "capability": "Queues offline authoring work, checks cited proposals, compiles candidate packs and records repairs and unresolved questions.",
+    "sources": [
+      "campaign/forge63/index.cjs",
+      "campaign/forge63/*.cjs"
+    ],
+    "depends": ["adventure-interpretation", "compiler", "campaign-loader", "playtesting"],
+    "plans": [
+      "design/production/forge63.md",
+      "design/production/architecture-audit.md"
+    ],
+    "coverage": "dedicated",
+    "state": "Drafting available, app staging held",
+    "limit": "Unregistered drafts stay in offline authoring. The shared game reader must explicitly support a campaign before playtesting."
+  }
+]

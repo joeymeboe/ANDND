@@ -1,0 +1,23 @@
+[
+  {
+    "id": "intellect-fortress", "label": "Intellect Fortress", "row": 75, "page": 14,
+    "protection": ["psychic"]
+  },
+  {
+    "id": "psychic-assault", "label": "Psychic Assault", "row": 94, "page": 24,
+    "bonus": {"type": "psychic", "talent": true, "amount": 2}
+  },
+  {
+    "id": "corrosive-metabolism", "label": "Corrosive Metabolism", "row": 191, "page": 12,
+    "protection": ["acid", "poison"]
+  },
+  {
+    "id": "mastery-of-fire", "label": "Mastery of Fire", "row": 283, "page": 17,
+    "protection": ["fire"],
+    "bonus": {"type": "fire", "talent": false, "amount": 2}
+  },
+  {
+    "id": "mastery-of-ice", "label": "Mastery of Ice", "row": 319, "page": 19,
+    "protection": ["cold"]
+  }
+]

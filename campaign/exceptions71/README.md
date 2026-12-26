@@ -4,36 +4,22 @@ From the project root, run Python with `-B`. The [receipt](../../evidence/produc
 
 ## Recover a measured report
 
-Use a previously trusted SHA-256 of the exact #70 coverage file, including whitespace. Supply the same compiled pack bytes, budget and ordered seeds used to produce it. Pass the original #70 regression file bytes for **every** recorded regression in `traces`. The order of those byte strings does not matter. Pass `current` as the stale coverage bytes or leave it absent for a missing report. An already matching current digest yields no repair request. This API does not establish the initial reference or approve new game behavior.
-
-The following scoped check uses Reed and a fresh disposable ledger. It also verifies that a wrong reference cannot create another saved candidate.
+Use a registered campaign ID, independently trusted report SHA-256, current content revision, action budget and ordered seed and party pairs. Pass the original #70 regression file bytes for **every** recorded regression in `traces`. The order of those byte strings does not matter. Preserve whitespace in files, including the final newline. Reports made before per-run witnesses existed require a fresh reviewed reference. An unchanged coverage digest needs no repair.
 
 ```python
-from pathlib import Path
-from tempfile import TemporaryDirectory
-import sqlite3
 from campaign.exceptions71 import Coverage, run
 
-pack = Path("tests/fixtures/gameplay67/reed.json").read_bytes()
-gold = "84c5d0408970b5f10d3cf0dd1cb1778b4f339dd106409a06030443539ebaa0f8"
-reference = Path("private/priority-pipeline/70/play70/reed/coverage.json").read_bytes()
-
-def measurement(pin):
-    return Coverage.measured(pack, budget=40, seeds=[13, 37], expected=pin, traces=())
-
-with TemporaryDirectory() as ledger:
-    first = run([measurement(gold)], ledger)
-    issue, = first["issues"]
-    assert issue["status"] == "verified" and issue["replayed"] == 0
-    assert run([measurement(gold)], ledger)["counts"]["reused"] == 1
-    rejected = run([measurement("0" * 64)], ledger)
-    assert rejected["counts"]["held"] == 1
-    assert rejected["issues"][0]["after"]["exact-report"] is False
-    with sqlite3.connect(Path(ledger) / "history.sqlite") as db:
-        assert db.execute("SELECT report FROM artifacts").fetchall() == [(reference,)]
+case = Coverage.registered(
+    "mine", revision=approved_revision, expected=approved_report_sha256,
+    seeds=[13, 37], parties=["standard", "reverse"], budget=2,
+    traces=original_regression_files, current=damaged_report_bytes,
+)
+result = run([case], private_ledger_directory)
 ```
 
-For routine work pass a persistent private directory to `run`. The tool verifies the pack through #70, generates the report in an isolated directory and requires exact output, a matching trace set, and successful replay of each original failure code and checkpoint. A new or lost regression invalidates the candidate. With no regressions the tool verifies the empty set and runs zero replays. A verified report can still document incomplete exploration or a gameplay failure. Retrieve the candidate bytes with a parameterized lookup on `artifacts.pin` using the issue's `key`. No report is promoted automatically.
+Omit `current` for a missing report. For a damaged report, automatic recovery accepts one stale clock in one otherwise matching witness. It replays the shortest prefix that reaches the changed observation. Other differences, including an altered action, second changed checkpoint, lost regression or changed revision, stay held. Only newly issued commands are executed. The [driver](../playtesting70/README.md) restores each regenerated path and checks every regression in an empty stage. The ledger independently checks the stage, report digest and original trace set. Unregistered pack bytes supplied through `Coverage.measured` remain historical and cannot trigger a replay.
+
+A verified candidate may still document incomplete exploration or a gameplay failure. Retrieve it with a parameterized lookup on `artifacts.pin` using the issue's `key`. No report is promoted automatically. Repeating an identical case reuses the entry and verifies the candidate bytes. The [offline contract](../../tests/play-v2/contracts.py) runs a complete disposable example with `python3 -I -B tests/play-v2/contracts.py`.
 
 ## Revalidate a prior author decision
 

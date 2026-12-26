@@ -4,7 +4,7 @@
 const vm=require('node:vm'),assert=require('node:assert/strict');
 const {seed}=require('./world75-house-fixture.cjs');
 const {bind}=require('../campaign/offline/sync/engine.cjs');
-const {createHash}=require('node:crypto'),{inflateSync,crc32}=require('node:zlib');
+const {decoded}=require('./house42-frame.cjs');
 const {zeroTier}=require('../campaign/reply-limits.cjs');
 const dm=require('../campaign/dm-house43.cjs').open();
 const desktop=require('../campaign/room-house43.cjs').open(dm);
@@ -13,16 +13,6 @@ const pack=require('../campaign/offline/pack/index.cjs').compile(),shell={};
 vm.compileFunction(require('../campaign/offline/runtime/bundle.cjs').build(),['globalThis'])(shell);
 const app=shell.HouseRuntime.install(pack.bytes,pack.manifest);
 const seen=new Set(),observations=[];
-function png(src){
- const b=Buffer.from(src.split(',')[1],'base64'),parts=[],data=[];
- for(let i=8;i<b.length;){
-  const n=b.readUInt32BE(i),tag=b.toString('ascii',i+4,i+8),body=b.subarray(i+8,i+8+n);
-  assert.equal(crc32(b.subarray(i+4,i+8+n)),b.readUInt32BE(i+8+n),'PNG checksum');
-  (tag==='IDAT'?data:parts).push(body);i+=12+n;
- }
- return createHash('sha256').update(Buffer.concat([...parts,inflateSync(Buffer.concat(data))])).digest('hex');
-}
-const decoded=f=>f&&{...f,views:f.views.map(({image,...v})=>({...v,png:png(image)}))};
 function inspect(route,cp){
  const width=route==='A'?320:390,{revision}=cp;
  const p=cp.snapshot.state.play,id=p.members[p.actor].place;

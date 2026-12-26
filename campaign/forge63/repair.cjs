@@ -1,6 +1,7 @@
 'use strict';
 const {compile}=require('./compile.cjs');
 const {search}=require('./repair/search.cjs');
+const {draftReview}=require('../playtesting70/model.cjs');
 const {sha}=require('../compiler64/verify.cjs');
 const {isDeepStrictEqual:equal}=require('node:util');
 const digest=x=>sha(JSON.stringify(x)??'undefined');
@@ -45,8 +46,14 @@ function diagnose(spec,{budget=64,traces=[]}={}){
   const {pack,holds}=compile(spec),rows=records(spec);
   const result={spec,base:digest(spec),pack,attempts:0,trace:null,holds:holds.flatMap(h=>locate(rows,h))};
   if(!pack)return result;
+  const {authoring,hold}=draftReview(pack);
+  result.authoring=authoring;
   if(!Number.isSafeInteger(budget)||budget<0||!Array.isArray(traces)){
     result.holds.push({path:'options',reason:'invalid search budget or traces'});
+    return result;
+  }
+  if(hold){
+    result.holds.push(hold);
     return result;
   }
   try{
@@ -124,7 +131,8 @@ function repair(spec,options={}){
   }
   const after=diagnose(candidate,{budget,traces});
   const audit={key,fix,attempts,before:{base:before.base,holds:before.holds,trace:before.trace}};
-  if(after.holds.length)return {...before,...audit,rolledBack:true,rejected:{holds:after.holds,trace:after.trace}};
+  if(after.holds.length)return {...before,...audit,rolledBack:true,
+    rejected:{holds:after.holds,trace:after.trace,authoring:after.authoring}};
   return {...after,...audit,rolledBack:false};
 }
 module.exports={diagnose,repair,route:require('./repair/route.cjs').route};

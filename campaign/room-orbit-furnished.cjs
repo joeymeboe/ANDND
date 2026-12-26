@@ -105,3 +105,5 @@ function create(reader,{faceSouth=false,oriented=false}={}){
   }});
 }
 module.exports={create};
+// The companion view needs only the existing visible-scene encoder.
+module.exports.scene=scene;

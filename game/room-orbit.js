@@ -52,9 +52,14 @@ const RoomOrbit=(()=>{
  uniform vec3 uFollow;
  varying mediump vec3 vColor;
  varying mediump vec4 vRelative;
+ varying mediump vec4 vView;
  void main(){
    vec3 p=aPosition-uTarget;
-   gl_Position=vec4(dot(p,uRight)*uScale.x,dot(p,uUp)*uScale.y,-dot(p,uDir)*uScale.z,1.0);
+   vec3 eye=vec3(dot(p,uRight),dot(p,uUp),dot(p,uDir));
+   gl_Position=vec4(eye.xy*uScale.xy,-eye.z*uScale.z,1.0);
+   // uTarget includes the deck translation. This space is shared by
+   // live meshes, remembered tiles, bare grids, stairs and the party.
+   vView=vec4(eye,p.z);
    vColor=aColor*uTint;
    vec3 q=aPosition-uFollow;
    // Signed distance to the vertical plane through the actor. A tall
@@ -66,6 +71,10 @@ const RoomOrbit=(()=>{
  precision mediump float;
  varying mediump vec3 vColor;
  varying mediump vec4 vRelative;
+ varying mediump vec4 vView;
+ uniform vec4 uBody;
+ uniform vec4 uFirst;
+ uniform vec4 uSecond;
  uniform float uHeight;
  uniform float uStreet;
  // Fixed screen coverage lets overlapping faces share a soft edge without
@@ -74,7 +83,34 @@ const RoomOrbit=(()=>{
    vec2 b=mod(floor(p),2.);
    return 2.*abs(b.x-b.y)+b.y;
  }
+ // Camera-space capsule around a standing figure. Compare against the
+ // nearest point along the projected body, including the caps. A roof
+ // directly above a head can obscure it even with no horizontal offset.
+ float windowAt(vec4 feet){
+   vec4 q=vView-feet;
+   if(abs(q.x)>=1.04||q.w<=.06||q.z<=0.)return 0.;
+   float t=clamp(q.y/uBody.x,0.,1.);
+   float front=q.z-t*uBody.y;
+   if(front<=0.)return 0.;
+   float r=length(vec2(q.x,q.y-t*uBody.x));
+   return (1.-smoothstep(.5,1.04,r))*smoothstep(0.,.13,front)*smoothstep(.06,.19,q.w);
+ }
  void main(){
+   if(uBody.z>0.){
+     float cut=windowAt(uFirst);
+     if(uBody.z>1.)cut=max(cut,windowAt(uSecond));
+     if(cut>0.){
+       // Same sample mask at every depth. Stacked floors cannot fill
+       // each other's holes. With no MSAA the shared screen threshold
+       // still produces a feather without a second scene pass.
+       float d=(4.*bayer2(gl_FragCoord.xy)+bayer2(gl_FragCoord.xy*.5)+.5)/16.;
+       float coverage=floor((1.-cut)*uBody.w+d)/uBody.w;
+       if(coverage<=0.)discard;
+       vec3 mist=mix(vColor,vec3(.53,.65,.72),cut*(1.-cut));
+       gl_FragColor=vec4(mist,coverage);
+       return;
+     }
+   }
    // Only a streamed outdoor shell in front of the tracked party gets
    // this broader opening. Keep the pavement and the door sill in view.
    if(uStreet>0. && vRelative.z>0. && vRelative.w>.07){
@@ -295,10 +331,11 @@ const RoomOrbit=(()=>{
      gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Program linking failed');
      const pos=gl.getAttribLocation(program,'aPosition'),col=gl.getAttribLocation(program,'aColor');
-     const u=Object.fromEntries(['uTarget','uRight','uUp','uDir','uScale','uTint','uFollow','uHeight','uStreet']
+     const u=Object.fromEntries(['uTarget','uRight','uUp','uDir','uScale','uTint','uFollow','uHeight','uStreet','uBody','uFirst','uSecond']
        .map(k=>[k,gl.getUniformLocation(program,k)]));
      if(pos<0||col<0||Object.values(u).some(v=>v===null))throw Error('Shader inputs unavailable');
-     return shared={gl,c,program,pos,col,u,hero:null,live:buffers(gl,8*MiB,12),chunks:buffers(gl,16*MiB,1024),
+     const samples=Math.max(1,gl.getParameter(gl.SAMPLES)||1);
+     return shared={gl,c,program,pos,col,u,samples,hero:null,live:buffers(gl,8*MiB,12),chunks:buffers(gl,16*MiB,1024),
        tiles:buffers(gl,16*MiB,4096),grid:buffers(gl,4*MiB,12)};
    }catch(e){if(program)gl.deleteProgram(program);throw e}
    finally{for(const s of shaders)gl.deleteShader(s)}
@@ -758,6 +795,11 @@ const RoomOrbit=(()=>{
      }
      dirty=false;
    }
+   const bodyValues=new Float32Array(4);
+   function maskUniform(slot,x,y,z,w){
+     bodyValues[0]=x;bodyValues[1]=y;bodyValues[2]=z;bodyValues[3]=w;
+     gl.uniform4fv(slot,bodyValues);
+   }
    let firstDraw=true;
    function draw(pen,poses=[],frames=[],shown=[],followPoint=null,visibleFeet=[],forecast=[]){
      alive();
@@ -775,8 +817,21 @@ const RoomOrbit=(()=>{
      // Include the full scene and bounded pan in the depth range.
      const units=[2*scale/w,2*scale/h,1/(floor?1024:radius*3+10)];
      gl.uniform3fv(u.uScale,units);
-     // Foreground cutaway belongs only to the active floor. Other levels
-     // use their own local coordinates and cannot obscure the player.
+     // Actual drawn positions include gait, landings and a visible peer
+     // on a different deck. A free camera has no followPoint.
+     let count=0;
+     if(chart&&!overhead&&!o.terrain&&!stream&&poses.length<=2){
+       for(const {position:p} of poses){
+         if(!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite))continue;
+         const x=p[0]-target[0],y=p[1]-target[1],z=p[2]-target[2];
+         maskUniform(count?u.uSecond:u.uFirst,x*right[0]+y*right[1],
+           x*up[0]+y*up[1]+z*up[2],x*dir[0]+y*dir[1]+z*dir[2],z);
+         count++;
+       }
+     }
+     maskUniform(u.uBody,1.6*up[2],1.6*dir[2],count,surfaceGL.samples);
+     const coverage=count&&surfaceGL.samples>1;
+     if(coverage)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
      gl.uniform3f(u.uFollow,0,0,0);
      gl.uniform1f(u.uHeight,0);
      gl.uniform1f(u.uStreet,0);
@@ -786,9 +841,10 @@ const RoomOrbit=(()=>{
        gl.vertexAttribPointer(pos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(col,3,gl.FLOAT,false,24,12);
        for(const [first,count] of spans){vertices+=count;batches++;gl.drawArrays(gl.TRIANGLES,first,count)}
      }
-     if(!overhead&&levels.length){
-       // Shift the camera, not the cached vertices or local cut planes.
-       // The live floor and its own remembered tiles win all overlaps.
+     const stacked=!overhead&&levels.length>0;
+     if(stacked){
+       // Shifting the camera leaves every deck in the same depth range.
+       // Keep the original local vertices, wall cuts and tile caches.
        for(const l of levels){
          gl.uniform3fv(u.uTarget,l.eye);
          gl.uniform3f(u.uTint,.44,.53,.65);
@@ -802,9 +858,8 @@ const RoomOrbit=(()=>{
          gl.uniform3f(u.uTint,.88,.86,.8);
          batch(surfaceGL.grid,spans,[[0,spans.data.length/6]]);
        }
-       gl.clear(gl.DEPTH_BUFFER_BIT);
      }
-     if(Array.isArray(followPoint)&&followPoint.length===3&&followPoint.every(Number.isFinite)){
+     if(!count&&Array.isArray(followPoint)&&followPoint.length===3&&followPoint.every(Number.isFinite)){
        gl.uniform3fv(u.uFollow,followPoint);
        gl.uniform1f(u.uHeight,1.6*up[2]);
      }
@@ -817,9 +872,9 @@ const RoomOrbit=(()=>{
        gl.uniform3f(u.uTint,.54,.60,.68);
        for(const tile of onScreen)batch(surfaceGL.tiles,tile,tile.ranges);
      }
-     // Preserve depth among remembered objects, then give active surfaces,
-     // people and spell effects absolute precedence even in a turned view.
-     if(grid?.data.length||onScreen.length)gl.clear(gl.DEPTH_BUFFER_BIT);
+     // The single-level fallback keeps its original backdrop treatment.
+     // An angled stack shares one depth buffer all the way to the actors.
+     if(!stacked&&(grid?.data.length||onScreen.length))gl.clear(gl.DEPTH_BUFFER_BIT);
      gl.uniform3f(u.uTint,1,1,1);
      for(const row of sections){
        const cut=!overhead&&row.input.streetShell&&streetOccludes(row.input.streetShell,followPoint,dir,dx,dy);
@@ -839,6 +894,7 @@ const RoomOrbit=(()=>{
      }
      if(o.terrain)gl.uniform1f(u.uHeight,0);
      batch(surfaceGL.live,live,ranges);
+     if(coverage)gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
      let drawn=false;
      if(poses.length&&!disabled&&typeof RoomHero!=='undefined'){
        try{

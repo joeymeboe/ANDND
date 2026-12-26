@@ -1,0 +1,10 @@
+{
+  "dagger":{"length":0.44},
+  "rapier":{"length":0.92,"accent":"#f9cf69"},
+  "greatsword":{"length":1.13,"accent":"#f6b44d"},
+  "quarterstaff":{"accent":"#e68038"},
+  "greataxe":{"accent":"#e69541"},
+  "wood-shield":{"base":"#9a512a","accent":"#f9bb57"},
+  "shield":{"base":"#176477","accent":"#ffe29b"},
+  "plate":{"base":"#829cba","accent":"#edb34d"}
+}

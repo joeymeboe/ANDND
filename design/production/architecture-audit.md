@@ -1,5 +1,7 @@
 # ANDND · Project-wide conformance audit, removal and rebuild
 
+**[Scope for #74](universal-effects.md#supported-campaigns).** The pre-baseline save inventory is a protection boundary. Require isolation, executable provenance and full capability parity. Retain prior exclusions. No requirement to recover discarded development formats and no authority to read them. Earlier results retain their original scope. This instruction governs conflicting historical steps for #74 only.
+
 **Brain Tree XX · revision 2 · architecture-audit · execution authorized**
 
 Joey wants every project file and implementation method checked against [AGENTS.md](../../AGENTS.md). Remove confirmed violations and the precedents that would recreate them, even if removal breaks the game. Record what broke **before** rebuilding. The tree below controls execution. Removal precedes repairs. Preserve live player progress throughout.

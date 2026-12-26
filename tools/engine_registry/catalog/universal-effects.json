@@ -1,0 +1,13 @@
+[
+  {
+    "id": "universal-effects",
+    "name": "Universal Effects Engine",
+    "group": "gameplay",
+    "capability": "Validate rules and abilities, measure targets and resolve costs and effects. Check recovered decisions, receipts and offline transfers against the same session rules on disposable data. Exercise app process death on an isolated Android emulator. Compile and install reviewed conditional contributions in disposable storage.",
+    "limit": "Separate development campaign only. The first-level Avatar pilot uses earned Exaltation in exploration and combat. New isolated campaigns only. Pre-baseline data is out of scope. The independent author trial passed. Full gameplay conversion, physical device verification, live sync and release remain open.",
+    "sources": ["campaign/universal-effects/core/records.cjs", "campaign/universal-effects/logic/*.cjs", "campaign/effect-operations/*.cjs", "campaign/effect-steps/*/*.cjs", "tools/universal_effects/*.py", "tools/universal_effects/*.cjs", "tools/universal_effects/*.json", "tools/universal_effects/*.pin", "tools/universal_effects/*.js", "tools/universal_effects/*.md", "tools/universal_effects/reviews/*.pin", "tools/universal_effects/dev/*", "tools/universal_effects/dev/restart/*"],
+    "depends": ["architecture-audit"],
+    "plans": ["design/production/universal-effects.md"],
+    "coverage": "dedicated"
+  }
+]

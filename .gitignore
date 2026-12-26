@@ -64,6 +64,12 @@
 /design/production/overnight-review-*.html
 /tools/architecture_audit/journey/native54.sh
 /tests/overnight-packs-final.cjs
+# Host-specific operator tools. Keep the running originals on the workstation.
+/tools/universal_effects/dispatch.js
+/tools/universal_effects/dev/mobile.py
+/tools/universal_effects/dev/package.py
+/tools/universal_effects/dev/restart/run.py
+/tests/downloadable-content-android.sh
 
 # Local-only even below a reviewed root.
 private/

@@ -41,8 +41,14 @@ function diagnose(m,s,budget){
   const actions=m.reader.view(s).actions;
   if(!actions.length)return {code:'empty-menu',checkpoint:cp};
   const graph=explore(m,{start:s,budget});
-  if(!graph.frontier&&![...graph.states.values()].some(n=>terminal(n.s)))
-    return {code:graph.edges.every(e=>/^(walk|switch):/.test(e.id))?'stranded':'closed-cycle',checkpoint:cp};
+  if(!graph.frontier&&![...graph.states.values()].some(n=>terminal(n.s))){
+    // Registered offers have opaque IDs. Only the issuing view knows the action type.
+    const movement=graph.edges.every(({node,id})=>{
+      const kind=m.reader.view(node.s).actions.find(a=>a.id===id)?.kind;
+      return ['walk','switch'].includes(kind);
+    });
+    return {code:movement?'stranded':'closed-cycle',checkpoint:cp};
+  }
   return null;
 }
 function trace(m,prefix,s){
@@ -55,7 +61,7 @@ function trace(m,prefix,s){
   }
   return {...t,checkpoints};
 }
-function sample(m,{seed,party='standard',budget=100,linear=false}){
+function sample(m,{seed,party='standard',budget=100,linear=false,witness=false}){
   const prefix={seed,party};
   const graph=explore(m,{...prefix,budget,linear,rank:policy(m,seed,linear)});
   const states=[...graph.states.values()];
@@ -93,7 +99,11 @@ function sample(m,{seed,party='standard',budget=100,linear=false}){
     endings:Object.keys(endings),triggers:[...triggers]};
   const missing=Object.fromEntries(Object.keys(covered).map(k=>[k,m.inventory[k].filter(x=>!covered[k].includes(x))]));
   const unresolved=states.filter(n=>n.remaining);
-  return {...prefix,policy:linear?'sample':'directed',budget,actions:graph.edges.length,states:states.length,
+  // Preserve one legal example even when no fault or ending was
+  // discovered. A replay can then check the report against the owning reader.
+  const longest=graph.edges.reduce((s,e)=>e.next.commands.length>s.commands.length?e.next:s,states[0].s);
+  return {...prefix,...(witness?{witness:trace(m,prefix,longest)}:{}),
+    policy:linear?'sample':'directed',budget,actions:graph.edges.length,states:states.length,
     merges,cycles,frontier:unresolved.reduce((n,x)=>n+x.remaining,0),stop:linear?(terminal(states.at(-1).s)?'ending':
       graph.frontier?'budget':'no-new-state'):graph.stop,unknown:unresolved.length,
     unresolved:unresolved.map(n=>({ids:n.s.commands,remaining:n.remaining})),covered,missing,endings,defeats,turns,failures};

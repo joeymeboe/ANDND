@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),A=require('node:assert/strict');
 const {diagnosis,resumeTimelines,validPerformance}=require('../campaign/session-zero44.cjs');
-const {timeline,groups}=require('../tools/performance-report.cjs');
+const {timeline,groups,proposals}=require('../tools/performance-report.cjs');
 const source=fs.readFileSync(require.resolve('../game/walk-debug.js'),'utf8');
 const storage=new Map([['save','synthetic']]);
 function boot(){
@@ -43,6 +43,13 @@ A.match(x.d.lastResume(),/Ready · 880 ms.*\n.*First frame 280 ms.*\nOutdated ch
 A.match(x.d.lastResume(),/Last interruption · Failed/);
 const report=x.reports.at(-1),events=report[3];
 A(validPerformance(report));
+A(proposals(report).includes('resume'));
+const cases=[[62,'combat'],[76,'arrival'],[67,'sync'],[66,'save'],[34,'input']];
+for(const [stage,kind] of cases){
+ const failure=[2,7,report[2],[[1,0,stage,10,11,2,21,-1,-1],[2,0,stage,13,14,2,21,-1,-1]]];
+ A.deepEqual(proposals(failure),[kind]);
+}
+A.throws(()=>proposals([...report,'unapproved']));
 A.match(diagnosis(report),/control activation 600 ms/);
 A.match(timeline(events),/recovered copy/);
 A.match(timeline(events),/pending decision/);

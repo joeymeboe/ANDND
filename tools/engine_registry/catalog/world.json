@@ -1,0 +1,269 @@
+[
+  {
+    "id": "mapmaking",
+    "name": "Mapmaking",
+    "group": "world",
+    "version": "V2.2",
+    "capability": "Turns registered surveys and room briefs into fitted scenes, review records and a catalog for the game reader.",
+    "sources": [
+      "campaign/mapmaking/v2/index.cjs",
+      "campaign/mapmaking/index.cjs",
+      "campaign/mapmaking/survey/*.cjs",
+      "campaign/mapmaking/stock/*.cjs",
+      "campaign/mapmaking/runner/*.cjs",
+      "campaign/mapmaking/studio/*.cjs",
+      "campaign/mapmaking/v2/architecture/*.cjs",
+      "campaign/mapmaking/v2/space/*.cjs",
+      "campaign/mapmaking/v2/dress/*.cjs",
+      "campaign/mapmaking/v2/generate/*.cjs",
+      "campaign/mapmaking/v2/review/*.cjs",
+      "campaign/mapmaking/v2/review/visual/*.py",
+      "campaign/mapmaking/v2/manager/*.cjs",
+      "campaign/mapmaking/v2/batch/*.cjs",
+      "campaign/mapmaking/v2/release/*.cjs",
+      "campaign/mapmaking/v2/unified/*.cjs",
+      "campaign/mapmaking/v2/floor-*.cjs"
+    ],
+    "depends": ["room-builder", "navigation"],
+    "plans": [
+      "design/production/mapmaking-v22.md",
+      "design/production/mapmaking-v21.md",
+      "design/production/mapmaking-v2.md",
+      "design/production/death-house-finish.md",
+      "design/production/floor-coverage.md"
+    ],
+    "coverage": "dedicated",
+    "limit": "The generator needs registered evidence. A successful fit cannot approve disputed geometry or grant travel."
+  },
+  {
+    "id": "autonomous-mapmaking",
+    "name": "Autonomous mapmaking",
+    "group": "world",
+    "capability": "Runs local map and note intake, fitting, route rehearsals, rendering checks and draft staging in one batch.",
+    "sources": [
+      "campaign/mapmaking/autonomous63/index.cjs",
+      "campaign/mapmaking/autonomous63/*.cjs",
+      "campaign/mapmaking/autonomous63/*.py",
+      "tools/autonomous63_report.cjs"
+    ],
+    "depends": ["map-interpretation", "mapmaking", "renderer"],
+    "plans": [
+      "design/production/autonomous-mapmaking63.md",
+      "design/production/assisted-workflow63.md",
+      "design/production/map63-interiors.md",
+      "design/production/map63-outline.md",
+      "design/production/map63-orientation.md"
+    ],
+    "todo": 63,
+    "coverage": "dedicated",
+    "limit": "Controlled drafts can pass. Independent publisher maps still require review, and the batch cannot publish."
+  },
+  {
+    "id": "map-interpretation",
+    "name": "Map interpretation",
+    "group": "world",
+    "capability": "Links map keys to notes and traces grids, floor outlines and candidate crossings from images and PDFs.",
+    "sources": [
+      "campaign/mapmaking/source63/native.py",
+      "campaign/mapmaking/source63/*.py",
+      "campaign/mapmaking/atlas63/*.py",
+      "campaign/mapmaking/atlas63/*.cjs"
+    ],
+    "depends": [],
+    "plans": [
+      "design/production/geometry63-upgrade.md",
+      "design/production/map-source63-v3.md",
+      "design/production/map-geometry63.md",
+      "design/production/map-outlines63.md"
+    ],
+    "coverage": "dedicated",
+    "limit": "The native reader relies on extractable text. Scanned labels, uncertain floor edges and ambiguous links need verification."
+  },
+  {
+    "id": "map-reconciliation",
+    "name": "Map reconciliation",
+    "group": "world",
+    "capability": "Checks measured layers against approved placements and proposes reversible repairs to floors, obstacles and directed crossings.",
+    "sources": [
+      "campaign/reconciliation69/index.cjs",
+      "campaign/reconciliation69/measure.cjs",
+      "campaign/reconciliation69/bridge/index.cjs",
+      "campaign/reconciliation69/benchmark/atlas.cjs",
+      "campaign/import63r/*.cjs",
+      "campaign/import63r/*.py"
+    ],
+    "depends": ["map-interpretation", "mapmaking", "adventure-interpretation"],
+    "plans": [
+      "design/production/map-reconciliation69.md",
+      "design/production/integration63-upgrade.md"
+    ],
+    "todo": 69,
+    "coverage": "dedicated",
+    "limit": "Conflicting measurements or unverified openings hold the import. A route checked with every key assumes possession."
+  },
+  {
+    "id": "room-builder",
+    "name": "3D Room Builder",
+    "group": "world",
+    "version": "V1",
+    "capability": "Compiles room outlines, grouped furniture and model variants into 3D shells while checking supports, clearances and sight.",
+    "sources": [
+      "campaign/room-build/compiler/index.cjs",
+      "campaign/room-build/*.cjs",
+      "campaign/room-build/assets/*.json",
+      "campaign/room-art31.cjs",
+      "campaign/room-preview31.cjs"
+    ],
+    "depends": [],
+    "plans": [
+      "design/production/room-builder.md",
+      "design/production/death-house-finish.md"
+    ],
+    "coverage": "dedicated",
+    "limit": "The original plan tracks the reference room and initial reviews. Later House approvals belong to the mapmaking finish plan."
+  },
+  {
+    "id": "interiors",
+    "name": "Building and interior generation",
+    "group": "world",
+    "capability": "Fits furnished rooms, inspections, door landings and optional paired stairs to a registered building.",
+    "sources": [
+      "campaign/interiors74/index.cjs",
+      "campaign/interiors74/fit.cjs",
+      "campaign/interiors74/roles.json",
+      "campaign/interiors-art74/index.cjs",
+      "campaign/mapmaking/autonomous63/interiors/*.cjs"
+    ],
+    "depends": ["mapmaking", "room-builder", "compiler"],
+    "plans": [
+      "design/production/world74.md",
+      "design/production/map63-interiors.md",
+      "design/production/map63-actions.md",
+      "design/production/map63-outline.md",
+      "design/production/map63-orientation.md"
+    ],
+    "coverage": "dedicated",
+    "state": "Village integration accepted",
+    "limit": "Measured rooms support one explicitly placed cardinal door. Unresolved fits, unsupported actions and ambiguous targets stop the build."
+  },
+  {
+    "id": "world-generation",
+    "name": "3D world generation",
+    "group": "world",
+    "capability": "Converts surveyed cells, terrain, buildings and action anchors into scenery for the shared 3D world.",
+    "sources": [
+      "campaign/world72/index.cjs",
+      "campaign/world72/*.cjs",
+      "campaign/mapmaking/open-world/*.cjs",
+      "campaign/mapmaking/open-world/world.json",
+      "campaign/shared-world/extension.cjs",
+      "campaign/terrain53.cjs",
+      "game/world72-geometry.js",
+      "game/world72-scenery.js"
+    ],
+    "depends": ["mapmaking", "interiors"],
+    "plans": [
+      "design/production/world72.md",
+      "design/production/world73.md",
+      "design/production/architecture-audit.md"
+    ],
+    "coverage": "shared",
+    "limit": "Requires surveyed content and authored permissions. The former standalone campaign renderer is retired."
+  },
+  {
+    "id": "navigation",
+    "name": "Unified navigation",
+    "group": "world",
+    "capability": "Finds weighted routes across connected rooms and floors and recalculates the remaining path when the destination changes.",
+    "sources": [
+      "campaign/unified-route.cjs",
+      "campaign/continuous-space.cjs",
+      "campaign/connected-floors.cjs",
+      "campaign/dm-house-crossings43.cjs",
+      "game/tactics-map.js",
+      "game/route-tree-source.cjs",
+      "game/waypoint-tree.js",
+      "game/room-travel.js"
+    ],
+    "depends": [],
+    "plans": [
+      "design/production/unified-navigation.md",
+      "design/production/unified-dungeon.md",
+      "design/production/continuous-space.md",
+      "design/production/single-movement.md"
+    ],
+    "coverage": "dedicated",
+    "state": "Redirects verified through publication",
+    "limit": "The session rechecks authorization, occupancy and cost at each step. A redirect during a crossing waits for a safe landing."
+  },
+  {
+    "id": "visibility",
+    "name": "Creature visibility and party knowledge",
+    "group": "world",
+    "capability": "Applies creature sight exceptions and combines both adventurers’ current observations and remembered scenery.",
+    "sources": [
+      "campaign/creature-sight.cjs",
+      "campaign/dm-house-events43.cjs",
+      "campaign/connected-floors.cjs",
+      "campaign/mapmaking/v2/runtime/index.cjs",
+      "campaign/mapmaking/v2/runtime/projection.cjs",
+      "campaign/room-build/visibility/index.cjs",
+      "game/room-memory.js"
+    ],
+    "depends": ["room-builder"],
+    "plans": [
+      "design/production/creature-visibility.md",
+      "design/production/knowledge49.md",
+      "design/production/room-memory.md"
+    ],
+    "todo": 53,
+    "coverage": "dedicated",
+    "limit": "The primary checklist covers creature visibility. Shared discoveries have their own review under #49. Actions and reach stay personal."
+  },
+  {
+    "id": "renderer",
+    "name": "3D room renderer",
+    "group": "world",
+    "capability": "Draws the shared WebGL scene with depth-tested floors, distance bands, character poses and soft foreground cutaways.",
+    "sources": [
+      "game/room-orbit.js",
+      "game/room-mesh.js",
+      "game/room-distance.js",
+      "game/room-hero.js",
+      "campaign/room-orbit.cjs",
+      "campaign/room-orbit-furnished.cjs"
+    ],
+    "depends": ["world-generation", "visibility", "rig"],
+    "plans": [
+      "design/production/floor-depth59.md",
+      "design/production/world72.md",
+      "design/production/connected-floors.md",
+      "design/production/player-on-map.md"
+    ],
+    "todo": 59,
+    "coverage": "dedicated",
+    "limit": "The checklist covers floor depth and cutaway. New geometry and effects still need in-game checks at phone dimensions."
+  },
+  {
+    "id": "camera",
+    "name": "Room camera",
+    "group": "world",
+    "capability": "Supports rotation, pan and zoom with Free, Follow and Sticky Follow modes for the selected adventurer.",
+    "sources": [
+      "game/minimap.js",
+      "game/room-orbit.js",
+      "game/object-hud.js",
+      "game/object-session.js",
+      "game/combat-hud.js",
+      "campaign/mapmaking/v2/runtime/camera.cjs"
+    ],
+    "depends": ["renderer"],
+    "plans": [
+      "design/production/follow-camera.md",
+      "design/production/room-camera.md"
+    ],
+    "todo": 44,
+    "coverage": "dedicated",
+    "limit": "Panning leaves Follow mode. Sticky Follow suspends tracking during manual inspection."
+  }
+]

@@ -15,7 +15,7 @@ carry-weight racial-feat10 mystic-orders10 mystic10 creator-rules creator-martia
 creator-caster43 creator-spells43 creator-growth43 growth-ui house-choices43 party-ledger
 dm-link perf-delivery walk-debug app-trace house-reports house-offline legacy-recovery
 party73-sync zero-link44 content-packs/compat content-packs/install content-packs/panel
-hero-appearance local-portraits roll-prompt roll-dice room-hero room-mesh room-memory
+hero-assets hero-equipment hero-appearance local-portraits roll-prompt roll-dice room-hero room-mesh room-memory
 room-distance room-orbit room-travel route-tree waypoint-tree dm-link-ui world72-geometry
 minimap magic-materials magic-directed magic-area magic-burst magic-draw magic-map-wire
 magic-map-render magic-player party73-effects optional-rules optional-rules-ui
@@ -76,7 +76,7 @@ function generate(directory){
  if(!directory||!path.isAbsolute(directory))throw Error('Expected an absolute debug asset directory.');
  // A recipe change warrants a fresh comparison with a reviewed APK before updating these pins.
  for(const [file,pin] of Object.entries({
-   'game/build.cjs':'9c72777562e289ef77bb3909e3a224626ad9beb6b0c37b0ee15daf614ee66eb3',
+   'game/build.cjs':'9f5c4035bb56094cd731202dd812a9695a09c9e5a5c1de14ec5ab6562a93ec0c',
    'campaign/offline/build-worker.cjs':'04f93778677f9ebb61d045828cf2f04e52aeffbefd59c6a6c50ee14df1edafb4'
  }))if(hash(read(file))!==pin)throw Error('Review the debug asset recipe against '+file+' and check LF endings.');
  const assets={'ANDND-Play.html':client(),'house-worker.js':worker()};

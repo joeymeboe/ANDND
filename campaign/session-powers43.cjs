@@ -94,6 +94,52 @@ function close(s,k,t){
   return a.position[0]===b.position[0]&&Math.abs(a.position[1]-b.position[1])+
     Math.abs(a.position[2]-b.position[2])===1;
 }
+// 2014 PHB 217, 275. Use the tactical concentration record directly.
+// The reader regenerates both the price and the outgoing focus before
+// payment. A distinct caster can sustain another effect on the same ally.
+const armorSpells={
+  'shield-of-faith':{title:'Shield of Faith',rank:1,action:'Bonus action',benefit:'+2 AC'},
+  barkskin:{title:'Barkskin',rank:2,action:'Action',benefit:'AC at least 16'}
+};
+function armorChoices(E,s,p,emit,adjacent,subjects){
+  const k=s.actor,a=s.sheets[k];
+  if(a.creator!==2||a.cards||s.members[k].active===false)return;
+  for(const [id,term] of Object.entries(armorSpells)){
+    if(!a.prepared.includes(id)||!p.prepared.includes(id))continue;
+    const left=extended.armorRounds[id];
+    const old=senses.focused(s,k);
+    const replace=old?{concentrationKey:E.tag([k,s.clock,
+      [s.senses,s.checkAids,s.concentrations,s.psiAuras].map(rows=>rows?.find(r=>r.caster===k)??null)])}:{};
+    for(const target of ids){
+      const m=s.members[target];
+      if(!known(s,target)||m.fallen||m.active===false||focused(s,target,id))continue;
+      if(k!==target&&!(id==='barkskin'?adjacent(s,k,target):subjects?.support?.(s,k,target,id)===true))continue;
+      const who=k===target?'Yourself':s.sheets[target].name;
+      a.slots.forEach((count,i)=>{
+        const amount=i+1;
+        if(amount<term.rank||!Number.isSafeInteger(count)||count<1||!(count<=p.maxSlots[i]))return;
+        const prefix=term.title+' · '+who+' · ',warning=old?' · Ends current concentration':'';
+        const terms=prefix+term.benefit+' · '+term.action+' · Slot '+amount+
+          ' · Concentration · '+(left/10)+' min base';
+        // The ordinary confirmation budget includes the whole target name.
+        const label=Buffer.byteLength('Confirm · '+terms+warning)<=192?terms+warning:
+          prefix+term.benefit+', '+(id==='barkskin'?'action':'bonus')+', focus '+(left/10)+'m · Slot '+amount+warning;
+        const key={id,target,method:'slot',slot:amount,...replace};
+        emit('ability',key,label,'ability',{run(rows){
+          senses.endFocus(s,k);
+          a.slots[i]--;
+          // Only a newly paid cross-character effect can become split.
+          const ward={caster:k,spell:id,targets:[target],left};
+          if(target!==k)ward.wardSlot=amount;
+          (s.concentrations??=[]).push(extended.arm(s,'concentrations',ward));
+          C.profile(a);
+          E.tick(s,6,rows);
+          E.effect(rows,'personal.'+id,target,k===target?[k]:[k,target],terms+'.',{actor:k,id,target,amount});
+        }});
+      });
+    }
+  }
+}
 const labels={
   'tides-of-chaos':'Tides of Chaos','hold-tides':'Save Tides of Chaos for later',
   'end-concentration':'End concentration',
@@ -113,6 +159,7 @@ function create(E,subjects,flames){
   // tests with no scene adapter use an empty floor. A bound reader must
   // positively confirm the edge and never infer it from coordinates alone.
   const adjacent=(s,k,t)=>close(s,k,t)&&(k===t||!subjects||subjects.adjacent?.(s,k,t)===true);
+  const reach=id=>(s,k,t)=>adjacent(s,k,t)||!s.fight&&subjects?.support?.(s,k,t,id)===true;
   const communicate=signals.create(E,adjacent,subjects?.mind,subjects?.message,subjects?.telepathy);
   function collect(s,send){
     const k=s.actor,m=s.members[k];
@@ -170,8 +217,8 @@ function create(E,subjects,flames){
         }});
       }
     }
-    require('./session-utility57.cjs').collect(E,s,emit,adjacent);
-    aid.collect(E,s,emit,adjacent);
+    require('./session-utility57.cjs').collect(E,s,emit,reach('prayer-of-healing'));
+    aid.collect(E,s,emit,reach('aid'));
     flames?.collect(E,s,emit);
     senses.sensory(E,subjects,s,emit);
     senses.witnessed(E,subjects,s,emit,adjacent);
@@ -242,6 +289,7 @@ function create(E,subjects,flames){
     if(!room)communicate.options(s,push,material,pack?.cantrip);
     const components=material||(['cleric','paladin'].includes(a.cls)&&owns(['amulet','reliquary','emblem']));
     if(!room)observe.options(s,push,components,pack?.leveled,pack?.cantrip);
+    if(!room&&!stored&&components)armorChoices(E,s,p,emit,adjacent,subjects);
     if((components||pack?.leveled)&&prepared('create-or-destroy-water')){
       const full=m.equipment?.water,total=waterskins(a.inventory);
       if(total&&Number.isInteger(full)&&full>=0&&full<=total){
@@ -278,15 +326,23 @@ function create(E,subjects,flames){
         if(E.canSee(s,k))slot('healing-word',t,'Bonus action');
         continue;
       }
-      if(!known(s,t)||!adjacent(s,k,t))continue;
+      if(!known(s,t))continue;
+      const near=adjacent(s,k,t);
+      if(!near&&(room||stored||!subjects?.support))continue;
       const b=s.sheets[t],{hp,maxHp:max}=aid.read(s,t);
+      const ward=()=>slot('sanctuary',t,'Bonus action · 1 minute · WIS DC '+p.dc+' · No area protection');
+      if(!near){
+        if(components&&prepared('sanctuary')&&!buff(s,t,'sanctuary')&&subjects.support(s,k,t,'sanctuary'))ward();
+        if(hp<max&&prepared('healing-word')&&subjects.support(s,k,t,'healing-word'))
+          slot('healing-word',t,'Bonus action');
+        continue;
+      }
       // Longstrider remains distinct from class-slot casts and card payments.
       // A class focus does not replace components for this racial grant.
       const wood=a.racialAward?.uses.find(u=>u.spell==='longstrider');
       if(!room&&!stored&&wood&&r[wood.pool]===1&&owns(['components'])&&!buff(s,t,'longstrider'))
         offer('longstrider',t,'Wood Elf Magic · +10 ft · 1 hour · 1 use');
-      if(components&&!buff(s,t,'sanctuary'))
-        slot('sanctuary',t,'Bonus action · 1 minute · WIS DC '+p.dc+' · No area protection');
+      if(components&&!buff(s,t,'sanctuary'))ward();
       if(components&&!buff(s,t,'jump'))slot('jump',t,'Action · Triple jump distance for 1 minute · Same speed');
       if(material){
         if(!pack&&C.profile(b).darkvision<60&&!buff(s,t,'darkvision'))
@@ -537,7 +593,7 @@ function describe(s,k,shared=false){
     time('Comforting Aura'+(row.caster===k?' · concentrating':''),row.until-s.clock);
   for(const row of s.concentrations||[]){
     if(row.caster===k||row.targets.includes(k))
-      rounds(title(row.spell)+(row.caster===k?' · concentrating':''),row);
+      rounds((armorSpells[row.spell]?.title??title(row.spell))+(row.caster===k?' · concentrating':''),row);
   }
   for(const row of s.buffs||[])if(row.target===k){
     if(Object.hasOwn(psiWards(),row.spell))

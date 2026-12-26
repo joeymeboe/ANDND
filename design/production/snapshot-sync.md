@@ -1,5 +1,7 @@
 # 42 · Stage 2 · Background snapshot sync
 
+**[Scope for #74](universal-effects.md#supported-campaigns).** Scope checkpoints, outbox and acknowledgements to a single campaign and supported generation. Reject mismatched replicas before applying or clearing messages. Keep any earlier queue isolated. Earlier results retain their original scope. This instruction governs conflicting historical steps for #74 only.
+
 [Open item #42](../../TODO.md) · [Stage 1 and shared rollout](sync-recovery.md#shared-rollout-order) · [Existing local-first behavior](local-first.md)
 
 **0.146 installed · both campaigns recovered · Revision 1 · B · snapshot-sync**  

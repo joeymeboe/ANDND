@@ -84,7 +84,12 @@ function HouseReports(hooks){
      if(!online())return;
      if(token(play,32)&&canAsk(play))try{await recover(play)}catch{/* Keep this campaign independent. */}
    }
-   if(!online()||!packs()||!db().getItem('andnd.content.v1')&&!db().getItem('andnd.content.v1.stage'))return;
+   if(!online()||!packs())return;
+   // A committed intent can outlive both Web Storage markers on Android.
+   if(!db().getItem('andnd.content.v1')&&!db().getItem('andnd.content.v1.stage')){
+     if(!globalThis.indexedDB)return;
+     if(indexedDB.databases&&!(await indexedDB.databases()).some(d=>d.name==='andnd.content.installs.1'))return;
+   }
    const install=typeof ContentPackInstaller==='function'?ContentPackInstaller:require('./content-packs/install.js');
    await install(area||Area,{storage:db(),exchange:async q=>{
      if(!online()||!packs()||!['content-status','content-receipt','content-index'].includes(q.op))throw Error();

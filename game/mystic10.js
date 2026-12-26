@@ -11,7 +11,7 @@ const MysticBuilder=(()=>{
   for(const pool of [data.core,data.next])for(const key of ['exp-mastery-of-time','exp-soul-reaper','exp-mastery-of-life-and-death','exp-mastery-of-stars'])
     if(!pool.includes(key))pool.push(key);
   data.labels['exp-mastery-of-time']='Mastery of Time · Perception advantage while focused. Borrowed Time (1 psi). Twist of Fate and Future Sight (3 psi).';
-  data.labels['exp-soul-reaper']='Soul Reaper · Focus to regain HP equal to your Intelligence modifier on a room combat kill. Soul Harvest (1–3 psi) and Soul Grip (3 psi).';
+  data.labels['exp-soul-reaper']='Soul Reaper · Focus to heal your Intelligence modifier in HP on a kill. Soul Harvest (1–5 psi), Soul Grip (3, room only), Souleater (5, refunded on a kill).';
   data.labels['exp-mastery-of-life-and-death']='Mastery of Life and Death · Death save advantage. Energy Drain (1–5 psi), Vitality Transfer (3), Energy Burst (5).';
   data.labels['exp-mastery-of-stars']='Mastery of Stars · Radiant resistance. Astral Mote (1–5 psi), Moonlight (3), Solar Flare (5).';
   data.modes.forEach((book,i)=>{
@@ -19,7 +19,7 @@ const MysticBuilder=(()=>{
       ['exp-mastery-of-life-and-death','exp-energy-drain','exp-vitality-transfer','exp-energy-burst'],
       ['exp-mastery-of-stars','exp-astral-mote','exp-moonlight','exp-solar-flare']
     ])book[id]={id,supported:['focus',first,...(i>=2?[third]:[]),...(i>=4?[fifth]:[])],held:[]};
-    book['exp-soul-reaper']={id:'exp-soul-reaper',supported:['focus','exp-soul-harvest',...(i>=2?['exp-soul-grip']:[])],held:i>=4?['exp-souleater']:[]};
+    book['exp-soul-reaper']={id:'exp-soul-reaper',supported:['focus','exp-soul-harvest',...(i>=2?['exp-soul-grip']:[]),...(i>=4?['exp-souleater']:[])],held:[]};
     book['exp-mastery-of-time']={id:'exp-mastery-of-time',supported:['focus','exp-borrowed-time',...(i>=2?['exp-twist-of-fate','exp-future-sight']:[])],held:i>=4?['exp-time-stop']:[]};
   });
   const copy=x=>JSON.parse(JSON.stringify(x));
@@ -116,13 +116,25 @@ const MysticBuilder=(()=>{
   }
   const skillPool=["Arcana","History","Insight","Medicine","Nature","Perception","Religion"];
   const studies={"awakened":["Animal Handling","Deception","Insight","Intimidation","Investigation","Perception","Persuasion"],"wu-jen":["Animal Handling","Arcana","History","Insight","Medicine","Nature","Perception","Religion","Survival"]};
-  const talents=['energy-beam','mind-thrust'];
+  // Keep the old menu order as the default for existing drafts and awards.
+  const talents=order=>order==='clairvoyant'?['energy-beam','mind-thrust']:['energy-beam','mind-thrust','mind-slam','light-step','beacon'];
+  data.labels['mind-slam']='Mind Slam';
+  data.labels['light-step']='Light Step';
+  data.labels.beacon='Beacon';
+  for(const book of data.modes)for(const id of ['mind-slam','light-step','beacon'])book[id]={id,supported:[id],held:[]};
   data.labels['intellect-fortress']='Intellect Fortress · Psychic resistance while focused';
   data.labels['brute-force']='Brute Force · Athletics advantage while focused';
   data.labels['mastery-of-fire']='Mastery of Fire · Fire resistance while focused';
   data.labels['energy-beam']='Energy Beam';
   data.labels['mind-thrust']='Mind Thrust';
   const talentName=p=>data.labels[p[talent][0]];
+  const talentHint=p=>({
+    'energy-beam':'Energy Beam uses a Dexterity save.',
+    'mind-thrust':'Mind Thrust uses an Intelligence save.',
+    'light-step':'Light Step uses a bonus action to raise your walking speed by 10 feet this turn. Your first stand costs no movement if your speed is above zero.',
+    beacon:'Beacon sheds bright light for 20 feet and dim light for 20 more. Choose a color for 1 hour or dismiss it early. Each takes a bonus action. Only fully lit rooms grant sight.',
+    'mind-slam':'Mind Slam targets a creature you can see within 60 feet. On a failed Constitution save it takes 1d6 force damage (2d6 at level 5). Damage knocks a Large or smaller target prone.'
+  })[p[talent][0]];
   // Reserve background and ancestry skills
   // and any fixed Order training before choosing the two separate pairs.
   function training(order,p,draft,fields){
@@ -164,8 +176,9 @@ const MysticBuilder=(()=>{
     const taken=[...MysticOrders10.fixed(order),...draft.picks[bonus]||[]];
     const available=data.core.filter(id=>!taken.includes(id));
     draft.picks[core]=[selected(p,core,available)];
-    draft.picks[talent]=[selected(p,talent,talents)];
-    const fields=[one(orderKey,'Mystic Order',data.orders),one(talent,'Starting talent',talents),
+    const starting=talents(order);
+    draft.picks[talent]=[selected(p,talent,starting)];
+    const fields=[one(orderKey,'Mystic Order',data.orders),one(talent,'Starting talent',starting),
       one(core,'Starting discipline',available)];
     {
       Characters.creator.abilityPlan(d.ability);
@@ -290,7 +303,11 @@ const MysticBuilder=(()=>{
       check(available.length);
       fields.push(one(core,'Additional discipline',available));
       picks[core]=[selected(input,core,available)];
-      if(level===3)picks[talent]=[talents.find(id=>!a.picks[talent].includes(id))];
+      if(level===3){
+        const more=talents(a.subclass).filter(id=>!a.picks[talent].includes(id));
+        if(more.length>1)fields.push(one(talent,'Additional talent',more));
+        picks[talent]=[selected(input,talent,more)];
+      }
     }
     const possible=data.next.filter(id=>!taken.includes(id)&&!picks[core]?.includes(id));
     const removable=current.filter(r=>r.via!=='fixed'&&data.next.includes(r.id)).map(r=>r.id);
@@ -371,6 +388,15 @@ const MysticBuilder=(()=>{
       (row.spell!=='frozen-sanctuary'||u.id===a.id)&&Number.isInteger(row.hp)&&row.hp>0&&row.hp<=amounts[row.psi];
   }
   const description=id=>data.labels[id];
+  // Reader 41 hashes the entire tactical profile, including its old display
+  // list. Offers use the current sheet and learned disciplines independently.
+  function boardProfile(p){
+    const m=p.mystic;
+    if(!m?.powers.some(v=>v.supported.includes('exp-souleater')))return p;
+    const powers=m.powers.map(v=>v.id!=='exp-soul-reaper'?v:{...v,
+      supported:v.supported.filter(id=>id!=='exp-souleater'),held:['exp-souleater']});
+    return {...p,mystic:{...m,powers}};
+  }
   const names=p=>[...MysticOrders10.fixed(p[orderKey][0]),...p[bonus]||[],...p[core]].map(k=>data.labels[k]).join(' · ');
-  return Object.freeze({start,review,options,extend,authorize,strengthOfMind,validWard,names,talentName,description,titles:Object.freeze(data.titles)});
+  return Object.freeze({start,review,options,extend,authorize,strengthOfMind,validWard,names,talentName,talentHint,description,boardProfile,titles:Object.freeze(data.titles)});
 })();

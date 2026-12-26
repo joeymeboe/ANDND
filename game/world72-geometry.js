@@ -721,7 +721,8 @@ const WorldGeometry=(()=>{
  // All chunks use the same world-space lights. A candle near the seam of
  // two floor sections illuminates both the boards and neighboring props.
  function salon(area){
-   const {width:w,height:h,door,lights,role,stair}=area.interior;
+   const {width:w,height:h,door,lights,role,stair,outline}=area.interior;
+   const [,,u,v]=area.openings?.[0]||[0,0,0,1];
    const theme={
      house:{boards:true,planks:['727076','766962','82746b','796763','85776c','816966'],walls:['89858a','877c73','9b8c81'],cloth:'534664',gold:'ac8973'},
      mansion:{boards:true,planks:['6a4940','70483c','845649','825345','774a45','8a5550'],walls:['765b65','895b63','784457'],cloth:'524876',gold:'daad63'},
@@ -729,11 +730,10 @@ const WorldGeometry=(()=>{
    }[role]||{};
    const lamps=lights.slice(),bays=new Map();
    const covered=(x,y)=>area.objects.some(p=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h);
-   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
-     const count=dx?h:w;
+   function run(dx,dy,s,start,count){
      for(let i=0;i<count;i++){
-       const x=dx?dx>0?w-1:0:i,y=dy?dy>0?h-1:0:i;
-       if(door?.[0]===x&&door[1]===y&&dy===1)continue;
+       const x=dx?s:start+i,y=dy?s:start+i;
+       if(door?.[0]===x&&door[1]===y&&dx===u&&dy===v)continue;
        const window=!(x===stair?.[0]&&y===stair[1])&&!covered(x,y)&&i>0&&i<count-1&&i%3===(role==='house'&&dy===-1?2:1);
        const sconce=!window&&!covered(x,y)&&i%4===3;
        const front=[x+.5+dx*.55,y+.5+dy*.55,-dx,-dy];
@@ -743,12 +743,31 @@ const WorldGeometry=(()=>{
        if(sconce||window)lamps.push([front[0]-dx*.36,front[1]-dy*.36,1.22,sconce?2.8:theme.boards||theme.curtains?1.8:3.7,sconce?1:0]);
      }
    }
-   return {w,h,door,bays,lamps,theme};
+   // Follow exposed sides, including inner returns and holes. Start the
+   // window and brace pattern over at each corner. A blocked furniture
+   // cell contributes floor and wall just like an open one.
+   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+     const count=dx?h:w,across=dx?w:h;
+     if(!outline){
+       run(dx,dy,dx+dy>0?across-1:0,0,count);
+       continue;
+     }
+     for(let s=0;s<across;s++){
+       let start=0;
+       for(let i=0;i<=count;i++){
+         const x=dx?s:i,y=dy?s:i;
+         if(outline[y]?.[x]==='.'&&outline[y+dy]?.[x+dx]!=='.')continue;
+         if(i>start)run(dx,dy,s,start,i-start);
+         start=i+1;
+       }
+     }
+   }
+   return {w,h,door,bays,lamps,theme,outline,u,v};
  }
  function chamber(m,x,y,room){
    const {w,h,bays,theme}=room;
    m.box(x+.5,y+.5,-.38,1,1,.36,'3f3540','503531');
-   const edge=x===0||y===0||x===w-1||y===h-1;
+   const edge=x===0||y===0||x===w-1||y===h-1||bays.has(x+','+y);
    const planks=theme.planks||['8e5742','96624c','a26849','a47653','ac7952','925e49'];
    for(let i=0;i<5;i++){
      const k=seed(Math.floor((x+i%3)/3),y*5+i);
@@ -806,6 +825,13 @@ const WorldGeometry=(()=>{
      m.plane();
    }
  }
+ // Local Y points out through the door. The rug and live landing share
+ // the same frame, while all player and model addresses stay in map space.
+ function doorFrame(m,x,y,u,v){
+   const at=([i,j,z])=>[x+v*i+u*j,y-u*i+v*j,z];
+   const shape=fn=>(i,j,z,w,h,...args)=>fn(...at([i,j,z]),u?h:w,u?w:h,...args);
+   return {box:shape(m.box),quad:shape(m.quad),face:(c,...p)=>m.face(c,...p.map(at))};
+ }
  function rug(m,x,y,w,h,base,trim){
    for(const [d,c] of [[0,base],[.064,trim],[.106,base],[.16,trim],[.186,base]])
      m.quad(x,y,.003+d*.021,w-2*d,h-2*d,c);
@@ -823,7 +849,7 @@ const WorldGeometry=(()=>{
    }
  }
  function interiors(area,assets){
-   const room=salon(area),{w,h,door,lamps,theme}=room;
+   const room=salon(area),{w,h,door,lamps,theme,outline,u,v}=room;
    const out=[];
    function part(x,y,a,b,build){
      out.push({min:[x-.22,y-.22,-.39],max:[a+.22,b+.22,2.2],build(level){
@@ -833,8 +859,10 @@ const WorldGeometry=(()=>{
    }
    for(let i=0;i<w;i+=4)for(let j=0;j<h;j+=4){
      const a=Math.min(w,i+4),b=Math.min(h,j+4);
+     if(outline&&!outline.slice(j,b).some(row=>row.slice(i,a).includes('.')))continue;
      part(i,j,a,b,m=>{
-       for(let x=i;x<a;x++)for(let y=j;y<b;y++)chamber(m,x,y,room);
+       for(let x=i;x<a;x++)for(let y=j;y<b;y++)
+         if(!outline||outline[y][x]==='.')chamber(m,x,y,room);
      });
    }
    for(const p of area.objects)if(!p.live)
@@ -845,7 +873,16 @@ const WorldGeometry=(()=>{
        m.quad(x,y,.0015,p.w*.98,p.h*.87,'684032');
        m.quad(x,y,.002,p.w*.9,p.h*.79,'4d2e2a');
      }
-     if(door)rug(m,door[0]+.5,h-2.03,1.72,3.52,theme.cloth||'943343',theme.gold||'de9c57');
+     if(outline){
+       const [x,y]=door;
+       const floor=(i,n)=>outline[y-u*i-v*n]?.[x+v*i-u*n]==='.';
+       let span=1.72,n=0;
+       while(n<4&&floor(0,n)){
+         if(!floor(-1,n)||!floor(1,n))span=.86;
+         n++;
+       }
+       rug(doorFrame(m,x+.5,y+.5,u,v),0,.47-n/2,span,n-.48,theme.cloth||'943343',theme.gold||'de9c57');
+     }else if(door)rug(m,door[0]+.5,h-2.03,1.72,3.52,theme.cloth||'943343',theme.gold||'de9c57');
      else rug(m,w/2,h/2,3.75,3.67,theme.cloth||'57496a',theme.gold||'b19b6e');
    });
    return out;
@@ -927,6 +964,6 @@ const WorldGeometry=(()=>{
      build(level){const m=mesh();furnishing(m,o,assets,level);return m.o}});
    return out;
  }
- return Object.freeze({mesh,chunks,roomFitting,elevation,frontDoor,furnishing,resident});
+ return Object.freeze({mesh,chunks,roomFitting,elevation,frontDoor,doorFrame,furnishing,resident});
 })();
 if(typeof module!=='undefined')module.exports=WorldGeometry;

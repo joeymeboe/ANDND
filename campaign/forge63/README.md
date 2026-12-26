@@ -39,22 +39,14 @@ Use `--kind astra` only for actual delegated work. Omit it for file fixtures. Op
 
 Exit 2 means pending or held. Exit 1 means invocation failure. Read `latest.json` and the per-call receipt. The queue retains metrics and original ticket files. `repair.json` records the latest candidate, holds, attempts, trace, remaining uncertainty and restored paths. Archive earlier candidates when changing plans. Missing paths may be filled in after drafting without redispatch. An edited plan requires renewed approval. Use a new scoped brief to request a revised draft. Supply a reviewed repair through plan.patch only under the repair contract. Record stable event IDs via `--review ID` or `--intervention ID` when applicable.
 
-Each path uses either `order` with automatic combat or `ids` with explicit commands. The first path must finish in the ready standard party, seed 1–2147483646, using automatic approaches. The app taps each command on this path. Additional engine traces may use explicit walks or reverse party order. Default restore checks every checkpoint. Use `"restore":"final"` for one full replay on a long path. The default search budget is 64. Budget 0 verifies supplied paths alone and requires coverage of all tracked records and endings. Remaining unexplored alternatives are reported as unknown.
+After compilation the current reader stops with `unregistered-draft`. The `authoring` result lists the verified draft revision, areas, actions, gates, triggers and possible endings. `trace` stays null. Supplied paths, search budgets, reviewer pins and campaign names cannot register a draft. A repair that reaches only this check remains rolled back, with its checked inventory under `rejected.authoring`. Keep its prior result to avoid repeated attempts. Repeating the queue job reuses the validated author proposal.
 
 ## Resolve scoped evidence
 
 Use `{"mode":"resolve","input":"Room pier: Pier","options":{"all":true}}` or native #68 input. Answer each ticket job with its own ID and a value matching [the resolution contract](resolve/README.md). Repeat the command for pending batches. Inspect `resolution.json` for checked claims, automatic candidates, holds and geometry requests. With no template this mode ends after evidence checking. For compilation add a trusted `template` containing the spec with raw source and claim-bound requirements, plus plan-level id, summary, credits and paths. The driver inserts the input, options and fresh answers. Compilation verifies the claim bindings. Unsupported mappings remain held.
 
-## Independent review and installation
+## Registration and review
 
-Review the original scope, actual source permissions, hidden content, coverage, repair changes, full candidate and credits. A cited binding alone cannot establish fidelity. The local operator is the trust boundary. There is no authentication of reviewers on a shared account. Keep approval outside the work directory. Never copy a grant from a reply or use automatic self-approval. For an eligible candidate the reviewer supplies exactly `{"pin":"CURRENT_PIN","reviewed":true,"permission":"stage","holds":[]}`. The pin covers plan, proposal, checked spec, entry and mandatory traces.
+Review scope, permissions, hidden content, coverage, changes and credits independently. Keep decisions outside the work directory. A future registration requires a reviewed shared reader and recovery binding, then a fresh check of the intended journeys. The old app catalog packager is held. No browser launch, installation or release is authorized by the authoring inventory.
 
-```sh
-node campaign/forge63/index.cjs private/plan.json private/exam --approval private/review.json
-```
-
-Chromium defaults to /tmp/chromium, overridable with CHROME. The reader assembles a fresh catalog copy and uses an isolated browser with requests intercepted locally. Each approved run retests app controls. Only a successful receipt with `stage.app.complete` counts. Treat any abandoned temporary directory as unverified.
-
-For a separately authorized installation use permission `install` and add `--install PATH` pointing to an existing real #66 catalog outside the work directory. Use a disposable copy for tests. Operate with a single trusted writer. Only the approved manifest and verified pack are added. Identical entries are reused. Changed entries are refused. No release is performed.
-
-The JS API is `await require('./campaign/forge63/index.cjs').run(plan,{dir,kind,worker,approval,install,review,intervention})`. Only dir is required. A worker takes a queue packet and returns a reply envelope. To withdraw a newly added unchanged entry, use `undo(directory,receipt.stage.installation)` with its original creation receipt. This moves the entry into a hidden archive and returns its location. No save files are accessed. Keep receipts private.
+The JS API is `await require('./campaign/forge63/index.cjs').run(plan,{dir,kind,worker,review,intervention})`. Only dir is required. A worker takes a queue packet and returns a reply envelope. Preserve earlier installation receipts for the historical `undo` procedure.

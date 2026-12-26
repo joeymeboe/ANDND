@@ -6,7 +6,7 @@ const {match,hash}=require('./match.cjs');
 const {review}=require('./decisions/index.cjs');
 const {reconcile}=require('../reconciliation69/index.cjs');
 const {bridge}=require('../reconciliation69/bridge/index.cjs');
-const {benchmark,reproduce}=require('../playtesting70/index.cjs');
+const {draftReview}=require('../playtesting70/model.cjs');
 
 const rules=hash([__filename,...['./match.cjs','./decisions/index.cjs','../reconciliation69/index.cjs',
   '../reconciliation69/measure.cjs','../reconciliation69/bridge/index.cjs','../compiler64/verify.cjs',
@@ -32,7 +32,7 @@ function sheetFor(joint,sheet,holds){
   return {id:sheet.id,title:sheet.title,start:plan.entry[0],rooms,points};
 }
 function stage(input,{answers=[],ledger=[]}={}){
-  const {source,sheet,play={budget:300,seeds:[1]}}=input;
+  const {source,sheet}=input;
   const text=interpret(source);
   const choose=questions=>{
     const keys=review({questions}).packets.map(p=>p.key);
@@ -61,7 +61,7 @@ function stage(input,{answers=[],ledger=[]}={}){
       candidates:[{id:'approve',revision:result.text.revision}],
       dependencies:{rules,revision:result.text.revision,geometry:joint.geometry,
         associations:hash([joint.areas,joint.routes,joint.inferences]),plan:result.geometry.after},
-      checks:['interpret68','verify67','reconcile69','bridge66','play70']});
+      checks:['interpret68','verify67','reconcile69','bridge66','inventory70']});
   }
   function record(){
     const blocked=holds.filter(h=>!joint.questions.some(q=>h.id===q.id)).map((h,i)=>({
@@ -85,18 +85,11 @@ function stage(input,{answers=[],ledger=[]}={}){
     else{
       const {pack,...binding}=bridge(result.geometry,approved);
       result.binding=binding;
-      const report=benchmark(pack,play);
-      result.coverage=report;
-      result.inspectionPack=pack;
-      for(const regression of report.regressions){
-        reproduce(pack,{...report,regression});
-        holds.push({stage:'70',reason:regression.code,id:regression.faultId});
-      }
-      result.unexplored=report.runs[0].unknown;
-      for(const link of pack.links)if(report.missing.actions.includes(link.id))
-        holds.push({stage:'70',reason:'Unwitnessed crossing',id:link.id});
-      if(report.missing.endings.length)holds.push({stage:'70',reason:'Unwitnessed ending'});
-      if(!holds.length){result.status='staged';result.pack=pack;delete result.inspectionPack}
+      // Neither a source decision nor a successful geometry bridge registers
+      // the compiled object. It remains inspectable, with no coverage claim.
+      const {authoring,hold}=draftReview(pack);
+      result.authoring=authoring;
+      add('70',[hold]);
     }
   }catch(e){fail('compile-play',e)}
   if(holds.length)result.decisions=record();

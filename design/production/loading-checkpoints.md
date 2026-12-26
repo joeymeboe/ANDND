@@ -1,5 +1,7 @@
 # 42 · Local loading checkpoints
 
+**[Scope for #74](universal-effects.md#supported-campaigns).** Measure a fresh start and supported resume separately. Retain checkpoint validation, bounded recovery and fault reporting. A damaged supported campaign must not silently reset or fall back to a retired reader. Earlier results retain their original scope. This instruction governs conflicting historical steps for #74 only.
+
 Revision 1 · Plan and execute · 3 × 2 · Nine depth-two tasks and four integrations. The three branches separate reader trust, phone persistence and delivery. The root at depth zero accepts the three numbered branches. Each dotted ID belongs to its integer branch.
 
 Keep the latest phone journal authoritative. Speed cold resumes of existing and new saves by persisting a local proof of previously verified history. Keep the map, game log, pending decisions, effects, receipts and desktop format intact. The first uncheckpointed resume can still require the old full verification. No network dependency or private material in the APK. One release and minimal tests.

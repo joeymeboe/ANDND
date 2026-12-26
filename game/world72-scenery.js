@@ -136,15 +136,16 @@ const CampaignScenery=(()=>{
        if(area.interior){
          // The landing stays visible on the cut side of the door, even
          // with a party member standing in the frame.
-         m.box(x,y+.81,-.25,1.06,.64,.26,'655356','948177');
-         m.box(x,y+1.20,-.25,1.23,.16,.15,'554753','766960');
+         const [,,u,v]=openings[0],landing=geometry.doorFrame(m,x,y,u,v);
+         landing.box(0,.81,-.25,1.06,.64,.26,'655356','948177');
+         landing.box(0,1.20,-.25,1.23,.16,.15,'554753','766960');
          for(const t of [-.46,.46]){
-           m.box(x+t,y+.54,.15,.18,.18,.47,'704834');
-           m.box(x+t,y+.54,.62,.156,.156,.204,'ffc35e','ffe5a1');
-           m.box(x+t,y+.54,.824,.195,.195,.054,'a07141');
+           landing.box(t,.54,.15,.18,.18,.47,'704834');
+           landing.box(t,.54,.62,.156,.156,.204,'ffc35e','ffe5a1');
+           landing.box(t,.54,.824,.195,.195,.054,'a07141');
          }
-         m.face('ffe499',[x-.28,y+.796,.018],[x+.28,y+.796,.018],[x,y+1.05,.018]);
-         m.quad(x,y+.739,.018,.176,.177,'ffe499');
+         landing.face('ffe499',[-.28,.796,.018],[.28,.796,.018],[0,1.05,.018]);
+         landing.quad(0,.739,.018,.176,.177,'ffe499');
        }
      }else if(has('door')&&!facade&&!area.outdoor){
        const outer=[[0,1],[0,-1],[1,0],[-1,0]].filter(([u,v])=>s.grid[j+v]?.[i+u]===undefined);

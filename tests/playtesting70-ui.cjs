@@ -1,6 +1,5 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
-const {chromium}=require('playwright');
 const {assembleCatalog}=require('../game/build.cjs');
 const {root}=require('../campaign/catalog66/index.cjs');
 const {model,replay}=require('../campaign/playtesting70/model.cjs');
@@ -11,7 +10,22 @@ pack.version=2;
 pack.encounters[0].foe.hp=22;
 pack.rules={facts:{paid:false}};
 pack.gameplay={version:1,actions:[{id:pack.items[0].id,actor:'active',repeat:'once',effects:[{fact:'paid',value:true}]}]};
-const m=model(seal(pack)),seed=1;
+const {draftReview}=require('../campaign/playtesting70/model.cjs');
+const {hold,authoring}=draftReview(seal(pack));
+if(hold){
+  assert.equal(hold.code,'unregistered-draft');
+  assert(authoring.inventory.actions.includes(pack.items[0].id));
+  assert.throws(()=>model(pack),/Unregistered/);
+  assert.throws(()=>assembleCatalog(os.tmpdir()),/Packaging held/);
+  console.log('HELD unregistered catalog journey. No UI, combat or restore coverage claimed.');
+  process.exitCode=77;
+}else{
+  // Preserve the historical UI contract until this exact pack has an approved reader.
+  historical();
+}
+function historical(){
+const {chromium}=require('playwright');
+const m=model(pack),seed=1;
 const route=sample(m,{seed,budget:28,linear:true}).endings.goal;
 assert.ok(route);
 function assemble(dir){
@@ -92,3 +106,4 @@ async function test(dir){
 }
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'andnd70-'));
 test(dir).finally(()=>fs.rmSync(dir,{recursive:true,force:true})).catch(e=>{console.error(e);process.exitCode=1});
+}

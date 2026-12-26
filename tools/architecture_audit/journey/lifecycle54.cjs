@@ -35,7 +35,8 @@ async function launch(reset=false){
    }
    if(q.op==='sync'){
      const result=sync.handle(q);if(result.state==='held')console.log('Snapshot refused',result.reason);
-     if(q.kind==='snapshot'){uploads++;if(loss&&result.state==='backed'){loss=false;live=false;await new Promise(resolve=>setTimeout(resolve,150));return null}}
+     const one=process.argv[2]==='--pending-recovery'&&q.kind==='put'&&result.state==='ack';
+     if(q.kind==='snapshot'||one){uploads++;if(loss&&(one||result.state==='backed')){loss=false;live=false;await new Promise(resolve=>setTimeout(resolve,150));return null}}
      return {status:'sync',sync:result};
    }
    if(q.op==='dm-review'){
@@ -58,6 +59,14 @@ async function cmd(q){
 }
 const synced=id=>p.waitForFunction(id=>DMConnect.local?.label(id).includes('synced')&&DMConnect.canAsk(id),id,{timeout:110000});
 async function main(){
+ if(process.argv[2]==='--pending-recovery'){
+   return require('../../../tests/house42-native-recovery.cjs')({
+     campaign,directory,dm,host,manifest,launch,device:()=>d,synced,
+     link(online,drop=false){live=online;loss=drop},
+     mark(value){stage=value},
+     stats:()=>({reads,uploads,providers,loss})
+   });
+ }
  const start=Date.now();
  const first=host.handle({op:'new',draft,play,width:390},true,2);
  await launch(true);

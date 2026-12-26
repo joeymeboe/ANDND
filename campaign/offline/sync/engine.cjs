@@ -153,13 +153,45 @@ function bind(dm,generation,cache=new Map()){
    return result;
  }
  function resolveEntry(cp,q,expected){
+   // An old queue can contain an aim point that no longer has any lawful
+   // subjects. Try its original menu only for a matching, unmarked branch.
+   if(expected&&q.op==='choose'&&dm.withPriorTargets&&cp&&dm.mixedRoster(cp.snapshot.state.play)&&
+      !cp.snapshot.state.play.history.some(cmd=>cmd.rosterTargets===1)){
+     let prior;
+     try{prior=dm.withPriorTargets(reader=>bind(reader,generation,cache).entry(cp,q,expected))}
+     catch{/* This can be an aim point introduced by the current rules. */}
+     if(prior?.next.digest===expected)return prior;
+   }
    let {actor,next}=apply(cp,q);
+   // The old Haste transition can satisfy an old queued receipt only.
+   // Never reinterpret a newly submitted cast or a marked play.
+   if(expected&&next.digest!==expected&&q.op==='choose'&&dm.withPriorEconomy&&
+      next.snapshot.state.play.history.at(-1)?.economy58===1&&
+      !cp.snapshot.state.play.history.some(cmd=>cmd.economy58===1)){
+     const old=dm.withPriorEconomy(reader=>bind(reader,generation).entry(cp,q));
+     if(old.next.digest===expected)return old;
+   }
+   // Pre-update offline actions can select the old creature save only by
+   // reproducing the entire queued checkpoint before the first new roll.
+   if(expected&&next.digest!==expected&&q.op==='choose'&&dm.withPriorCon&&
+      next.snapshot.state.play.history.at(-1)?.rosterCon===1&&
+      !cp.snapshot.state.play.history.some(cmd=>cmd.rosterCon===1)){
+     const old=dm.withPriorCon(reader=>bind(reader,generation).entry(cp,q));
+     if(old.next.digest===expected)return old;
+   }
    // Only a queued digest from before engagement tracking may select
    // the unmarked result. Never downgrade an already marked branch.
    if(expected&&next.digest!==expected&&q.op==='choose'&&dm.withPriorStance&&
       next.snapshot.state.play.history.at(-1)?.stance===1&&
       !cp.snapshot.state.play.history.some(cmd=>cmd.stance===1)){
      const old=dm.withPriorStance(reader=>bind(reader,generation).entry(cp,q));
+     if(old.next.digest===expected)return old;
+   }
+   // Only the exact queued checkpoint can select the earlier split
+   // landing. New submissions always finish the validated return together.
+   if(expected&&next.digest!==expected&&q.op==='choose'&&dm.withPriorReturn&&
+      next.snapshot.state.play.history.at(-1)?.returnTogether===1){
+     const old=dm.withPriorReturn(reader=>bind(reader,generation,cache).entry(cp,q));
      if(old.next.digest===expected)return old;
    }
    // A pre-expansion exterior confirmation must reproduce the exact old

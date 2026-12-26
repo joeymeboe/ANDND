@@ -74,6 +74,26 @@ function groups(reports){
  }
  return lines.join('\n');
 }
+// A hint selects a fixed, disposable regression. Never copy event rows, save
+// contents, timestamps, filenames or parameters from the phone into a test.
+function proposals(report){
+ if(!validPerformance(report))throw Error('Bad diagnostic report');
+ const [,trigger,rows,events=[]]=report, kinds=new Set();
+ if(trigger===6||trigger===8)kinds.add('resume');
+ if(trigger===2||rows.some(row=>row[15]===1||row[15]===3))kinds.add('arrival');
+ if(trigger===4)kinds.add('save');
+ for(const [,,stage,,,result,reason] of events){
+   if(result!==2&&result!==5&&![16,23,31,32,33,34,37,38,39,46,52,53,59,61].includes(reason))continue;
+   if(stage<20||[46,47,48,70].includes(stage))kinds.add('resume');
+   else if([62,54,81].includes(stage))kinds.add('combat');
+   else if([58,59,60,76].includes(stage))kinds.add('arrival');
+   else if([40,67,68].includes(stage)||reason===33)kinds.add('sync');
+   else if([65,66,72,83].includes(stage)||reason===31)kinds.add('save');
+   else kinds.add('input');
+ }
+ if(!kinds.size&&[1,7].includes(trigger))kinds.add('input');
+ return [...kinds].sort();
+}
 function summary(dir,limit=1,detail=false,{compare=false,rebuild=false}={}){
  const files=fs.readdirSync(dir).filter(f=>/^[a-f0-9]{64}\.json$/.test(f))
    .map(f=>({f,time:fs.statSync(path.join(dir,f)).mtimeMs})).sort((a,b)=>b.time-a.time);
@@ -112,6 +132,8 @@ function summary(dir,limit=1,detail=false,{compare=false,rebuild=false}={}){
    result.push('Unavailable throughout · '+(names.filter((n,i)=>rows.every(row=>row[i]===-1)).join(', ')||'none'));
  }
  if(compare)return groups(reports);
+ const suggestions=[...new Set(reports.flatMap(proposals))];
+ if(suggestions.length)result.push('Suggested local regression checks · report '+suggestions.map(k=>'--incident '+k).join(' '));
  return result.join('\n')||'No performance reports received.';
 }
 if(require.main===module){
@@ -119,4 +141,4 @@ if(require.main===module){
  const compare=process.argv.includes('--compare'),rebuild=process.argv.includes('--rebuild');
  console.log(fs.existsSync(dir)?summary(dir,compare||rebuild||process.argv.includes('--all')?64:1,process.argv.includes('--detail'),{compare,rebuild}):'No performance reports received.');
 }
-module.exports={summary,names,worstInterval,timeline,groups};
+module.exports={summary,names,worstInterval,timeline,groups,proposals};

@@ -22,6 +22,11 @@ with TemporaryDirectory() as tmp:
         def reviewed():
             return Review68.approved((folder/"shore.txt").read_text(),
                                      json.loads((folder/"sheet.json").read_bytes()), review, resolution.PACK)
+        prior = run([reviewed()], ledger)
+        assert prior["issues"][0]["after"]["stale"] and prior["counts"]["decisions"] == 0
+        # Public Shore fixture only. tests/joint68x.cjs verifies the same
+        # source against the unchanged approved output revision.
+        review = dict(revision="63f81aae24aefe664186c3b1ebcb21e385a9ecf777b3cdc734df10a536e122bc", approve=True)
         first = run([reviewed()],ledger)
         repeat = run([reviewed()],ledger)
         assert first["counts"]["decisions"] == repeat["counts"]["carried"] == 1
@@ -37,19 +42,21 @@ with TemporaryDirectory() as tmp:
     for name in ("lock.json","lock/"+coverage.FAULT):
         (folder/name).write_bytes((coverage.SOURCE/name).read_bytes())
     previous = folder/"lock/coverage.json"
+    # The original positive receipt still owns the historical observation.
+    # tests/play-v2/contracts.py exercises fresh recovery on registered data.
+    original = (coverage.SOURCE/"lock/coverage.json").read_bytes()
+    assert digest(original) == coverage.GOLD
+    assert json.loads(original)["regressions"][0]["code"] == "stranded"
     previous.write_bytes(b"stale")
     with patch.object(coverage,"SOURCE",folder):
         result = run([Coverage()],ledger)
         candidate, = result["issues"]
-        assert all(candidate["after"].values()) and candidate["status"] == "verified"
-        assert previous.read_bytes() == b"stale" and candidate["preserved"]
-        assert run([Coverage()],ledger)["counts"]["reused"] == 1
+        assert candidate["status"] == "held" and candidate["reason"] == "unregistered-draft"
+        assert previous.read_bytes() == b"stale" and result["counts"]["attempts"] == 0
+        assert run([Coverage()],ledger) == result
         with sqlite3.connect(ledger/"history.sqlite") as db:
             assert db.execute("SELECT COUNT(*) FROM decisions").fetchone()[0] == 1
-            assert db.execute("SELECT COUNT(*) FROM reports").fetchone()[0] == 6
-            artifact, = db.execute("SELECT report FROM artifacts").fetchone()
-            assert digest(artifact) == coverage.GOLD
-            assert json.loads(artifact)["regressions"][0]["code"] == "stranded"
+            assert db.execute("SELECT COUNT(*) FROM artifacts").fetchone()[0] == 0
         (folder/"lock.json").write_bytes(b"{}")
         try:
             run([Coverage()],ledger)
@@ -57,4 +64,4 @@ with TemporaryDirectory() as tmp:
             pass
         else:
             raise AssertionError("unrecognized pack accepted")
-    print("70: stale report regenerated and reused, stranded retained, changed pack refused")
+    print("70: original stranded record retained as history, repair held, changed pack refused")

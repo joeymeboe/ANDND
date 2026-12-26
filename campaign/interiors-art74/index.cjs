@@ -4,14 +4,21 @@
 const turns=['S','W','N','E'],basis=[[1,0],[0,1],[-1,0],[0,-1]];
 function furnish(room,asset){
   const {role,door,objects,stair,upper}=room.interior,width=room.grid[0].length,height=room.grid.length;
+  const measured=room.interior.dimensions==='measured';
+  if(measured!==(room.interior.outline!==undefined))throw Error('Incomplete measured interior');
+  const {doorFace}=room.interior;
+  if(!measured&&doorFace!==undefined)throw Error('Unmeasured frontage');
+  const fit=measured?require('../interiors74/fit.cjs'):null;
+  const outline=measured?fit.measure({rows:room.interior.outline,door,face:doorFace},[width,height]).rows:null;
   const lights=[],occupied=new Set();
   let table=0;
-  function cluster({x,y,w,h,kind,face='S',action}){
+  function cluster({x,y,w,h,kind,face='S',action,bundle}){
     const turn=turns.indexOf(face);
     if(turn<0||![x,y,w,h].every(Number.isInteger)||w<1||h<1)throw Error('Invalid furniture registration '+kind);
     for(let i=x;i<x+w;i++)for(let j=y;j<y+h;j++){
       const k=i+','+j;
-      if(occupied.has(k)||room.grid[j]?.[i]!=='#')throw Error('Unreserved fitting '+kind);
+      if(occupied.has(k)||room.grid[j]?.[i]!=='#'||outline&&outline[j][i]!=='.')
+        throw Error('Unreserved fitting '+kind);
       occupied.add(k);
     }
     const [a,b]=basis[turn],pieces=[],joinery=[];
@@ -35,6 +42,23 @@ function furnish(room,asset){
     }
     let keeper;
     switch(kind){
+      case 'catalog': {
+        // The note compiler emits local half-foot coordinates. Rotate
+        // the group, surface details and light anchors with its owner.
+        if(!bundle?.length)throw Error('Missing measured furniture');
+        const lib=require('../room-build/assets/accessories/index.cjs').open();
+        const {unitsPerSquare:U}=require('../room-build/placement/coordinates.cjs');
+        for(const [id,u,v,z,spin] of bundle){
+          const model=lib.get(id);
+          piece(id,u/U,v/U,z/U,1/U,spin);
+          const wick=model.anchors.wick;
+          if(wick){
+            const [i,j]=basis[spin];
+            light((u+i*wick[0]-j*wick[1])/U,(v+j*wick[0]+i*wick[1])/U,(z+wick[2])/U,2.5);
+          }
+        }
+        break;
+      }
       case 'hearth':
         piece('hearth-antlers');
         light(0,.28,.35,3.8);light(0,.44,.6,2.5);
@@ -177,9 +201,22 @@ function furnish(room,asset){
     return {x,y,w,h,kind,solid:true,pieces,joinery,...(keeper?{keeper}:{}),...(action?{action}:{})};
   }
   const fittings=objects.map(cluster);
-  if(occupied.size!==room.grid.join('').split('#').length-1||
-    (upper?!stair||door:door[1]!==height-1||room.grid[door[1]][door[0]]!=='.'))
+  // A blocked cell can now denote a solid on the floor or absent floor.
+  // Check the exact partition independently of the number of blocked cells.
+  if(outline){
+    for(const [y,row] of outline.entries()){
+      const expected=[...row].map((c,x)=>occupied.has(x+','+y)?'#':c).join('');
+      if(room.grid[y]!==expected)throw Error('Interior mask mismatch '+room.id);
+    }
+    const [x,y]=fit.landing(door,doorFace);
+    if(stair||String(room.spawn)!==String(door)||room.grid[y][x]!=='.')
+      throw Error('Interior landing mismatch '+room.id);
+  }
+  if(!outline&&occupied.size!==room.grid.join('').split('#').length-1||
+    (upper?!stair||door:!outline&&door[1]!==height-1||room.grid[door[1]][door[0]]!=='.'))
     throw Error('Incomplete interior footprint '+room.id);
-  return {objects:fittings,interior:{role,width,height,lights,...(door?{door}:{}),...(stair?{stair,upper:!!upper}:{})}};
+  return {objects:fittings,...(doorFace&&{normal:fit.directions[doorFace]}),
+    interior:{role,width,height,lights,...(outline&&{outline}),
+    ...(door?{door}:{}),...(stair?{stair,upper:!!upper}:{})}};
 }
 module.exports={furnish};

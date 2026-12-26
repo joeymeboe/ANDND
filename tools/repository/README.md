@@ -22,4 +22,6 @@ Review the staged file list, counts and differences before authorizing any trans
 
 ## Scope
 
+The effects engine review pins are restricted to the four named stage pins and reviewed task paths in `tools/universal_effects/reviews/`. Each must contain one lowercase SHA-256 digest. The local chat dispatcher, three development scripts with workstation paths and the emulator harness that sources private phone settings stay on Bazzite. The ordinary credential checks apply to every staged text file.
+
 The root allowlist keeps source, Android Studio configuration, tests, planning documents and shared assets. Only individual non-player character and spell inputs under evidence are selected. Old experiment snapshots, generated HTML, packages, screenshots, handoff duplicates, licensed inputs, developer settings, chat-linked notes, workstation-specific scripts and private runtime data stay on the original machine. Historical checks that depend on local evidence or private fixtures remain local. Paths to those materials in source and documentation do not imply their contents are included. Use the [Windows instructions](../../WINDOWS.md) for the standalone debug build.

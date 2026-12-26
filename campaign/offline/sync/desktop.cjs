@@ -15,7 +15,7 @@ function open({directory,dm,generation}){
       digest(base.play.history)===digest(p.history.slice(0,base.play.revision))){
      try{
        let next=base;
-       for(const {survey,spatial,worldRevision,stance,...cmd} of p.history.slice(base.play.revision)){
+       for(const {survey,spatial,worldRevision,stance,rosterCon,rosterTargets,economy58,returnTogether,...cmd} of p.history.slice(base.play.revision)){
          if(survey!==undefined||Object.hasOwn(cmd,'head'))throw Error();
          next=dm.choose(next,{...cmd,head:dm.head(next)},spatial??false);
        }

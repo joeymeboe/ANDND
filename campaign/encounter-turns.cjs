@@ -167,7 +167,8 @@ function speed(s,k){
   if(!living(s,k)||e.grab||e.frozen||m.fallen||fatigue>=5)return 0;
   const fast=s.buffs?.some(r=>r.target===k&&r.spell==='longstrider'&&r.left>0);
   if(fields.focused(s,'Levitation')?.target===k)return 0;
-  return Math.max(0,Math.floor((e.borrowed?2:1)*(5*C.profile(a).speed+(fast?10:0))/(fatigue>=2?2:1))-(e.frostUntil>=s.fight.round?10:0));
+  const step=s.fight.turns?.lightStep&&s.fight.order[s.fight.index]===k?s.fight.turns.lightStep:0;
+  return Math.max(0,Math.floor((e.borrowed?2:1)*(5*C.profile(a).speed+(fast?10:0)+step)/(fatigue>=2?2:1))-(e.frostUntil>=s.fight.round?10:0));
 }
 function remaining(s,k){
   const f=s.fight,t=f.turns;
@@ -183,6 +184,7 @@ function reset(f){
   if(!t)return;
   t.spent=0;
   delete t.extra;delete t.disengaged;
+  delete t.lightStep;delete t.lightDashes;
   if(f.order[f.index]==='enemies')t.reacted={};
 }
 function paths(s,k){
@@ -219,7 +221,13 @@ function action(s,cmd,rows){
     if(cmd.key==='magic')f.actionSpell=true;
     placement().travel().notice(s,k,E.canSee(s,k));
     E.effect(rows,'battle.light',k,f.party,s.sheets[k].name+' · '+name+'.');
-  }else if(cmd.action==='dash')f.turns.extra=(f.turns.extra||0)+speed(s,k);
+  }else if(cmd.action==='dash'){
+    const t=f.turns;
+    t.extra=(t.extra||0)+speed(s,k);
+    // A speed increase this turn also applies to each preceding Dash.
+    if(!f.bonus&&!t.lightStep&&s.sheets[k].cls==='mystic'&&C.profile(s.sheets[k]).mystic.learning.talents.includes('light-step'))
+      t.lightDashes=(t.lightDashes||0)+1;
+  }
   else f.turns.disengaged=true;
   f.used=true;
 }
@@ -414,7 +422,7 @@ function observer(f,p,i){
  const fact=require('./shared-world/index.cjs').catalog()?.encounters?.[f.id]?.roster?.[i];
  if(fact?.cls!=='goblin'||![8,14,10,10,8,8].every((n,j)=>base.scores?.[['str','dex','con','int','wis','cha'][j]]===n))return base;
  // https://www.dnd5eapi.co/api/2014/monsters/goblin
- return {...base,intSave:0,vision:'darkvision',visionFeet:60};
+ return {...base,intSave:0,chaSave:-1,conSave:0,vision:'darkvision',visionFeet:60};
 }
 function observes(s,p,i,k){
  const b=board(s,foeId(i)),cells=b.foes[i];

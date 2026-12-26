@@ -1,4 +1,51 @@
 # ANDND project log and handoff
+
+## #74 · December 26, 2026 · Fresh development campaigns
+
+Joey selected a new campaign baseline. The earlier 7.1 migration blocker below is historical. Never open, change or delete prior campaigns. The [updated schedule](design/production/universal-effects.md) has 46/57 accepted checks. [Recovery evidence](evidence/production/universal-effects/dev74/forward/recovery.md) joins four trips and 18 cold launches on the revised isolated Android package. No release.
+
+[Independent authoring](evidence/production/universal-effects/dev74/forward/authoring.md) closed branch 5. The [first converted clauses](evidence/production/universal-effects/dev74/forward/producers.md) include equipped profiles, two story events and two saving throw talents in a separate development APK. Continue 6.4 and 6.5 with Psychic Focus and direct targeting. Chat 1 implements. Only the existing Chat 4 verifies. Keep the first supported campaign’s pinned data. Distinguish authored records, exercised commands and complete conversion.
+
+## #74 · December 26, 2026 · Android restart automation
+
+The [schedule](design/production/universal-effects.md) now counts 6.1 and 6.2 for the Exaltation pilot, bringing it to 39/57. The [restart procedure](tools/universal_effects/dev/restart/README.md) and [combined findings](evidence/production/universal-effects/dev74/restart.md) cover three separate developer packages. Four Android journeys verified recovery through combat and return. The corrected build also shows the path, lets Stop cancel an approach, and handles a lost acknowledgement on the paid action. The tests use only disposable parties in an isolated emulator. Nothing went to the phone or the update feed.
+
+**Next** · Resume [7.1 with supported inert samples](evidence/production/universal-effects/r1/7.1/holds.md). An independently verified original and prior generation with field mappings, actor and outcome evidence and a recovery copy are still missing. Reuse the current process and payment results for 7.2 and 7.3 once their prerequisites pass. Preserve the original saves, current service and publishing hold.
+
+## #74 · December 26, 2026 · Separate development APK
+
+**Local build accepted by Chat 4.** [Route, frames, receipts and limits](evidence/production/universal-effects/dev74/receipt.md) · [How to exercise the pilot](tools/universal_effects/dev/README.md) · [Package verification](evidence/production/universal-effects/dev74/native1/acceptance.json). The [plan](design/production/universal-effects.md) counts the first power at 5.5, now 37/57. Four browser journeys reached the foyer again with one psi left. A separate offline desktop process matched the final states from 255 decisions and rejected a modified receipt in each journey. The ten tested assets match the separate APK. No installation, updates, services, existing saves or production signing.
+
+**Next** · A fresh Android test environment is needed to verify native WebView, worker and storage behavior after process restarts. Retain the holds for native recovery, older editions, complete campaign and catalog conversion, and publishing. Only disposable parties are authorized. The isolated APK has a one-use signing identity.
+
+## #74 · December 26, 2026 · Exaltation recovery
+
+Joey allowed recovery work and decided the 30-foot range and strict increase over remaining temporary HP. Chat 1 implemented the [recovery and session changes](evidence/production/universal-effects/r1/recovery.md). Chat 4 verified 272 isolated comparisons and 24 separate transaction checks. All 81 review packets, including 18 in this continuation, reconcile. No outstanding reviewer assignment or scheduled check. The [schedule](design/production/universal-effects.md) keeps all completion requirements, with isolated preparation separated from acceptance.
+
+**Dependency checkpoint.** First bind an earned selection from the actual approved actor and issuer at 5.5. Independently obtain [attested inert current and prior save samples](evidence/production/universal-effects/r1/7.1/holds.md) at 7.1. Keep the existing installation and original saves intact. Actual native recovery, registered worker and desktop, and both phone journeys still require proof. No release. Use the latest private checkpoint and review ledger before resuming.
+
+## #74 · December 26, 2026 · Overnight continuation
+
+**Dependency checkpoint · 36/57 accepted, up from 12/57.** [Overnight results](evidence/production/universal-effects/r1/overnight.md) cover the new operations, rules, world sequence, authoring and partial recovery proofs. Chat 4 has returned all 63 reviews. There is no active assignment. Resume [5.5](evidence/production/universal-effects/r1/5.5/restart.md) on approved source, grant and target/replacement evidence, or [7.1](evidence/production/universal-effects/r1/7.1/holds.md) on independently attested inert data examples. The 19 remaining dependent checks cannot bypass these two. Preserve real saves and the architecture and release holds. The one scheduled follow-up may resume eligible work after checking current instructions and usage.
+
+[Accepted work and dependencies](design/production/universal-effects.md) · [Recovery procedure](tools/universal_effects/overnight.md) · [Isolated comparisons](evidence/production/universal-effects/r1/suites/). Chat 1 owns implementation. Chat 4 independently reviews and verifies. The prior solo restriction has been superseded. Reconcile outstanding decisions, shared stop markers and the latest private checkpoint before resuming. The integrated resolver passed the pending choice, replacement and retry comparison. Production, established saves, services, old code, activation and delivery remain outside this isolated proof.
+
+### Earlier solo checkpoint
+
+[Schedule](design/production/universal-effects.md) · [Review packets and restart instructions](evidence/production/universal-effects/r1/solo/receipt.md). Twelve of 57 checks have independent acceptance. Six more are ready for external verification. The other 39 have unfinished prerequisites. Run `python3 -I -S -B tools/universal_effects/next_work.py --brief` to reconcile changes. The solo instruction prevents delegation and does not permit self-approval. Retain all original holds. No new candidate execution, gameplay, save access, service or delivery.
+
+## Android 0.172 · Party sight and enemy health
+
+[0.172 receipt](evidence/production/release172/receipt.md) · PUBLISHED on release172a. Chat 1 reviewed the build, and release-v2 verified the signed package. Phone pickup is unconfirmed. Both Android Studio assets matched the published APK on Linux. The 0.171 studio, Wayfarer and Sun Satchel are included. [Asset tools](tools/character-assets/README.md) now report affected figures and accessories for edited model IDs. The dev recipe checks registry order.
+
+#49 now shares the party's witnessed views and discoveries while preserving individual actions and position. #46 and #47 add health colors and optional totals. #4 adds Beacon. #63 accepts a measured irregular room with one explicitly positioned door on any outer side. #42 is 14/21 after [the interrupted offline upgrade](evidence/production/death-house-offline/r3/saves171.md). Performance capture remains open. #5 still needs broader class mechanics and party checks. Keep the historical class study separate from current coverage. All four main chats were switched to standard speed.
+
+## Android 0.171 · 3D character builder
+
+[Character studio](design/production/character-studio.md) and [asset authoring](design/production/character-assets.md) delivered together through release171a. The [verification record](evidence/production/character-studio/receipt.md) includes the two seat editor, local appearance and failed creation retry. To add a model, reusable outfit or accessory, start with the [authoring guide](tools/character-assets/README.md). Keep prior IDs stable. The existing equipment and character rules remain authoritative.
+
+[Combined receipt](evidence/production/release171/receipt.md) covers #45, #48, #55–59 and #62. The same update carries the reviewed spells and Mystic work, IndexedDB content recovery, split exit continuity, outdoor terrain height and measured lighting corrections. The broader schedules remain open. Chat 1 reviewed the combined game. The publishing engine verified the signed package. 0.171 PUBLISHED, pending phone pickup at last observation. The runner's release interval included implementation and review. Its counters cannot isolate publishing usage.
+
 ## Android 0.170 · Save Engine V3
 
 [Continuous play Brain Tree and evidence](design/production/save-engine-v3.md) completed. One publication via release170a. Last receipt PUBLISHED, awaiting pickup. Do not send again. The predecessor 0.169 was installed. Preserve the backup and migration pins. The live game now answers before phone persistence. The strict writer retains a cumulative pending state and sync sends only durable progress. Leaving waits for local storage. On write failure keep the app open and retry. A forced shutdown may lose work still only in memory.

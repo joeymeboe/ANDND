@@ -33,6 +33,23 @@ async function test(){
   const ticket=r.pending[0].ticket;
   fs.writeFileSync(path.join(dir,'queue','inbox',ticket+'.json'),JSON.stringify({ticket,results:[{id:'author',value:spec}]}));
   r=await run(plan,{dir});
+  if(r.holds[0]?.code==='unregistered-draft'){
+    assert(r.authoring.revision&&!r.pin&&!r.stage);
+    const stale={pin:r.authoring.revision,reviewed:true,permission:'install',holds:[]};
+    for(const changes of [{},{credits:'Changed'},{paths:[],budget:64},{paths:[{ids:['goal']}]}]){
+      const held=await run({...plan,...changes},{dir,approval:stale,install});
+      assert.equal(held.holds[0].code,'unregistered-draft');
+      assert.equal(held.metrics.dispatches,0);
+      assert(!held.stage&&!held.pin);
+    }
+    assert.match((await run({...plan,holds:['unresolved']},{dir,install})).holds[0].reason,/source holds/);
+    assert.deepEqual(catalog(install),before);
+    assert(!fs.readdirSync(dir).some(f=>f.startsWith('catalog-')));
+    console.log('PASS author queue, resolution, source holds and unchanged catalog. HELD registration and installation.');
+    fs.rmSync(dir,{recursive:true,force:true});
+    return;
+  }
+  // The historical installation path still requires all independent reviews.
   assert.match(r.holds[0].reason,/approval/);
   const approval={pin:r.pin,reviewed:true,permission:'install',holds:[]};
   const attempt=(changes={},auth=approval)=>run({...plan,...changes},{dir,approval:auth,install});

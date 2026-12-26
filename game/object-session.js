@@ -3,6 +3,12 @@
 const ObjectSession=(()=>{
  'use strict';
  const thumbnails=new Map(),partyArt=new WeakMap();
+ // Keep a recent working set (eight looks for each of two seats).
+ // Bookmarks and combat projections recreate objects on every read.
+ const thumbnailLimit=16;
+ // Resolved models include transient equipment. Preference serialization
+ // deliberately omits that information, so key on the actual drawn model.
+ const thumbnailKey=model=>typeof model==='string'?model:JSON.stringify(model);
  // View choices belong to this device. Rebuilding a room after an action
  // should neither reset them nor commit a move to the campaign.
  const viewKey='andnd.exploration.view.1';
@@ -18,32 +24,50 @@ const ObjectSession=(()=>{
  // Generate each generic portrait once, off the movement path, using the
  // exact mesh worn by the actor on the map. Never store a photo in this cache.
  function illustrate(faces){
-   const missing=faces.filter(({model})=>model&&!thumbnails.has(model));
+   const batch=new Map();
+   for(const {model,face} of faces){
+     if(!model||!face.isConnected)continue;
+     const key=thumbnailKey(model);
+     if(!batch.has(key)){
+       const src=thumbnails.get(key);
+       if(src){thumbnails.delete(key);thumbnails.set(key,src)}
+       batch.set(key,{key,model,src,faces:[]});
+     }
+     batch.get(key).faces.push(face);
+   }
+   const missing=[...batch.values()].filter(row=>!row.src);
    let gl,hero;
    if(missing.length)try{
      const c=document.createElement('canvas');
      c.width=c.height=112;
      gl=c.getContext('webgl',{alpha:true,antialias:true,depth:true,preserveDrawingBuffer:true});
-     if(!gl)return;
+     if(!gl)throw Error('No portrait context');
      gl.viewport(0,0,112,112);gl.clearColor(0,0,0,0);
      gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
      hero=RoomHero.create(gl);
-     for(const {model} of missing){
+     for(const row of missing){
+       const {model,key}=row;
        gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-       const z=model==='wizard'?1.17:1.08,s=Math.sin(.13),t=Math.cos(.13);
+       const hat=model==='wizard'||model.style==='wizard'&&!model.hair;
+       const z=hat?1.17:1.08,s=Math.sin(.13),t=Math.cos(.13);
        hero.draw({target:[0,0,z],right:[1,0,0],up:[0,-s,t],dir:[0,t,s],scale:[2.1,2.1,.05]},
          [{position:[0,0,0],model,yaw:Math.PI-.34,phase:0,stride:0,selected:false}]);
-       thumbnails.set(model,c.toDataURL());
+       row.src=c.toDataURL();
+       thumbnails.set(key,row.src);
+       if(thumbnails.size>thumbnailLimit)thumbnails.delete(thumbnails.keys().next().value);
      }
    }catch{/* Initials are always available. */}
    finally{hero?.dispose();gl?.getExtension('WEBGL_lose_context')?.loseContext()}
-   for(const {face,model} of faces){
-     if(!face.isConnected||!thumbnails.has(model))continue;
-     if(face.firstElementChild?.src===thumbnails.get(model))continue;
-     const img=new Image();img.alt='';img.src=thumbnails.get(model);face.replaceChildren(img);
+   for(const {src,faces:targets} of batch.values())for(const face of targets){
+     if(!src||!face.isConnected||face.firstElementChild?.src===src)continue;
+     const img=new Image();img.alt='';img.src=src;face.replaceChildren(img);
    }
  }
  const companion=new Set(['switch','group','follow','stay']);
+ function partyOrders(v){
+   const detailed=v.actions.some(a=>a.verb==='follow'||a.verb==='stay');
+   return v.actions.filter(a=>companion.has(a.verb)&&(!detailed||a.verb!=='group'));
+ }
  const powers=new Set(['ability','page']);
  // Older readers identify transfers by verb. Other actions need the
  // reader's ownership information, since a room fixture can also say "use".
@@ -54,17 +78,16 @@ const ObjectSession=(()=>{
  }
  function mount({v,play,models,photos,act,el,allowed,blocked,carryNote,notice,restore,leave}){
    const host=el('room'),body=host.closest('.ar-inner'),page=body.closest('.ar-page');
-   const map=el('map'),names=new Map(),actions=[],orders=[],abilities=[],rests=[];
+   const map=el('map'),names=new Map(),actions=[],abilities=[],rests=[];
    function indexActions(){
-     names.clear();actions.length=orders.length=abilities.length=rests.length=0;
-     const group=v.actions.some(a=>a.verb==='follow'||a.verb==='stay');
+     names.clear();actions.length=abilities.length=rests.length=0;
      for(const [i,a] of v.actions.entries()){
        if(names.has(a.id))throw Error('Duplicate offer');
        names.set(a.id,i);
        if(a.verb==='ability'&&/^Rest( recovery)? · /.test(a.label))rests.push(a);
-       else if(companion.has(a.verb)){
-         if(!group||a.verb!=='group')orders.push(a);
-       }else if(powers.has(a.verb))abilities.push(a);
+       else if(companion.has(a.verb))continue;
+       else if(powers.has(a.verb))abilities.push(a);
+       else if(v.dark&&WaypointTree.remembered(v,a))actions.push(a);
        else if(a.verb!=='step'&&(a.verb!=='go'||a.exterior||a.passageKey)&&(!inventoryAction(v,a)||(v.dark&&a.verb==='use')))actions.push(a);
      }
    }
@@ -228,14 +251,13 @@ const ObjectSession=(()=>{
        for(const row of v.unavailable||[])if(row.actor===v.actor)rows.push(text(row.label+' · '+row.reason));
        show('Abilities & spells',rows);
      }else if(kind.startsWith('party')){
-       const member=party[Number(kind.slice(5))],rows=[];
-       const hero=member.active?v:v.companion,stats=hero?.sheet;
-       if(stats?.conditions?.length)rows.push(text(stats.conditions.join(' · ')));
-       if(stats)rows.push(text(hero.role+' · Level '+stats.level+' · '+stats.hp+' / '+stats.max+' HP · AC '+stats.ac));
-       if(!member.active)rows.push(text(v.grouped?'Traveling together':v.together?'In this room · traveling separately':'Not with you'));
-       if(stats)rows.push(nav('Character sheet','journal',member.active?'journal':'companion-sheet'));
-       rows.push(...orders.map(choice));
-       show(member.name,rows);
+       // Small or older replies can omit the peer sheet. Keep the orders
+       // available without projecting the active character onto that slot.
+       const member=party[Number(kind.slice(5))];
+       const scout=member.slot!==v.actor&&v.sight;
+       show(member.name,[text(v.grouped?'Traveling together':v.together?'In this room · traveling separately':scout?.place||'Not with you'),
+         ...(scout?[scout.text,...scout.people,...scout.items].filter(Boolean).map(text):[]),
+         ...partyOrders(v).map(choice)]);
      }else if(kind==='book'){
        const lines=[v.text,v.outcome,...v.journal.slice(-6).reverse()].filter(s=>s&&!/^Step (north|south|east|west)\.$/.test(s));
        show('Narration',[...new Set(lines)].map(text).concat(nav('Full journal','journal','journal')));
@@ -312,6 +334,10 @@ const ObjectSession=(()=>{
      if(kind==='all'&&!v.actions.length){act('refresh-actions');return}
      if(kind==='close'){dismiss();return}
      if(kind==='bag'){dismiss(false);act('inventory');return}
+     if(kind==='party'&&(index==='0'?v.sheet:v.companion?.sheet)){
+       dismiss(false);leave('portrait'+index);
+       act(index==='0'?'journal':'companion-sheet');return;
+     }
      if(kind==='eye'){
        dismiss(false);
        if(!room)return;
@@ -352,7 +378,7 @@ const ObjectSession=(()=>{
        illustrate(faces);
        if(faces.length===party.length&&faces.every(f=>f.face.querySelector('img')))partyArt.set(hud,art);
      };
-     if(faces.every(f=>thumbnails.has(f.model)))paint();
+     if(faces.every(f=>thumbnails.has(thumbnailKey(f.model))))paint();
      else if(window.requestIdleCallback)requestIdleCallback(paint);
      else setTimeout(paint,0);
      if(v.contentNeeded)message(v.contentNeeded,true);
@@ -360,7 +386,9 @@ const ObjectSession=(()=>{
      refresh();
      if(recovery.length)open('all');
      else if(rests.some(a=>a.label.startsWith('Rest recovery · ')))open('rest');
-     else if(restore){
+     else if(restore?.kind==='portrait0'||restore?.kind==='portrait1'){
+       hud.querySelector('.oh-portrait[data-index="'+restore.kind.slice(-1)+'"]')?.focus({preventScroll:true});
+     }else if(restore){
        open(restore.kind);
        if(Number.isInteger(restore.index))panel?.querySelector('[data-offer="'+restore.index+'"]')?.focus();
      }
@@ -396,5 +424,5 @@ const ObjectSession=(()=>{
      restorePowers(index){restore={kind:'powers',index}},
      suspend(){dismiss(false);hideToast()}};
  }
- return Object.freeze({mount,inventoryAction,illustrate});
+ return Object.freeze({mount,inventoryAction,illustrate,partyOrders});
 })();

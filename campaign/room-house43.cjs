@@ -1,4 +1,4 @@
-// Desktop only. Project a committed personal observation. No player input,
+// Project the reader's party chart and the active observer's marker. No player input,
 // travel authority, camera state or persistent map cache lives in this module.
 'use strict';
 const G=require('./room-geometry43.cjs');
@@ -29,7 +29,7 @@ function bind(dm,pin){
     const {play,head,actor,revision}=stamp;
     ok(text(play,128)&&text(head,128)&&['hero','ally'].includes(actor)&&
       Number.isSafeInteger(revision)&&revision>=0&&dm.head(state)===head);
-    const o=dm.observe(state,'map');
+    const o=dm.observe(state,'party');
     ok(o.edition===map.edition&&o.play===play&&o.actor===actor&&o.head===head);
     if(state.play?.play!=null)ok(state.play.play===play);
     if(state.play?.actor!=null)ok(state.play.actor===actor);
@@ -132,9 +132,9 @@ function bind(dm,pin){
       if(!e.at||!seenCells.has(encode(e.at))||!names.has(e.origin))continue;
       const floor=frames.get(p.floor).row,offer=offers.get(token);
       const activeLink=offer&&offer.name&&e.origin===o.place&&floor===here;
-      // Only former floors may show remembered, inert return markers.
-      // Hide every unavailable transition on the active floor.
-      if(!activeLink&&(here===floor||!known.has(e.reverse)||!kinds[token]))continue;
+      // A companion can point out an opening, never grant a crossing.
+      // Keep the inert marker entirely separate from offers and portals.
+      if(!activeLink&&!o.witnessed?.includes(token)&&(here===floor||!known.has(e.reverse)||!kinds[token]))continue;
       const marker={...local(p.floor,e.at),kind:kinds[token]??'door',
         ...(activeLink?{id:offer.id,label:offer.name}:{id:++passive,passive:true})};
       if(e.landing&&known.has(e.reverse)&&names.has(e.destination)&&seenCells.has(encode(e.landing))){
@@ -146,7 +146,10 @@ function bind(dm,pin){
     const activeMarker={...local(active.floor,position),name:text(view?.name,128)?view.name:
       actor==='hero'?'Hero':'Companion',facing:heading(o.facing)};
     const chart={revision,floor:here.id,active:activeMarker,floors:[...frames.values()].map(f=>f.row)};
-    return {revision,chart,trail};
+    const peer=o.witnessed&&state.play?.members?.[actor==='hero'?'ally':'hero'];
+    const memory=peer?[...frames].flatMap(([id,{base}])=>
+      require('./connected-floors.cjs').companionFloor(o,peer,id,base)):[];
+    return {revision,chart,trail,...(memory.length?{memory}:{})};
   }
   // Reject with a constant error. No source or untrusted action text escapes.
   function present(state,stamp){
@@ -195,12 +198,40 @@ function open(dm){
     }
     return passages.length===(f.passages?.length??0)?frame:{...frame,floor:{...f,passages}};
   }
+  // Older boards bypass encounter-projection. Give the negotiated
+  // client a read-only quote through the same current-view boundary.
+  // Keep turn data out of the cached chart, mesh and all legacy frames.
+  function quoteTurn(state,house,view){
+    const s=state.play;
+    // The negotiated connected view passes here on both desktop and the
+    // offline vector path. Never put a companion's choices on the wire.
+    if(dm.revision===source&&!view.paused&&!view.outcome&&view.revision===s.revision&&
+        view.actor===s.actor&&house.actor===s.actor&&house.chart?.revision===s.revision&&
+        house.head===dm.head(state)){
+      if(!view.together)try{
+        const report=dm.sight?.(state,true);
+        if(report)view.sight=report;
+      }catch{/* Keep the primary observer. */}
+      if(view.encounter&&s.fight?.board)try{
+        const contact=require('./encounter-projection.cjs').contact(s);
+        if(contact)view.contact=contact;
+      }catch{/* The ordinary tactical view remains authoritative. */}
+    }
+    if(!s.fight||s.fight.field||!dm.boardTurn||dm.revision!==source||
+       !view.encounter||view.pending||view.paused||view.outcome||view.aiming||view.rollPrompt||
+       view.revision!==s.revision||view.actor!==s.actor||house.actor!==s.actor||
+       house.head!==dm.head(state)||house.chart?.revision!==s.revision)return;
+    const turn=dm.boardTurn(state);
+    if(turn&&turn.actor===s.actor&&view.actions.some(a=>a.verb==='tactic'&&a.id===turn.end))
+      view.turn={revision:s.revision,...turn};
+  }
   function furnished(state,house,session,width,orbit,prepare){
     if(dm.revision!==source||!house.chart||session.paused||session.outcome)return null;
     // A restored confirmation has no previous canvas. Project the current
     // measured room with its own confirm/cancel actions, never the old offers.
     if(session.pending&&!session.encounter&&
        (session.actions.length!==2||!['confirm','cancel'].every(verb=>session.actions.some(a=>a.verb===verb))))return null;
+    if(orbit===2)quoteTurn(state,house,session);
     const join=dm.exterior?.(state);
     if(join)return staged(require('./shared-world/projection.cjs').frontage(dm,state,session,width,join),session);
     if(state.play.members[state.play.actor].ambient)
@@ -254,6 +285,37 @@ function open(dm){
     rooms??=require('./mapmaking/v2/release/host.cjs').open(dm);
     return rooms.stride(state,stamp,view);
   }
-  return Object.freeze({present,revision,furnished,stride});
+  // Build only the scout's current, approved visible mesh. It has no tap
+  // bindings, step authority, session token, discovery grant or survey IDs.
+  // The existing floor projection supplies the receiving coordinate system.
+  return Object.freeze({present,revision,furnished,stride,quoteTurn});
 }
-module.exports={bind,open};
+// Assemble a second approved mesh only after the full frame passes.
+// Never add a portal, touch target or command from the secondary source.
+function sight(dm,state,floor,lookup){
+    const shared=dm.sight?.(state);
+    if(!shared)return;
+    const {o,actions}=shared,{head,play,actor,place,position}=o,s=state.play;
+    ok(head===dm.head(state)&&play===s.play&&actor!==s.actor&&place===s.members[actor].place);
+    const F=require('./connected-floors.cjs'),point=F.combatPoints(s,floor)(position);
+    if(!point)return;
+    const deck=point[2]===0?null:floor.levels?.find(l=>!l.preview&&l.offset[2]===point[2]);
+    if(point[2]&&!deck)return;
+    const local=point.slice(0,2).map((n,i)=>n-(deck?.offset[i]??0));
+    if(!(deck??floor).cells.some(p=>p[0]+.5===local[0]&&p[1]+.5===local[1]))return;
+    const row=lookup(place);
+    const view={actor,head,actions},scene={...o,actions,at:{[actor]:place},positions:{[actor]:position}};
+    const here=dm.geometry().places[place].cells.find(c=>encode(c.at)===encode(position));
+    ok(here&&!here.solid);
+    const observer={head:()=>head,observe:()=>o,view:()=>view,scene:()=>scene,
+      walkGraph:()=>({cells:[here],manual:true,pairs:new Map(),occupied:null})};
+    const request={dm:observer,state:{...state,play:{...s,actor}},stamp:{play,actor,head,revision:s.revision},
+      ...row,canSee:require('./dm-house-events43.cjs').canSee,walk:true};
+    const frame=require('./mapmaking/v2/runtime/projection.cjs').project(request);
+    ok(frame&&frame.actors.length===1&&dm.head(state)===head);
+    const orbit=require('./room-orbit-furnished.cjs').scene(frame.visible,[frame.anchors[frame.actors[0]]]);
+    const offset=local.map((v,i)=>v-orbit.points[0][i]);
+    ok(offset.every(Number.isSafeInteger));
+    return {orbit,offset,...(deck?{floor:deck.key}:{})};
+}
+module.exports={bind,open,sight};

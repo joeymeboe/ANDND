@@ -146,7 +146,10 @@ function GrowthEditor(ui){
  function guidance(e){
    if(e.actor.cls==='mystic'){
      if(e.level===2)return 'Gain Telepathy and Mystical Recovery. Spend a bonus action immediately after eligible psi spending to recover HP.';
-     if(e.level===3)return 'Choose one new discipline. You also learn '+MysticBuilder.talentName(e.plan.picks)+'.';
+     if(e.level===3){
+       if(e.plan.fields.some(f=>f.id==='mystic-talents'))return 'Choose one new discipline and one new talent. Talents cost no psi.';
+       return 'Choose one new discipline. You also learn '+MysticBuilder.talentName(e.plan.picks)+'.';
+     }
      if(e.level===4)return 'Add two ability points. Strength of Mind lets you change your Wisdom save proficiency after a rest.';
      return 'Choose a new discipline. You can now spend up to 5 psi on a power.';
    }
@@ -269,6 +272,7 @@ function GrowthEditor(ui){
    }
    if(e.actor.cls==='mystic'){
      const m=e.before.mystic.learning;
+     if(e.plan.fields.some(f=>f.id==='mystic-talents'))html+='<p>'+esc(MysticBuilder.talentHint(picks))+'</p>';
      const locked=m.origins.filter(v=>v.via==='fixed').map(v=>MysticBuilder.description(v.id));
      if(locked.length)html+='<p>Fixed by your Order · '+esc(locked.join(' · '))+'</p>';
      for(const id of ['mystic-disciplines','mystic-to'])if(picks[id])

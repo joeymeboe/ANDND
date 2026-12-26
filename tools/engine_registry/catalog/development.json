@@ -1,0 +1,67 @@
+[
+  {
+    "id": "automation", "name": "Automatic development checks", "group": "development",
+    "capability": "Select offline checks from changes, reuse valid results and refresh the engine registry.",
+    "sources": ["tools/automation_checks/run.py", "tools/automation_checks/scope.py", "tools/automation_checks/selection.py", "tools/automation_checks/guard.py", "tools/automation_checks/tree.py", "tools/automation_checks/stage.py", "tools/automation_checks/parity.py", "tools/automation_checks/frames.cjs", "tools/automation_checks/journey-*.cjs", "tools/automation_checks/gear*.cjs", "tools/engines.py", "tools/engine_registry/*.py"],
+    "depends": [],
+    "plans": ["design/production/automation-execution.md", "design/production/engine-registry.md", "design/production/engine-parity-v2.md"],
+    "limit": "Checks only known cases. Unmatched edits and visual decisions still need review."
+  },
+  {
+    "id": "engine-batch", "name": "Engine batch runner", "group": "development", "coverage": "related",
+    "capability": "Compare rule, spell, animation, quest and settings examples across offline builders.",
+    "sources": ["campaign/engine-batch/run.cjs", "campaign/engine-batch/*.cjs"],
+    "depends": ["class-engine", "spell-builder", "magic-animation", "quest", "optional-rules"],
+    "plans": ["design/production/engine-batch.md"],
+    "limit": "Disposable examples cannot establish phone coverage."
+  },
+  {
+    "id": "playtesting", "name": "Automatic playtesting", "group": "development", "todo": 70,
+    "state": "Registered campaigns only", "version": "V2",
+    "capability": "Exercise registered journeys offline and compare doorway, power and full Android House outcomes including restored saves and reconnects.",
+    "sources": ["campaign/playtesting70/index.cjs", "campaign/playtesting70/*.cjs", "campaign/playtesting70/inputs.json", "tests/play-v2/run.cjs", "tests/play-v2/session.cjs", "tests/play-v2/house*.cjs"],
+    "depends": ["shared-runtime", "content-delivery", "sync"],
+    "plans": ["design/production/automatic-playtesting70.md", "design/production/engine-parity-v2.md", "design/production/death-house-playthrough.md", "design/production/death-house-offline.md"],
+    "limit": "Mine and House fixtures only. The former pack checks cannot qualify an arbitrary new adventure."
+  },
+  {
+    "id": "exceptions", "name": "Automatic exception management", "group": "development", "todo": 71,
+    "capability": "Group recurring problems, reuse verified repairs and retain unresolved cases.",
+    "sources": ["campaign/exceptions71/__main__.py", "campaign/exceptions71/*.py", "campaign/exceptions71/*.cjs"],
+    "depends": ["playtesting"],
+    "plans": ["design/production/exception-management71.md"],
+    "limit": "Unknown problems and conflicting evidence require adjudication."
+  },
+  {
+    "id": "architecture-audit", "name": "Architecture audit", "group": "development",
+    "capability": "Inventory files, compare gameplay paths and identify conflicting implementations.",
+    "sources": ["tools/architecture_audit/inventory/scan.py", "tools/architecture_audit/*.py", "tools/architecture_audit/*.cjs"],
+    "depends": [],
+    "plans": ["design/production/architecture-audit.md"],
+    "limit": "Reviewers decide conformance and authorize removals."
+  },
+  {
+    "id": "automation-report", "name": "Automation reporting", "group": "development", "coverage": "shared",
+    "capability": "Combine task observations, measurements and unresolved automation proposals.",
+    "sources": ["tools/automation.py", "tools/automation_checks/recent.py", "tools/automation_checks/meter.py", "tools/automation_checks/triage.py", "tools/automation_checks/effect.py", "tools/automation_checks/membership.py"],
+    "depends": ["automation"],
+    "plans": ["design/production/automation-execution.md", "design/production/recent-automation.md"],
+    "limit": "Token readings can be unavailable. Proposed savings require measurements."
+  },
+  {
+    "id": "handoff", "name": "Agent handoff", "group": "development",
+    "capability": "Track assignments, checkpoints, evidence and independent decisions for adopted tasks.",
+    "sources": ["tools/handoff.py", "tools/handoffs/*.py"],
+    "depends": [],
+    "plans": ["design/production/universal-handoff.md"],
+    "limit": "Only adopted tasks are managed. The ledger cannot supervise other processes."
+  },
+  {
+    "id": "local-agents", "name": "Local agent management", "group": "development", "version": "V2", "todo": 39,
+    "capability": "Prepare, supervise and measure local coding assignments.",
+    "sources": ["tools/local_agents/supervisor.py", "tools/local_agents/*.py", "tools/local_agents/board.sh"],
+    "depends": [],
+    "plans": ["design/production/local-agents-v2.md", "design/production/local-agents-admin.md"],
+    "limit": "New assignments require Joey to lift the pause."
+  }
+]

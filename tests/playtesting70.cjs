@@ -1,75 +1,18 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {model,begin,replay,explore}=require('../campaign/playtesting70/model.cjs');
-const {fork,seal}=require('./playtesting70-fixtures.cjs');
-const m=model(fork()),seed=13;
-assert.deepEqual(m.inventory,{areas:['pier'],actions:['fare','north','south','goal'],
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {model,begin,replay,explore,inventoryOf}=require('../campaign/playtesting70/model.cjs');
+const {benchmark,persist,reproduce}=require('../campaign/playtesting70/index.cjs');
+const {sample,diagnose}=require('../campaign/playtesting70/run.cjs');
+const {minimize,checkpointFault}=require('../campaign/playtesting70/reduce.cjs');
+const {fork,lock,battle,seal}=require('./playtesting70-fixtures.cjs');
+
+// Historical definitions and formerly playable pilots retain their inventories.
+// No compiled object can be substituted for even the identically named reader.
+const p=fork();
+assert.deepEqual(inventoryOf(p),{areas:['pier'],actions:['fare','north','south','goal'],
   triggers:['tide'],gates:{fare:[],north:['fare'],south:['fare'],goal:['fare']},
   endings:['goal.1','goal.2'],conditions:['north','south'].map(eq=>({fact:'route',eq}))});
-const s=begin(m,seed),fare=m.reader.act(s,'fare'),north=m.reader.act(fare,'north');
-assert.equal(m.key(s),m.key({...s,log:['other']}));
-assert.notEqual(m.key(s),m.key(fare));
-assert.notEqual(m.key(north),m.key({...north,world:{...north.world,queue:[]}}));
-assert.notEqual(m.key(north),m.key(m.reader.act(fare,'south')));
-assert.throws(()=>replay(m,{seed,ids:['fake']}),/Unissued/);
-assert.throws(()=>replay(m,{seed,ids:['north']}),/Unissued/);
-const first=explore(m,{seed,budget:40});
-assert.equal(first.stop,'exhausted');
-for(const {s} of first.states.values())assert.deepEqual(replay(m,{seed,ids:s.commands}).s,s);
-assert.deepEqual([...first.states.keys()],[...explore(m,{seed,budget:40}).states.keys()]);
-console.log('1',first.states.size,first.edges.length,first.frontier,first.stop);
-const {sample,diagnose}=require('../campaign/playtesting70/run.cjs');
-const {lock,battle}=require('./playtesting70-fixtures.cjs');
-const both=sample(m,{seed,budget:40});
-assert.deepEqual(both.covered.endings.sort(),['goal.1','goal.2']);
-assert.deepEqual(both.covered.triggers,['tide']);
-assert.ok(both.cycles>0);
-assert.deepEqual(both.failures,[]);
-const trapped=sample(model(lock()),{seed,budget:40});
-assert.deepEqual(trapped.failures.map(f=>f.code),['stranded']);
-const tiny=sample(m,{seed,budget:1});
-assert.ok(tiny.unknown&&tiny.stop==='budget'&&!tiny.failures.length);
-assert.equal(diagnose({...m,reader:{...m.reader,restore(){throw Error()}}},s,1).code,'invalid-reload');
-assert.equal(diagnose({...m,reader:{...m.reader,view:x=>({...m.reader.view(x),actions:[]})}},s,1).code,'empty-menu');
-for(const [n,party,lose] of [[1,'standard',false],[37,'reverse',true]]){
-  const r=sample(model(battle(lose)),{seed:n,party,budget:28,linear:true});
-  console.log('2',n,party,r.actions,r.turns.length,r.covered.endings,r.defeats.length,r.frontier);
-  assert.equal(r.defeats.length,+lose);assert.equal(r.covered.endings.length,+!lose);
-  assert.equal(r.failures.length,0);
-}
-const v2=sample(model(require('./fixtures/gameplay67/vault.json')),{seed,budget:40});
-console.log('2',v2.covered,v2.unknown,trapped.failures.map(f=>f.ids));
-assert.ok(v2.covered.endings.length);
-const {minimize}=require('../campaign/playtesting70/reduce.cjs');
-const padded={...trapped.failures[0],ids:['walk:1:0','walk:0:0',...trapped.failures[0].ids]};
-const minimal=minimize(model(lock()),padded,40);
-assert.deepEqual(minimal.ids,trapped.failures[0].ids);
-console.log('3.1',minimal.originalLength,minimal.ids.length,minimal.attempts);
-const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
-const {benchmark,persist,reproduce}=require('../campaign/playtesting70/index.cjs');
-const dir=fs.mkdtempSync(path.join(os.tmpdir(),'play70-'));
-try{
-  const options={budget:40,seeds:[13,37]},report=benchmark(lock(),options);
-  const changed=persist(dir,report);
-  assert.equal(changed.length,2);
-  const file=path.join(dir,changed[0]),record=JSON.parse(fs.readFileSync(file,'utf8'));
-  assert.equal(reproduce(lock(),record).code,'stranded');
-  assert.throws(()=>reproduce(fork(),record),/revision/);
-  const again=benchmark(lock(),options);
-  assert.deepEqual(again,report);
-  assert.deepEqual(persist(dir,again),[]);
-  assert.deepEqual(report.missing.endings,['goal.1']);
-  console.log('3.3',report.actions,report.runs.map(r=>r.unknown),record.regression.faultId);
-}finally{fs.rmSync(dir,{recursive:true,force:true})}
-const reed=model(require('./fixtures/gameplay67/reed.json'));
-assert.deepEqual(reed.inventory.conditions.map(c=>c.eq),['rescue','shelter']);
-const routes=sample(reed,{seed,budget:40});
-console.log('reed',routes.covered.endings,routes.frontier);
-assert.equal(routes.covered.endings.length,2);
-const damaged=sample({...m,reader:{...m.reader,restore(){throw Error()}}},{seed,budget:40});
-assert.deepEqual(damaged.failures.map(f=>f.code),['invalid-reload']);
-// A zero-cost repeat action in a room with no satisfiable exit is a cycle,
-// even though the menu still contains a non-movement command.
 const cycle=fork();
 cycle.objective.when=false;
 cycle.events.length=1;
@@ -78,7 +21,83 @@ delete bell.effects;delete bell.when;
 bell.cost=0;bell.requires=[];
 cycle.version=2;cycle.rules={facts:{}};
 cycle.gameplay={version:1,actions:[{id:bell.id,actor:'active',repeat:'repeat',effects:[]}]};
-const loop=sample(model(seal(cycle)),{seed,budget:120});
-assert.equal(loop.frontier,0);
-assert.deepEqual(loop.failures.map(f=>f.code),['closed-cycle']);
-console.log('cycle',loop.actions,loop.cycles);
+const vault=require('./fixtures/gameplay67/vault.json'),reed=require('./fixtures/gameplay67/reed.json');
+assert.deepEqual(inventoryOf(reed).conditions.map(c=>c.eq),['rescue','shelter']);
+assert.deepEqual(inventoryOf(vault).triggers,['alarm']);
+for(const pack of [p,lock(),battle(),battle(true),reed,vault,seal(cycle),seal({...fork(),id:'mine'})]){
+  assert(inventoryOf(pack).actions.length);
+  assert.throws(()=>model(pack),/Unregistered/);
+}
+assert.throws(()=>model({...p,revision:'0'.repeat(64)}),/revision/);
+assert.throws(()=>model('harbor'),/Unregistered/);
+
+const m=model('mine'),seed=13,s=begin(m,seed);
+assert.equal(s.areaId,'mine-den');
+assert.equal(m.key(s),m.key({...s,log:['other']}));
+assert.throws(()=>replay(m,{seed,ids:['fake']}),/Unissued/);
+assert.throws(()=>replay(m,{seed,ids:['north']}),/Unissued/);
+assert.throws(()=>begin(m,seed,'unregistered'),/Unknown party/);
+const first=explore(m,{seed,budget:1});
+assert.equal(first.stop,'budget');
+assert.notEqual(m.key(s),m.key(first.edges[0].next));
+for(const node of first.states.values())assert.deepEqual(replay(m,{seed,ids:node.s.commands}).s,node.s);
+assert.deepEqual([...first.states.keys()],[...explore(m,{seed,budget:1}).states.keys()]);
+const tiny=sample(m,{seed,budget:1});
+assert(tiny.unknown&&tiny.stop==='budget'&&!tiny.failures.length);
+assert.equal(diagnose({...m,reader:{...m.reader,view:x=>({...m.reader.view(x),actions:[]})}},s,1).code,'empty-menu');
+// Inject only into this local observation. The registered session, authoring
+// examples and CLI have no mechanism to request these faults.
+const damaged={...m,reader:{...m.reader,restore(){throw Error('interrupted fixture')}}};
+const failure=sample(damaged,{seed,budget:1}).failures[0];
+assert.equal(failure.code,'invalid-reload');
+assert.deepEqual(minimize(damaged,failure,1).ids,[]);
+for(const [kind,code] of [['walk','stranded'],['inspect','closed-cycle']]){
+  const id='opaque';
+  const loop={...m,reader:{...m.reader,view:s=>({...m.reader.view(s),actions:[{id,kind}]}),act:s=>s}};
+  const trapped=sample(loop,{seed,budget:1});
+  assert.equal(trapped.frontier,0);
+  assert.deepEqual(trapped.failures.map(f=>f.code),[code]);
+  const padded={...trapped.failures[0],ids:[id,id]};
+  assert.deepEqual(minimize(loop,padded,1).ids,[]);
+}
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'play70-'));
+try{
+  const options={budget:2,seeds:[13,37]},report=benchmark('mine',options);
+  assert.equal(report.pack,'mine');
+  assert.equal(report.revision,m.p.revision);
+  assert.deepEqual(report.runs.map(r=>[r.seed,r.party]),[[13,'standard'],[37,'reverse']]);
+  assert.equal(report.actions,4);
+  assert.deepEqual(report.regressions,[]);
+  assert.deepEqual(report.missing.endings,['complete']);
+  for(const run of report.runs){
+    assert(run.unknown>0&&run.witness.ids.length>0);
+    assert.deepEqual(replay(m,run.witness).checkpoints,run.witness.checkpoints);
+  }
+  assert.deepEqual(persist(dir,report),['coverage.json']);
+  assert.deepEqual(persist(dir,report),[]);
+  const raw=fs.readFileSync(path.join(dir,'coverage.json'));
+  assert.deepEqual(JSON.parse(raw),report);
+  const record={pack:'mine',revision:report.revision,budget:1,regression:minimize(damaged,failure,1)};
+  assert.throws(()=>reproduce('mine',{...record,revision:'0'.repeat(64)}),/revision/);
+  assert.throws(()=>reproduce('mine',{...record,pack:'house'}),/campaign/);
+  assert.throws(()=>reproduce('mine',{...record,budget:2}),/metadata/);
+  assert.throws(()=>reproduce('mine',record),/did not reproduce/);
+  assert.throws(()=>reproduce('mine',{...record,regression:{...record.regression,party:'reverse'}}),/checkpoint/);
+
+  // One stale clock, surrounded by other valid steps and a second party.
+  const stale=structuredClone(report);
+  stale.runs[1].witness.checkpoints[1].time++;
+  const fault=checkpointFault(m,report,stale);
+  assert.equal(fault.originalLength,2);
+  assert.equal(fault.ids.length,1);
+  assert.equal(fault.party,'reverse');
+  assert.deepEqual(replay(m,fault).checkpoints.at(-1),fault.expected);
+  assert.throws(()=>checkpointFault(m,report,{...stale,budget:3}),/identity/);
+  const unrelated=structuredClone(stale);
+  unrelated.runs[1].witness.checkpoints[1].hp[0]--;
+  assert.throws(()=>checkpointFault(m,report,unrelated),/Ambiguous/);
+  stale.runs[1].witness.ids.reverse();
+  assert.throws(()=>checkpointFault(m,report,stale),/Unrelated/);
+  if(process.argv[2]==='--fixture')process.stdout.write(raw);
+  else console.log('PASS registered Mine replay, reduced checkpoint, command and registration denials, synthetic restore and closed-region faults.');
+}finally{fs.rmSync(dir,{recursive:true,force:true})}

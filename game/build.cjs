@@ -10,6 +10,7 @@ const shared=new Set(['area','party-ledger','dm-link']);
 function clientScript(name){
  if(name==='route-tree')return require('./route-tree-source.cjs')();
  if(name==='consequences')return read('../campaign/consequences/core.cjs');
+ if(name==='hero-appearance')return [read('hero-assets.js'),read('hero-equipment.js'),read('hero-appearance.js')].join('\n;\n');
  if(name==='room-hero')return require('./hero-pack.cjs').script()+'\n;\n'+read('hero-styles.js')+'\n;\n'+read('room-hero.js');
  const source=read(name+'.js');
  if(!shared.has(name))return source;

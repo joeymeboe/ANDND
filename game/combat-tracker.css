@@ -74,6 +74,9 @@
 .ct-hp,.ct-fill{display:block;overflow:hidden;border-radius:5px}
 .ct-hp{height:6px;background:#081518;box-shadow:0 1px 1px #ffffff21,0 -1px 2px #0009}
 .ct-fill{height:100%;background:linear-gradient(#9ee8bd,#51be94);box-shadow:inset 0 1px #d7ffdf85}
+.ct-enemy .ct-fill{
+  background:linear-gradient(hsl(var(--ct-hue) 86% 74%),hsl(var(--ct-hue) 72% 51%));
+}
 
 /* A gold pointer always belongs to initiative. Selection marks the
    portrait with distinct white corners, even on the current turn. */
@@ -136,6 +139,15 @@
 }
 .ct-many .ct-text{width:100%;gap:3px;text-align:center}
 .ct-many .ct-text .ct-name{font-size:.78em}
+/* Size numeric cards for the whole HP pair. Long names may still
+   ellipsize and a crowded order retains its horizontal scroll. */
+.ct-order button.ct-card.ct-numeric{min-width:min-content}
+.ct-numeric .ct-text{min-width:min-content;gap:2px}
+.ct-numeric .ct-name{contain:inline-size}
+.ct-amount{
+  white-space:nowrap;color:#fff1d3;text-align:center;
+  font:700 max(.8em,12px)/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
 @media(max-width:360px){
   .ct-order.ct-many{margin-inline:-8px;gap:1px}
 }

@@ -26,11 +26,11 @@ Provisional active effort is **102–247 hours**, including **14–32 hours** of
 | 2.2 | 2 | 2 | Dependent controls and corrections | 1.1 2.1 | W6 | 10–22 | complete | [Editor and controls](../../../evidence/production/death-house/creator-ui43.md) |
 | 2.3 | 2 | 2 | Party review and interrupted edits | 2.2 | W7 | 5–12 | complete | [Editor and controls](../../../evidence/production/death-house/creator-ui43.md) |
 | 2 | root | 1 | Exercise the compact phone flow | 2.1 2.2 2.3 | W8 | 3–6 | complete | [Editor and controls](../../../evidence/production/death-house/creator-ui43.md) |
-| 3.1 | 3 | 2 | Independent actions and resources | 1 | W9 | 16–44 | in_progress | [Active effects and open coverage](../../../evidence/production/death-house/paired5.md) |
+| 3.1 | 3 | 2 | Independent actions and resources | 1 | W9 | 16–44 | in_progress | [Original checks](../../../evidence/production/death-house/paired5.md) · [147 effects reconciled, Color Spray staged](../../../evidence/production/death-house/creator5/receipt.md#c31--actions-and-resources) |
 | 3.2 | 3 | 2 | Edition-aware start and resume | 1 2 | W10 | 8–20 | complete | [Paired reader](../../../evidence/production/death-house/integration43.md) |
-| 3.3 | 3 | 2 | Verify the expanded party matrix | 3.1 3.2 | W11 | 5–14 | planned | [288 role comparisons pending 3.1](../../../evidence/production/death-house/paired5.md) |
-| 3 | root | 1 | Confirm party behavior across restart | 3.1 3.2 3.3 | W12 | 4–9 | planned | — |
-| root | — | 0 | Deliver the offline creator for integration | 1 2 3 | W13 | 3–7 | planned | — |
+| 3.3 | 3 | 2 | Verify the expanded party matrix | 3.1 3.2 | W11 | 5–14 | planned | [144 pair and 288 role checks passed, 55 selections held](../../../evidence/production/death-house/creator5/receipt.md#c33--options-and-party-pairs) |
+| 3 | root | 1 | Confirm party behavior across restart | 3.1 3.2 3.3 | W12 | 4–9 | planned | [17 cold reads and 10 refused retries passed before acceptance](../../../evidence/production/death-house/creator5/receipt.md#c3--restart) |
+| root | — | 0 | Deliver the offline creator for integration | 1 2 3 | W13 | 3–7 | planned | [Staged candidate and remaining requirements](../../../evidence/production/death-house/creator5/receipt.md#croot--handoff) |
 
 ## Work records
 
@@ -141,4 +141,4 @@ Provisional active effort is **102–247 hours**, including **14–32 hours** of
 
 ## Continuation
 
-Continue 3.1 with the [per-effect matrix](../../../evidence/production/death-house/class-coverage43.md) and [Reader 5 evidence](../../../evidence/production/death-house/paired5.md). The 144 pair checks and 288 individual role comparisons are preliminary evidence for 3.3. Verify each affected choice again when its mechanics land. Separate a confirmed absence of eligible subjects in this playtest from a missing handler. Check 3.3 and both integrations before advancing the release. Regional travel, leveling beyond the dungeon, human play and API access do not gate C.
+Continue 3.1 with the [current comparison](../../../evidence/production/death-house/creator5/matrix.json) and [remaining requirements](../../../evidence/production/death-house/creator5/receipt.md#remaining-22-effects). The unchanged game admitted 463 of 521 original choices. The staged Color Spray and Cleric availability changes admit 466. The candidate distinguishes a missing effect from a spell with no eligible subject. Preserve the [original examples](../../../evidence/production/death-house/class-coverage43.md). Reuse the current pair and restart results where the inputs match. Independent review and the affected grant checks are still required before accepting 3.1, 3.3, 3 and root. Regional travel, leveling beyond the dungeon, human play and API access do not gate C.

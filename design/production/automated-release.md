@@ -1,5 +1,7 @@
 # Automated Android release pipeline · Brain Tree XX
 
+**[Scope for #74](universal-effects.md#supported-campaigns).** For #74 use a distinct package, disposable key and storage, without activation or publishing. Verify isolation and supported upgrades with synthetic saves. This does not relax the existing phone pipeline or authorize a production baseline change. Earlier results retain their original scope. This instruction governs conflicting historical steps for #74 only.
+
 ## Brief and scope
 
 Revision 1 · release-auto · Plan and implement. The player gets a single compatible update through the existing ZeroTier channel. A resumed release must never overwrite, resend or skip a decision. Developers should run one reusable command with explicit independent decisions, seeing the changed files, required evidence, safety stops, and receipt. Meter release work separately from feature work starting with the next authorized update. Keep usage low. No new APK, production changes, signing, private save inspection or service changes for this tooling task.

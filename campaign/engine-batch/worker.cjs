@@ -18,29 +18,39 @@ const surveys=new Set([
   ...['profiles','rules','inventory','conditions','perception'].map(k=>'private/campaigns/production-source/house/'+k+'43.json'),
   ...['full','proximity','fittings'].map(k=>'private/campaigns/production-maps/house43/'+k+'.json')
 ]);
-function publicPath(file,encounters=false){
+// Both registered campaigns open the same fixed survey reader. Keep the
+// narrow encounter list unchanged and permit only that reader for quests.
+const {houseSources,houseMaps}=require('../playtesting70/inputs.json');
+if(![...houseSources,...houseMaps].every(s=>typeof s==='string'&&/^[a-z]+$/.test(s)))throw Error('Invalid source list');
+const registered=new Set([
+  ...houseSources.map(k=>'private/campaigns/production-source/house/'+k+'43.json'),
+  ...houseMaps.map(k=>'private/campaigns/production-maps/house43/'+k+'.json'),
+  'private/campaigns/production-maps/intro.andnd'
+]);
+function publicPath(file,scope){
   const absolute=path.resolve(root,file),relative=path.relative(root,absolute);
-  if(!(encounters&&surveys.has(relative))&&!/^(?:(?:game|campaign|evidence\/production)\/.*\.(?:js|cjs|json|ndjson|csv|md|sha256)|ROADMAP\.md)$/.test(relative)||
+  const allowed=scope==='quests'?registered.has(relative):scope==='encounters'&&surveys.has(relative);
+  if(!allowed&&!/^(?:(?:game|campaign|evidence\/production)\/.*\.(?:js|cjs|json|ndjson|csv|md|sha256)|ROADMAP\.md)$/.test(relative)||
       fs.realpathSync(absolute)!==absolute)throw Error('Unexpected input to offline engine');
   return relative;
 }
-function fresh(inputs,encounters=false){
+function fresh(inputs,scope){
   try{
     return Object.keys(inputs).length>0&&Object.entries(inputs).every(([key,digest])=>
-      publicPath(key,encounters)===key&&hash(read(path.join(root,key)))===digest);
+      publicPath(key,scope)===key&&hash(read(path.join(root,key)))===digest);
   }catch{return false}
 }
 function collect(name){
   if(!Object.hasOwn(adapters,name))throw Error('Unknown builder');
-  const files=new Map(),encounters=name==='encounters';
+  const files=new Map();
   function pin(file,content){
-    const key=publicPath(file,encounters),sha=hash(content);
+    const key=publicPath(file,name),sha=hash(content);
     if(files.has(key)&&files.get(key)!==sha)throw Error('Input changed during preview '+key);
     files.set(key,sha);
   }
   const capture=(file,...args)=>{
     if(typeof file!=='string')throw Error('Require named public inputs');
-    publicPath(file,encounters);
+    publicPath(file,name);
     const value=read(file,...args);
     pin(file,value);
     return value;
@@ -50,7 +60,7 @@ function collect(name){
   try{result=adapters[name]().build()}finally{fs.readFileSync=read}
   for(const file of Object.keys(require.cache))if(!files.has(path.relative(root,file)))pin(file,read(file));
   const inputs=Object.fromEntries([...files].sort(([a],[b])=>a<b?-1:a>b?1:0));
-  if(!fresh(inputs,encounters))throw Error('Input changed during preview');
+  if(!fresh(inputs,name))throw Error('Input changed during preview');
   return {node:process.version,inputs,rows:result.rows,summary:result.summary};
 }
 if(require.main===module){

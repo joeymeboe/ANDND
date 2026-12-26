@@ -132,6 +132,10 @@ Show only unfinished items in to-do lists. Group them by priority and lead each 
 
 ### Priority 1
 
+#### Shared gameplay across every campaign
+
+- [ ] **74 · Universal Effects Engine.** [Dedicated Brain Tree XX](design/production/universal-effects.md). Build one system-agnostic way to define and resolve spells, feats, class abilities, equipment, creature actions and world effects. Keep each game's rules in data. Prove that both characters keep their earned abilities, costs, active effects and recovery across a lawful Death House–Barovia round trip before story completion. Require the same current code in every map, combat, offline and desktop route. Reject any build that copies, bundles or can select retired gameplay, even during a failed update or save recovery. Start #74 in an isolated save generation. Keep earlier files and queues untouched. Preserve play and recovery from the new baseline forward.
+
 #### Adding new maps and campaigns
 
 These six projects support #63. Run them in the order below. Each plan includes its own game research, acceptance checks and integration steps.
@@ -239,7 +243,7 @@ Measure on unfamiliar source material. Record requested versus delivered surface
 
 #### Downloadable game content
 
-- [ ] **36 · Download new spells, maps and classes without an app update.** Let the installed app download and load compatible additions as data files. Cover spells, maps, classes and other content the app already knows how to use. Reserve app updates for changes that need new code. Verify that the same installed version can load a new spell, map and class and reopen existing saves. If a download fails or needs a newer app, keep the last working content available.
+- [ ] **36 · Download new spells, maps and classes without an app update.** Let the installed app download and load compatible additions as data files. Cover spells, maps, classes and other content the app already knows how to use. Reserve app updates for changes that need new code. Verify that the same installed version can load a new spell, map and class and reopen supported saves in the active generation. Keep content required by those saves available. If a download fails or needs a newer app, keep the last working content available.
 
 <a id="high-priority"></a>
 
@@ -254,7 +258,7 @@ Measure on unfamiliar source material. Record requested versus delivered surface
 #### Death House playability
 
 - [ ] **41 · Play through Death House and fix gameplay issues.** Start two fresh parties through the real Android interface and reach both distinct local endings. Check walking, camera, minimap, furnishings, conversations, companion turns, combat pacing, spells and level decisions. Record screenshots and reproducible issues. Fix progression blockers, save errors and serious usability problems. Verify uninterrupted play against closing and resuming. [Playthrough Brain Tree XX](design/production/death-house-playthrough.md)
-- [ ] **42 · Play the same Death House campaign offline and sync automatically.** Keep the full online experience. Prepare existing campaigns automatically while connected. Start or continue in airplane mode, save, force-close, resume and finish with only Ask the DM unavailable during play. Persist gameplay changes and pending reports locally until the desktop confirms them over ZeroTier. Resume uploads automatically, handle conflicting edits without losing either version and restore online features against current state. Verify both #41 journeys and online → offline → online continuity. [Offline Brain Tree XX](design/production/death-house-offline.md)
+- [ ] **42 · Play the same Death House campaign offline and sync automatically.** Keep the full online experience. Prepare supported campaigns automatically while connected. For #74 isolate the new campaign and its pending uploads from earlier generations. Start or continue in airplane mode, save, force-close, resume and finish with only Ask the DM unavailable during play. Persist gameplay changes and pending reports locally until the desktop confirms them over ZeroTier. Resume uploads automatically, handle conflicting edits without losing either version and restore online features against current state. Verify both #41 journeys and online → offline → online continuity. [Offline Brain Tree XX](design/production/death-house-offline.md)
 
 #### Local development agents
 
@@ -303,7 +307,11 @@ Show a loading bar on the “Checking the current decision…” screen. Use act
 
 - [ ] **45 · Fix the party death screen.** Give a defeated party a clear ending screen. Distinguish a fallen adventurer from a party defeat, show the recorded outcome for each character and explain what was saved. Make it easy to review the journal, return to the campaign menu or start a new campaign without losing the old record. Keep recovery and retry rules a separate decision.
 
-- [ ] **49 · Share party exploration knowledge.** Share visited areas, map memory and unlocked access across the party while keeping individual positions and current sight separate.
+- [x] **49 · Share party exploration knowledge.** Share visited areas, map memory, discoveries and everything that either party member can currently see. Preserve individual positions, range, movement costs and action requirements.
+
+#### Background loading and verification
+
+- [ ] **75 · Keep loading and save checks running in the background.** [Dedicated Brain Tree XX](design/production/background75.md). Switch apps or lock the screen during loading, save verification, replay or another check. Let eligible work continue without an open game screen. On return, open the verified game or show the existing task at its true stage. Recover interruptions from the last safe point, keep local play offline, preserve pending choices and never repeat actions or replace a newer save.
 
 ### Priority 4
 
@@ -328,8 +336,8 @@ Show a loading bar on the “Checking the current decision…” screen. Use act
 - [ ] **23 · Review other expansion books for gaps.** Candidates for discussion include *Fizban’s Treasury of Dragons* and *Mordenkainen Presents: Monsters of the Multiverse*.
 - [ ] **25 · Adapt music and ambient sound to the scene.** Change both the score and background sounds as the party moves between locations and as events unfold. Transition into combat audio when a fight starts and return to the location’s soundscape when it ends. [Scene music plan](design/production/27.md#32--score-scene-changes)
 
-- [ ] **46 · Color enemy health bars by remaining health.** Always vary both fill length and color with the fraction of HP remaining. Go from green at full health toward red as health drops and reverse when healed. This applies regardless of #47.
-- [ ] **47 · Optional rule — Show enemy HP numbers.** Add a per-campaign switch under [Optional rules](design/production/optional-rules.md), off by default. Show current and maximum enemy HP beside the bar only when enabled. Keep the [combat result and its details](design/production/combat-hud.md#pending-combat-feedback) free of enemy HP totals and enemy AC.
+- [x] **46 · Color enemy health bars by remaining health.** Always vary both fill length and color with the fraction of HP remaining. Go from green at full health toward red as health drops and reverse when healed. This applies regardless of #47.
+- [x] **47 · Optional rule — Show enemy HP numbers.** Add a per-campaign switch under [Optional rules](design/production/optional-rules.md), off by default. Show current and maximum enemy HP beside the bar only when enabled. Keep the [combat result and its details](design/production/combat-hud.md#pending-combat-feedback) free of enemy HP totals and enemy AC.
 - [ ] **72 · Reveal new text one character at a time.** First research how Pokémon games pace their text and document the reference speeds in characters per second. Use comparable timing for all newly displayed player-facing messages across campaigns, including dialogue, narration, combat rules, attack results and damage. Add a Text Speed setting with Slow, Medium and Fast under [Optional Rules](design/production/optional-rules.md). Playtest all three on a phone with dialogue and consecutive combat messages before finalizing the speeds.
 
 <a id="low-priority"></a>

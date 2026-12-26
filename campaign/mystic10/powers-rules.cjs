@@ -13,6 +13,12 @@ const catalog={
     effect:(_,level)=>({save:'dex',damage:{type:['acid','cold','fire','lightning','thunder'],sides:8,count:level===5?2:1}})},
   'mind-thrust':{mode:null,costs:[0],timing:'action',name:'Mind Thrust',target:visible(120),
     effect:(_,level)=>({save:'int',damage:{type:'psychic',sides:10,count:level===5?2:1}})},
+  'mind-slam':{mode:null,costs:[0],timing:'action',name:'Mind Slam',target:visible(60),
+    effect:(_,level)=>({save:'con',damage:{type:'force',sides:6,count:level===5?2:1},prone:'damage-and-large-or-smaller'})},
+  'light-step':{mode:null,costs:[0],timing:'bonus',name:'Light Step',target:{kind:'self'},
+    effect:()=>({walkBonus:10,freeStand:'first-with-positive-speed'})},
+  beacon:{mode:null,costs:[0],timing:'bonus',name:'Beacon',target:{kind:'self'},duration:3600,
+    effect:()=>({bright:20,dimBeyond:20,color:'choice',dismiss:'bonus'})},
   'mantle-of-joy':{mode:'soothing-presence',costs:variable,timing:'bonus',name:'Soothing Presence',target:visible(60,3),
     effect:cost=>({temp:3*cost})},
   'psychic-assault':{mode:'psionic-blast',costs:variable,timing:'action',name:'Psionic Blast',target:visible(60),
@@ -86,8 +92,48 @@ function approvedStep(step,a){
   if(step.level===3||step.level===5)check(permit.has(picks['mystic-disciplines']?.[0]));
   if(step.level===3){
     const first=a.picks['mystic-talents'][0],second=picks['mystic-talents'];
-    check(['mind-thrust','energy-beam'].includes(first)&&
-      equal(second,[first==='mind-thrust'?'energy-beam':'mind-thrust']));
+    const legal=id=>id==='energy-beam'||id==='mind-thrust'||a.subclass!=='clairvoyant'&&['mind-slam','light-step','beacon'].includes(id);
+    check(legal(first)&&Array.isArray(second)&&second.length===1&&second[0]!==first&&legal(second[0]));
+  }
+}
+// The rider depends on taking damage, including loss of temporary HP.
+// A missing size or defense cannot be treated as a failed immunity check.
+function knockdown(target){
+  if(target.proneImmune===true||['huge','gargantuan'].includes(target.size))return false;
+  if(target.proneImmune===false&&['tiny','small','medium','large'].includes(target.size))return true;
+}
+function lightStep(sheet,name,stood=false){
+  const {timing,info}=power(sheet,'light-step',null,0);
+  const bonus=info.effect.walkBonus;
+  return {bonus,timing,label:info.name+' · '+name+' · +'+bonus+' ft walking speed this turn'+
+    (stood?'':' · First stand free')+' · 0 psi · Bonus action'};
+}
+// UA Mystic p.27. The House clock owns the duration in and out of combat.
+// This self light needs neither a hand nor concentration. A new color
+// replaces only this owner's previous Beacon.
+const beaconColors=['white','red','orange','yellow','green','blue','violet'];
+function beacons(sheet,s,k,offer){
+  if(!sheet.learning.talents.includes('beacon'))return;
+  const {info,timing}=power(sheet,'beacon',null,0),e=info.effect;
+  const prior=s.members[k].beacon,name=s.sheets[k].name;
+  const add=(choice,label,when)=>offer(choice,when,info.name+' · '+name+' · '+label+' · 0 psi · Bonus action');
+  if(prior?.until>s.clock)add({dismiss:true},'Dismiss '+prior.color+' light',e.dismiss);
+  for(const color of beaconColors)add({color},color[0].toUpperCase()+color.slice(1)+' · '+e.bright+
+    ' ft bright + '+e.dimBeyond+' ft dim · 1 hour · Sight needs full room coverage',timing);
+}
+function applyBeacon(E,s,k,{color,dismiss},rows){
+  const m=s.members[k];
+  if(dismiss===true){
+    check(color===undefined&&m.beacon?.until>s.clock);
+    const previous=m.beacon.color;
+    delete m.beacon;
+    E.effect(rows,'mystic.beacon-dismiss',k,[k],'Beacon · You dismiss the '+previous+' light.');
+  }else{
+    check(dismiss===undefined&&beaconColors.includes(color));
+    const {bright,dimBeyond}=catalog.beacon.effect();
+    m.beacon={color,bright,dimBeyond,until:s.clock+catalog.beacon.duration};
+    E.effect(rows,'mystic.beacon',k,[k],'Beacon · '+color+' light for 1 hour. Only fully lit rooms grant sight.',
+      {actor:k,...m.beacon});
   }
 }
 function profile(C,a){
@@ -241,6 +287,13 @@ function spend(C,E,s,rows,cost,heal,chaos){
   C.validate(a);
 }
 function collect(C,E,s,emit,adjacent){
+  const k=s.actor;
+  beacons(profile(C,s.sheets[k]),s,k,(choice,_timing,label)=>{
+    emit('ability',{id:'beacon',target:k,cost:0,...choice},label,'ability',{run(rows){
+      applyBeacon(E,s,k,choice,rows);
+      E.tick(s,6,rows);
+    }});
+  });
   omens.house(C,E,s,adjacent,(id,cost,timing,label,params,run)=>{
     emit('ability',{id,target:s.actor,cost,...params},label,'ability',{run(rows){
       if(cost)spend(C,E,s,rows,cost,false);
@@ -268,7 +321,63 @@ function collect(C,E,s,emit,adjacent){
     }
   });
 }
-module.exports={starter,party,choices,profile,power,collect,support,recovery,spend,titles};
+module.exports={starter,party,choices,profile,power,collect,support,recovery,spend,titles,knockdown,lightStep,beacons,applyBeacon};
+
+// Expansion, Immortal / Soul Reaper. Both fight writers own their dice and
+// commit the same paid melee effect. A refund cannot fund the initial offer.
+const souleater={mode:'exp-souleater',cost:5,count:13,sides:4,type:'necrotic',reach:5};
+function soulActions({sheet,budget,range,hp,max,name,ward,harvest,melee}){
+  if(!sheet.learning.disciplines.includes('exp-soul-reaper')||
+     !integer(hp,1,max)||!integer(range,1,60))return;
+  const available=Math.min(sheet.limit,budget),sides=hp*2<=max?12:8;
+  if(harvest)for(let cost=1;cost<=available;cost++)harvest(cost,sides);
+  const {mode,cost,count,sides:die,type,reach}=souleater;
+  if(available<cost||range>reach||!melee)return;
+  const label='Souleater · '+name+' · Melee · '+count+'d'+die+' '+type+' · '+cost+
+    ' psi · Action · Refunded on kill'+(ward?' · Ends Sanctuary':'');
+  melee(mode,cost,label,souleater);
+}
+function soulRefund(cmd,before,after){
+  return cmd.mode===souleater.mode&&cmd.cost===souleater.cost&&before>0&&after===0?cmd.cost:0;
+}
+function reportRefund(E,rows,k,amount,remaining){
+  if(amount)E.effect(rows,'mystic.refund',k,[k],'Souleater · '+amount+' psi refunded · '+remaining+' remaining.',
+    {actor:k,amount,remaining});
+}
+Object.assign(module.exports,{soulActions,soulRefund,reportRefund});
+
+// The original House table had no entries for other campaigns. Preserve
+// that outcome only for an unmarked historical roll. Mark the command
+// when its actual save differs, never when browsing or canceling.
+const conCommands=new WeakMap();
+function trackCon(s,cmd){
+  if(cmd===undefined){conCommands.delete(s);priorTargets.delete(s)}
+  else conCommands.set(s,cmd);
+}
+function rosterCon(s,prior,current){
+  const cmd=conCommands.get(s);
+  if(cmd===null)return prior;
+  check(Number.isSafeInteger(current));
+  if(cmd&&prior!==current)cmd.rosterCon=1;
+  return current;
+}
+Object.assign(module.exports,{trackCon,rosterCon});
+
+// Historical room choices used the lead profile for a whole mixed group.
+// Keep that selection local to a reader-created state, outside the save.
+const priorTargets=new WeakSet();
+function previousTargets(s){priorTargets.add(s);return s}
+function individual(s){return !priorTargets.has(s)}
+function mixed(s){
+  const f=s.fight;
+  if(!f||f.board||s.sheets[s.actor]?.cls!=='mystic')return false;
+  return !!f.groups?.length||!!f.profiles?.some(p=>p.ac!==f.profiles[0].ac||p.dex!==f.profiles[0].dex||
+    p.hp!==f.profiles[0].hp||p.blindImmune!==f.profiles[0].blindImmune);
+}
+const celestialAttacks=new Set(['exp-energy-drain','exp-repeat-energy-drain','exp-energy-burst-positive',
+  'exp-energy-burst-negative','exp-astral-mote','exp-solar-flare']);
+function targeting(s,key){return key?.action==='mystic'&&celestialAttacks.has(key.mode)&&mixed(s)}
+Object.assign(module.exports,{mixed,targeting,individual,previousTargets});
 
 // Both fight readers supply their own legal targets, dice and resource debits.
 // Areas are centered on visible combatants, including the caster.
@@ -299,10 +408,11 @@ function celestial({known,limit,action,bonus,round,drain,targets,self,offer,roll
           const amount=saved?0:t.damage(roll(n,8),'necrotic',r);
           log(r,'Energy Drain · '+t.name+(saved?' saved':' failed')+' · '+amount+' necrotic');
         });
-      if(life&&drain.until>round)sap(drain.tier,true);
+      const canDrain=life&&t.conReady!==false;
+      if(canDrain&&drain.until>round)sap(drain.tier,true);
       for(let n=1;n<=Math.min(5,limit);n++){
-        if(life)sap(n,false);
-        if(stars)pick('astral-mote',t,n,'Astral Mote · '+n+'d8 radiant','action',r=>{
+        if(canDrain)sap(n,false);
+        if(stars&&t.acReady!==false)pick('astral-mote',t,n,'Astral Mote · '+n+'d8 radiant','action',r=>{
           begin(r);
           const hit=t.attack(r);
           if(!hit)return log(r,'Astral Mote · Miss');
@@ -318,6 +428,8 @@ function celestial({known,limit,action,bonus,round,drain,targets,self,offer,roll
       const solar=kind==='Solar Flare',positive=kind==='Positive';
       const affected=area.filter(v=>solar||!v.construct);
       if(!affected.length)return;
+      if(solar&&affected.some(v=>v.dexReady===false))return;
+      if(!solar&&!positive&&affected.some(v=>!v.undead&&v.conReady===false))return;
       const name=solar?kind:'Energy Burst · '+kind;
       pick(solar?'solar-flare':'energy-burst-'+kind.toLowerCase(),t,5,name+' · 10 ft','action',r=>{
         begin(r);

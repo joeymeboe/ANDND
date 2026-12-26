@@ -1,0 +1,40 @@
+{
+  "features": {
+    "defense": "style.defense",
+    "archery": "style.archery",
+    "dueling": "style.dueling"
+  },
+  "story": [
+    {
+      "id": "tale",
+      "clause": "raw:37",
+      "definition": "quest.tale",
+      "channels": {
+        "quest.heard": {"fact":"heard","value":true},
+        "witness.host": {"fact":"heard","witness":["host"]}
+      }
+    },
+    {
+      "id": "insult",
+      "clause": "raw:36",
+      "definition": "quest.alert",
+      "channels": {
+        "quest.alarm": {"fact":"alarm","value":true}
+      }
+    }
+  ],
+  "additional": [
+    {
+      "id":"style.archery","clause":"srd.archery","grant":"grant.feature","trigger":"event.equipment",
+      "when":["weapon.ranged"],"changes":{"attack.bonus":2}
+    },
+    {
+      "id":"style.dueling","clause":"srd.dueling","grant":"grant.feature","trigger":"event.equipment",
+      "when":["weapon.melee","weapon.one-hand","weapon.no-other"],"changes":{"damage.bonus":2}
+    },
+    {
+      "id":"quest.alert","clause":"world.alarm","grant":"grant.quest","trigger":"event.story",
+      "when":["actor.active","host.present","story.heard"],"changes":{"quest.alarm":true}
+    }
+  ]
+}

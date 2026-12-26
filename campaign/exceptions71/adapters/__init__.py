@@ -103,7 +103,11 @@ def map_rows(issues):
 
 
 def replay():
+    """Read the already observed, frozen #70 control. No old reader is run."""
+    from ..coverage import PACK, TRACE, GOLD, FAULT
     base = DATA / "70/play70"
+    for name, pin in (("lock.json", PACK), ("lock/"+FAULT, TRACE), ("lock/coverage.json", GOLD)):
+        require(digest((base / name).read_bytes()) == pin)
     pack = read(base / "lock.json")
     coverage = read(base / "lock/coverage.json")
     case, = (base / "lock").glob("288*.json")
@@ -112,26 +116,38 @@ def replay():
     require(report["revision"] == pack["revision"] == coverage["revision"])
     require(coverage["regressions"] == [fault] and fault["code"] == "stranded")
     require(case.stem == fault["faultId"] and len(fault["ids"]) == 2)
-    yield from replay_rows(pack, coverage, report)
+    # Keep the historical observation unchanged for the frozen study roster.
+    yield observation("replay",pack["revision"],fault["faultId"],"stranded",
+                      "play70-replay","intended-exit",["two-actions","stranded-reproduced"])
 
 
 def replay_rows(pack, coverage, report):
     fault = report["regression"]
-    require(report["revision"] == pack["revision"] == coverage["revision"])
-    require(report["budget"] == coverage["budget"] and report["pack"] == coverage["pack"] == pack["id"])
+    require(report["revision"] == coverage["revision"])
+    require(report["budget"] == coverage["budget"] and report["pack"] == coverage["pack"])
     require(fault in coverage["regressions"])
     code = fault["code"]
     require(code in ("stranded", "closed-cycle", "empty-menu", "invalid-reload"))
+    if type(pack) is dict:
+        require(pack["revision"] == report["revision"] and pack["id"] == report["pack"])
+        yield observation("replay",pack["revision"],fault["faultId"],"unregistered-draft",
+                          "static-only","registered-reader",["historical-trace"],"protected")
+        return
+    require(pack in ("house", "mine") and pack == report["pack"])
+    require(any((r["seed"],r["party"],r["budget"]) == (fault["seed"],fault["party"],report["budget"])
+                for r in coverage["runs"]))
     with tempfile.TemporaryDirectory() as tmp:
-        for name, value in (("pack.json", pack), ("case.json", report)):
-            (Path(tmp) / name).write_text(json.dumps(value))
-        raw = subprocess.check_output(["node", ROOT / "campaign/playtesting70/index.cjs",
-                                       "pack.json", "--replay", "case.json"],
-                                      cwd=tmp, stderr=subprocess.PIPE, timeout=20)
+        (Path(tmp) / "case.json").write_text(json.dumps(report,allow_nan=False))
+        try:
+            raw = subprocess.check_output(["node", ROOT / "campaign/playtesting70/index.cjs",
+                                           pack, "--replay", "case.json"],
+                                          cwd=tmp, stderr=subprocess.PIPE, timeout=20)
+        except subprocess.SubprocessError as exc:
+            raise ValueError("registered regression did not replay") from exc
     require(json.loads(raw) == {k: fault[k] for k in ("code", "checkpoint")})
     size = "two-actions" if len(fault["ids"]) == 2 else "trace-confirmed"
     need = "restore-contract" if code == "invalid-reload" else "intended-exit"
-    yield observation("replay", pack["revision"], fault["faultId"], code,
+    yield observation("replay", report["revision"], fault["faultId"], code,
                       "play70-replay", need, [size, code + "-reproduced"])
 
 

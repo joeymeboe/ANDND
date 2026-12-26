@@ -13,6 +13,17 @@ const onTop=(s,k)=>s.world.dais&&!s.resolution&&s.world.platform?.includes(k);
 function carried(s,k){
   return s.sheets[k].inventory.filter(i=>i.id!==s.members[k].spentGrant);
 }
+// The existing public sheet lists equipped names in projection order.
+// Only swap the two held rows on this fresh copy. Keep the stored inventory,
+// rule iteration and save format unchanged, including identical pairs.
+function sheetInventory(s,k,unit){
+  const rows=carried(s,k),actor=s.sheets[k],held=unit??actor.loadout;
+  if(!held?.secondWeapon)return rows;
+  const main=held.readyWeapon??(unit?unit.profile:C.profile(actor)).primary.id;
+  const i=rows.findIndex(x=>x.type===main),j=rows.findIndex(x=>x.type===held.secondWeapon);
+  if(j>=0&&i>j)[rows[i],rows[j]]=[rows[j],rows[i]];
+  return rows;
+}
 function grant(s,k,x){
   const a=s.sheets[k],m=s.members[k];
   if(!onTop(s,k)||m.place!==x.rules.locations.chamber||m.status!=='alive'||s.fight||
@@ -310,7 +321,7 @@ function gate(s,x,cmd,rows,trigger){
   if(cmd.mode==='guard')trigger('spirit');
   if(cmd.mode==='contact')trigger('copy');
 }
-module.exports={available,brief,localOptions,interact,gate,possession,location,carried,platform,onTop};
+module.exports={available,brief,localOptions,interact,gate,possession,location,carried,sheetInventory,platform,onTop};
 
 // Authored subjects share current actor, normal options, confirmation,
 // ability checks, clock, consequences, encounter and receipt writers.

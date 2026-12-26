@@ -628,7 +628,11 @@ function create(s,f,p,rows=[]){
 }
 const psionics=Object.hasOwn(C.creator2.classes,'mystic')?require('./mystic10/powers-room.cjs'):null;
 const resonance=psionics&&require('./mystic10/n61-resonance.cjs');
-const psiApi={C,E,hurt,focus,fist(s,p,i,type,rows){
+const psiApi={C,E,hurt,focus,melee(s,p,i,{mode,count,sides,type},rows){
+  // Pass only a trusted power's damage recipe. A psionic melee roll uses
+  // the actor's Intelligence, with the normal attack, cover and crit rules.
+  attack(s,s.fight,p,{action:mode.slice(4),key:i},rows,null,{psionic:true,ranged:false,count,sides,type});
+},fist(s,p,i,type,rows){
   const f=s.fight,k=s.actor,a=s.sheets[k],u=C.profile(a),m=s.members[k];
   const str=Math.floor((a.scores.str-m.strain-10)/2),dex=u.mods.dex;
   const damage=Math.max(str,dex);
@@ -1507,6 +1511,7 @@ function attack(s,f,p,cmd,rows,poker=null,spell=null,fist=null,resume=null,main=
     const weapon=fist||trained||original;
     if(ordinary)Object.assign(detail,{name:weapon.name||'Unarmed strike',ability:weapon.ability,
       proficient:weapon.proficient,type:weapon.damageType});
+    if(spell?.psionic)Object.assign(detail,{ability:'int',proficient:true});
     if(fist)type=fist.type;
     if(!resume&&ordinary&&fieldCasting.engaged(s,k)){
       const unit=participant(s,k);stance.engagement(unit,()=>{});retain(unit,e);
@@ -1518,8 +1523,9 @@ function attack(s,f,p,cmd,rows,poker=null,spell=null,fist=null,resume=null,main=
     const help=f.help?.[i]===k;
     if(!resume&&help)delete f.help[i];
     const fast=pug(a)&&brawler.initiative({profile:u})&&f.round===1&&f.index<f.order.indexOf('enemies');
-    const tired=(fist||pug(a)||pack(a)||mastermind(a))&&Math.max(m.exhaustion,a.pugilist?.exhaustion||0)>=3;
-    const bonus=ordinary?weapon.bonus-penalty+omens.value(s,k,'warrior')+(off?0:sacredBonus(e,u,weapon)):stored?.attack??casting.attackMod({profile:u},q);
+    const tired=(fist||spell?.psionic||pug(a)||pack(a)||mastermind(a))&&Math.max(m.exhaustion,a.pugilist?.exhaustion||0)>=3;
+    const bonus=ordinary?weapon.bonus-penalty+omens.value(s,k,'warrior')+(off?0:sacredBonus(e,u,weapon)):
+      spell?.psionic?u.mystic.attack:stored?.attack??casting.attackMod({profile:u},q);
     let roll,rolled=false;
     if(resume){
       detail.nat=resume.n;
@@ -1633,7 +1639,7 @@ function attack(s,f,p,cmd,rows,poker=null,spell=null,fist=null,resume=null,main=
   detail.resist=hit&&(p.resist.includes(type)||physical&&p.resist.includes('physical'));
   if(p.immune.includes(type)||physical&&p.immune.includes('physical'))amount=0;
   else if(p.resist.includes(type)||physical&&p.resist.includes('physical'))amount=Math.floor(amount/2);
-  if(fist&&p.vulnerable?.includes(type))amount*=2;
+  if((fist||spell?.psionic)&&p.vulnerable?.includes(type))amount*=2;
   else if(type==='radiant'&&p.special==='strength')amount*=2;
   detail.net=amount;
   if(resume?.yes&&resume.kind===smite){

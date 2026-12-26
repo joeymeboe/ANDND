@@ -22,8 +22,16 @@ function turn(C,E,s,k,rows){
   E.effect(rows,'personal.'+spell,k,[k],'Psionic Resilience · '+hp+' temporary HP.',{actor:k,hp});
 }
 const turns=require('../encounter-turns.cjs');
+const unified=require('../unified-combat.cjs');
 // 2014 House roster. Never infer a missing save from another stat.
 const charisma={ambush:-3,armor:-5,broom:-5,children:3,copy:-1,mound:-3,pack:-2,parents:-1,rats:-4,shadows:-1,spirit:0,swarm:-5};
+const constitution={ambush:0,armor:1,broom:0,children:0,copy:2,mound:3,pack:0,parents:0,rats:-1,shadows:1,spirit:0,swarm:0};
+function conSave(f,foe,i){
+  // Match field-casting.cjs. A supplied save outranks the standard ability
+  // modifier. House encounters have a separate table keyed by group.
+  const target=unified.profile(f,foe,i),score=target.scores?.con;
+  return target.conSave??(integer(score,1,30)?Math.floor((score-10)/2):constitution[unified.group(f,i)?.id??f.id]);
+}
 function future(C,E,s,target){
   const f=s.fight;
   if(f.board||f.effects[target].twist)return;
@@ -143,14 +151,28 @@ function plans(api,s,foe){
           });
   }
   const known=sheet.learning,limit=Math.min(3,sheet.limit,budget);
+  if(!f.bonus)rules.beacons(sheet,s,k,(choice,timing,label)=>
+    add('beacon',k,0,label,timing,rows=>rules.applyBeacon(E,s,k,choice,rows),choice));
+  if(known.talents.includes('light-step')&&f.field&&f.turns&&!f.bonus&&!f.turns.lightStep&&turns.speed(s,k)>0){
+    const {bonus,timing,label}=rules.lightStep(sheet,a.name);
+    add('light-step',k,0,label,timing,rows=>{
+      const before=turns.speed(s,k),t=f.turns;
+      t.lightStep=bonus;
+      const now=turns.speed(s,k);
+      if(t.lightDashes)t.extra=(t.extra||0)+t.lightDashes*(now-before);
+      delete t.lightDashes;
+      E.effect(rows,'mystic.light-step',k,f.party,'Light Step · '+a.name+' · '+now+' ft speed this turn.',
+        {actor:k,speed:now,remaining:turns.remaining(s,k)});
+    });
+  }
   const time=known.disciplines.includes('exp-mastery-of-time'),soul=known.disciplines.includes('exp-soul-reaper');
   const say=(rows,line,data)=>E.effect(rows,'mystic.time-soul',k,f.party,line,data);
-  function grip(t,name){
+  function grip(t,name,save){
     if(f.bonus||limit<3||!f.field||!turns.pull(s,foe,t))return;
     add('exp-soul-grip',t,3,'Soul Grip · '+name+' · Pull up to 10 ft · 3 psi · Bonus action','bonus',rows=>{
       const enemy=Number.isInteger(t);
       if(enemy)api.endSanctuary(s,k,rows);
-      const face=enemy?E.die(s):0,total=enemy?face+charisma[f.id]:0,saved=enemy&&total>=sheet.dc;
+      const face=enemy?E.die(s):0,total=enemy?face+save:0,saved=enemy&&total>=sheet.dc;
       const moved=saved?0:turns.pull(s,foe,t,true);
       say(rows,'Soul Grip · '+name+(enemy?' · CHA '+total+' vs DC '+sheet.dc:'')+(saved?' · Saved':' · Pulled '+moved+' ft'),{face,total,saved,moved});
     });
@@ -186,20 +208,28 @@ function plans(api,s,foe){
         save:(stat,dc,rows)=>!!peer.hp&&E.test(s,id,stat,dc,{save:true,rows}).success,
         damage:(n,type,r)=>api.hurt(s,id,n,type,r),blind:until=>e.solarBlind=until});
     }
-    const con={ambush:0,armor:1,broom:0,children:0,copy:2,mound:3,pack:0,parents:0,rats:-1,shadows:1,spirit:0,swarm:0};
+    const individual=rules.individual(s)&&rules.mixed(s);
+    // Mine bindings use animated armor and Small animated objects. Resolve
+    // the registered role by index, never by its display name or by flight.
+    const roster=individual&&f.profiles&&require('../shared-world/index.cjs').catalog()?.encounters[f.id]?.roster;
     for(const [i,hp] of f.hp.entries()){
       if(!hp)continue;
-      const at=f.origins?.[i],range=feet(s,i,zone);
+      const at=f.origins?.[i],range=feet(s,i,zone),con=conSave(f,foe,i);
+      const profile=individual?unified.profile(f,foe,i):foe;
+      const group=individual?(unified.group(f,i)?.id??f.id):f.id;
+      const role=roster?.[i]?.cls;
+      const construct=['armor','broom'].includes(group)||role==='armor'||role==='tool'&&roster[i].flying;
       targets.push({id:i,at,near:near(at),name:foeName(f,foe,i),hp:()=>f.hp[i],inRange:turns.sees(s,k,i)&&integer(range,1,60),
-        construct:['armor','broom'].includes(f.id),undead:['children','pack','parents','shadows','spirit'].includes(f.id),
-        sun:['spirit','shadows'].includes(f.id),
+        conReady:Number.isSafeInteger(con),dexReady:Number.isSafeInteger(profile.dex),acReady:Number.isSafeInteger(profile.ac),
+        construct,undead:['children','pack','parents','shadows','spirit'].includes(group),
+        sun:['spirit','shadows'].includes(group),
         shield(n){const pool=f.tempHp??={};return pool[i]=Math.max(pool[i]||0,n)},
-        heal(n){const gain=Math.min(n,foe.hp-f.hp[i]);f.hp[i]+=gain;return gain},
-        blind(until){if(!['armor','broom','mound','swarm','rats'].includes(f.id))(f.solarBlind??={})[i]=until},
+        heal(n){const gain=Math.min(n,profile.hp-f.hp[i]);f.hp[i]+=gain;return gain},
+        blind(until){if(!(individual&&profile.blindImmune)&&!['armor','broom','mound','swarm','rats'].includes(group))(f.solarBlind??={})[i]=until},
         mark(){(f.mote??={})[i]=true},
         save(stat,dc,r,dis){
           const face=dis?Math.min(E.die(s),E.die(s)):E.die(s);
-          const total=face+(stat==='dex'?foe.dex:con[f.id]);
+          const total=face+(stat==='dex'?profile.dex:rules.rosterCon(s,constitution[f.id],con));
           log(r,foeName(f,foe,i)+' · '+stat.toUpperCase()+' '+total+' vs DC '+dc);
           return total>=dc;
         },
@@ -210,12 +240,12 @@ function plans(api,s,foe){
           if(!!adv!==!!dis)face=(adv?Math.max:Math.min)(face,E.die(s));
           const total=face+sheet.dc-8;
           log(r,'Astral Mote · Attack '+face+' + '+(sheet.dc-8)+' = '+total);
-          return face===20?2:face!==1&&total>=foe.ac+(f.field?turns.cover(s,k,i):0)?1:0;
+          return face===20?2:face!==1&&total>=profile.ac+(f.field?turns.cover(s,k,i):0)?1:0;
         },
         damage(n,type,r){
-          if(foe.immune.includes(type))return 0;
-          if(foe.resist.includes(type))n=Math.floor(n/2);
-          if(foe.vulnerable?.includes(type))n*=2;
+          if(profile.immune.includes(type))return 0;
+          if(profile.resist.includes(type))n=Math.floor(n/2);
+          if(profile.vulnerable?.includes(type))n*=2;
           n=Math.min(f.hp[i],rules.absorbFoe(f,i,n));f.hp[i]-=n;
           if(n)api.fallenFoe(s,f,i,k,r);
           return n;
@@ -227,24 +257,38 @@ function plans(api,s,foe){
       drain:{...self.energyDrain,start(tier,until){api.focus.endFocus(s,k);self.energyDrain={tier,until}}},
       moon(){self.moonlight=f.round+10}});
   }
-  if(soul&&Number.isInteger(charisma[f.id]))for(let i=0;i<f.hp.length;i++){
-    if(!f.hp[i]||!integer(feet(s,i,zone),1,60))continue;
-    const name=foeName(f,foe,i);
-    grip(i,name);
+  if(soul)for(let i=0;i<f.hp.length;i++){
+    if(!f.hp[i]||self.charmedBy===i||!turns.sees(s,k,i))continue;
+    const range=feet(s,i,zone),target=turns.observer(f,foe,i);
+    if(!integer(range,1,60)||!Array.isArray(target.immune)||!Array.isArray(target.resist))continue;
+    const name=foeName(f,target,i),save=target.chaSave??charisma[unified.group(f,i)?.id??f.id];
+    if(Number.isInteger(save))grip(i,name,save);
     if(f.used)continue;
-    const sides=f.hp[i]*2<=foe.hp?12:8;
-    for(let n=1;n<=limit;n++)add('exp-soul-harvest',i,n,'Soul Harvest · '+name+' · '+n+'d'+sides+' necrotic · '+n+' psi · Action','action',rows=>{
-      api.endSanctuary(s,k,rows);
-      const face=E.die(s),total=face+charisma[f.id],saved=total>=sheet.dc;
-      const dice=Array.from({length:n},()=>E.die(s,sides));
-      let amount=dice.reduce((a,b)=>a+b,0);
-      if(saved)amount=Math.floor(amount/2);
-      if(foe.resist.includes('necrotic'))amount=Math.floor(amount/2);
-      if(foe.vulnerable?.includes('necrotic'))amount*=2;
-      if(foe.immune.includes('necrotic'))amount=0;
-      amount=Math.min(rules.absorbFoe(f,i,amount),f.hp[i]);f.hp[i]-=amount;
-      say(rows,'Soul Harvest · '+name+' · CHA '+total+' vs DC '+sheet.dc+(saved?' saved':' failed')+' · '+dice.join('+')+' → '+amount+' necrotic',{face,total,saved,dice,amount});
-      if(amount)api.fallenFoe(s,f,i,k,rows);
+    const nearby=Number.isInteger(target.ac)&&!(f.field&&require('../field-effects.cjs').focused(s,'Levitation')?.target===k);
+    rules.soulActions({sheet,budget,range,hp:f.hp[i],max:target.hp,name,ward:api.ward(s,k),
+      harvest:Number.isInteger(save)&&((n,sides)=>{
+        // Preserve the wording of existing prices. It is part of a saved offer ID.
+        add('exp-soul-harvest',i,n,'Soul Harvest · '+name+' · '+n+'d'+sides+' necrotic · '+n+' psi · Action','action',rows=>{
+          api.endSanctuary(s,k,rows);
+          const face=E.die(s),total=face+save,saved=total>=sheet.dc;
+          const dice=Array.from({length:n},()=>E.die(s,sides));
+          let amount=dice.reduce((a,b)=>a+b,0);
+          if(saved)amount=Math.floor(amount/2);
+          if(target.resist.includes('necrotic'))amount=Math.floor(amount/2);
+          if(target.vulnerable?.includes('necrotic'))amount*=2;
+          if(target.immune.includes('necrotic'))amount=0;
+          amount=Math.min(rules.absorbFoe(f,i,amount),f.hp[i]);f.hp[i]-=amount;
+          say(rows,'Soul Harvest · '+name+' · CHA '+total+' vs DC '+sheet.dc+(saved?' saved':' failed')+' · '+dice.join('+')+' → '+amount+' necrotic',{face,total,saved,dice,amount});
+          if(amount)api.fallenFoe(s,f,i,k,rows);
+        });
+      }),
+      melee:nearby&&((mode,cost,label,recipe)=>add(mode,i,cost,label,'action',rows=>{
+        const before=f.hp[i];
+        api.melee(s,foe,i,recipe,rows);
+        const refund=rules.soulRefund({mode,cost},before,f.hp[i]);
+        a.resources.psi+=refund;
+        rules.reportRefund(E,rows,k,refund,a.resources.psi);
+      }))
     });
   }
   if(f.used)return out;
@@ -262,11 +306,14 @@ function plans(api,s,foe){
       const ability=effect.save;
       // House records use dex for the native Dex save. No implied INT
       // modifier when only an ability score (or no score) exists.
-      const saveMod=ability==='dex'?foe.dex:foe.intSave;
+      const saveMod=ability==='dex'?foe.dex:ability==='con'?conSave(f,baseProfile,i):foe.intSave;
       if(ability&&!Number.isSafeInteger(saveMod))return;
       const damageType=type??effect.damage.type;
+      const knock=effect.prone?rules.knockdown(foe):false;
+      if(effect.prone&&(knock===undefined||self.charmedBy===i||!turns.sees(s,k,i)))return;
       const boost=focus.extra(focus.active(s,k),damageType,mode===null);
       const text=name+' · '+target+' · '+effect.damage.count+'d'+effect.damage.sides+(boost?' + '+boost:'')+' '+damageType+
+        (knock&&!foe.immune.includes(damageType)&&!f.prone?.[i]?' · Prone on damage':'')+
         (ability?' · '+ability.toUpperCase()+' save':'')+' · '+cost+' psi · Action'+
         (api.ward(s,k)?' · Ends Sanctuary':'');
       const allowed=a.subclass==='wu-jen'&&integer(a.level,3,5)&&cost>0&&cost<Math.min(a.resources.psi,sheet.limit);
@@ -293,9 +340,13 @@ function plans(api,s,foe){
           if(foe.vulnerable?.includes(damageType))amount*=2;
         }
         if(attune)rules.spend(C,E,s,rows,cost+extra,false);
+        const falls=knock&&amount>0&&!f.prone?.[i];
         amount=Math.min(before,rules.absorbFoe(f,i,amount));
         f.hp[i]=before-amount;
+        if(falls&&f.hp[i])(f.prone??={})[i]=true;
         E.effect(rows,'mystic.attack',k,f.party,name+' · '+target+' loses '+amount+' HP.'+
+          (effect.prone?' CON '+(rolls[0]+saveMod)+' vs DC '+dc+(saved?' saved.':' failed.'):'')+
+          (falls&&f.hp[i]?' Falls prone.':'')+
           (extra?' Elemental Attunement · 1 extra psi.':''),
           {actor:k,target:i,mode:mode??id,cost:free?0:cost+extra,...(attune?{tier:cost,surcharge:extra}:free&&cost?{tier:cost}:{}),type:damageType,rolls,amount,...(ability?{saved}:{})});
         if(amount)api.fallenFoe(s,f,i,k,rows);
@@ -307,6 +358,7 @@ function plans(api,s,foe){
       for(const element of p.info.effect.damage.type)offer('energy-beam',null,0,element);
     }
     if(known.talents.includes('mind-thrust'))offer('mind-thrust',null,0);
+    if(known.talents.includes('mind-slam'))offer('mind-slam',null,0);
     for(let n=1;n<=Math.min(sheet.limit,budget);n++){
       if(known.disciplines.includes('psychic-assault'))offer('psychic-assault','psionic-blast',n);
       if(known.disciplines.includes('corrosive-metabolism'))offer('corrosive-metabolism','corrosive-touch',n);

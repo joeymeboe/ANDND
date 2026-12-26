@@ -173,11 +173,12 @@ async function delays(){
  c.flight.finish(JSON.stringify({id:play}));await reply;
  fire('click',{target:{closest:()=>({})}});trace.control('session-inventory');
  const prior={actor:'hero',place:'SENSITIVE',stamp:'abc',actions:[{id:'x',verb:'give',label:'SENSITIVE'}]};
- Object.assign(c,{play,leaving:false,current:prior,comparisonOrigins:new WeakMap(),confirmation:()=>null,el:()=>true,
+ Object.assign(c,{play,leaving:false,current:prior,returnHud:null,comparisonOrigins:new WeakMap(),confirmation:()=>null,el:()=>true,
+   ObjectSession:{inventoryAction:(_,a)=>a.verb==='give'},
    Area:{valid:b=>assert(b)},room:null,inline:false,inInventory:()=>true,holding:false,call:null,
    AbortController,observe(){},creator:{clear(){}},looks:null,display(){},journal(){trace.screen('sessionJournal')},
-   link:{async play(){wait(400);return {...prior,revision:1,stamp:'def',journal:[]}}}});
- vm.runInContext(section('session-ui','function validReply(state)','function choose(view,'),c);
+   link:{async play(){wait(400);return {...prior,actions:[],revision:1,stamp:'def',journal:[]}}}});
+ vm.runInContext(section('session-ui','function partyReply(state)','function choose(view,'),c);
  await c.request({op:'choose',stamp:'abc',choice:'x'});wait(50);
  const events=capture();verify(events);
  for(const [stage,duration] of [[65,5732],[66,1665],[68,940],[72,370],[51,400],[76,5732]])

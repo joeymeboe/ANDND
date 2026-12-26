@@ -12,6 +12,7 @@ const aid=require('./session-aid43.cjs');
 const awards=require('./dm-house-awards43.cjs');
 const {effect}=E;
 const U=require('./unified-combat.cjs');
+const economy=U.ActionEconomy;
 const living=s=>T.actors.filter(k=>s.members[k].status==='alive');
 function bind(x,world,fixtures=require('./dm-house-fittings43.cjs').bind(x),partialRound=false){
   const prior=require('./dm-house-board43.cjs').bind(x.profiles.profiles.armor);
@@ -83,6 +84,10 @@ function bind(x,world,fixtures=require('./dm-house-fittings43.cjs').bind(x),part
     f.field={...f.spatial,version:2,footprint:1,speed:profiles.armor.speed,reach:5,behavior:'pursue'};
     delete f.field.foe;delete f.field.parked;
     f.turns={spent:0,reacted:foe.reaction?{}:{0:true},last:{}};
+    // The active turn continues. Preserve its speed and earlier Dashes
+    // before reconstructing the unspent distance from the tactical copy.
+    if(u.lightStep)f.turns.lightStep=u.lightStep;
+    if(u.lightDashes)f.turns.lightDashes=u.lightDashes;
     if(foe.memory)f.turns.last[0]=space.world(f,foe.memory);
     if(foe.prone)f.prone={0:true};
     if(u.disengaged)f.turns.disengaged=true;
@@ -199,7 +204,7 @@ function bind(x,world,fixtures=require('./dm-house-fittings43.cjs').bind(x),part
     }
     if(f.spent)back.pass(s,rows,f.spent);
   }
-  function run(s,cmd,rows){
+  function run(s,cmd,rows,grant=false){
     const f=s.fight,p=profiles[f.id];
     // A roll may belong to someone other than the actor confirming a
     // reaction. Report the actual debit to its owner, never the proposal.
@@ -208,7 +213,7 @@ function bind(x,world,fixtures=require('./dm-house-fittings43.cjs').bind(x),part
     const crossings=s.crossings;
     const beforeOrigins=f.profiles?f.origins.slice():null;
     const beforeHP=f.profiles?f.hp.slice():null;
-    let result=f.board?prior.advance(s,cmd,rows):B.advance(s,f,p,cmd,rows,back.smoke);
+    let result=f.board?prior.advance(s,cmd,rows):economy.advance(s,p,B,cmd,rows,back.smoke,grant,eq);
     if(!result&&moved&&!f.board?.pending){
       for(const [i,k] of f.party.entries()){
         const m=s.members[k];
@@ -244,7 +249,7 @@ function bind(x,world,fixtures=require('./dm-house-fittings43.cjs').bind(x),part
       }
     }
     const acting=!f.board&&f.effects?.[f.order[f.index]];
-    if(!f.board&&acting?.extraTime&&f.used&&!f.strikeChoice&&!f.reaction){
+    if(!f.board&&acting?.extraTime===true&&f.used&&!f.strikeChoice&&!f.reaction){
       delete acting.extraTime;f.used=false;delete f.actionSpell;
       effect(rows,'mystic.haste',s.actor,f.party,'Borrowed Time · Extra action available.');
     }
@@ -331,7 +336,7 @@ function bind(x,world,fixtures=require('./dm-house-fittings43.cjs').bind(x),part
     for(const token of exits(s))push('go',token,'Withdraw · '+x.content.links[token].label+' · Action','go');
     if(f.field?.unified&&s.members[s.actor].fallen&&!f.reaction)recover(s,push);
     if(f.board)prior.options(s,push);
-    else B.options(s,profiles[f.id],push);
+    else economy.options(s,profiles[f.id],B,push);
   }
   function status(s){
     const f=s.fight,p=profiles[f.id];
@@ -461,7 +466,7 @@ function bind(x,world,fixtures=require('./dm-house-fittings43.cjs').bind(x),part
     const across=nextBank(m);
     return across&&!(w.status==='alive'&&eq(w.position,across))?across:null;
   }
-  function perform(s,c,rows){
+  function perform(s,c,rows,grant=false){
     const k=s.actor,m=s.members[k];
     if(c.op==='floor'){
       T.include(m.facts,'gap');
@@ -493,7 +498,7 @@ function bind(x,world,fixtures=require('./dm-house-fittings43.cjs').bind(x),part
     else{
       check(c.op==='board'||c.op==='battle');
       effect(rows,'turn',s.actor,s.fight.party,c.label+'.');
-      run(s,c.key,rows);
+      run(s,c.key,rows,grant);
     }
   }
   function near(s,p,points,rows,witness){
@@ -642,4 +647,4 @@ function bind(x,world,fixtures=require('./dm-house-fittings43.cjs').bind(x),part
   return {escape,ignite,environment,back,revision,options,areaAim:prior.areaAim,status,trigger,explore,permits,allows,perform,arrive,near,recover,obstacle,canCross,settleAid,
     safeSeat:(s,q)=>!gap(s.members[s.actor].place)||!unsafe(q)};
 }
-module.exports={bind};
+module.exports={bind,ActionEconomy:economy};

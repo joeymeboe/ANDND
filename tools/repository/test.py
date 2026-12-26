@@ -24,7 +24,10 @@ with tempfile.TemporaryDirectory() as directory:
     ignored = ['private/a.json', '.codex-attachments/a.md', 'app/build/cache.json', 'app/a.jks',
                'android/a.apk', 'game/saves/hero.json', 'tests/.env', 'tools/model.gguf',
                'tools/android.avd/system.img', 'evidence/phone.json', 'tools/cache.jar',
-               'app/local.properties', 'campaign/private/a.json', 'game/a.pdf', 'draft/notes.md']
+               'app/local.properties', 'campaign/private/a.json', 'game/a.pdf', 'draft/notes.md',
+               'tools/universal_effects/dispatch.js', 'tools/universal_effects/dev/mobile.py',
+               'tools/universal_effects/dev/package.py', 'tools/universal_effects/dev/restart/run.py',
+               'tests/downloadable-content-android.sh']
     allowed = ['gradlew','gradlew.bat','gradle/wrapper/gradle-wrapper.jar','WINDOWS.md','game/scene.bin',
                'app/build.gradle','tools/studio/assets.cjs','tests/check.py','design/production/private-github-windows.md']
     paths = ('\n'.join(ignored+allowed)+'\n').encode()
@@ -33,11 +36,15 @@ with tempfile.TemporaryDirectory() as directory:
         raise SystemExit('Unexpected ignore selection')
     run('git','add','.gitignore','.gitattributes')
     audit = (sys.executable,'-B',str(root/'tools/repository/check.py'))
-    run(*audit)
     def add(path, value=b'', mode='100644'):
         oid = run('git','hash-object','-w','--stdin',data=value).decode().strip()
         run('git','-c','core.protectNTFS=false','update-index','--add','--cacheinfo',mode,oid,path)
 
+    add('tools/universal_effects/reviews/check.pin', b'0'*64+b'\n')
+    add('tools/universal_effects/records.pin', b'1'*64)
+    run(*audit)
+    add('tools/universal_effects/reviews/extra.pin', b'0'*64+b'\nextra')
+    add('tests/unknown.pin', b'0'*64)
     add('game/lower/demo.js')
     add('game/Lower/other.js')
     add('tests/aux.md')
@@ -49,6 +56,7 @@ with tempfile.TemporaryDirectory() as directory:
     result = json.loads(run(*audit,code=1))
     errors = {row[0] for row in result['errors']}
     if errors != {'game/lower/demo.js','tests/aux.md','tests/key.py','tests/link.py','private/hidden.json',
-                  'tools/big.txt','gradle/wrapper/gradle-wrapper.jar'}:
+                  'tools/big.txt','gradle/wrapper/gradle-wrapper.jar',
+                  'tools/universal_effects/reviews/extra.pin','tests/unknown.pin'}:
         raise SystemExit(f'Unexpected refusals {errors}')
     print(f'{len(ignored)} ignored, {len(allowed)} included, clean index accepted, {len(errors)} unsafe entries refused.')

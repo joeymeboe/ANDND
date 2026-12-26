@@ -23,6 +23,13 @@ function inventoryOf(input){
   return {areas:p.areas.map(r=>r.id),actions:rows.map(r=>r.id),gates,
     triggers:Object.keys(p.rules?.events??{}),endings,conditions};
 }
+function draftReview(pack){
+  return {
+    authoring:{id:pack.id,revision:pack.revision,layer:'authoring',inventory:inventoryOf(pack)},
+    hold:{path:'registration',code:'unregistered-draft',
+      reason:'Compiled draft requires a reviewed shared reader and restore binding.'}
+  };
+}
 function model(input){
   if(input==='mine'||input==='house')return require('./registered.cjs').model(input);
   if(input&&typeof input==='object')inventoryOf(input);
@@ -81,4 +88,4 @@ function explore(m,{seed,party='standard',budget=100,rank=()=>0,start,linear=fal
   }
   return {states,edges,hits,frontier:queue.length,stop:queue.length?'budget':'exhausted'};
 }
-module.exports={inventoryOf,model,begin,checkpoint,checked,replay,explore};
+module.exports={inventoryOf,draftReview,model,begin,checkpoint,checked,replay,explore};

@@ -14,14 +14,19 @@ const T=require('./dm-house-crossings43.cjs');
 const rooms=require('./dm-house-rooms43.cjs');
 const awards=require('./dm-house-awards43.cjs');
 const incidents=require('./dm-house-incidents43.cjs');
+const economy=incidents.ActionEconomy;
 const {effect,tag,canSee}=E;
 const guard=fn=>(...args)=>{try{return fn(...args)}catch{throw Error('Campaign choice unavailable.')}};
 // One replay step for a revalidated routine action. Earlier histories
 // retain their original reader, prompts, rolls and head sequence.
 const mystic=Object.hasOwn(C.creator2.classes,'mystic')?require('./mystic10/powers-rules.cjs'):null;
 const readerVersion=41,runVersion='house.1.reader.'+readerVersion;
+// Only restore creates these input objects. Share the historical selection
+// across survey readers without adding an argument or a client option.
+const replayRules=new WeakMap();
 function open(){return reader(new WeakMap())}
-function reader(cache,legacyContent=false,legacyStance=false){
+function reader(cache,legacy={}){
+  const {content:legacyContent,stance:legacyStance,con:legacyCon,targets:legacyTargets,economy:legacyEconomy}=legacy;
   const source=sources(),atlas=T.floorPlan(G.load(G.full));
   const {x,geo}=require('./shared-world/index.cjs').extend(source,atlas,legacyContent);
   const world=T.bind(x,geo);
@@ -45,7 +50,7 @@ function reader(cache,legacyContent=false,legacyStance=false){
   const readers=new Map();
   function withVersion(version,fn){
     return T.withSurvey(version,()=>{
-      if(!readers.has(version))readers.set(version,reader(cache,legacyContent,legacyStance));
+      if(!readers.has(version))readers.set(version,reader(cache,legacy));
       return fn(readers.get(version));
     });
   }
@@ -53,7 +58,10 @@ function reader(cache,legacyContent=false,legacyStance=false){
     const {history,...payload}=play;
     const state=A.freeze({revision,play});
     const head=tag([revision,prev?.head??null,history.at(-1)??null,payload,rows]);
-    cache.set(state,{head,prev,revision:play.revision,rows:A.freeze(rows),survey:prev?T.version():0});
+    cache.set(state,{head,prev,revision:play.revision,rows:A.freeze(rows),survey:prev?T.version():0,
+      rosterCon:prev?.rosterCon||history.at(-1)?.rosterCon===1,
+      rosterTargets:prev?.rosterTargets||history.at(-1)?.rosterTargets===1,
+      economy58:prev?.economy58||history.at(-1)?.economy58===1});
     return state;
   }
   function start(input){
@@ -103,8 +111,12 @@ function reader(cache,legacyContent=false,legacyStance=false){
     function replay(version){
       let current=start({play,seed,partyBuild,...(saved.play.campaign?{campaign:saved.play.campaign}:{}),...(carry?{creationRules:saved.play.creationRules}:{})});
       for(const entry of history){
-        const {survey,worldRevision,stance,...cmd}=entry;
+        const {survey,worldRevision,stance,rosterCon,rosterTargets,economy58,returnTogether,...cmd}=entry;
         check(stance===undefined||stance===1);
+        check(rosterCon===undefined||rosterCon===1);
+        check(rosterTargets===undefined||rosterTargets===1);
+        check(returnTogether===undefined||returnTogether===1);
+        check(economy58===undefined||economy58===1);
         if(worldRevision!==undefined)check(worldRevision===x.content.identity);
         if(survey!==undefined){
           check((survey===2||survey===3||survey===4||survey===5||survey===6)&&survey>version&&survey<=T.version());
@@ -114,6 +126,7 @@ function reader(cache,legacyContent=false,legacyStance=false){
         const {spatial,...intent}=cmd;
         check(spatial===undefined||spatial===1||spatial===2);
         const input={...intent,head:cache.get(current).head};
+        replayRules.set(input,{con:rosterCon===1,targets:rosterTargets===1,economy:economy58===1,returnTogether:returnTogether===1});
         current=version===T.version()?choose(current,input,spatial??false,worldRevision===undefined,stance===1):
           withVersion(version,old=>old.choose(current,input,spatial??false,worldRevision===undefined,stance===1));
       }
@@ -187,7 +200,8 @@ function reader(cache,legacyContent=false,legacyStance=false){
   }
   function carried(state,k){
     member(state,k);
-    return rooms.carried(state.play,k);
+    const unit=state.battle?.board?.battle?.units[k]??state.play.fight?.board?.units?.[k];
+    return rooms.sheetInventory(state.play,k,unit);
   }
   // A read-only sheet needs the measured total, never the other member's
   // list of possessions, room offers or a synthetic change of actor.
@@ -264,11 +278,26 @@ function reader(cache,legacyContent=false,legacyStance=false){
     const number=!m.seen.includes(e.destination)&&candidates.length>1?' '+(candidates.indexOf(token)+1):'';
     return (m.last===token?'Return · ':'Go · ')+suffix+number;
   }
+  // An older split return can leave one living traveler at the named
+  // exit. Only that traveler can finish onto the matching surveyed street.
+  function streetExit(s,k){
+    const m=s.members[k];
+    if(!s.journey?.outcome||s.ending||s.campaign||s.world.returning||s.fight||
+       s.withdrawn||m.status!=='alive'||m.bound||!m.emerged||m.position||m.place!==x.inventory.entry)return;
+    return Object.keys(x.content.joins).find(key=>world.side(key).reverse===m.last);
+  }
   function options(s,settling=false){
     const k=s.actor,m=s.members[k],list=[];
     const push=(op,key,label,verb=op,mode=null)=>list.push({op,key,mode,verb,label});
     if(s.revision>=A.maxHistory||!settling&&paused(s))return [];
     if(s.pending){
+      // A saved burst with no remaining subjects can be canceled safely.
+      // Only its already queued confirmation may replay the old effect.
+      if(mystic?.targeting(s,s.pending.key)&&mystic.individual(s)&&
+         !options({...s,pending:null},true).some(c=>eq(c,s.pending))){
+        push('cancel',null,'Cancel');
+        return list;
+      }
       push('confirm',null,'Confirm · '+s.pending.label);
       push('cancel',null,'Cancel');
       return list;
@@ -289,9 +318,11 @@ function reader(cache,legacyContent=false,legacyStance=false){
         push('continue',key,'Continue to '+x.rules.rooms[j.place].name,'go');
     }
     if(s.ending)return list;
-    // A traveler who already completed the local return can switch to a
-    // companion, but cannot make an onward move or re-enter the incident.
-    if(m.emerged)return list;
+    if(m.emerged){
+      const key=streetExit(s,k);
+      if(key)push('continue',key,'Continue to '+x.rules.rooms[x.content.joins[key].place].name,'go');
+      return list;
+    }
     if(risk.back.turn(s)&&risk.back.turn(s)!==k)return list;
     fixtures.options(s,push);
     if(fixtures.seated(s,k))return list;
@@ -340,7 +371,7 @@ function reader(cache,legacyContent=false,legacyStance=false){
     if(m.place===x.inventory.entry&&!s.resolution)push('withdraw',null,'Pause this visit','finish');
     return list;
   }
-  function perform(s,c,rows,prior=false){
+  function perform(s,c,rows,prior=false,grant=false,completion){
     const k=s.actor,m=s.members[k];
     const turn=s.world.returning&&!s.fight&&c.op!=='continue';
     const spent=c.op==='go'?T.movers(s):[k];
@@ -352,7 +383,9 @@ function reader(cache,legacyContent=false,legacyStance=false){
     if(c.op!=='gate'||c.mode!=='support')T.releaseLever(s);
     const trigger=id=>risk.trigger(s,id,rows);
     switch(c.op){
-      case 'continue':world.depart(s,c.key,canSee,rows);break;
+      case 'continue':
+        world.depart(s,c.key,canSee,rows,streetExit(s,k)?[k]:undefined);
+        break;
       case 'prepare':{
         check(s.campaign&&!s.journey.prepared);
         const {start}=x.content.adventure;
@@ -398,15 +431,25 @@ function reader(cache,legacyContent=false,legacyStance=false){
         risk.arrive(s,moved,rows);
         const link=x.content.links[c.key];
         if(link?.row)E.tick(s,link.row.cost,rows);
-        if((!prior||s.journey)&&x.content.joins[c.key]&&s.ending!=='Defeat'&&(!s.resolution||s.ending||s.journey?.outcome))
-          world.depart(s,c.key,canSee,rows,moved.who);
+        if((!prior||s.journey)&&x.content.joins[c.key]&&s.ending!=='Defeat'&&(!s.resolution||s.ending||s.journey?.outcome)){
+          // The qualifying decision closes the return for every survivor.
+          // Include a companion who *already* completed this very exit, never
+          // one elsewhere, bound, defeated or waiting for another decision.
+          const waiting=completion&&s.ending&&T.actors.find(id=>{
+            const member=s.members[id];
+            return !moved.who.includes(id)&&member.status==='alive'&&member.emerged&&
+              !member.bound&&member.place===x.inventory.entry&&member.last===world.side(c.key).reverse;
+          });
+          if(waiting)completion.returnTogether=1;
+          world.depart(s,c.key,canSee,rows,waiting?[...moved.who,waiting]:moved.who);
+        }
         break;
       }
       case 'withdraw':
         s.withdrawn=true;
         effect(rows,'withdraw',k,[k],'The visit is paused.');
         break;
-      default:risk.perform(s,c,rows);
+      default:risk.perform(s,c,rows,grant);
     }
     if(s.campaign&&!s.ending){
       if(c.op==='step')E.tick(s,1,rows);
@@ -428,13 +471,61 @@ function reader(cache,legacyContent=false,legacyStance=false){
     if(!byState.has(state))byState.set(state,computeOffers(state,quickRitual));
     return structuredClone(byState.get(state));
   }
-  function computeOffers(state,quickRitual){
+  function computeOffers(state,quickRitual,prior=legacyTargets&&!trusted(state).rosterTargets){
     const h=head(state);
-    return options(carry&&quickRitual===1?{...state.play,quickRitual:1}:state.play).map(c=>({...c,id:tag([h,c])}));
+    let play=carry&&quickRitual===1?{...state.play,quickRitual:1}:state.play;
+    if(prior&&mystic?.mixed(play))play=mystic.previousTargets({...play});
+    return options(play).map(c=>({...c,id:tag([h,c])}));
   }
   // Only decorate projections, after the real choice IDs are fixed. Keep
-  // scene and view in agreement for the desktop and the phone.
-  const presented=(state,quickRitual)=>require('./session-spell-preview.cjs').present(state.play,offers(state,quickRitual));
+  // scene and view in agreement for the desktop and the phone. A trusted
+  // state is immutable. No knowledge survives a rollback or another play.
+  const memories=new WeakMap();
+  function partyMemory(state){
+    if(memories.has(state))return memories.get(state);
+    const s=state.play,k=s.actor,m=s.members[k],scout=s.members[T.other(k)];
+    const places=new Set(m.seen),links=new Set(),added=[];
+    if(!s.ending&&!s.withdrawn&&scout){
+      // Shared geography comes from actually observed places, never a
+      // nearby marker, a preview landing, or a visit made in the dark.
+      const visits=new Set(scout.visited),samples=new Set(scout.cells.map(String));
+      for(const id of scout.seen){
+        const room=geo.places[id];
+        if(places.has(id)||!visits.has(id)||!room)continue;
+        if(room.status==='measured'?room.cells.some(c=>!c.solid&&samples.has(String(c.at))):
+           id===x.inventory.entry&&room.status==='named'){
+          places.add(id);added.push(id);
+        }
+      }
+      // A personally discovered secret can now be reported to the party.
+      // Remembering it never opens it or supplies an unavailable action.
+      for(const token of scout.known){
+        const e=world.side(token),g=e&&x.rules.gates[e.route];
+        if(!g||e.status==='held'||!places.has(e.origin)||!scout.seen.includes(e.origin))continue;
+        if(T.hidden(g.mode)&&!scout.discoveries.includes(e.route))continue;
+        const row=x.content.links[token]?.row;
+        if(row&&!x.content.visible(s,row))continue;
+        if(places.has(e.destination)||e.at&&samples.has(String(e.at)))links.add(token);
+      }
+    }
+    const result={added,links,places};
+    memories.set(state,result);
+    return result;
+  }
+  function travelLabel(state,c){
+    const s=state.play,confirm=c.op==='confirm',go=confirm?s.pending:c;
+    if(go?.op!=='go'||x.content.links[go.key])return c.label;
+    const m=s.members[s.actor],to=world.side(go.key).destination;
+    if(m.seen.includes(to)||!partyMemory(state).places.has(to))return c.label;
+    return (confirm?'Confirm · ':'')+(m.last===go.key?'Return · ':'Go · ')+x.rules.rooms[to].name;
+  }
+  function presented(state,quickRitual){
+    const list=require('./session-spell-preview.cjs').present(state.play,offers(state,quickRitual));
+    return list.map(c=>{
+      const label=travelLabel(state,c);
+      return c.label===label?c:{...c,label};
+    });
+  }
   function routine(state){
     const list=offers(state);
     // Only newly submitted recovery choices skip the confirmation. Saved
@@ -457,7 +548,11 @@ function reader(cache,legacyContent=false,legacyStance=false){
   }
   function choose(saved,input,spatial=true,prior=false,recordEngagement=!legacyStance){
     fields(input,['head','id'],['advance','routine',...(carry?['carry','quickRitual','extendedBuffs','houseLevels','triplePsi','tripleMoxie']:[])]);
-    const state=psiState(restore(saved,input.head),input.triplePsi===1,input.tripleMoxie===1),c=offers(state,input.quickRitual).find(t=>t.id===input.id)??
+    const state=psiState(restore(saved,input.head),input.triplePsi===1,input.tripleMoxie===1);
+    const replay=replayRules.get(input),priorTargets=!trusted(state).rosterTargets&&!(replay?.targets??!legacyTargets);
+    const menu=priorTargets!==!!legacyTargets&&mystic?.mixed(state.play)?
+      computeOffers(state,input.quickRitual,priorTargets):offers(state,input.quickRitual);
+    const c=menu.find(t=>t.id===input.id)??
       rollers(state).map(p=>({...p.action,id:p.display.choice})).find(t=>t.id===input.id);
     const requested=c?.op==='confirm'?state.play.pending:c;
     // Finish an already offered crossing at its historical frontage.
@@ -477,10 +572,16 @@ function reader(cache,legacyContent=false,legacyStance=false){
     check(c&&Object.hasOwn(input,'advance')===(c.op==='advance'));
     const {history,...body}=state.play;
     const s=structuredClone(body),rows=[],cmd={id:c.id},k=s.actor;
+    const completion=(replay?.returnTogether??!legacy.splitReturn)?cmd:null;
     // Prior journals did not retain an engagement before Rage was selected.
     // Stamp only transactions that use the added fact. This switch is
     // internal to replay and cannot be supplied by an action.
     require('./field-casting.cjs').track(s,recordEngagement?cmd:null);
+    // A branch cannot switch back after its first corrected creature save.
+    const recordCon=trusted(state).rosterCon||(replay?.con??!legacyCon);
+    mystic?.trackCon(s,recordCon?cmd:null);
+    if(priorTargets)mystic?.previousTargets(s);
+    else if(mystic?.targeting(s,requested?.key))cmd.rosterTargets=1;
     const priorSurvey=trusted(state).survey;
     if(T.version()>=3&&priorSurvey!==T.version())cmd.survey=T.version();
     else if(T.version()===2&&priorSurvey===1)cmd.survey=2;
@@ -529,7 +630,12 @@ function reader(cache,legacyContent=false,legacyStance=false){
         s.actor=k;
       }else{
         check(list.some(e=>eq(e,action)));
-        perform(s,action,rows,prior);
+        // Record only a committed grant. Restore supplies its historical
+        // flag internally. A marked branch cannot revert to the old price.
+        const grant=action.op==='battle'&&economy.isGrant(action.key)&&
+          (trusted(state).economy58||(replay?.economy??!legacyEconomy));
+        if(grant)cmd.economy58=1;
+        perform(s,action,rows,prior,grant,completion);
       }
     }else if(c.op==='cancel'){s.pending=null;s.cancelled++}
     else if(Volley.navigation(c))Volley.navigate(s,c);
@@ -594,6 +700,7 @@ function reader(cache,legacyContent=false,legacyStance=false){
       require('./combat-space.cjs').promote(s);
     E.saveLines(s,rows);
     require("./field-casting.cjs").track(s,undefined);
+    mystic?.trackCon(s,undefined);
     s.history=history.concat(cmd);
     s.revision++;
     const next=published(s,trusted(state),rows);
@@ -630,9 +737,30 @@ function reader(cache,legacyContent=false,legacyStance=false){
       return {threshold:{key:tag([x.content.identity,identity]),delta:[...delta,0]}};
     return {};
   }
+  // Shared knowledge is a display policy. The per-member arrays and canSee
+  // remain the authority for saves, target eligibility and costs.
+  function companion(state){
+    const s=state.play,k=T.other(s.actor),m=s.members[k];
+    if(!m||s.ending||s.withdrawn)return;
+    const observer={...s,actor:k},v=rooms.brief(observer,x);
+    const sees=canSee(s,k)&&m.seen.includes(m.place)&&!m.emerged&&
+      require('./creature-sight.cjs').canObserve(s,k)&&s.sheets[k].hp>0;
+    return {observer,sees,v};
+  }
   function view(state,quickRitual){
     const h=head(state),s=state.play,k=s.actor,w=T.other(k);
-    const v=rooms.brief(s,x);
+    const own=rooms.brief(s,x),peer=companion(state);
+    const sharedRoom=peer?.sees&&s.members[k].place===s.members[w].place&&!s.fight;
+    // Build a display description. Only the movement engine writes a location.
+    const v=sharedRoom&&!canSee(s,k)?{...own,place:peer.v.place,text:peer.v.text}:own;
+    if(peer){
+      const join=(a,b)=>[...new Set([...a,...b])];
+      v.facts=join(v.facts,peer.v.facts);
+      if(sharedRoom){
+        v.people=join(v.people,peer.v.people);
+        v.items=join(v.items,peer.v.items);
+      }
+    }
     if(s.fight){v.text=risk.status(s);v.items=[];v.people=[]}
     else if(risk.back.turn(s)&&!s.ending)v.text='Round '+s.world.round+' · '+
       s.sheets[risk.back.turn(s)].name+' to act. '+v.text;
@@ -658,7 +786,8 @@ function reader(cache,legacyContent=false,legacyStance=false){
       return exterior?{id,verb,label,exterior:true,...(edge?threshold(key):{})}:{id,verb,label};
     });
     if(s.ending){v.text=s.ending;v.items=[];v.people=[]}
-    if(membersWaiting(s,k))v.text='You are outside. Switch to the other adventurer to finish the return.';
+    if(streetExit(s,k))v.text='You are at the exit. Continue to the street.';
+    else if(membersWaiting(s,k))v.text='You are outside. Switch to the other adventurer to finish the return.';
     const result={...v,paused:paused(s),actor:k,name:s.sheets[k].name,role:s.sheets[k].cls,
       other:s.sheets[w].name,grouped:s.grouped,together:T.here(s,s.members[k].place).length===2,
       head:h,pending:!!s.pending,outcome:actions.length||paused(s)?null:s.ending||null,actions};
@@ -675,21 +804,30 @@ function reader(cache,legacyContent=false,legacyStance=false){
   }
   function membersWaiting(s,k){return !s.ending&&s.members[k].emerged}
   function observe(state,mode){
-    const h=head(state),s=state.play,m=s.members[s.actor],exits=[];
-    const trail={visits:Object.fromEntries(m.seen.map(p=>[p,x.rules.rooms[p].name])),exits:{}};
+    return observation(state.play,mode,head(state),offers(state),state);
+  }
+  function observation(s,mode,h,list,state){
+    const m=s.members[s.actor],exits=[];
+    // Only chart and remembered floors request the party layer. The
+    // personal observation still drives active geometry and live sight.
+    const shared=mode==='party'?partyMemory(state):null;
+    const names=shared?m.seen.concat(shared.added):m.seen;
+    const visited=shared?[...new Set([...m.visited,...shared.added])]:m.visited;
+    const trail={visits:Object.fromEntries(names.map(p=>[p,x.rules.rooms[p].name])),exits:{}};
     // Map-only knowledge. Keep the actual footsteps and discoveries for
     // movement checks, dark play, replay and other consumers of observe().
-    const map=mode==='map'&&m.position&&m.seen.includes(m.place)&&canSee(s,s.actor)&&
+    const map=(mode==='map'||shared)&&m.position&&m.seen.includes(m.place)&&canSee(s,s.actor)&&
       !s.ending&&!s.withdrawn&&m.cells.some(at=>eq(at,m.position));
     const cells=m.cells.slice(),known=m.known.slice(),walked=new Set(m.cells.map(String));
-    if(map){
+    if(shared)for(const token of shared.links)if(!known.includes(token))known.push(token);
+    if(map||shared?.added.length){
       const seen=new Set(cells.map(String));
       // Append after the real trail to preserve each floor's origin.
-      for(const id of m.seen)for(const {at} of geo.places[id].cells){
+      for(const id of map?names:shared.added)for(const {at} of geo.places[id].cells){
         if(!seen.has(String(at))){cells.push(at);seen.add(String(at))}
       }
     }
-    for(const c of offers(state))if(c.op==='go'&&(legacyContent||!x.content.missing||world.side(c.key).destination!==x.inventory.entry)){
+    for(const c of list)if(c.op==='go'&&(legacyContent||!x.content.missing||world.side(c.key).destination!==x.inventory.entry)){
       const path=world.plan(s.fight?{...s,fight:null}:s,c.key).paths[0];
       // A new marker needs a current, permitted crossing. No discovery
       // is written and an unvisited destination keeps its generic label.
@@ -698,7 +836,7 @@ function reader(cache,legacyContent=false,legacyStance=false){
         known.push(c.key);
       const show=path.length&&(map?known.includes(c.key):path.every(point=>walked.has(String(point))));
       exits.push({token:c.key,id:c.id,...(show?{path}:{} )});
-      trail.exits[c.key]=c.label;
+      trail.exits[c.key]=state?travelLabel(state,c):c.label;
     }
     // A known, admitted opening remains visible while initiative suspends
     // travel offers. Never issue a passage or reveal an undiscovered route.
@@ -709,9 +847,32 @@ function reader(cache,legacyContent=false,legacyStance=false){
     }):null;
     return structuredClone({edition:x.inventory.edition,play:s.play,head:h,actor:s.actor,place:m.place,
       ...(apertures?{apertures}:{}),
-      floor:x.inventory.places[m.place].floor,position:m.position,facing:m.facing,visited:m.visited,
-      cells,known,exits,trail,...(map?{walked:{cells:m.cells,known:m.known}}:{}),pending:!!s.pending,combat:!!s.fight,
+      floor:x.inventory.places[m.place].floor,position:m.position,facing:m.facing,visited,
+      cells,known,exits,trail,...(shared?{witnessed:[...shared.links]}:{}),
+      ...(map||shared?{walked:{cells:m.cells,known:m.known,...(shared?{visited:m.visited}:{})}}:{}),
+      pending:!!s.pending,combat:!!s.fight,
       concluded:!!s.ending||s.withdrawn,paused:paused(s)});
+  }
+  // Secondary rendering receives the same approved display inputs as the
+  // scout. This uses no alternate trusted state or actionable command IDs.
+  // Internal references exist only to join the projected prop bindings.
+  function sight(state,report=false){
+    const h=head(state),p=companion(state);
+    if(!p?.sees||paused(state.play))return;
+    const s=p.observer,m=s.members[s.actor];
+    if(m.place===state.play.members[state.play.actor].place)return;
+    if(report){
+      const {place,text,people,items}=p.v;
+      const name=require('./creature-sight.cjs').partyVisible(state.play,state.play.actor,s.actor)?
+        s.sheets[s.actor].name:'Companion';
+      return {name,place,text,people,items};
+    }
+    if(!m.position||m.ambient)return;
+    const list=s.fight||s.pending?[]:options(s).filter(a=>a.op==='interact'||a.op==='go')
+      .map((a,i)=>({...a,id:tag(['observer',h,s.actor,i])}));
+    const o=observation(s,'map',h,list);
+    const actions=list.map(({id,verb,label,op,key})=>({id,verb,label,op,target:key}));
+    return {o:{...o,pending:false,combat:false},actions};
   }
   // Private, read-only movement constraints for the current scene. A path
   // is advisory. Only choose() may validate and spend a current step ID.
@@ -750,9 +911,14 @@ function reader(cache,legacyContent=false,legacyStance=false){
       actions:presented(state).map(({id,verb,key,label,mode,op})=>({id,verb,target:key,label,mode,op,
         destination:op==='go'?world.side(key).destination:null}))});
   }
-  let previousContent,previousStance;
-  return Object.freeze({revision,rules,unlit:({play:s})=>!!s.members[s.actor].position&&!canSee(s,s.actor),...(!legacyContent?{withPriorContent:fn=>fn(previousContent??=reader(cache,true,legacyStance))}:{}),
-    ...(!legacyStance?{withPriorStance:fn=>fn(previousStance??=reader(cache,legacyContent,true))}:{}),geometry:()=>geo,
+  let previousContent,previousStance,previousCon,previousTargets,previousEconomy,previousReturn;
+  return Object.freeze({revision,rules,unlit:({play:s})=>!!s.members[s.actor].position&&!canSee(s,s.actor),
+    ...(!legacy.splitReturn?{withPriorReturn:fn=>fn(previousReturn??=reader(cache,{...legacy,splitReturn:true}))}:{}),
+    ...(!legacyContent?{withPriorContent:fn=>fn(previousContent??=reader(cache,{...legacy,content:true}))}:{}),
+    ...(!legacyStance?{withPriorStance:fn=>fn(previousStance??=reader(cache,{...legacy,stance:true}))}:{}),
+    ...(!legacyEconomy?{withPriorEconomy:fn=>fn(previousEconomy??=reader(cache,{...legacy,economy:true}))}:{}),
+    ...(!legacyCon?{withPriorCon:fn=>fn(previousCon??=reader(cache,{...legacy,con:true}))}:{}),
+    ...(!legacyTargets&&mystic?{mixedRoster:mystic.mixed,withPriorTargets:fn=>fn(previousTargets??=reader(cache,{...legacy,targets:true}))}:{}),geometry:()=>geo,
     exterior:state=>{
       trusted(state);
       const s=state.play,m=s.members[s.actor];
@@ -766,9 +932,15 @@ function reader(cache,legacyContent=false,legacyStance=false){
     ...(T.version()>=3?{surveyVersion:T.version(),withPreviousSurvey:fn=>withVersion(T.version()-1,fn)}:{}),gameLog:guard(gameLog),catalog:()=>structuredClone(area),
     volley:guard(state=>Volley.present(state.play,offers(state),key=>geo.places[key])),
     areaAim:guard(state=>risk.areaAim(state.play,offers(state))),
+    boardTurn:guard(state=>{
+      trusted(state);
+      const s=state.play;
+      if(!s.fight||s.fight.field||s.pending||paused(s)||s.ending)return null;
+      return economy.otherTurn(s,{actor:s.actor},presented(state));
+    }),
     ...(carry?{ruleEffects:1,rollers:guard(rollers),speech:guard(speech),memberLoad:guard(memberLoad),
       carry:guard((state,mode)=>carry.project(state.play,offers(state),mode))}:{}),
-    ...Object.fromEntries(Object.entries({start,head,restore,psiState,choose,routine,view,scene,observe,walkGraph,member,carried,resolve,steps,verifiedEffects})
+    ...Object.fromEntries(Object.entries({start,head,restore,psiState,choose,routine,view,scene,observe,sight,walkGraph,member,carried,resolve,steps,verifiedEffects})
       .map(([name,fn])=>[name,guard(fn)]))});
 }
 module.exports={open:guard(open)};

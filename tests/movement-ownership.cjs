@@ -49,7 +49,7 @@ const exceptions=[
  ['campaign/dm-house-incidents43.cjs','Object.assign(s.npc[key],{place:places[0],places,origins})','NPC encounter record'],
  ['campaign/spell-build/integration/overnight-exchange.cjs','Object.assign(units[seat],{place:f.place,maxHp:r.p.maxHp-b.drain,ac:r.p.ac,conditions:[]})','spell exchange snapshot'],
  ['campaign/spell-build/integration/overnight-exchange.cjs','Object.assign(units[target],{place:f.place,maxHp:w.maxHp,resist:p.resist,immune:p.immune,conditions:[]})','spell exchange snapshot'],
- ['game/minimap.js','pose.position=projectTravel(pose.position)','drawing transform'],
+ ['game/minimap.js','pose.position=projectTravel(pose.position,path,d)','drawing transform with local floor height'],
  ['game/minimap.js','pose.position=[pose.position[0]+Math.cos(angle)*side,pose.position[1]+Math.sin(angle)*side,pose.position[2]]','drawing offset'],
  ['campaign/dm-house-board43.cjs','f.place=b.result?space.grid(f,grid).place(b.units.guardian):s.members[s.actor].place','battle focus'],
  ['campaign/dm-house-incidents43.cjs','entry.place=plan.from','NPC pursuit record'],

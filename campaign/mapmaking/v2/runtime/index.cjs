@@ -27,6 +27,25 @@ function open(dm,lookup){
   let previous=null;
   function clear(){previous=null;pair=null;reader.clear()}
   function frame(state,house,session,width,orbit,walk=false,prepare){
+    const output=renderFrame(state,house,session,width,orbit,walk,prepare);
+    // The direct worker and desktop encoder return through the same join.
+    // These optional display fields cannot displace the primary scene.
+    if(orbit===true&&walk&&output?.floor&&house.head===dm.head(state))try{
+      if(session.contact){
+        const f=state.play.fight,foe=f.board.units.guardian;
+        const at=require('../../../combat-space.cjs').world(f,foe);
+        const point=require('../../../connected-floors.cjs').combatPoints(state.play,output.floor)(at);
+        if(point)session.contact.point=point;
+      }
+      if(session.sight&&!session.pending){
+        const room=require('../../../room-house43.cjs').sight(dm,state,output.floor,lookup);
+        if(room&&Buffer.byteLength(JSON.stringify({...session,frame:output,sight:{...session.sight,room}}))+
+            131072<zeroTier.session)session.sight.room=room;
+      }
+    }catch{/* The written account survives an unavailable secondary mesh. */}
+    return output;
+  }
+  function renderFrame(state,house,session,width,orbit,walk,prepare){
     try{
       const current=()=>{
         const {play,actor,revision}=state.play;
