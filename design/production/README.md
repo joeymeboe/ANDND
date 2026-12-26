@@ -6,6 +6,8 @@
 
 **[ANDND agent Stop hook](stop-hook.md)** · 13/13 verified. Main and child routes enabled. [Operator guide](../../tools/stop_hook/README.md#installation-and-pilot). [Results and limits](../../evidence/production/stop-hook/r1/receipt.md).
 
+**[GitHub maintenance and instruction preservation](github-maintenance.md)** · Planning only. The 5×2 Brain Tree covers all 25 tasks and six integrations. Existing instructions and delivery authority remain in force.
+
 **3D characters in Android 0.171** · [Builder](character-studio.md) · [Models, outfits and items](character-assets.md) · [Add a model](../../tools/character-assets/README.md) · [Checks and limits](../../evidence/production/character-studio/receipt.md)
 
 **Architecture review pending** · [Project-wide audit, removal and rebuild Brain Tree](architecture-audit.md). Recheck earlier design decisions against [AGENTS.md](../../AGENTS.md) before reuse. Treat the completion claims for upgrades 7 and 11 as historical test results only. Shared gameplay across campaigns and access from the unresolved threshold still require independent verification.
