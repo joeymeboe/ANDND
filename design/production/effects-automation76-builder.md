@@ -1,3 +1,13 @@
+# Spell rules · Batch 03 · Start the next assignment
+
+**effects-automation76 · Same hosted builder · Revision 1 · Continue in this chat**
+
+If you finished Batch 02, keep its ZIP and start **Batch 03** below now. Search this page for **New publications without hand entry**. No acknowledgment or transfer is required to proceed. If Batch 02 is unfinished, resume it once and continue straight into Batch 03. Work through all independent parts.
+
+Keep a separate result for each batch. Make each completed ZIP available in your existing chat with its batch ID, SHA-256, actual input record and any blockers. Keep the original files accessible. Do not push or upload to GitHub. On later checks, resume unfinished work by batch ID. Never rerun a finished batch just because this page changed. Read only this assignment on GitHub.
+
+---
+
 # Spell rules · Batch 02 · From published text to playable choices
 
 **effects-automation76 · Hosted builder · Revision 1 · Nine tasks, one return**
@@ -40,3 +50,37 @@ Demonstrate A and B together on fresh fictional material. Carry a rule from its 
 - Provide a compact task-by-task result, original failures and final observations. Record unsupported features, assumptions, actual input sources, manual touches and one automation opportunity. Give usage only if already available. Never spend time reconstructing missing counters. Keep logs compact and exclude transcripts.
 - Return one self-contained folder or ZIP with code, inputs, tests, README and SHA256SUMS at its root. Include every required file with paths relative to the root. Exclude the checksum list from itself. Use UTF-8 text. Omit caches, archives inside archives, credentials, machine-specific data and history.
 - Do not grade your own work, run hidden evaluations or claim production readiness. If interrupted, leave a checkpoint with the last completed task, the next executable step and the smallest blocker. Resume that same work when possible.
+
+---
+
+# Spell rules · Batch 03 · New publications without hand entry
+
+**effects-automation76 · Same hosted builder · Revision 1 · Separate return**
+
+Continue in the same hosted Codex chat once you have finished Batch 02 locally and preserved its return. Finish any open Batch 02 work once. Do not wait for a review or an upload to start this extension. Local completion confers no acceptance. If already started, resume your checkpoint. If finished, retain the existing result.
+
+Keep both earlier returns unchanged. Verify their file lists and checksums, record the identity of the Batch 02 return and work in a separate folder. Use only this assignment, your own continuing work, original fiction and installed standard tools. GitHub and unused tools may stay connected. Record starting files and actual inputs, including automatically supplied material. No disconnection proof is needed. Do not browse for other material. Stop affected work on unexpected project or evaluation content and report the gap without quoting it.
+
+Keep development offline. No local AI, paid calls, new dependencies, agents, services, real publications, player data, gameplay, external transfers or scheduling. Preserve the project ID on every attempt. Choose your own design and extend the working software through all three groups below.
+
+## A. Change the publication without rewriting the rules · 2.1.2 and 2.1.3
+
+Invent three publishers with materially different layouts. Exercise rules split across a page break, shared headings governing several entries, a table with a qualifying footnote and a correction that refers to an earlier printing. Include at least twelve distinct rules. Supply ordinary source text and permitted publication facts. No per-rule boundaries, labels, translations, expected effects or manual repairs as inputs.
+
+Keep one new layout unseen by the software until you have fixed the version under test. Record its first result. Compare equivalent printings, then change a condition in one edition. Show precisely which choices change, which references move without changing meaning and which unrelated rules remain usable. Include a correction limited to one printing, an ambiguous reference and two incompatible corrections with equal standing. Explain any lost or uncertain clause at its original location. Report every manual touch.
+
+## B. Let the party change mid-choice · 2.2.1–2.2.4
+
+Carry the new text through actual offline rule resolution. Exercise both party members as acting character and recipient. Cross a shared supply with a personal supply, each with one use left. Let two legal previews compete for the last shared use. Reverse who commits first, swap party positions and repeat with independent supplies. Account for both action budgets, every draw, payment, recipient and remaining effect.
+
+Interrupt once before commitment and once after payment while a response remains open. During separate interruptions change equipment, move a selected target out of reach or let a benefit expire. Contrast a still-valid continuation with stale terms, a duplicate answer and cancellation. Demonstrate which earlier facts survive and why. A change of seat cannot transfer a decision or revive a spent resource. Include a corrected edition that changes the price for future choices without rewriting completed history.
+
+## C. Keep a correction from blocking unrelated work · 4.2.1–4.2.3
+
+Use simulated projects and fictional workers only. Replace one edition while related work awaits a response. Deliver an old completion late, a current partial observation twice and a revoked response after a restart. Interrupt a read and lose confirmation of a write. Replay the exercise in a different lawful order with another project paused. Show exactly which work advances, which referrals remain valid, what retry budget was used and which uncertain effects require reconciliation. Keep every attempt visible. No real jobs or decisions.
+
+## Demonstrate the improvement
+
+Provide one repeatable offline command covering the retained behavior and the new checks. Compare a small workload with one ten times larger using varied publications and work requests. Run each twice from clean starting conditions. Report actual elapsed time, distinct inputs, completed work per second, unresolved items, repeated attempts and hands-on steps. Keep timing separate from correctness. Confirm equivalent results across repeats and explain any differences. Cosmetic renames and retries add no coverage.
+
+Preserve first failures, correct general causes and rerun affected checks. Continue independent work past a blocker. Leave the next step if interrupted. Prepare one self-contained Batch 03 folder or ZIP with source, fictional inputs, tests, concise observations by task, README and SHA256SUMS covering every other file from its root. Use UTF-8 text and omit nested archives, caches, secrets, history and transcripts. Keep Batch 02 separately recoverable. Give no independent verdict or production claim.
